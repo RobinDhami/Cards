@@ -4,7 +4,24 @@ Django backend with a React/Vite frontend.
 
 ## Local setup (Windows)
 
-Requirements: Python 3.11+, Node.js, pnpm, and Git.
+Requirements: Python 3.11+, Node.js 22 LTS, and Git. The setup script uses
+Node's bundled Corepack to install the project's pinned pnpm version, so you
+do not need to install pnpm separately.
+
+1. Install Git from https://git-scm.com/download/win, Python 3.11+ from
+   https://www.python.org/downloads/ (select **Add Python to PATH**), and Node
+   22 LTS from https://nodejs.org/.
+2. In PowerShell, clone the repository and open it in VS Code:
+
+```powershell
+git clone https://github.com/RobinDhami/Cards.git
+cd Cards
+code .
+```
+
+3. Open the integrated PowerShell terminal in VS Code.
+4. Run the setup command below. The first run uses local SQLite automatically;
+   PostgreSQL is optional and only needed when you explicitly set `DATABASE_URL`.
 
 ```powershell
 .\setup.cmd
