@@ -243,6 +243,9 @@ function AppRoutes() {
   return <MigrationNeededPage title="Route not found in React" />
 }
 
+const staleChunkReloadKey = 'tap2connect-stale-chunk-reload'
+const staleChunkRetryWindowMs = 30_000
+
 class RouteErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
   state = { hasError: false }
 
@@ -252,11 +255,17 @@ class RouteErrorBoundary extends Component<{ children: ReactNode }, { hasError: 
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error('The page could not be loaded.', error, info)
+    const isStaleChunk = /failed to fetch dynamically imported module|importing a module script failed|loading chunk/i.test(error.message)
+    const previousReload = Number(sessionStorage.getItem(staleChunkReloadKey))
+    if (isStaleChunk && (!Number.isFinite(previousReload) || Date.now() - previousReload > staleChunkRetryWindowMs)) {
+      sessionStorage.setItem(staleChunkReloadKey, String(Date.now()))
+      window.location.reload()
+    }
   }
 
   render() {
     if (this.state.hasError) {
-      return <div className="route-error-screen" role="alert"><strong>Tap2Connect</strong><h1>Let’s load the latest version.</h1><p>Your browser has an older website file saved.</p><button type="button" onClick={() => { sessionStorage.removeItem('tap2connect-stale-chunk-reload'); window.location.reload() }}>Reload website</button></div>
+      return <div className="route-error-screen" role="alert"><strong>Tap2Connect</strong><h1>We couldn’t open this page.</h1><button type="button" onClick={() => { sessionStorage.removeItem(staleChunkReloadKey); window.location.reload() }}>Try again</button></div>
     }
     return this.props.children
   }
