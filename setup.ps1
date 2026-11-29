@@ -13,7 +13,9 @@ function Require-Command([string]$name, [string]$installHint) {
 
 $pythonCommand = Require-Command "python" "Install Python 3.11 or newer from https://www.python.org/downloads/ and select 'Add Python to PATH'."
 $nodeCommand = Require-Command "node" "Install Node.js 22 LTS from https://nodejs.org/."
-$corepackCommand = Require-Command "corepack" "Reinstall Node.js 22 LTS; Corepack is included with it."
+$pnpmCommand = Get-Command "pnpm" -ErrorAction SilentlyContinue
+$corepackCommand = Get-Command "corepack" -ErrorAction SilentlyContinue
+$npxCommand = Get-Command "npx" -ErrorAction SilentlyContinue
 
 $pythonVersion = & $pythonCommand --version
 if ($pythonVersion -notmatch '^Python 3\.(11|12|13|14)') {
@@ -22,6 +24,27 @@ if ($pythonVersion -notmatch '^Python 3\.(11|12|13|14)') {
 $nodeVersion = & $nodeCommand --version
 if ($nodeVersion -notmatch '^v(2[2-9]|[3-9][0-9])\.') {
     throw "Tap2Connect requires Node.js 22 or newer. Found: $nodeVersion"
+}
+
+function Invoke-Pnpm {
+    param([Parameter(ValueFromRemainingArguments = $true)][string[]]$PnpmArguments)
+    if ($pnpmCommand) {
+        & $pnpmCommand.Source @PnpmArguments
+    }
+    elseif ($corepackCommand) {
+        & $corepackCommand.Source pnpm @PnpmArguments
+    }
+    elseif ($npxCommand) {
+        # Some current Windows Node installers do not expose Corepack. Run the
+        # exact pnpm version declared by this project without a global install.
+        & $npxCommand.Source --yes "pnpm@11.9.0" @PnpmArguments
+    }
+    else {
+        throw "pnpm is required. Run: npm install --global pnpm@11.9.0"
+    }
+    if ($LASTEXITCODE -ne 0) {
+        throw "pnpm $($PnpmArguments -join ' ') failed."
+    }
 }
 
 if (-not (Test-Path $venvPython)) {
@@ -38,16 +61,15 @@ if (-not (Test-Path (Join-Path $projectRoot ".env"))) {
 
 Push-Location (Join-Path $projectRoot "frontend")
 try {
-    # Use the exact package-manager version declared in package.json. A new
-    # local clone does not have a lockfile yet, so only freeze if one exists.
-    & $corepackCommand pnpm --version
+    # A new local clone does not have a lockfile yet, so only freeze if one exists.
+    Invoke-Pnpm -PnpmArguments @("--version")
     if (Test-Path (Join-Path (Get-Location) "pnpm-lock.yaml")) {
-        & $corepackCommand pnpm install --frozen-lockfile
+        Invoke-Pnpm -PnpmArguments @("install", "--frozen-lockfile")
     }
     else {
-        & $corepackCommand pnpm install
+        Invoke-Pnpm -PnpmArguments @("install")
     }
-    & $corepackCommand pnpm build
+    Invoke-Pnpm -PnpmArguments @("build")
 }
 finally {
     Pop-Location

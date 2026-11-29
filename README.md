@@ -5,8 +5,8 @@ Django backend with a React/Vite frontend.
 ## Local setup (Windows)
 
 Requirements: Python 3.11+, Node.js 22 LTS, and Git. The setup script uses
-Node's bundled Corepack to install the project's pinned pnpm version, so you
-do not need to install pnpm separately.
+the project's pinned pnpm version automatically (with an npm fallback on
+Windows), so you do not need to install pnpm separately.
 
 1. Install Git from https://git-scm.com/download/win, Python 3.11+ from
    https://www.python.org/downloads/ (select **Add Python to PATH**), and Node
