@@ -10,12 +10,10 @@ import MoreHorizontal from 'lucide-react/dist/esm/icons/more-horizontal.js'
 import Pencil from 'lucide-react/dist/esm/icons/pencil.js'
 import Plus from 'lucide-react/dist/esm/icons/plus.js'
 import Search from 'lucide-react/dist/esm/icons/search.js'
-import Settings from 'lucide-react/dist/esm/icons/settings.js'
 import UserRound from 'lucide-react/dist/esm/icons/user-round.js'
 import X from 'lucide-react/dist/esm/icons/x.js'
 import { Field, SelectInput, TextArea, TextInput } from '../../components/manage/FormControls'
 import { apiFetch, displayError, jsonBody } from '../../lib/api'
-import { organizationWorkspaceHref } from '../../lib/organizationRoute'
 import './HospitalityStaffCards.css'
 
 type StaffLink = { id?: number; link_type: string; label: string; value: string; display_order?: number; is_active?: boolean }
@@ -29,25 +27,10 @@ const linkLabels: Record<string, string> = { phone: 'Work phone', email: 'Work e
 
 function initials(name: string) { return name.split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase() }
 
-function StaffPreview({ staff, organizationName, organizationId, logo }: { staff: Staff; organizationName: string; organizationId: number; logo?: string }) {
-  return <aside className="hospitality-staff-preview" aria-label="Selected staff profile preview">
-    <header><div><h2>Profile preview</h2><p>Public digital profile</p></div><a href={staff.publicUrl} target="_blank" rel="noreferrer"><Eye size={15} /> Open</a></header>
-    <div className="hospitality-staff-card-preview">
-      <div className="hospitality-staff-brand">{logo ? <img src={logo} alt="" /> : <span>{initials(organizationName)}</span>}<div><strong>{organizationName}</strong><small>Staff profile</small></div></div>
-      {staff.photo ? <img className="hospitality-staff-portrait" src={staff.photo} alt="" /> : <div className="hospitality-staff-portrait is-placeholder">{initials(staff.name)}</div>}
-      <div className="hospitality-staff-preview-copy"><h3>{staff.name}</h3><p className="hospitality-staff-role">{staff.position || 'Team member'}</p><p>{staff.bio || 'No public bio added yet.'}</p>
-        <div className="hospitality-staff-contact-preview">{staff.links.filter((link) => link.is_active !== false).map((link) => <span key={`${link.link_type}-${link.value}`}><LinkIcon size={13} />{link.label}</span>)}</div>
-      </div>
-    </div>
-    <p className="hospitality-access-note"><Settings size={16} /> Dashboard access is managed in <a href={organizationWorkspaceHref(organizationId, 'settings')}>Settings → Staff & Access</a>.</p>
-  </aside>
-}
-
-export function HospitalityStaffCards({ organizationId, organizationName, logo }: { organizationId: number; organizationName: string; logo?: string }) {
+export function HospitalityStaffCards({ organizationId }: { organizationId: number }) {
   const [data, setData] = useState<Payload | null>(null)
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState('all')
-  const [selectedId, setSelectedId] = useState<number | null>(null)
   const [drawer, setDrawer] = useState(false)
   const [draft, setDraft] = useState<Draft>(blankDraft)
   const [error, setError] = useState('')
@@ -57,12 +40,11 @@ export function HospitalityStaffCards({ organizationId, organizationName, logo }
   const load = useCallback(async () => {
     try {
       const payload = await apiFetch<Payload>(`/api/organizations/${organizationId}/venue/staff-cards/`)
-      setData(payload); setSelectedId((current) => current && payload.staff.some((item) => item.id === current) ? current : payload.staff[0]?.id ?? null)
+      setData(payload)
     } catch (reason) { setError(displayError(reason)) }
   }, [organizationId])
   useEffect(() => { void load() }, [load])
 
-  const selected = data?.staff.find((item) => item.id === selectedId) || null
   const filtered = useMemo(() => (data?.staff || []).filter((item) => {
     const match = `${item.name} ${item.position}`.toLowerCase().includes(query.trim().toLowerCase())
     return match && (status === 'all' || (status === 'active' ? item.isActive : !item.isActive))
@@ -112,18 +94,17 @@ export function HospitalityStaffCards({ organizationId, organizationName, logo }
       <article><span className="is-violet"><CreditCard size={20} /></span><div><strong>{data.summary.assigned}</strong><p>Assigned cards</p></div></article>
       <button className="manage-button is-primary" type="button" onClick={() => editStaff()}><Plus size={16} /> Add staff profile</button>
     </div>
-    <div className={`hospitality-staff-layout${selected ? '' : ' no-preview'}`}>
+    <div className="hospitality-staff-layout no-preview">
       <section className="hospitality-staff-table-card">
         <div className="hospitality-staff-toolbar"><label><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search staff by name or position…" /></label><SelectInput aria-label="Profile status" value={status} onChange={(event) => setStatus(event.target.value)}><option value="all">All status</option><option value="active">Active</option><option value="inactive">Draft / inactive</option></SelectInput></div>
         <div className="hospitality-staff-table-head"><span>Name</span><span>Position</span><span>Status</span><span>Assigned card</span><span>Actions</span></div>
-        {filtered.map((staff) => <article className={`hospitality-staff-row${selectedId === staff.id ? ' is-selected' : ''}`} key={staff.id} onClick={() => setSelectedId(staff.id)}>
+        {filtered.map((staff) => <article className="hospitality-staff-row" key={staff.id}>
           <div className="hospitality-staff-person">{staff.photo ? <img src={staff.photo} alt="" /> : <span>{initials(staff.name)}</span>}<strong>{staff.name}</strong></div><span>{staff.position || '—'}</span><span className={`hospitality-profile-status${staff.isActive ? ' is-active' : ''}`}>{staff.isActive ? 'Active' : 'Draft'}</span><span>{staff.assignedCard?.label || 'Not assigned'}</span>
           <div className="hospitality-staff-actions"><button type="button" aria-label={`Edit ${staff.name}`} title="Edit" onClick={(event) => { event.stopPropagation(); editStaff(staff) }}><Pencil size={14} /></button><a href={staff.publicUrl} target="_blank" rel="noreferrer" aria-label={`Preview ${staff.name}`} title="Preview" onClick={(event) => event.stopPropagation()}><Eye size={14} /></a><button type="button" aria-label={staff.isActive ? 'Deactivate profile and card' : 'Activate profile'} title={staff.isActive ? 'Deactivate profile and card' : 'Activate profile'} onClick={(event) => { event.stopPropagation(); void setActive(staff) }}><MoreHorizontal size={16} /></button></div>
           <div className="hospitality-card-assignment" onClick={(event) => event.stopPropagation()}>{staff.assignedCard ? <button type="button" onClick={() => void unassign(staff.assignedCard!.assignmentId)}>Unassign {staff.assignedCard.label}</button> : data.availableCards.length ? <SelectInput aria-label={`Assign a card to ${staff.name}`} value="" onChange={(event) => void assignCard(staff.id, Number(event.target.value))}><option value="">Assign card…</option>{data.availableCards.map((card) => <option key={card.id} value={card.id}>{card.label}</option>)}</SelectInput> : null}</div>
         </article>)}
         {!filtered.length ? <div className="hospitality-staff-empty"><Contact size={24} /><strong>No staff profiles found</strong><p>Add a public staff profile or change the search filters.</p></div> : null}
       </section>
-      {selected ? <StaffPreview staff={selected} organizationName={organizationName} organizationId={organizationId} logo={logo} /> : null}
     </div>
     {drawer ? <><button className="hospitality-staff-drawer-backdrop" type="button" aria-label="Close staff editor" onClick={() => setDrawer(false)} /><aside className="hospitality-staff-drawer" aria-label={draft.id ? 'Edit staff profile' : 'Add staff profile'}><header><div><h2>{draft.id ? 'Edit staff profile' : 'Add staff profile'}</h2><p>The café controls the role and public availability. A profile login lets the staff member update their own details only.</p></div><button type="button" onClick={() => setDrawer(false)} aria-label="Close"><X size={20} /></button></header><form onSubmit={(event) => void saveStaff(event)}><div className="hospitality-staff-fields"><Field label="Full name"><TextInput required value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} /></Field><Field label="Position / role"><TextInput value={draft.position} onChange={(event) => setDraft({ ...draft, position: event.target.value })} placeholder="Manager, Barista, Chef…" /></Field><Field label="Short bio"><TextArea value={draft.bio} onChange={(event) => setDraft({ ...draft, bio: event.target.value })} maxLength={1000} /></Field><Field label="Profile photo"><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setDraft({ ...draft, photo: event.target.files?.[0] || null })} /></Field>
           <section className="hospitality-staff-editor-access"><strong>Staff profile login</strong><small>This grants access to this profile editor only. It never grants dashboard access.</small><Field label="Username"><TextInput value={draft.editor_username} onChange={(event) => setDraft({ ...draft, editor_username: event.target.value })} placeholder="e.g. asha.staff" /></Field><Field label={draft.id ? 'New password (leave blank to keep current)' : 'Password'}><TextInput type="password" value={draft.editor_password} onChange={(event) => setDraft({ ...draft, editor_password: event.target.value })} placeholder={draft.id ? 'Set a new password' : 'Required when enabling login'} /></Field></section>

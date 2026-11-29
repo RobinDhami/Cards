@@ -1474,7 +1474,7 @@ function HospitalityAdminPanel() {
         />
       ) : null}
       {activeTab === "feedback" ? <HospitalityFeedback organizationId={id} googleReviewUrl={venue.venue.googleReviewUrl} /> : null}
-      {activeTab === "staff" ? <HospitalityStaffCards organizationId={id} organizationName={venue.organization.name} logo={venue.venue.logo} /> : null}
+      {activeTab === "staff" ? <HospitalityStaffCards organizationId={id} /> : null}
       {activeTab === "loyalty" ? <HospitalityRewardsProgram organizationId={id} /> : null}
       {activeTab === "members" ? <HospitalityRewardsMembers organizationId={id} role={shell.role} /> : null}
       {activeTab === "orders" ? <HospitalityOrders organizationId={id} role={shell.role} /> : null}
