@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
 import BellRing from "lucide-react/dist/esm/icons/bell-ring.js";
 import Check from "lucide-react/dist/esm/icons/check.js";
@@ -14,6 +14,8 @@ import Trash2 from "lucide-react/dist/esm/icons/trash-2.js";
 import UserRound from "lucide-react/dist/esm/icons/user-round.js";
 import X from "lucide-react/dist/esm/icons/x.js";
 import { apiFetch, displayError, jsonBody } from "../../lib/api";
+import { browserAlertPermission, requestBrowserAlerts, sendBrowserAlert } from "../../lib/orderNotifications";
+import { notify } from "../../lib/notices";
 import { Field, TextInput } from "../../components/manage/FormControls";
 import "./HospitalityOrders.css";
 
@@ -133,6 +135,8 @@ export function HospitalityOrders({
   const [cancellationReason, setCancellationReason] = useState("");
   const [mergeTarget, setMergeTarget] = useState<Order | null>(null);
   const [mergeSourceId, setMergeSourceId] = useState("");
+  const [browserAlerts, setBrowserAlerts] = useState(browserAlertPermission);
+  const knownOrderIds = useRef<Set<number> | null>(null);
 
   useEffect(() => {
     if (isKitchen) setQueue("kitchen");
@@ -147,6 +151,15 @@ export function HospitalityOrders({
         kitchenUrl: string;
         waiterCalls: WaiterCall[];
       }>(`/api/organizations/${organizationId}/venue/orders/`);
+      const nextIds = new Set(data.orders.map((order) => order.id));
+      if (knownOrderIds.current) {
+        data.orders.filter((order) => !knownOrderIds.current?.has(order.id)).forEach((order) => {
+          const message = `Order #${order.number} from ${order.table}: ${order.items.map((item) => `${item.quantity}× ${item.name}`).join(', ')}`;
+          notify({ kind: 'info', title: 'New table order', message });
+          sendBrowserAlert('New table order', message, `venue-order-${order.id}`);
+        });
+      }
+      knownOrderIds.current = nextIds;
       setOrders(data.orders);
       setTables(data.tables);
       setMenuItems(data.menuItems);
@@ -159,6 +172,17 @@ export function HospitalityOrders({
   useEffect(() => {
     void load();
   }, [load]);
+  useEffect(() => {
+    const timer = window.setInterval(() => void load(), 10_000);
+    return () => window.clearInterval(timer);
+  }, [load]);
+
+  async function enableBrowserAlerts() {
+    const permission = await requestBrowserAlerts();
+    setBrowserAlerts(permission);
+    if (permission === 'granted') notify({ kind: 'success', title: 'Browser alerts enabled', message: 'New table orders will appear when this tab is in the background.' });
+    else if (permission === 'denied') setError('Browser notifications are blocked. Enable them in your browser site settings to receive background alerts.');
+  }
 
   const counts = useMemo(
     () => ({
@@ -398,6 +422,11 @@ export function HospitalityOrders({
             >
               <ChefHat size={16} /> Open kitchen display
             </a>
+          ) : null}
+          {browserAlerts !== 'granted' && browserAlerts !== 'unsupported' ? (
+            <button className="manage-button" type="button" onClick={() => void enableBrowserAlerts()}>
+              <BellRing size={16} /> Enable order alerts
+            </button>
           ) : null}
         </header>
         <div

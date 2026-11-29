@@ -11,7 +11,42 @@ function Require-Command([string]$name, [string]$installHint) {
     return $command.Source
 }
 
-$pythonCommand = Require-Command "python" "Install Python 3.11 or newer from https://www.python.org/downloads/ and select 'Add Python to PATH'."
+function Find-PythonCommand {
+    # Prefer the launcher: Windows can expose the Microsoft Store `python`
+    # placeholder even when a real interpreter is already installed.
+    $launcher = Get-Command "py" -ErrorAction SilentlyContinue
+    if ($launcher) {
+        # Prefer versions with binary wheels for this project's dependencies.
+        foreach ($version in @("3.13", "3.12", "3.11", "3.14")) {
+            try {
+                $executable = & $launcher.Source "-$version" -c "import sys; print(sys.executable)" 2>$null
+                if ($LASTEXITCODE -eq 0 -and $executable -and (Test-Path $executable.Trim())) {
+                    return $executable.Trim()
+                }
+            }
+            catch {
+                continue
+            }
+        }
+    }
+
+    $python = Get-Command "python" -ErrorAction SilentlyContinue
+    if ($python) {
+        try {
+            $version = & $python.Source --version 2>$null
+            if ($LASTEXITCODE -eq 0 -and $version -match '^Python 3\.') {
+                return $python.Source
+            }
+        }
+        catch {
+            # Try the next candidate below.
+        }
+    }
+
+    throw "Python 3.11 or newer is required. Install it from https://www.python.org/downloads/ and select 'Add Python to PATH'."
+}
+
+$pythonCommand = Find-PythonCommand
 $nodeCommand = Require-Command "node" "Install Node.js 22 LTS from https://nodejs.org/."
 $pnpmCommand = Get-Command "pnpm" -ErrorAction SilentlyContinue
 $corepackCommand = Get-Command "corepack" -ErrorAction SilentlyContinue
@@ -69,7 +104,17 @@ try {
     else {
         Invoke-Pnpm -PnpmArguments @("install")
     }
-    Invoke-Pnpm -PnpmArguments @("build")
+    # The local Django server serves its built React assets from theme/static.
+    # Keep this setting scoped to setup so deployed Vite builds retain their
+    # existing root-asset layout.
+    $previousDjangoStaticBuild = $env:DJANGO_STATIC_BUILD
+    try {
+        $env:DJANGO_STATIC_BUILD = "true"
+        Invoke-Pnpm -PnpmArguments @("build")
+    }
+    finally {
+        $env:DJANGO_STATIC_BUILD = $previousDjangoStaticBuild
+    }
 }
 finally {
     Pop-Location

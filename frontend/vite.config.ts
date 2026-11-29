@@ -1,12 +1,16 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+const djangoStaticBuild = process.env.DJANGO_STATIC_BUILD === 'true'
+
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/',
+  // Production hosting can keep the existing root asset layout. The local
+  // Django setup opts into its own staticfiles directory through setup.ps1.
+  base: djangoStaticBuild ? '/static/react/' : '/',
   plugins: [react()],
   build: {
-    outDir: 'dist',
+    outDir: djangoStaticBuild ? '../theme/static/react' : 'dist',
     emptyOutDir: true,
   },
   server: {

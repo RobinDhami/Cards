@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import BellRing from 'lucide-react/dist/esm/icons/bell-ring.js'
 import ChefHat from 'lucide-react/dist/esm/icons/chef-hat.js'
 import Clock3 from 'lucide-react/dist/esm/icons/clock-3.js'
 import UtensilsCrossed from 'lucide-react/dist/esm/icons/utensils-crossed.js'
 import { apiFetch, displayError, jsonBody } from '../../lib/api'
+import { browserAlertPermission, requestBrowserAlerts, sendBrowserAlert } from '../../lib/orderNotifications'
+import { notify } from '../../lib/notices'
 import './HospitalityKitchenDisplay.css'
 
 type KitchenOrder = { publicIdentifier: string; number: number; table: string; status: 'accepted' | 'preparing'; note: string; createdAt: string; items: Array<{ name: string; quantity: number; note: string }> }
@@ -21,11 +23,22 @@ export function HospitalityKitchenDisplay() {
   const [data, setData] = useState<KitchenData | null>(null)
   const [error, setError] = useState('')
   const [refreshing, setRefreshing] = useState(true)
+  const [browserAlerts, setBrowserAlerts] = useState(browserAlertPermission)
+  const knownOrderIds = useRef<Set<string> | null>(null)
 
   const load = useCallback(async (quiet = false) => {
     if (!quiet) setRefreshing(true)
     try {
       const result = await apiFetch<KitchenData>(`/api/venue/${venueIdentifier}/kitchen/${accessToken}/orders/`)
+      const nextIds = new Set(result.orders.map((order) => order.publicIdentifier))
+      if (knownOrderIds.current) {
+        result.orders.filter((order) => !knownOrderIds.current?.has(order.publicIdentifier)).forEach((order) => {
+          const message = `Order #${order.number} from ${order.table}`
+          notify({ kind: 'info', title: 'New kitchen order', message })
+          sendBrowserAlert('New kitchen order', message, `kitchen-order-${order.publicIdentifier}`)
+        })
+      }
+      knownOrderIds.current = nextIds
       setData(result); setError('')
     } catch (reason) { setError(displayError(reason)) }
     finally { if (!quiet) setRefreshing(false) }
@@ -40,9 +53,14 @@ export function HospitalityKitchenDisplay() {
       await load(true)
     } catch (reason) { setError(displayError(reason)) }
   }
+  async function enableBrowserAlerts() {
+    const permission = await requestBrowserAlerts()
+    setBrowserAlerts(permission)
+    if (permission === 'denied') setError('Browser notifications are blocked. Enable them in site settings to receive background alerts.')
+  }
 
   return <main className="kitchen-display">
-    <header className="kitchen-display-header"><div className="kitchen-display-brand">{data?.organization.logo ? <img src={data.organization.logo} alt="" /> : <ChefHat size={27} />}<div><strong>{data?.organization.name || 'Kitchen'}</strong><span>Kitchen display</span></div></div><div className="kitchen-display-sync"><Clock3 size={16} /> {refreshing ? 'Refreshing…' : 'Auto-refreshes'}</div></header>
+    <header className="kitchen-display-header"><div className="kitchen-display-brand">{data?.organization.logo ? <img src={data.organization.logo} alt="" /> : <ChefHat size={27} />}<div><strong>{data?.organization.name || 'Kitchen'}</strong><span>Kitchen display</span></div></div><div className="kitchen-display-sync"><Clock3 size={16} /> {refreshing ? 'Refreshing…' : 'Auto-refreshes'}</div>{browserAlerts !== 'granted' && browserAlerts !== 'unsupported' ? <button className="kitchen-alert-button" type="button" onClick={() => void enableBrowserAlerts()}><BellRing size={16} /> Enable alerts</button> : null}</header>
     {error ? <div className="kitchen-display-error" role="alert">{error}</div> : null}
     <section className="kitchen-display-summary"><span><b>{verified.length}</b> to prepare</span><span><b>{preparing.length}</b> preparing</span></section>
     <div className="kitchen-display-columns">
