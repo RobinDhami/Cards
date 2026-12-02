@@ -64,6 +64,7 @@ type WaiterCall = {
   note: string;
   createdAt: string;
 };
+type TakenOrderItem = { menuItemId: number; quantity: number; note: string };
 type Queue = "waiter" | "kitchen";
 
 const statusLabel: Record<string, string> = {
@@ -139,6 +140,11 @@ export function HospitalityOrders({
   const [cancellationReason, setCancellationReason] = useState("");
   const [mergeTarget, setMergeTarget] = useState<Order | null>(null);
   const [mergeSourceId, setMergeSourceId] = useState("");
+  const [takingOrder, setTakingOrder] = useState(false);
+  const [takenTableId, setTakenTableId] = useState("");
+  const [takenCustomerName, setTakenCustomerName] = useState("");
+  const [takenNote, setTakenNote] = useState("");
+  const [takenItems, setTakenItems] = useState<TakenOrderItem[]>([]);
   const [browserAlerts, setBrowserAlerts] = useState(browserAlertPermission);
   const knownOrderIds = useRef<Set<number> | null>(null);
 
@@ -281,6 +287,30 @@ export function HospitalityOrders({
       ],
     });
   }
+  function openTakeOrder() {
+    setTakenTableId(tables[0] ? String(tables[0].id) : "");
+    setTakenCustomerName(""); setTakenNote("");
+    setTakenItems(menuItems[0] ? [{ menuItemId: menuItems[0].id, quantity: 1, note: "" }] : []);
+    setTakingOrder(true);
+  }
+  function addTakenItem() {
+    if (!menuItems[0]) return;
+    setTakenItems((items) => [...items, { menuItemId: menuItems[0].id, quantity: 1, note: "" }]);
+  }
+  async function submitTakenOrder() {
+    if (!takenTableId || !takenItems.length) return;
+    setError("");
+    try {
+      const result = await apiFetch<{ order: Order }>(`/api/organizations/${organizationId}/venue/orders/`, {
+        method: "PATCH",
+        body: jsonBody({ action: "take_order", tableId: Number(takenTableId), customerName: takenCustomerName, note: takenNote, items: takenItems }),
+      });
+      setTakingOrder(false);
+      setNotice(`Order #${result.order.number} sent to the kitchen.`);
+      await load();
+    } catch (reason) { setError(displayError(reason)); }
+  }
+  const takenTotal = useMemo(() => takenItems.reduce((total, item) => total + (Number(menuItems.find((menuItem) => menuItem.id === item.menuItemId)?.price || 0) * item.quantity), 0), [takenItems, menuItems]);
   async function saveEdit() {
     if (!editing) return;
     await updateOrder(
@@ -429,6 +459,7 @@ export function HospitalityOrders({
               <ChefHat size={16} /> Open kitchen display
             </a>
           ) : null}
+          {!isKitchen ? <button className="manage-button is-primary" type="button" onClick={openTakeOrder} disabled={!tables.length || !menuItems.length}><Plus size={16} /> Take order</button> : null}
           {browserAlerts !== 'granted' && browserAlerts !== 'unsupported' ? (
             <button className="manage-button" type="button" onClick={() => void enableBrowserAlerts()}>
               <BellRing size={16} /> Enable order alerts
@@ -872,6 +903,7 @@ export function HospitalityOrders({
           </section>
         </div>
       ) : null}
+      {takingOrder ? <div className="hospitality-order-edit-backdrop" role="presentation"><section className="hospitality-order-edit hospitality-order-edit--expanded" role="dialog" aria-modal="true" aria-labelledby="take-order-title"><header><div><small>STAFF ORDER</small><h2 id="take-order-title">Take table order</h2><p>For customers who prefer to order with a waiter. It goes directly to the kitchen and the table bill.</p></div><button type="button" onClick={() => setTakingOrder(false)} aria-label="Close"><X size={20} /></button></header><div className="hospitality-order-edit-items"><div className="hospitality-order-take-details"><label>Table<select value={takenTableId} onChange={(event) => setTakenTableId(event.target.value)}>{tables.map((table) => <option key={table.id} value={table.id}>{table.name}</option>)}</select></label><label>Customer name <small>(optional)</small><input value={takenCustomerName} maxLength={120} onChange={(event) => setTakenCustomerName(event.target.value)} placeholder="Name for the bill" /></label></div>{takenItems.map((item, index) => <div className="hospitality-order-edit-row" key={`${item.menuItemId}-${index}`}><select value={item.menuItemId} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, menuItemId: Number(event.target.value) } : row))}>{menuItems.map((menuItem) => <option key={menuItem.id} value={menuItem.id}>{menuItem.name} · Rs. {menuItem.price}</option>)}</select><input type="number" min="1" max="50" value={item.quantity} aria-label={`Quantity for item ${index + 1}`} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, quantity: Math.max(1, Number(event.target.value) || 1) } : row))} /><input value={item.note} aria-label={`Request for item ${index + 1}`} placeholder="Item request" maxLength={300} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, note: event.target.value } : row))} /><button className="hospitality-order-icon is-reject" type="button" aria-label="Remove item" disabled={takenItems.length === 1} onClick={() => setTakenItems((items) => items.filter((_, rowIndex) => rowIndex !== index))}><Trash2 size={15} /></button></div>)}<button className="hospitality-order-add-item" type="button" onClick={addTakenItem} disabled={!menuItems.length}><Plus size={16} /> Add menu item</button><label className="hospitality-order-request"><span>Special request for the table</span><textarea value={takenNote} placeholder="e.g. serve drinks first, allergy information" maxLength={1000} onChange={(event) => setTakenNote(event.target.value)} /></label><strong className="hospitality-order-take-total">Total: Rs. {takenTotal.toFixed(2)}</strong></div><footer><button className="manage-button" type="button" onClick={() => setTakingOrder(false)}>Cancel</button><button className="manage-button is-primary" type="button" disabled={!takenTableId || !takenItems.length} onClick={() => void submitTakenOrder()}><Check size={16} /> Send to kitchen</button></footer></section></div> : null}
       {cancelling ? (
         <div className="hospitality-order-edit-backdrop" role="presentation">
           <section

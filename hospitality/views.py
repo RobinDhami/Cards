@@ -2119,9 +2119,9 @@ def venue_orders_manage_api(request, organization_id):
         action = str(data.get('action') or '')
         if role in {'kitchen', 'barista'} and action:
             return JsonResponse({'error': 'Kitchen staff can only update preparation status.'}, status=403)
-        if role in {'waiter', 'reception'} and action not in {'', 'approve', 'edit', 'open_table_session', 'acknowledge_waiter_call'}:
-            return JsonResponse({'error': 'Front-desk staff can open tables, verify, edit, and acknowledge table requests only.'}, status=403)
-        order = None if action in {'acknowledge_waiter_call', 'open_table_session'} else get_object_or_404(VenueOrder, venue=venue, pk=data.get('id'))
+        if role in {'waiter', 'reception'} and action not in {'', 'approve', 'edit', 'take_order', 'open_table_session', 'acknowledge_waiter_call'}:
+            return JsonResponse({'error': 'Front-desk staff can take orders, open tables, verify, edit, and acknowledge table requests only.'}, status=403)
+        order = None if action in {'acknowledge_waiter_call', 'open_table_session', 'take_order'} else get_object_or_404(VenueOrder, venue=venue, pk=data.get('id'))
         if action == 'acknowledge_waiter_call':
             call = get_object_or_404(VenueWaiterCall, venue=venue, pk=data.get('waiterCallId'), status='pending')
             call.status = 'acknowledged'; call.acknowledged_at = timezone.now()
@@ -2149,6 +2149,44 @@ def venue_orders_manage_api(request, organization_id):
                     action_label = 'Active'
             _record_operational_activity(venue, 'table_session_opened', f'{action_label} table session for {table.name}', request, {'table': table.name, 'sessionId': session.public_identifier})
             return JsonResponse({'session': _table_session_payload(session, include_code=True), 'message': f'Table {table.name} is open. Share code {session.access_code} with the customer.'})
+        elif action == 'take_order':
+            table = get_object_or_404(VenueTouchpoint, venue=venue, pk=data.get('tableId'), destination='ordering', is_active=True)
+            rows = data.get('items')
+            if not isinstance(rows, list) or not rows or len(rows) > 30:
+                return JsonResponse({'error': 'Add at least one available menu item.'}, status=400)
+            try:
+                with transaction.atomic():
+                    now = timezone.now()
+                    session = VenueTableSession.objects.select_for_update().filter(venue=venue, table=table, status='open', expires_at__gt=now).first()
+                    if not session:
+                        session = VenueTableSession.objects.create(venue=venue, table=table, expires_at=now + timedelta(hours=4), access_code=_new_table_access_code())
+                    ordered_items, total = [], Decimal('0.00')
+                    for row in rows:
+                        if not isinstance(row, dict): raise ValueError
+                        item = VenueMenuItem.objects.filter(venue=venue, pk=int(row.get('menuItemId')), is_published=True, is_available=True).first()
+                        quantity = int(row.get('quantity'))
+                        if not item or quantity < 1 or quantity > 50: raise ValueError
+                        note = str(row.get('note') or '').strip()[:300]
+                        ordered_items.append((item, quantity, note))
+                        total += item.price * quantity
+                    latest = venue.orders.select_for_update().order_by('-order_number').first()
+                    order = VenueOrder.objects.create(
+                        venue=venue, table=table, table_session=session,
+                        order_number=(latest.order_number if latest else 0) + 1,
+                        customer_name=str(data.get('customerName') or '').strip()[:120],
+                        note=str(data.get('note') or '').strip()[:1000], status='accepted',
+                        verified_at=now, verified_by=request.user.get_full_name() or request.user.username,
+                        total=total, final_total=total, table_session_expires_at=session.expires_at,
+                    )
+                    VenueOrderItem.objects.bulk_create([
+                        VenueOrderItem(order=order, menu_item=item, name=item.name, unit_price=item.price, quantity=quantity, note=note)
+                        for item, quantity, note in ordered_items
+                    ])
+                    _attach_order_to_bill(order, request.user)
+            except (TypeError, ValueError):
+                return JsonResponse({'error': 'Choose available menu items and quantities between 1 and 50.'}, status=400)
+            _record_operational_activity(venue, 'waiter_order_taken', f'Waiter took order #{order.order_number} at {table.name}', request, {'orderId': order.public_identifier, 'table': table.name})
+            return JsonResponse({'order': _order_payload(VenueOrder.objects.prefetch_related('items').select_related('table').get(pk=order.pk))}, status=201)
         elif action == 'approve':
             code = str(data.get('verificationCode') or '').strip()
             if order.status != 'new':
