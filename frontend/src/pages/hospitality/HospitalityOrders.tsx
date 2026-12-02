@@ -66,6 +66,7 @@ type WaiterCall = {
 };
 type TakenOrderItem = { menuItemId: number; quantity: number; note: string };
 type Queue = "waiter" | "kitchen";
+type WorkspaceView = "orders" | "tables";
 
 const statusLabel: Record<string, string> = {
   new: "Pending verification",
@@ -131,6 +132,7 @@ export function HospitalityOrders({
   const [kitchenUrl, setKitchenUrl] = useState("");
   const [tableName, setTableName] = useState("");
   const [queue, setQueue] = useState<Queue>("waiter");
+  const [workspaceView, setWorkspaceView] = useState<WorkspaceView>("orders");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [codes, setCodes] = useState<Record<number, string>>({});
@@ -211,6 +213,7 @@ export function HospitalityOrders({
       : orders.filter((order) =>
           ["accepted", "preparing"].includes(order.status),
         );
+  const activeTables = tables.filter((table) => table.session).length;
 
   async function createTable(event: React.FormEvent) {
     event.preventDefault();
@@ -440,13 +443,13 @@ export function HospitalityOrders({
       <section className="hospitality-order-card hospitality-order-workspace">
         <header>
           <div>
-            <h2>{isKitchen ? "Kitchen orders" : isReception ? "Front desk" : "Order workspace"}</h2>
+            <h2>{isKitchen ? "Kitchen orders" : "Orders"}</h2>
             <p>
               {isKitchen
                 ? "Start preparation and mark completed dishes ready."
                 : isReception
-                  ? "Check free tables, open a table for guests, and confirm incoming orders."
-                : "Verify requests at the table, then prepare and serve them in order."}
+                  ? "See what needs attention, take a guest order, or check a table."
+                : "Handle the next order, then switch to tables only when needed."}
             </p>
           </div>
           {(role === "owner" || role === "manager") && kitchenUrl ? (
@@ -470,23 +473,34 @@ export function HospitalityOrders({
           className="hospitality-order-metrics"
           aria-label="Live order counts"
         >
-          <span>
+          <span className="is-attention">
             <Clock3 size={17} />
-            <b>{counts.pending}</b> awaiting code
+            <b>{counts.pending + waiterCalls.length}</b> needs attention
           </span>
           <span>
             <ClipboardCheck size={17} />
-            <b>{counts.verified}</b> verified
+            <b>{counts.verified + counts.preparing}</b> in kitchen
           </span>
-          <span>
-            <ChefHat size={17} />
-            <b>{counts.preparing}</b> preparing
-          </span>
-          <span>
+          <span className="is-ready">
             <BellRing size={17} />
-            <b>{counts.ready}</b> ready
+            <b>{counts.ready}</b> ready to serve
+          </span>
+          <span className="is-tables">
+            <QrCode size={17} />
+            <b>{activeTables}/{tables.length}</b> tables open
           </span>
         </div>
+        {!isKitchen ? (
+          <nav className="hospitality-order-view-tabs" aria-label="Order sections">
+            <button type="button" className={workspaceView === "orders" ? "is-active" : ""} onClick={() => setWorkspaceView("orders")}>
+              <ClipboardCheck size={17} /> Live orders
+            </button>
+            <button type="button" className={workspaceView === "tables" ? "is-active" : ""} onClick={() => setWorkspaceView("tables")}>
+              <QrCode size={17} /> Tables <span>{activeTables}/{tables.length}</span>
+            </button>
+          </nav>
+        ) : null}
+        {workspaceView === "orders" || isKitchen ? <>
         {role === "owner" || role === "manager" ? (
           <nav
             className="hospitality-order-queue-tabs"
@@ -687,16 +701,16 @@ export function HospitalityOrders({
             </div>
           ) : null}
         </div>
+        </> : null}
       </section>
 
-      {!isKitchen ? (
-        <section className="hospitality-order-card">
+      {!isKitchen && workspaceView === "tables" ? (
+        <section className="hospitality-order-card hospitality-order-table-workspace">
           <header>
             <div>
-              <h2>Table QR codes</h2>
+              <h2>Tables</h2>
               <p>
-                Create a QR code for each table so orders are automatically
-                linked to it.
+                Open a table for guests and manage its QR code when needed.
               </p>
             </div>
           </header>
@@ -704,8 +718,8 @@ export function HospitalityOrders({
               <Field label="Table name">
                 <TextInput required value={tableName} onChange={(event) => setTableName(event.target.value)} placeholder="e.g. Table 1, Patio 2, Counter" />
               </Field>
-              <button className="manage-button is-primary"><Plus size={18} /> Create table QR</button>
-            </form> : <p className="hospitality-table-help">Open the table before handing the current six-digit code to the guests.</p>}
+              <button className="manage-button is-primary"><Plus size={18} /> Add table</button>
+            </form> : <p className="hospitality-table-help">Open a table before handing the current six-digit code to a guest.</p>}
           <div className="hospitality-order-tables">
             {tables.map((table) => (
               <TableQr key={table.id} table={table} orders={orders} onOpenSession={openTableSession} canManageQr={role === "owner" || role === "manager"} />
