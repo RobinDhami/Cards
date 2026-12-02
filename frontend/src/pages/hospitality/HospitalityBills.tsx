@@ -112,11 +112,10 @@ function receiptHtml(bill: Bill) {
     )
     .join("");
   const optionalCharges = [
-    Number(bill.taxAmount) ? `<tr><td colspan="2">Tax</td><td>Rs. ${money(bill.taxAmount)}</td></tr>` : "",
     Number(bill.serviceChargeAmount) ? `<tr><td colspan="2">Service charge</td><td>Rs. ${money(bill.serviceChargeAmount)}</td></tr>` : "",
     Number(bill.discountAmount) ? `<tr><td colspan="2">Discount</td><td>− Rs. ${money(bill.discountAmount)}</td></tr>` : "",
   ].join("");
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(bill.receipt?.number || bill.number)}</title><style>@page{size:80mm auto;margin:7mm}*{box-sizing:border-box}body{width:66mm;margin:0 auto;color:#151515;background:#fff;font:12px/1.4 Arial,Helvetica,sans-serif}.receipt-header{text-align:center}.receipt-header h1{margin:0 0 5px;font-size:21px;line-height:1.15;letter-spacing:-.2px}.receipt-header p{margin:1px 0;color:#292929}.rule{margin:15px 0;border:0;border-top:2px dotted #3d3d3d}.meta{display:grid;gap:3px}.meta-row{display:flex;justify-content:space-between;gap:12px}.meta-row span:last-child{text-align:right}.items{width:100%;border-collapse:collapse}.items th{padding:0 0 8px;text-align:left;font-size:11px;font-weight:500}.items th:nth-child(2),.items td:nth-child(2){width:12%;text-align:center}.items th:last-child,.items td:last-child{width:31%;text-align:right}.items td{padding:4px 0;vertical-align:top}.items small{display:block;margin-top:1px;color:#555;font-size:10px}.summary{width:100%;border-collapse:collapse}.summary td{padding:3px 0}.summary td:last-child{text-align:right}.summary .grand td{padding-top:9px;border-top:1px solid #222;font-size:18px;font-weight:800}.payment{margin:11px 0 0;text-align:center;font-size:11px}.payment strong{font-size:12px}.thanks{margin:16px 0 0;text-align:center;font-size:15px;font-weight:800;letter-spacing:.2px}.receipt-number{margin-top:9px;text-align:center;color:#555;font-size:10px}@media print{body{width:auto}.receipt-header h1{font-size:20px}}</style></head><body><header class="receipt-header"><h1>${escape(business?.name || "Receipt")}</h1>${business?.address ? `<p>${escape(business.address)}</p>` : ""}${business?.phone ? `<p>Tel: ${escape(business.phone)}</p>` : ""}</header><hr class="rule"><section class="meta"><div class="meta-row"><span>Receipt: ${escape(bill.receipt?.number || bill.number)}</span><span>${escape(bill.table)}</span></div><div class="meta-row"><span>${escape(issuedAtLabel)}</span><span>${escape(statusLabel[bill.status] || bill.status)}</span></div></section><hr class="rule"><table class="items"><thead><tr><th>Name</th><th>Qty</th><th>Price</th></tr></thead><tbody>${items}</tbody></table><hr class="rule"><table class="summary"><tbody><tr><td colspan="2">Subtotal</td><td>Rs. ${money(bill.subtotal)}</td></tr>${optionalCharges}<tr class="grand"><td colspan="2">Total</td><td>Rs. ${money(bill.finalTotal)}</td></tr></tbody></table>${payment ? `<p class="payment"><strong>Paid by ${escape(paymentLabel[payment.method] || payment.method)}</strong>${payment.reference ? `<br>${escape(payment.reference)}` : ""}</p>` : ""}<p class="thanks">THANK YOU!</p><p class="receipt-number">${escape(bill.receipt?.number || bill.number)}</p></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(bill.receipt?.number || bill.number)}</title><style>@page{size:80mm auto;margin:7mm}*{box-sizing:border-box}body{width:66mm;margin:0 auto;color:#151515;background:#fff;font:12px/1.4 Arial,Helvetica,sans-serif}.receipt-header{text-align:center}.receipt-header h1{margin:0 0 5px;font-size:21px;line-height:1.15;letter-spacing:-.2px}.receipt-header p{margin:1px 0;color:#292929}.rule{margin:15px 0;border:0;border-top:2px dotted #3d3d3d}.meta{display:grid;gap:3px}.meta-row{display:flex;justify-content:space-between;gap:12px}.meta-row span:last-child{text-align:right}.items{width:100%;border-collapse:collapse}.items th{padding:0 0 8px;text-align:left;font-size:11px;font-weight:500}.items th:nth-child(2),.items td:nth-child(2){width:12%;text-align:center}.items th:last-child,.items td:last-child{width:31%;text-align:right}.items td{padding:4px 0;vertical-align:top}.items small{display:block;margin-top:1px;color:#555;font-size:10px}.summary{width:100%;border-collapse:collapse}.summary td{padding:3px 0}.summary td:last-child{text-align:right}.summary .grand td{padding-top:9px;border-top:1px solid #222;font-size:18px;font-weight:800}.vat-note{margin:6px 0 0;color:#555;font-size:10px;text-align:right}.payment{margin:11px 0 0;text-align:center;font-size:11px}.payment strong{font-size:12px}.thanks{margin:16px 0 0;text-align:center;font-size:15px;font-weight:800;letter-spacing:.2px}.receipt-number{margin-top:9px;text-align:center;color:#555;font-size:10px}@media print{body{width:auto}.receipt-header h1{font-size:20px}}</style></head><body><header class="receipt-header"><h1>${escape(business?.name || "Receipt")}</h1>${business?.address ? `<p>${escape(business.address)}</p>` : ""}${business?.phone ? `<p>Tel: ${escape(business.phone)}</p>` : ""}</header><hr class="rule"><section class="meta"><div class="meta-row"><span>Receipt: ${escape(bill.receipt?.number || bill.number)}</span><span>${escape(bill.table)}</span></div><div class="meta-row"><span>${escape(issuedAtLabel)}</span><span>${escape(statusLabel[bill.status] || bill.status)}</span></div></section><hr class="rule"><table class="items"><thead><tr><th>Name</th><th>Qty</th><th>Price</th></tr></thead><tbody>${items}</tbody></table><hr class="rule"><table class="summary"><tbody><tr><td colspan="2">Subtotal</td><td>Rs. ${money(bill.subtotal)}</td></tr>${optionalCharges}<tr class="grand"><td colspan="2">Total</td><td>Rs. ${money(bill.finalTotal)}</td></tr></tbody></table><p class="vat-note">Prices include 13% VAT.</p>${payment ? `<p class="payment"><strong>Paid by ${escape(paymentLabel[payment.method] || payment.method)}</strong>${payment.reference ? `<br>${escape(payment.reference)}` : ""}</p>` : ""}<p class="thanks">THANK YOU!</p><p class="receipt-number">${escape(bill.receipt?.number || bill.number)}</p></body></html>`;
 }
 
 export function HospitalityBills({
@@ -138,7 +137,6 @@ export function HospitalityBills({
   const [loyalty, setLoyalty] = useState<LoyaltyProgram>({ isActive: false });
   const [selected, setSelected] = useState<Bill | null>(null);
   const [query, setQuery] = useState("");
-  const [tax, setTax] = useState("0.00");
   const [serviceCharge, setServiceCharge] = useState("0.00");
   const [discount, setDiscount] = useState("0.00");
   const [method, setMethod] = useState("cash");
@@ -185,7 +183,6 @@ export function HospitalityBills({
 
   function openBill(bill: Bill) {
     setSelected(bill);
-    setTax(bill.taxAmount);
     setServiceCharge(bill.serviceChargeAmount);
     setDiscount(bill.discountAmount);
     setMethod("cash");
@@ -236,7 +233,7 @@ export function HospitalityBills({
     return mutate(
       "update",
       {
-        taxAmount: tax,
+        taxAmount: "0.00",
         serviceChargeAmount: serviceCharge,
         discountAmount: discount,
         reason: reason || "Bill charges updated",
@@ -257,7 +254,7 @@ export function HospitalityBills({
           body: jsonBody({
             id: selected.id,
             action: "update",
-            taxAmount: tax,
+            taxAmount: "0.00",
             serviceChargeAmount: serviceCharge,
             discountAmount: discount,
             reason: reason || "Final charges confirmed",
@@ -537,16 +534,6 @@ export function HospitalityBills({
                 {selected.status === "open" && canManageBills ? (
                   <>
                     <label>
-                      <span>Tax</span>
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        value={tax}
-                        onChange={(event) => setTax(event.target.value)}
-                      />
-                    </label>
-                    <label>
                       <span>Service charge</span>
                       <input
                         type="number"
@@ -572,10 +559,6 @@ export function HospitalityBills({
                 ) : (
                   <>
                     <div>
-                      <span>Tax</span>
-                      <strong>Rs. {money(selected.taxAmount)}</strong>
-                    </div>
-                    <div>
                       <span>Service charge</span>
                       <strong>Rs. {money(selected.serviceChargeAmount)}</strong>
                     </div>
@@ -592,7 +575,6 @@ export function HospitalityBills({
                     {selected.status === "open" && canManageBills
                       ? money(
                           Number(selected.subtotal) +
-                            Number(tax || 0) +
                             Number(serviceCharge || 0) -
                             Number(discount || 0),
                         )

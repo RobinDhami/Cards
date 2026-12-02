@@ -746,7 +746,7 @@ class HospitalityWorkspaceTests(TestCase):
             content_type='application/json',
         )
         self.assertEqual(updated.status_code, 200, updated.content)
-        bill.refresh_from_db(); self.assertEqual(str(bill.final_total), '40.60')
+        bill.refresh_from_db(); self.assertEqual(str(bill.tax_amount), '0.00'); self.assertEqual(str(bill.final_total), '37.00')
 
         settled = self.client.patch(
             f'/api/organizations/{self.org.pk}/venue/bills/',

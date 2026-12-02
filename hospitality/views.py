@@ -2395,8 +2395,11 @@ def venue_bills_manage_api(request, organization_id):
                     if bill.status != 'open':
                         return JsonResponse({'error': 'Paid, voided, and refunded bills are locked.'}, status=409)
                     reason = str(data.get('reason') or 'Bill charges updated').strip()[:300]
+                    # Menu prices are VAT-inclusive.  Tax is retained in the
+                    # schema for historical records but is never added at
+                    # checkout for hospitality bills.
                     changes = [
-                        ('tax', 'tax_amount', _bill_amount(data.get('taxAmount'), 'tax amount')),
+                        ('tax', 'tax_amount', Decimal('0.00')),
                         ('service_charge', 'service_charge_amount', _bill_amount(data.get('serviceChargeAmount'), 'service charge')),
                         ('discount', 'discount_amount', _bill_amount(data.get('discountAmount'), 'discount')),
                     ]
