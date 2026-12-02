@@ -334,7 +334,7 @@ function VenueShell({
     : shell.role === "waiter" || shell.role === "kitchen" || shell.role === "barista" ? ["Ordering"]
       : shell.role === "cashier" ? ["Bills"]
         : shell.role === "inventory_manager" ? ["Inventory"]
-          : shell.role === "reception" ? ["Members"] : null;
+          : shell.role === "reception" ? ["Ordering", "Members"] : null;
   const navigation = roleNavigation ? baseNavigation.filter((item) => roleNavigation.includes(item.label)) : baseNavigation;
   const [moreOpen, setMoreOpen] = useState(false);
   const [darkTheme, setDarkTheme] = useState(() => window.localStorage.getItem("tap2connect:hospitality-theme") !== "light");
@@ -1265,6 +1265,12 @@ function HospitalityAdminPanel() {
       window.location.replace(organizationWorkspaceHref(id, firstAvailable));
     }
   }, [activeTab, id, shell]);
+
+  useEffect(() => {
+    if (shell?.role === "reception" && activeTab === "overview") {
+      window.location.replace(organizationWorkspaceHref(id, "orders"));
+    }
+  }, [activeTab, id, shell?.role]);
 
   const loadOverview = useCallback(async () => {
     setOverviewLoading(true);

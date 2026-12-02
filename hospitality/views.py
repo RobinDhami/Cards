@@ -2085,7 +2085,7 @@ def venue_orders_manage_api(request, organization_id):
     if not venue:
         return JsonResponse({'error': 'Ordering is not included in this organization’s plan.'}, status=403)
     role = organization_role(request.user, venue.organization)
-    if role not in {'owner', 'manager', 'waiter', 'kitchen', 'barista'}:
+    if role not in {'owner', 'manager', 'waiter', 'reception', 'kitchen', 'barista'}:
         return JsonResponse({'error': 'This role cannot access the order workspace.'}, status=403)
     if request.method == 'POST':
         if role not in {'owner', 'manager'}:
@@ -2105,8 +2105,8 @@ def venue_orders_manage_api(request, organization_id):
         action = str(data.get('action') or '')
         if role in {'kitchen', 'barista'} and action:
             return JsonResponse({'error': 'Kitchen staff can only update preparation status.'}, status=403)
-        if role == 'waiter' and action not in {'', 'approve', 'edit', 'open_table_session'}:
-            return JsonResponse({'error': 'Waiters can open tables, verify, edit, and complete orders only.'}, status=403)
+        if role in {'waiter', 'reception'} and action not in {'', 'approve', 'edit', 'open_table_session', 'acknowledge_waiter_call'}:
+            return JsonResponse({'error': 'Front-desk staff can open tables, verify, edit, and acknowledge table requests only.'}, status=403)
         order = None if action in {'acknowledge_waiter_call', 'open_table_session'} else get_object_or_404(VenueOrder, venue=venue, pk=data.get('id'))
         if action == 'acknowledge_waiter_call':
             call = get_object_or_404(VenueWaiterCall, venue=venue, pk=data.get('waiterCallId'), status='pending')

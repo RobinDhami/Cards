@@ -66,7 +66,7 @@ class HospitalityWorkspaceTests(TestCase):
 
         self.client.force_login(reception)
         self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/rewards/members/').status_code, 200)
-        self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/orders/').status_code, 403)
+        self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/orders/').status_code, 200)
         self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/inventory/').status_code, 403)
 
         self.client.force_login(cashier)

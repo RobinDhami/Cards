@@ -76,8 +76,10 @@ const statusLabel: Record<string, string> = {
   expired: "Expired",
 };
 
-function TableQr({ table, onOpenSession, canManageQr }: { table: Table; onOpenSession: (table: Table) => void; canManageQr: boolean }) {
+function TableQr({ table, orders, onOpenSession, canManageQr }: { table: Table; orders: Order[]; onOpenSession: (table: Table) => void; canManageQr: boolean }) {
   const [image, setImage] = useState("");
+  const activeOrders = orders.filter((order) => order.table === table.name && !["completed", "cancelled", "expired"].includes(order.status));
+  const tableState = !table.session ? { label: "Available", detail: "Ready for guests", tone: "available" } : activeOrders.length ? { label: "Occupied", detail: `${activeOrders.length} active order${activeOrders.length === 1 ? "" : "s"}`, tone: "occupied" } : { label: "Open", detail: "Waiting for an order", tone: "open" };
   useEffect(() => {
     void QRCode.toDataURL(table.qrUrl, { width: 180, margin: 2 }).then(
       setImage,
@@ -94,7 +96,8 @@ function TableQr({ table, onOpenSession, canManageQr }: { table: Table; onOpenSe
       </div>
       <section>
         <strong>{table.name}</strong>
-        <small>{table.session ? `Ordering open · code ${table.session.accessCode}` : "Open a session before customers can order."}</small>
+        <span className={`hospitality-table-state is-${tableState.tone}`}>{tableState.label}</span>
+        <small>{table.session ? `${tableState.detail} · code ${table.session.accessCode}` : tableState.detail}</small>
         <div className="hospitality-table-actions">
           <button className="manage-button is-primary" type="button" onClick={() => onOpenSession(table)}>{table.session ? "Show table code" : "Open table"}</button>
           {canManageQr ? <a className="manage-button" href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`}>Download QR</a> : null}
@@ -120,6 +123,7 @@ export function HospitalityOrders({
   role?: string;
 }) {
   const isKitchen = role === "kitchen" || role === "barista";
+  const isReception = role === "reception";
   const [orders, setOrders] = useState<Order[]>([]);
   const [tables, setTables] = useState<Table[]>([]);
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
@@ -406,10 +410,12 @@ export function HospitalityOrders({
       <section className="hospitality-order-card hospitality-order-workspace">
         <header>
           <div>
-            <h2>{isKitchen ? "Kitchen orders" : "Order workspace"}</h2>
+            <h2>{isKitchen ? "Kitchen orders" : isReception ? "Front desk" : "Order workspace"}</h2>
             <p>
               {isKitchen
                 ? "Start preparation and mark completed dishes ready."
+                : isReception
+                  ? "Check free tables, open a table for guests, and confirm incoming orders."
                 : "Verify requests at the table, then prepare and serve them in order."}
             </p>
           </div>
@@ -671,7 +677,7 @@ export function HospitalityOrders({
             </form> : <p className="hospitality-table-help">Open the table before handing the current six-digit code to the guests.</p>}
           <div className="hospitality-order-tables">
             {tables.map((table) => (
-              <TableQr key={table.id} table={table} onOpenSession={openTableSession} canManageQr={role === "owner" || role === "manager"} />
+              <TableQr key={table.id} table={table} orders={orders} onOpenSession={openTableSession} canManageQr={role === "owner" || role === "manager"} />
             ))}
             {!tables.length ? (
               <div className="hospitality-orders-empty">
