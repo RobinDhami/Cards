@@ -90,6 +90,7 @@
 }
 
 @media (max-width:960px){
+  .manage-app--hospitality .manage-header-actions .hospitality-preview-action{display:none!important}
   .manage-app--hospitality .manage-header-actions .hospitality-theme-toggle{display:none!important}
   .manage-app--hospitality .manage-header-actions .dashboard-header-tools{display:block!important;order:3}
   .manage-app--hospitality .manage-header-actions .dashboard-header-tools .manage-icon-button{display:grid!important}
