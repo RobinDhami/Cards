@@ -25,7 +25,7 @@
 .hospitality-role-permissions > div { border: 1px solid #dbe4f0; border-radius: 7px; padding: .75rem; }
 .hospitality-role-permissions p { font-size: 11px; }
 .hospitality-team-table { margin-top: 1.5rem; overflow: visible; border: 1px solid #dbe4f0; border-radius: 9px; }
-.hospitality-team-table > div { display: grid; grid-template-columns: minmax(16rem, 1.8fr) minmax(11rem, 1fr) 74px; align-items: center; gap: 1rem; min-height: 68px; border-bottom: 1px solid #e7edf5; padding: .75rem 1.4rem; }
+.hospitality-team-table > div { display: grid; grid-template-columns: minmax(16rem, 1fr) 13rem 64px; align-items: center; gap: 1rem; min-height: 68px; border-bottom: 1px solid #e7edf5; padding: .75rem 1.4rem; }
 .hospitality-team-table > div:last-child { border-bottom: 0; }
 .hospitality-team-head { min-height: 52px !important; border-radius: 9px 9px 0 0; background: transparent !important; color: #59708f; font-size: 11px; font-weight: 650; letter-spacing: 0 !important; text-transform: none !important; }
 .hospitality-team-head span:last-child { text-align: center; }
@@ -36,6 +36,7 @@
 .hospitality-team-email { overflow: hidden; color: #9badc7; text-overflow: ellipsis; white-space: nowrap; }
 .hospitality-role-badge { width: max-content; border: 1px solid #40506a; border-radius: 7px; padding: .55rem .85rem; color: inherit; font-weight: 600; }
 .hospitality-member-role { display: grid; gap: .3rem; min-width: 0; }
+.hospitality-member-role :is(select, .hospitality-role-badge) { width: 13rem; }
 .hospitality-member-role small { color: #62738f; font-size: 11px; line-height: 1.35; }
 .hospitality-capability-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
 .hospitality-capability-list label { display: flex !important; align-items: flex-start; gap: .55rem; border: 1px solid #dbe4f0; border-radius: 7px; padding: .7rem; cursor: pointer; }
@@ -94,7 +95,7 @@
   .hospitality-invite-button { grid-column: 3; }
   .hospitality-role-link { grid-column: 1 / 3; grid-row: 2; min-height: 34px; }
   .hospitality-team-table { overflow-x: auto; }
-  .hospitality-team-table > div { min-width: 620px; }
+  .hospitality-team-table > div { min-width: 520px; }
 }
 @media (max-width: 700px) {
   .hospitality-settings-card { padding: 1rem; }
