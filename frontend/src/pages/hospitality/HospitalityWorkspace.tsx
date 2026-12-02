@@ -29,9 +29,9 @@ import Trash2 from "lucide-react/dist/esm/icons/trash-2.js";
 import Utensils from "lucide-react/dist/esm/icons/utensils.js";
 import UserPlus from "lucide-react/dist/esm/icons/user-plus.js";
 import X from "lucide-react/dist/esm/icons/x.js";
-import House from "lucide-react/dist/esm/icons/house.js";
 import QrCode from "lucide-react/dist/esm/icons/qr-code.js";
 import ShoppingCart from "lucide-react/dist/esm/icons/shopping-cart.js";
+import ReceiptText from "lucide-react/dist/esm/icons/receipt-text.js";
 import Headphones from "lucide-react/dist/esm/icons/headphones.js";
 import { FaApple } from "react-icons/fa6";
 import { SocialIcon } from "../../components/social/SocialIcon";
@@ -396,11 +396,11 @@ function HospitalityMobileNav({ organizationId, section, navigation, moreOpen, o
   onToggleTheme: () => void;
 }) {
   const primary = [
-    { label: 'Overview', section: 'overview' as const, icon: House, href: organizationWorkspaceHref(organizationId) },
+    { label: 'Bills', section: 'bills' as const, icon: ReceiptText, href: organizationWorkspaceHref(organizationId, 'bills') },
     { label: 'Menu', section: 'menu' as const, icon: Utensils, href: organizationWorkspaceHref(organizationId, 'menu') },
-    { label: 'Rewards', section: 'loyalty' as const, icon: Gift, href: organizationWorkspaceHref(organizationId, 'loyalty') },
+    { label: 'Ordering', section: 'orders' as const, icon: ShoppingCart, href: organizationWorkspaceHref(organizationId, 'orders') },
   ];
-  const moreItems = navigation.filter((item) => !['Overview', 'Menu', 'Rewards'].includes(item.label));
+  const moreItems = navigation.filter((item) => !['Bills', 'Menu', 'Ordering'].includes(item.label));
   const moreIsActive = moreItems.some((item) => item.active);
   return <>
     {moreOpen ? <button className="hospitality-mobile-more-backdrop" type="button" aria-label="Close more navigation" onClick={() => onMoreOpenChange(false)} /> : null}
