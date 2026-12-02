@@ -63,7 +63,8 @@
   .manage-app--hospitality .manage-title h1{overflow:hidden;font-size:20px;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
   .manage-app--hospitality .manage-header-actions{display:flex;flex:none;width:auto;gap:7px}
   .manage-app--hospitality .manage-school-select{display:none!important}
-  .manage-app--hospitality .manage-header-actions :is(.hospitality-notification-control,.hospitality-preview-action){display:block!important}
+  .manage-app--hospitality .manage-header-actions .hospitality-notification-control{display:block!important}
+  .manage-app--hospitality .manage-header-actions .hospitality-preview-action{display:grid!important}
   .manage-app--hospitality .manage-header-actions :is(.dashboard-header-tools,.hospitality-theme-toggle){display:none!important}
   .manage-app--hospitality .hospitality-preview-action{order:1}
   .manage-app--hospitality .hospitality-notification-control{order:2}
