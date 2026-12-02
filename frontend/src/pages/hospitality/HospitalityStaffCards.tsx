@@ -1,15 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type React from 'react'
 import type { FormEvent } from 'react'
-import BadgeCheck from 'lucide-react/dist/esm/icons/badge-check.js'
 import Contact from 'lucide-react/dist/esm/icons/contact.js'
 import CreditCard from 'lucide-react/dist/esm/icons/credit-card.js'
 import LinkIcon from 'lucide-react/dist/esm/icons/link.js'
-import MoreHorizontal from 'lucide-react/dist/esm/icons/more-horizontal.js'
 import Pencil from 'lucide-react/dist/esm/icons/pencil.js'
 import Plus from 'lucide-react/dist/esm/icons/plus.js'
 import Search from 'lucide-react/dist/esm/icons/search.js'
-import UserRound from 'lucide-react/dist/esm/icons/user-round.js'
 import X from 'lucide-react/dist/esm/icons/x.js'
 import { Field, SelectInput, TextArea, TextInput } from '../../components/manage/FormControls'
 import { apiFetch, displayError, jsonBody } from '../../lib/api'
@@ -70,10 +67,6 @@ export function HospitalityStaffCards({ organizationId }: { organizationId: numb
       setDrawer(false); setNotice(draft.id ? 'Staff profile updated.' : 'Staff profile created.'); await load()
     } catch (reason) { setError(displayError(reason)) } finally { setSaving(false) }
   }
-  async function setActive(staff: Staff) {
-    try { await apiFetch(`/api/organizations/${organizationId}/venue/staff-cards/`, { method: 'PATCH', body: jsonBody({ action: 'update_staff', id: staff.id, is_active: !staff.isActive }) }); setNotice(`Staff profile ${staff.isActive ? 'deactivated' : 'activated'}.`); await load() }
-    catch (reason) { setError(displayError(reason)) }
-  }
   async function assignCard(targetId: number, cardId: number) {
     if (!cardId) return
     try { await apiFetch(`/api/organizations/${organizationId}/venue/staff-cards/`, { method: 'POST', body: jsonBody({ action: 'assign_card', target_type: 'staff', target_id: targetId, card_id: cardId }) }); setNotice('Card assigned.'); await load() }
@@ -87,19 +80,17 @@ export function HospitalityStaffCards({ organizationId }: { organizationId: numb
   return <div className="hospitality-staff-page">
     {error ? <div className="manage-alert" role="alert">{error}</div> : null}
     {notice ? <div className="manage-alert is-success" role="status">{notice}</div> : null}
-    <div className="hospitality-staff-summary">
-      <article><span className="is-blue"><UserRound size={20} /></span><div><strong>{data.summary.staff}</strong><p>Employees</p></div></article>
-      <article><span className="is-green"><BadgeCheck size={20} /></span><div><strong>{data.summary.active}</strong><p>Active employees</p></div></article>
-      <article><span className="is-violet"><CreditCard size={20} /></span><div><strong>{data.summary.assigned}</strong><p>Assigned cards</p></div></article>
+    <div className="hospitality-employee-header">
+      <p><strong>{data.summary.staff}</strong> employees <span>·</span> <strong>{data.summary.active}</strong> active <span>·</span> <strong>{data.summary.assigned}</strong> cards assigned</p>
       <button className="manage-button is-primary" type="button" onClick={() => editStaff()}><Plus size={16} /> Add employee</button>
     </div>
     <div className="hospitality-staff-layout no-preview">
       <section className="hospitality-staff-table-card">
         <div className="hospitality-staff-toolbar"><label><Search size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by employee, role, phone or shift…" /></label><SelectInput aria-label="Employee status" value={status} onChange={(event) => setStatus(event.target.value)}><option value="all">All employees</option><option value="active">Active</option><option value="inactive">Inactive</option></SelectInput></div>
-        <div className="hospitality-staff-table-head"><span>Employee</span><span>Role & shift</span><span>Contact</span><span>Joined</span><span>Actions</span></div>
+        <div className="hospitality-staff-table-head"><span>Employee</span><span>Role</span><span>Shift</span><span>Contact</span><span>Action</span></div>
         {filtered.map((staff) => <article className="hospitality-staff-row" key={staff.id}>
-          <div className="hospitality-staff-person">{staff.photo ? <img src={staff.photo} alt="" /> : <span>{initials(staff.name)}</span>}<strong>{staff.name}</strong></div><span><b>{staff.position || 'No role set'}</b><small>{staff.shift || 'Shift not set'}</small></span><span>{staff.phone || 'No phone added'}</span><span>{staff.joiningDate || 'Not set'}</span>
-          <div className="hospitality-staff-actions"><button type="button" aria-label={`Edit ${staff.name}`} title="Edit employee" onClick={(event) => { event.stopPropagation(); editStaff(staff) }}><Pencil size={14} /></button><button type="button" aria-label={staff.isActive ? 'Mark employee inactive' : 'Mark employee active'} title={staff.isActive ? 'Mark inactive' : 'Mark active'} onClick={(event) => { event.stopPropagation(); void setActive(staff) }}><MoreHorizontal size={16} /></button></div>
+          <div className="hospitality-staff-person">{staff.photo ? <img src={staff.photo} alt="" /> : <span>{initials(staff.name)}</span>}<div><strong>{staff.name}</strong><small>{staff.isActive ? 'Active' : 'Inactive'}</small></div></div><span>{staff.position || '—'}</span><span>{staff.shift || '—'}</span><span>{staff.phone || '—'}</span>
+          <div className="hospitality-staff-actions"><button type="button" aria-label={`Manage ${staff.name}`} onClick={(event) => { event.stopPropagation(); editStaff(staff) }}><Pencil size={14} /> Manage</button></div>
           <div className="hospitality-card-assignment" onClick={(event) => event.stopPropagation()}>{staff.assignedCard ? <button type="button" onClick={() => void unassign(staff.assignedCard!.assignmentId)}>Unassign {staff.assignedCard.label}</button> : data.availableCards.length ? <SelectInput aria-label={`Assign a card to ${staff.name}`} value="" onChange={(event) => void assignCard(staff.id, Number(event.target.value))}><option value="">Assign card…</option>{data.availableCards.map((card) => <option key={card.id} value={card.id}>{card.label}</option>)}</SelectInput> : null}</div>
         </article>)}
         {!filtered.length ? <div className="hospitality-staff-empty"><Contact size={24} /><strong>No employees found</strong><p>Add an employee or change the search filters.</p></div> : null}
