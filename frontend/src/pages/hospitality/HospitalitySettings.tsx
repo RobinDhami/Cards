@@ -50,7 +50,7 @@ const capabilityOptions: Array<{ value: Capability; label: string; detail: strin
   { value: "profile", label: "Profile", detail: "Café details and public page." },
   { value: "menu", label: "Menu", detail: "Menu items and categories." },
   { value: "feedback", label: "Feedback", detail: "Customer feedback." },
-  { value: "staff", label: "Staff & Cards", detail: "Staff profiles and cards." },
+  { value: "staff", label: "Employees", detail: "Employee records and cards." },
   { value: "loyalty", label: "Rewards & members", detail: "Customer rewards and members." },
   { value: "ordering", label: "Ordering", detail: "Tables and live orders." },
   { value: "billing", label: "Bills & checkout", detail: "Payments, bills, and receipts." },

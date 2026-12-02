@@ -307,7 +307,7 @@ const hospitalitySectionDetails: Record<
   profile: { title: "Profile" },
   menu: { title: "Menu" },
   feedback: { title: "Feedback" },
-  staff: { title: "Staff & Cards" },
+  staff: { title: "Employees" },
   loyalty: { title: "Rewards program" },
   members: { title: "Loyalty members" },
   orders: { title: "Ordering" },

@@ -1482,6 +1482,12 @@ def _staff_payload(request, staff, include_private=False):
         }
     if include_private:
         payload['links'] = list(staff.links.values('id', 'link_type', 'label', 'value', 'display_order', 'is_active'))
+        payload['phone'] = staff.phone
+        payload['address'] = staff.address
+        payload['joiningDate'] = staff.joining_date.isoformat() if staff.joining_date else ''
+        payload['shift'] = staff.shift
+        payload['identityType'] = staff.identity_type
+        payload['identityNumber'] = staff.identity_number
         payload['hasEditorAccess'] = bool(staff.editor_user_id)
         payload['editorUsername'] = staff.editor_user.username if staff.editor_user_id else ''
         payload['editLoginUrl'] = request.build_absolute_uri(f'/venue/{staff.venue.public_identifier}/staff/{staff.public_identifier}/edit-login/')
@@ -1593,8 +1599,11 @@ def venue_staff_cards_manage_api(request, organization_id):
             action = str(data.get('action') or '')
             if request.method in {'POST', 'PATCH'} and action in {'create_staff', 'update_staff'}:
                 staff = VenueStaffProfile(venue=venue, display_order=venue.staff_profiles.count()) if action == 'create_staff' else get_object_or_404(VenueStaffProfile, pk=data.get('id'), venue=venue)
-                for key in {'name', 'position', 'bio'}:
+                for key in {'name', 'position', 'bio', 'phone', 'address', 'shift', 'identity_type', 'identity_number'}:
                     if key in data: setattr(staff, key, str(data.get(key) or '').strip())
+                if 'joining_date' in data:
+                    raw_joining_date = str(data.get('joining_date') or '').strip()
+                    staff.joining_date = date.fromisoformat(raw_joining_date) if raw_joining_date else None
                 if 'is_active' in data:
                     value = data.get('is_active'); staff.is_active = str(value).lower() in {'1', 'true', 'yes', 'on'} if isinstance(value, str) else bool(value)
                 if request.FILES.get('photo'): staff.photo = request.FILES['photo']

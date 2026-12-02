@@ -39,7 +39,7 @@ export function schoolWorkspaceNav(schoolId?: number | null, isSuperAdmin = fals
         { label: 'Profile', href: vanity ? organizationWorkspaceHref(schoolId, 'profile') : `${hospitalityRoot}/?tab=profile`, icon: Store, active: section === 'profile' },
         { label: 'Menu', href: vanity ? organizationWorkspaceHref(schoolId, 'menu') : `${hospitalityRoot}/?tab=menu`, icon: Utensils, active: section === 'menu' },
         { label: 'Feedback', href: vanity ? organizationWorkspaceHref(schoolId, 'feedback') : `${hospitalityRoot}/?tab=feedback`, icon: MessageSquare, active: section === 'feedback' },
-        { label: 'Staff & Cards', href: vanity ? organizationWorkspaceHref(schoolId, 'staff') : `${hospitalityRoot}/?tab=staff`, icon: Users, active: section === 'staff' },
+        { label: 'Employees', href: vanity ? organizationWorkspaceHref(schoolId, 'staff') : `${hospitalityRoot}/?tab=staff`, icon: Users, active: section === 'staff' },
         { label: 'Rewards', href: vanity ? organizationWorkspaceHref(schoolId, 'loyalty') : `${hospitalityRoot}/?tab=loyalty`, icon: Gift, active: section === 'loyalty' },
         { label: 'Members', href: vanity ? organizationWorkspaceHref(schoolId, 'members') : `${hospitalityRoot}/?tab=members`, icon: Users, active: section === 'members' },
         { label: 'Ordering', href: vanity ? organizationWorkspaceHref(schoolId, 'orders') : `${hospitalityRoot}/?tab=orders`, icon: QrCode, active: section === 'orders' },
@@ -50,7 +50,7 @@ export function schoolWorkspaceNav(schoolId?: number | null, isSuperAdmin = fals
       ]
       const capabilityFor: Record<string, string> = {
         Overview: 'overview', Profile: 'profile', Menu: 'menu', Feedback: 'feedback',
-        'Staff & Cards': 'staff', Rewards: 'loyalty', Members: 'loyalty', Ordering: 'ordering', Bills: 'billing', Inventory: 'inventory', Analytics: 'analytics', Settings: 'settings',
+        Employees: 'staff', Rewards: 'loyalty', Members: 'loyalty', Ordering: 'ordering', Bills: 'billing', Inventory: 'inventory', Analytics: 'analytics', Settings: 'settings',
       }
       return capabilities ? items.filter((item) => capabilities.includes(capabilityFor[item.label])) : items
     }

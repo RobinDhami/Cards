@@ -208,7 +208,7 @@ const hospitalityModuleChoices: Array<{ key: string; label: string; locked: bool
   { key: 'profile', label: 'Profile', locked: true },
   { key: 'menu', label: 'Menu', locked: false },
   { key: 'feedback', label: 'Feedback', locked: false },
-  { key: 'staff_cards', label: 'Staff & Cards', locked: false },
+  { key: 'staff_cards', label: 'Employees', locked: false },
   { key: 'loyalty', label: 'Loyalty', locked: false },
   { key: 'analytics', label: 'Analytics', locked: false },
   { key: 'ordering', label: 'Ordering', locked: false, hint: 'Available when the ordering workspace is released.' },

@@ -294,6 +294,14 @@ class VenueStaffProfile(models.Model):
     public_identifier = models.CharField(max_length=64, unique=True, default=public_identifier, editable=False)
     name = models.CharField(max_length=160)
     position = models.CharField(max_length=120, blank=True)
+    phone = models.CharField(max_length=40, blank=True)
+    address = models.TextField(blank=True)
+    joining_date = models.DateField(blank=True, null=True)
+    shift = models.CharField(max_length=120, blank=True)
+    identity_type = models.CharField(max_length=20, blank=True, choices=[
+        ('citizenship', 'Citizenship'), ('nid', 'National ID'), ('passport', 'Passport'),
+    ])
+    identity_number = models.CharField(max_length=120, blank=True)
     photo = models.ImageField(upload_to='venue_staff/', blank=True, null=True)
     bio = models.TextField(blank=True, max_length=1000)
     is_active = models.BooleanField(default=False)
