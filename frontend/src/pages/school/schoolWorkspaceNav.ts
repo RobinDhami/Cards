@@ -50,7 +50,7 @@ export function schoolWorkspaceNav(schoolId?: number | null, isSuperAdmin = fals
       ]
       const capabilityFor: Record<string, string> = {
         Overview: 'overview', Profile: 'profile', Menu: 'menu', Feedback: 'feedback',
-        'Staff & Cards': 'staff', Rewards: 'loyalty', Members: 'loyalty', Ordering: 'ordering', Bills: 'ordering', Inventory: 'inventory', Analytics: 'analytics', Settings: 'settings',
+        'Staff & Cards': 'staff', Rewards: 'loyalty', Members: 'loyalty', Ordering: 'ordering', Bills: 'billing', Inventory: 'inventory', Analytics: 'analytics', Settings: 'settings',
       }
       return capabilities ? items.filter((item) => capabilities.includes(capabilityFor[item.label])) : items
     }

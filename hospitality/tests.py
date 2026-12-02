@@ -133,6 +133,19 @@ class HospitalityWorkspaceTests(TestCase):
         member.refresh_from_db()
         self.assertEqual(member.role, 'waiter')
 
+    def test_staff_member_can_receive_extra_billing_access(self):
+        waiter = get_user_model().objects.create_user(username='all-rounder', password='pass', email='allrounder@example.com')
+        member = OrganizationTeamMember.objects.create(organization=self.org, user=waiter, role='waiter', extra_capabilities=['billing'])
+        OrganizationModuleAccess.objects.update_or_create(organization=self.org, module_key='ordering', defaults={'is_enabled': True, 'enabled_at': timezone.now()})
+        self.client.force_login(waiter)
+        self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/orders/').status_code, 200)
+        self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/bills/').status_code, 200)
+        self.client.force_login(self.user)
+        response = self.client.patch(f'/api/organizations/{self.org.pk}/venue/settings/', data=json.dumps({'action': 'capabilities', 'id': member.pk, 'extraCapabilities': ['billing', 'inventory']}), content_type='application/json')
+        self.assertEqual(response.status_code, 200, response.content)
+        member.refresh_from_db()
+        self.assertEqual(member.extra_capabilities, ['billing', 'inventory'])
+
     def test_super_admin_plan_controls_loyalty_visibility_and_api_access(self):
         super_admin = get_user_model().objects.create_superuser(username='platform-admin', password='pass')
         self.client.force_login(super_admin)

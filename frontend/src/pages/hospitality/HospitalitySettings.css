@@ -35,6 +35,13 @@
 .hospitality-team-member small { margin-top: .25rem; color: #8ea0bb; }
 .hospitality-team-email { overflow: hidden; color: #9badc7; text-overflow: ellipsis; white-space: nowrap; }
 .hospitality-role-badge { width: max-content; border: 1px solid #40506a; border-radius: 7px; padding: .55rem .85rem; color: inherit; font-weight: 600; }
+.hospitality-member-role { display: grid; gap: .3rem; min-width: 0; }
+.hospitality-member-role small { color: #62738f; font-size: 11px; line-height: 1.35; }
+.hospitality-capability-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.hospitality-capability-list label { display: flex !important; align-items: flex-start; gap: .55rem; border: 1px solid #dbe4f0; border-radius: 7px; padding: .7rem; cursor: pointer; }
+.hospitality-capability-list input { min-height: auto !important; width: 1rem; height: 1rem; margin-top: .15rem; accent-color: #2563eb; }
+.hospitality-capability-list span { display: grid; gap: .15rem; }
+.hospitality-capability-list small { color: #62738f; font-size: 11px; font-weight: 400; line-height: 1.3; }
 .hospitality-team-table em { display: inline-flex; width: max-content; align-items: center; gap: .45rem; border: 1px solid #a56509; border-radius: 999px; background: #fff4d8; padding: .42rem .75rem; color: #a56509; font-size: 11px; font-style: normal; font-weight: 650; }
 .hospitality-team-table em i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
 .hospitality-team-table em.is-active { border-color: #0b7d56; background: #e8fff5; color: #0b8f63; }
@@ -69,6 +76,8 @@
 .manage-app--hospitality-theme-dark .hospitality-team-head { color: #b9c6d9; }
 .manage-app--hospitality-theme-dark .hospitality-team-member small, .manage-app--hospitality-theme-dark .hospitality-team-email { color: #9aacc5; }
 .manage-app--hospitality-theme-dark .hospitality-role-badge { border-color: #475a76; color: #f8fafc; }
+.manage-app--hospitality-theme-dark .hospitality-member-role small, .manage-app--hospitality-theme-dark .hospitality-capability-list small { color: #9aabc4; }
+.manage-app--hospitality-theme-dark .hospitality-capability-list label { border-color: #475a76; }
 .manage-app--hospitality-theme-dark .hospitality-team-table em { border-color: #85601d; background: #362d17; color: #f6c85f; }
 .manage-app--hospitality-theme-dark .hospitality-team-table em.is-active { border-color: #087d59; background: #0b4036; color: #54e5ad; }
 .manage-app--hospitality-theme-dark .hospitality-member-menu-button { border-color: #475a76; background: #1d2c42; color: #d5deec; }
@@ -97,6 +106,7 @@
   .hospitality-settings-tabs { margin: 0 -.25rem; gap: .65rem; }
   .hospitality-settings-tabs button { min-height: 43px; padding: .65rem .55rem; }
   .hospitality-role-grid, .hospitality-role-permissions { grid-template-columns: 1fr; }
+  .hospitality-capability-list { grid-template-columns: 1fr; }
   .hospitality-invite { grid-template-columns: 1fr; gap: .8rem; }
   .hospitality-role-link, .hospitality-invite-button { grid-column: 1; grid-row: auto; }
   .hospitality-invite-button { width: 100%; }

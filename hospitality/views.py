@@ -701,6 +701,7 @@ def _team_payload(member):
         'id': member.pk, 'name': (member.user.get_full_name().strip() or member.user.username) if member.user_id else 'Pending invitation',
         'email': member.user.email if member.user_id and member.user.email else member.invite_email,
         'role': member.role, 'status': member.status,
+        'extraCapabilities': member.extra_capabilities,
         'isCurrentUser': False,
     }
 
@@ -932,7 +933,12 @@ def venue_settings_api(request, organization_id):
             member = OrganizationTeamMember.objects.filter(organization=organization, user=user).first()
         if not member:
             member = OrganizationTeamMember(organization=organization)
+        extra_capabilities = data.get('extraCapabilities', [])
+        allowed_capabilities = {'overview', 'profile', 'menu', 'feedback', 'staff', 'loyalty', 'ordering', 'billing', 'inventory', 'analytics'}
+        if not isinstance(extra_capabilities, list) or not {str(item) for item in extra_capabilities}.issubset(allowed_capabilities):
+            return JsonResponse({'error': 'Choose valid extra workspace access.'}, status=400)
         member.user, member.invite_email, member.role = user, email, invite_role
+        member.extra_capabilities = sorted({str(item) for item in extra_capabilities})
         member.status = 'active' if user else 'invited'
         member.save()
         return JsonResponse({'ok': True, 'member': _team_payload(member)}, status=201)
@@ -963,6 +969,14 @@ def venue_settings_api(request, organization_id):
             return JsonResponse({'error': 'Assign another owner before changing the last owner.'}, status=400)
         member.role = new_role; member.save(update_fields=['role', 'updated_at'])
         return JsonResponse({'ok': True})
+    if request.method == 'PATCH' and action == 'capabilities':
+        extra_capabilities = data.get('extraCapabilities', [])
+        allowed_capabilities = {'overview', 'profile', 'menu', 'feedback', 'staff', 'loyalty', 'ordering', 'billing', 'inventory', 'analytics'}
+        if not isinstance(extra_capabilities, list) or not {str(item) for item in extra_capabilities}.issubset(allowed_capabilities):
+            return JsonResponse({'error': 'Choose valid extra workspace access.'}, status=400)
+        member.extra_capabilities = sorted({str(item) for item in extra_capabilities})
+        member.save(update_fields=['extra_capabilities', 'updated_at'])
+        return JsonResponse({'ok': True, 'member': _team_payload(member)})
     if request.method == 'DELETE' or action == 'remove':
         if member.role == 'owner' and member.status == 'active' and organization.team_members.filter(role='owner', status='active').count() <= 1:
             return JsonResponse({'error': 'You cannot remove the last owner.'}, status=400)
@@ -2348,12 +2362,10 @@ def venue_orders_manage_api(request, organization_id):
 
 @require_http_methods(['GET', 'PATCH'])
 def venue_bills_manage_api(request, organization_id):
-    venue = _venue_for(request, organization_id, 'ordering')
+    venue = _venue_for(request, organization_id, 'billing')
     if not venue:
         return JsonResponse({'error': 'Ordering and billing are not included in this organization’s plan.'}, status=403)
     role = organization_role(request.user, venue.organization)
-    if role not in {'owner', 'manager', 'cashier'}:
-        return JsonResponse({'error': 'Only owners, managers, and cashiers can access bills.'}, status=403)
 
     # Bring verified legacy orders into the new table-check flow without ever
     # combining an already settled historical order with a current table bill.

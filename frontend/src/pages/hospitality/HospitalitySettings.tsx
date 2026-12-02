@@ -25,7 +25,8 @@ import "./HospitalityDashboardSystem.css";
 
 type Role = "owner" | "manager" | "waiter" | "kitchen" | "barista" | "cashier" | "inventory_manager" | "reception";
 type TeamRole = Role | "none";
-type TeamMember = { id: number; name: string; email: string; role: TeamRole; status: "active" | "invited"; isCurrentUser: boolean };
+type Capability = "overview" | "profile" | "menu" | "feedback" | "staff" | "loyalty" | "ordering" | "billing" | "inventory" | "analytics";
+type TeamMember = { id: number; name: string; email: string; role: TeamRole; status: "active" | "invited"; isCurrentUser: boolean; extraCapabilities: Capability[] };
 type SettingsPayload = {
   shell: { isSuperAdmin: boolean; role: Role; capabilities: string[]; currentSchool: { id: number; name: string; logo: string | null; organizationType: string; publicIdentifier: string }; schools: Array<{ id: number; name: string }>; user: { displayName: string } };
   settings: { notifications: { newFeedbackEmail: boolean; lowRatingFeedbackEmail: boolean; weeklySummaryEmail: boolean }; organizationCode: string };
@@ -42,7 +43,19 @@ const roles: Array<{ value: Role; label: string; detail: string }> = [
   { value: "barista", label: "Barista", detail: "Uses the kitchen queue for drink orders and marks them ready." },
   { value: "cashier", label: "Cashier", detail: "Can collect cash or online payments, close bills, and issue receipts." },
   { value: "inventory_manager", label: "Inventory manager", detail: "Can receive stock, record waste, and manage menu recipes." },
-  { value: "reception", label: "Reception", detail: "Can scan loyalty members and add or redeem their loyalty balance." },
+  { value: "reception", label: "Reception", detail: "Can run the front desk, see table availability, and manage loyalty members." },
+];
+const capabilityOptions: Array<{ value: Capability; label: string; detail: string }> = [
+  { value: "overview", label: "Overview", detail: "Daily café snapshot." },
+  { value: "profile", label: "Profile", detail: "Café details and public page." },
+  { value: "menu", label: "Menu", detail: "Menu items and categories." },
+  { value: "feedback", label: "Feedback", detail: "Customer feedback." },
+  { value: "staff", label: "Staff & Cards", detail: "Staff profiles and cards." },
+  { value: "loyalty", label: "Rewards & members", detail: "Customer rewards and members." },
+  { value: "ordering", label: "Ordering", detail: "Tables and live orders." },
+  { value: "billing", label: "Bills & checkout", detail: "Payments, bills, and receipts." },
+  { value: "inventory", label: "Inventory", detail: "Stock and recipes." },
+  { value: "analytics", label: "Analytics", detail: "Café reports." },
 ];
 
 function organizationId() {
@@ -64,6 +77,8 @@ export function HospitalitySettingsPage() {
   const [permissionsOpen, setPermissionsOpen] = useState(false);
   const [memberMenuId, setMemberMenuId] = useState<number | null>(null);
   const [activatingMember, setActivatingMember] = useState<TeamMember | null>(null);
+  const [accessMember, setAccessMember] = useState<TeamMember | null>(null);
+  const [extraCapabilities, setExtraCapabilities] = useState<Capability[]>([]);
   const [activationUsername, setActivationUsername] = useState("");
   const [activationPassword, setActivationPassword] = useState("");
   const [organizationCode, setOrganizationCode] = useState("");
@@ -119,6 +134,12 @@ export function HospitalitySettingsPage() {
     await request({ action: "activate", id: activatingMember.id, username: activationUsername, password: activationPassword });
     setActivatingMember(null); setActivationUsername(""); setActivationPassword("");
   };
+  const openAccess = (member: TeamMember) => { setMemberMenuId(null); setAccessMember(member); setExtraCapabilities(member.extraCapabilities || []); };
+  const saveAccess = async () => {
+    if (!accessMember) return;
+    const saved = await request({ action: "capabilities", id: accessMember.id, extraCapabilities });
+    if (saved) setAccessMember(null);
+  };
 
   return <ManageShell
     brand={school.name} brandDetail={shell.isSuperAdmin ? "Platform administrator · Organization workspace" : "Hospitality organization"}
@@ -146,17 +167,18 @@ export function HospitalitySettingsPage() {
       </section> : null}
 
       {tab === "Staff & Access" && owner ? <section className="manage-card hospitality-settings-card hospitality-team-access">
-        <div className="hospitality-section-title hospitality-team-title"><div><h2>Team members</h2><p>Create a staff login and choose what that person can access. You can change their role later.</p></div><button type="button" className="manage-button is-primary" onClick={() => setAddMemberOpen(true)}><Plus size={17} />Add member</button></div>
+        <div className="hospitality-section-title hospitality-team-title"><div><h2>Team members</h2><p>Choose a main role, then add only the extra areas each person needs. This works for both all-rounders and larger teams.</p></div><button type="button" className="manage-button is-primary" onClick={() => setAddMemberOpen(true)}><Plus size={17} />Add member</button></div>
         <div className="hospitality-team-table" role="table" aria-label="Workspace team">
           <div role="row" className="hospitality-team-head"><span>Member</span><span>Role</span><span>Status</span><span>Action</span></div>
           {(payload.team || []).map((member) => <div role="row" className="hospitality-team-row" key={member.id}>
             <div className="hospitality-team-member"><span><strong>{member.name}</strong>{member.isCurrentUser ? <small>You</small> : null}</span><span className="hospitality-team-email">{member.email}</span></div>
-            {member.isCurrentUser ? <span className="hospitality-role-badge">{roles.find((role) => role.value === member.role)?.label}</span> : <select aria-label={`${member.name} role`} value={member.role} onChange={(event) => changeRole(member, event.target.value as TeamRole)} disabled={saving}><option value="none">No dashboard role</option>{roles.map((role) => <option key={role.value} value={role.value}>{role.label}</option>)}</select>}
+            <div className="hospitality-member-role">{member.isCurrentUser ? <span className="hospitality-role-badge">{roles.find((role) => role.value === member.role)?.label}</span> : <select aria-label={`${member.name} role`} value={member.role} onChange={(event) => changeRole(member, event.target.value as TeamRole)} disabled={saving}><option value="none">No dashboard role</option>{roles.map((role) => <option key={role.value} value={role.value}>{role.label}</option>)}</select>}{member.extraCapabilities?.length ? <small>Also: {member.extraCapabilities.map((capability) => capabilityOptions.find((item) => item.value === capability)?.label).filter(Boolean).join(", ")}</small> : null}</div>
             <em className={member.status === "active" ? "is-active" : ""}><i aria-hidden="true" />{member.status === "active" ? member.role === "none" ? "No dashboard access" : "Active" : "Invited"}</em>
-            <div className="hospitality-member-actions"><button type="button" className="hospitality-member-menu-button" aria-label={`Actions for ${member.name}`} aria-expanded={memberMenuId === member.id} onClick={() => setMemberMenuId((current) => current === member.id ? null : member.id)}><Ellipsis size={19} /></button>{memberMenuId === member.id ? <div className="hospitality-member-menu">{member.isCurrentUser ? <span>Current account</span> : <>{member.status === "invited" ? <button type="button" onClick={() => { setMemberMenuId(null); setActivatingMember(member); }}>Set login</button> : null}<button type="button" onClick={() => { setMemberMenuId(null); removeMember(member); }} disabled={saving}>Remove access</button></>}</div> : null}</div>
+            <div className="hospitality-member-actions"><button type="button" className="hospitality-member-menu-button" aria-label={`Actions for ${member.name}`} aria-expanded={memberMenuId === member.id} onClick={() => setMemberMenuId((current) => current === member.id ? null : member.id)}><Ellipsis size={19} /></button>{memberMenuId === member.id ? <div className="hospitality-member-menu">{member.isCurrentUser ? <span>Current account</span> : <><button type="button" onClick={() => openAccess(member)}>Extra access</button>{member.status === "invited" ? <button type="button" onClick={() => { setMemberMenuId(null); setActivatingMember(member); }}>Set login</button> : null}<button type="button" onClick={() => { setMemberMenuId(null); removeMember(member); }} disabled={saving}>Remove access</button></>}</div> : null}</div>
           </div>)}
         </div>
         {activatingMember ? <div className="hospitality-login-dialog" role="dialog" aria-modal="true" aria-labelledby="activate-login-title"><div><button type="button" aria-label="Close" onClick={() => setActivatingMember(null)}>×</button><h3 id="activate-login-title">Set login for {activatingMember.email}</h3><p>This creates their account. Assign a dashboard role whenever they need workspace access.</p><label>Login username<input autoFocus value={activationUsername} onChange={(event) => setActivationUsername(event.target.value)} placeholder="e.g. jyapu.waiter" /></label><label>Temporary password<input type="password" value={activationPassword} onChange={(event) => setActivationPassword(event.target.value)} minLength={8} placeholder="At least 8 characters" /></label><footer><button type="button" className="manage-button" onClick={() => setActivatingMember(null)}>Cancel</button><button type="button" className="manage-button is-primary" disabled={saving || !activationUsername.trim() || activationPassword.length < 8} onClick={() => void activateMember()}>Activate login</button></footer></div></div> : null}
+        {accessMember ? <div className="hospitality-login-dialog" role="dialog" aria-modal="true" aria-labelledby="extra-access-title"><div><button type="button" aria-label="Close" onClick={() => setAccessMember(null)}>×</button><h3 id="extra-access-title">Extra access for {accessMember.name}</h3><p>Their {roles.find((role) => role.value === accessMember.role)?.label || "current"} role stays the same. Select only the additional areas they should use.</p><div className="hospitality-capability-list">{capabilityOptions.map((capability) => <label key={capability.value}><input type="checkbox" checked={extraCapabilities.includes(capability.value)} onChange={(event) => setExtraCapabilities((current) => event.target.checked ? [...current, capability.value] : current.filter((item) => item !== capability.value))} /><span><strong>{capability.label}</strong><small>{capability.detail}</small></span></label>)}</div><footer><button type="button" className="manage-button" onClick={() => setAccessMember(null)}>Cancel</button><button type="button" className="manage-button is-primary" disabled={saving} onClick={() => void saveAccess()}>{saving ? <LoaderCircle size={16} className="is-spinning" /> : <Check size={16} />}Save access</button></footer></div></div> : null}
         {addMemberOpen ? <div className="hospitality-login-dialog" role="dialog" aria-modal="true" aria-labelledby="add-member-title"><form onSubmit={invite}><button type="button" aria-label="Close" onClick={() => setAddMemberOpen(false)}>×</button><h3 id="add-member-title">Add team member</h3><p>This creates a dashboard login. Staff profiles and their profile-editor logins do not grant dashboard access.</p><label>Email address<input autoFocus type="email" value={inviteEmail} onChange={(event) => setInviteEmail(event.target.value)} required placeholder="person@example.com" /></label><label>Login username<input value={inviteUsername} onChange={(event) => setInviteUsername(event.target.value)} placeholder="e.g. jyapu.kitchen" /></label><label>Temporary password<input type="password" value={invitePassword} onChange={(event) => setInvitePassword(event.target.value)} minLength={8} placeholder="At least 8 characters" /></label><label>Dashboard role<select value={inviteRole} onChange={(event) => setInviteRole(event.target.value as TeamRole)}><option value="none">No dashboard access</option>{roles.map((role) => <option key={role.value} value={role.value}>{role.label}</option>)}</select></label><button type="button" className="hospitality-role-link" aria-expanded={permissionsOpen} onClick={() => setPermissionsOpen((current) => !current)}><CircleHelp size={16} />View role permissions</button>{permissionsOpen ? <div className="hospitality-role-permissions" role="region" aria-label="Role permissions">{roles.map((role) => <div key={role.value}><strong>{role.label}</strong><p>{role.detail}</p></div>)}</div> : null}<footer><button type="button" className="manage-button" onClick={() => setAddMemberOpen(false)}>Cancel</button><button className="manage-button is-primary" disabled={saving || !inviteUsername.trim() || invitePassword.length < 8 || inviteRole === "none"}>{saving ? <LoaderCircle size={16} className="is-spinning" /> : <Plus size={17} />}Add member</button></footer></form></div> : null}
       </section> : null}
 

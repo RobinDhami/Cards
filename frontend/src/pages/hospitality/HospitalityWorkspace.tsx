@@ -330,12 +330,9 @@ function VenueShell({
   const school = shell.currentSchool;
   const details = hospitalitySectionDetails[section];
   const baseNavigation = schoolWorkspaceNav(school?.id, shell.isSuperAdmin, "hospitality", shell.capabilities);
-  const roleNavigation = shell.role === "manager" ? ["Overview", "Menu", "Ordering", "Bills", "Inventory", "Analytics"]
-    : shell.role === "waiter" || shell.role === "kitchen" || shell.role === "barista" ? ["Ordering"]
-      : shell.role === "cashier" ? ["Bills"]
-        : shell.role === "inventory_manager" ? ["Inventory"]
-          : shell.role === "reception" ? ["Ordering", "Members"] : null;
-  const navigation = roleNavigation ? baseNavigation.filter((item) => roleNavigation.includes(item.label)) : baseNavigation;
+  // Navigation is driven by the effective capability list so all-rounder staff
+  // see every extra workspace area assigned to them in Settings.
+  const navigation = baseNavigation;
   const [moreOpen, setMoreOpen] = useState(false);
   const [darkTheme, setDarkTheme] = useState(() => window.localStorage.getItem("tap2connect:hospitality-theme") !== "light");
   const toggleTheme = () => setDarkTheme((current) => {

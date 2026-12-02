@@ -287,6 +287,9 @@ class OrganizationTeamMember(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='organization_team_memberships', blank=True, null=True)
     invite_email = models.EmailField(blank=True)
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='none')
+    # Extra workspace areas for practical all-rounder roles.  The primary role
+    # remains the default and this list only adds explicitly selected access.
+    extra_capabilities = models.JSONField(default=list, blank=True)
     status = models.CharField(max_length=12, choices=STATUS_CHOICES, default='active')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

@@ -6,14 +6,14 @@ from .models import College, OrganizationModuleAccess, OrganizationTeamMember
 
 
 ROLE_CAPABILITIES = {
-    'owner': {'overview', 'profile', 'menu', 'feedback', 'staff', 'loyalty', 'ordering', 'inventory', 'analytics', 'settings', 'team'},
-    'manager': {'overview', 'menu', 'ordering', 'inventory', 'analytics'},
+    'owner': {'overview', 'profile', 'menu', 'feedback', 'staff', 'loyalty', 'ordering', 'billing', 'inventory', 'analytics', 'settings', 'team'},
+    'manager': {'overview', 'menu', 'ordering', 'billing', 'inventory', 'analytics'},
     'waiter': {'ordering'},
     'kitchen': {'ordering'},
     'barista': {'ordering'},
-    'cashier': {'ordering'},
+    'cashier': {'billing'},
     'inventory_manager': {'inventory'},
-    'reception': {'loyalty'},
+    'reception': {'loyalty', 'ordering'},
 }
 
 MODULE_CAPABILITIES = {
@@ -24,7 +24,7 @@ MODULE_CAPABILITIES = {
     'staff_cards': {'staff'},
     'loyalty': {'loyalty'},
     'analytics': {'analytics'},
-    'ordering': {'ordering'},
+    'ordering': {'ordering', 'billing'},
     'inventory': {'inventory'},
 }
 MODULE_KEYS = tuple(MODULE_CAPABILITIES)
@@ -62,6 +62,11 @@ def enabled_organization_modules(organization):
 def effective_capabilities(user, organization):
     role = organization_role(user, organization)
     capabilities = set(ROLE_CAPABILITIES.get(role, set()))
+    member = None
+    if user and user.is_authenticated and not user.is_superuser:
+        member = OrganizationTeamMember.objects.filter(organization=organization, user=user, status='active').first()
+        if member:
+            capabilities.update(str(item) for item in member.extra_capabilities if isinstance(item, str))
     if organization.organization_type != 'hospitality':
         return capabilities
     enabled = enabled_organization_modules(organization)
