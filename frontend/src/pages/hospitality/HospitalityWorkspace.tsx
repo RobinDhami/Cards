@@ -369,13 +369,14 @@ function VenueShell({
             {darkTheme ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <a
-            className="manage-button is-primary hospitality-preview-action"
+            className="manage-icon-button hospitality-preview-action"
             href={`/venue/${publicIdentifier}/?preview=dashboard`}
             target="_blank"
             rel="noreferrer"
+            aria-label="Preview profile"
+            title="Preview profile"
           >
-            <Eye size={14} />
-            Preview profile
+            <Eye size={16} />
           </a>
         </>
       }

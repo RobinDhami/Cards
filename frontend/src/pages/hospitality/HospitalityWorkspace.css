@@ -64,14 +64,10 @@
   .manage-app--hospitality .manage-header-actions{display:flex;flex:none;width:auto;gap:7px}
   .manage-app--hospitality .manage-school-select{display:none!important}
   .manage-app--hospitality .manage-header-actions .hospitality-notification-control{display:block!important}
-  .manage-app--hospitality .manage-header-actions .hospitality-preview-action{display:grid!important}
   .manage-app--hospitality .manage-header-actions :is(.dashboard-header-tools,.hospitality-theme-toggle){display:none!important}
   .manage-app--hospitality .hospitality-preview-action{order:1}
   .manage-app--hospitality .hospitality-notification-control{order:2}
-  .manage-app--hospitality .manage-header-actions .manage-icon-button,.manage-app--hospitality .hospitality-preview-action{display:grid!important;width:44px;min-width:44px;height:44px;min-height:44px;place-items:center;border:1px solid #d9e2ed!important;border-radius:11px!important;background:#fff!important;padding:0!important;color:#0f172a!important;box-shadow:none!important}
-  .manage-app--hospitality .hospitality-preview-action svg{width:19px;height:19px}
-  .manage-app--hospitality .hospitality-preview-action{font-size:0!important}
-  .manage-app--hospitality .hospitality-preview-action svg{margin:0}
+  .manage-app--hospitality .manage-header-actions .manage-icon-button{display:grid!important;width:44px;min-width:44px;height:44px;min-height:44px;place-items:center;border:1px solid #d9e2ed!important;border-radius:11px!important;background:#fff!important;padding:0!important;color:#0f172a!important;box-shadow:none!important}
   .manage-app--hospitality .manage-content{padding:14px 14px calc(94px + env(safe-area-inset-bottom));}
   .hospitality-mobile-nav{position:fixed;z-index:45;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 66px repeat(2,minmax(0,1fr));min-height:68px;align-items:end;border-top:1px solid #e2e8f0;background:rgba(255,255,255,.97);padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-shadow:0 -8px 24px rgba(15,23,42,.08);backdrop-filter:blur(12px)}
   .hospitality-mobile-nav>a:not(.hospitality-mobile-scan),.hospitality-mobile-nav>button{display:grid;min-height:50px;place-items:center;align-content:center;gap:3px;border:0;background:transparent;color:#64748b;font:600 10px/1.1 inherit;text-decoration:none}
@@ -89,7 +85,7 @@
   .manage-app--hospitality-theme-dark .hospitality-mobile-nav>a:not(.hospitality-mobile-scan),.manage-app--hospitality-theme-dark .hospitality-mobile-nav>button{color:#aebcd0}.manage-app--hospitality-theme-dark .hospitality-mobile-nav>a.is-active,.manage-app--hospitality-theme-dark .hospitality-mobile-nav>button.is-active{color:#60a5fa}.manage-app--hospitality-theme-dark .hospitality-mobile-scan>span{border-color:#111827;background:#2563eb}.manage-app--hospitality-theme-dark .hospitality-mobile-more-sheet header{border-color:rgba(148,163,184,.2)}.manage-app--hospitality-theme-dark .hospitality-mobile-more-sheet header strong,.manage-app--hospitality-theme-dark .hospitality-mobile-more-sheet :is(a,.hospitality-mobile-more-action){color:#e5edf7}.manage-app--hospitality-theme-dark .hospitality-mobile-more-sheet header button{border-color:#3b4658;background:#1f2937;color:#dce5f1}.manage-app--hospitality-theme-dark .hospitality-mobile-more-sheet a.is-active{background:#1e3a5f;color:#93c5fd}
 }
 @media (max-width:520px){
-  .manage-app--hospitality .manage-header{padding-inline:12px}.manage-app--hospitality .manage-header-actions{gap:6px}.manage-app--hospitality .manage-header-actions .manage-icon-button,.manage-app--hospitality .hospitality-preview-action{width:44px;min-width:44px;height:44px;min-height:44px;border-radius:10px!important}.manage-app--hospitality .manage-header-actions .manage-icon-button svg,.manage-app--hospitality .hospitality-preview-action svg{width:19px;height:19px}
+  .manage-app--hospitality .manage-header{padding-inline:12px}.manage-app--hospitality .manage-header-actions{gap:6px}.manage-app--hospitality .manage-header-actions .manage-icon-button{width:44px;min-width:44px;height:44px;min-height:44px;border-radius:10px!important}.manage-app--hospitality .manage-header-actions .manage-icon-button svg{width:19px;height:19px}
   .hospitality-mobile-nav{grid-template-columns:repeat(2,minmax(0,1fr)) 58px repeat(2,minmax(0,1fr));min-height:66px}.hospitality-mobile-scan>span{width:54px;height:54px}
 }
 
