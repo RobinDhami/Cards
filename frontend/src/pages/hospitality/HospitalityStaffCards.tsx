@@ -7,6 +7,7 @@ import LinkIcon from 'lucide-react/dist/esm/icons/link.js'
 import Pencil from 'lucide-react/dist/esm/icons/pencil.js'
 import Plus from 'lucide-react/dist/esm/icons/plus.js'
 import Search from 'lucide-react/dist/esm/icons/search.js'
+import Trash2 from 'lucide-react/dist/esm/icons/trash-2.js'
 import X from 'lucide-react/dist/esm/icons/x.js'
 import { Field, SelectInput, TextArea, TextInput } from '../../components/manage/FormControls'
 import { apiFetch, displayError, jsonBody } from '../../lib/api'
@@ -72,6 +73,14 @@ export function HospitalityStaffCards({ organizationId }: { organizationId: numb
     try { await apiFetch(`/api/organizations/${organizationId}/venue/staff-cards/`, { method: 'POST', body: jsonBody({ action: 'assign_card', target_type: 'staff', target_id: targetId, card_id: cardId }) }); setNotice('Card assigned.'); await load() }
     catch (reason) { setError(displayError(reason)) }
   }
+  async function deleteStaff(staff: Staff) {
+    if (!window.confirm(`Delete ${staff.name}'s employee record? This removes the employee profile, contact details, and assigned card link.`)) return
+    try {
+      await apiFetch(`/api/organizations/${organizationId}/venue/staff-cards/`, { method: 'POST', body: jsonBody({ action: 'delete_staff', id: staff.id }) })
+      setNotice('Employee record deleted.')
+      await load()
+    } catch (reason) { setError(displayError(reason)) }
+  }
   async function unassign(assignmentId: number) {
     try { await apiFetch(`/api/organizations/${organizationId}/venue/staff-cards/`, { method: 'DELETE', body: jsonBody({ assignment_id: assignmentId }) }); setNotice('Card unassigned.'); await load() }
     catch (reason) { setError(displayError(reason)) }
@@ -90,7 +99,7 @@ export function HospitalityStaffCards({ organizationId }: { organizationId: numb
         <div className="hospitality-staff-table-head"><span>Employee</span><span>Role</span><span>Shift</span><span>Contact</span><span>Action</span></div>
         {filtered.map((staff) => <article className="hospitality-staff-row" key={staff.id}>
           <div className="hospitality-staff-person">{staff.photo ? <img src={staff.photo} alt="" /> : <span>{initials(staff.name)}</span>}<div><strong>{staff.name}</strong><small>{staff.dashboardAccess ? `Access: ${staff.dashboardAccess.roleLabel}` : staff.isActive ? 'No system access' : 'Inactive'}</small></div></div><span>{staff.position || '—'}</span><span>{staff.shift || '—'}</span><span>{staff.phone || '—'}</span>
-          <div className="hospitality-staff-actions"><button type="button" aria-label={`Manage ${staff.name}`} onClick={(event) => { event.stopPropagation(); editStaff(staff) }}><Pencil size={14} /> Manage</button></div>
+          <div className="hospitality-staff-actions"><button type="button" aria-label={`Edit ${staff.name}`} onClick={(event) => { event.stopPropagation(); editStaff(staff) }}><Pencil size={14} /> Edit</button><button type="button" className="is-danger" aria-label={`Delete ${staff.name}`} onClick={(event) => { event.stopPropagation(); void deleteStaff(staff) }}><Trash2 size={14} /> Delete</button></div>
           <div className="hospitality-card-assignment" onClick={(event) => event.stopPropagation()}>{staff.assignedCard ? <button type="button" onClick={() => void unassign(staff.assignedCard!.assignmentId)}>Unassign {staff.assignedCard.label}</button> : data.availableCards.length ? <SelectInput aria-label={`Assign a card to ${staff.name}`} value="" onChange={(event) => void assignCard(staff.id, Number(event.target.value))}><option value="">Assign card…</option>{data.availableCards.map((card) => <option key={card.id} value={card.id}>{card.label}</option>)}</SelectInput> : null}</div>
         </article>)}
         {!filtered.length ? <div className="hospitality-staff-empty"><Contact size={24} /><strong>No employees found</strong><p>Add an employee or change the search filters.</p></div> : null}

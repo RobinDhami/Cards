@@ -1684,6 +1684,15 @@ def venue_staff_cards_manage_api(request, organization_id):
                 if hasattr(staff, 'card_assignment'):
                     staff.card_assignment.is_active = staff.is_active
                     staff.card_assignment.save(update_fields=['is_active', 'updated_at'])
+            elif request.method == 'POST' and action == 'delete_staff':
+                staff = get_object_or_404(VenueStaffProfile, pk=data.get('id'), venue=venue)
+                # Dashboard-linked employee rows are maintained from Staff & Access.
+                # Keep the account and its employee history safe until access is removed.
+                dashboard_access = _sync_dashboard_employees(venue)
+                if dashboard_access.get(_dashboard_employee_key(staff.name)):
+                    return JsonResponse({'error': 'Remove this employee’s dashboard access in Settings → Staff & Access before deleting the employee record.'}, status=409)
+                deleted_name = staff.name
+                staff.delete()
             elif request.method in {'POST', 'PATCH'} and action in {'create_touchpoint', 'update_touchpoint'}:
                 touchpoint = VenueTouchpoint(venue=venue) if action == 'create_touchpoint' else get_object_or_404(VenueTouchpoint, pk=data.get('id'), venue=venue)
                 for key in {'name', 'destination'}:
@@ -1713,7 +1722,7 @@ def venue_staff_cards_manage_api(request, organization_id):
 
     if request.method != 'GET':
         activity_labels = {
-            'create_staff': 'Added a staff profile', 'update_staff': 'Updated a staff profile',
+            'create_staff': 'Added a staff profile', 'update_staff': 'Updated a staff profile', 'delete_staff': f'Deleted staff profile: {locals().get("deleted_name", "")}',
             'create_touchpoint': 'Added a QR touchpoint', 'update_touchpoint': 'Updated a QR touchpoint',
             'assign_card': 'Assigned an NFC card', 'unassign_card': 'Unassigned an NFC card',
         }
