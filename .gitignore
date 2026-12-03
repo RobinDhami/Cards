@@ -13,4 +13,3 @@ tmp/*.sqlite3
 media/
 private_card_media/
 staticfiles/
-theme/static/react/
