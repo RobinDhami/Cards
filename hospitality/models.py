@@ -289,9 +289,6 @@ class VenueLink(models.Model):
 
 class VenueStaffProfile(models.Model):
     venue = models.ForeignKey(VenueProfile, on_delete=models.CASCADE, related_name='staff_profiles')
-    # A dashboard account represents the same person as this employee record.
-    # It is optional because employees may not need system access.
-    dashboard_user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, related_name='venue_employee_records', blank=True, null=True)
     # Profile-editor access is never a workspace membership or dashboard access.
     editor_user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, related_name='venue_staff_editor_profile', blank=True, null=True)
     public_identifier = models.CharField(max_length=64, unique=True, default=public_identifier, editable=False)
@@ -315,9 +312,6 @@ class VenueStaffProfile(models.Model):
     class Meta:
         ordering = ['display_order', 'name', 'id']
         indexes = [models.Index(fields=['venue', 'is_active', 'display_order'])]
-        constraints = [
-            models.UniqueConstraint(fields=['venue', 'dashboard_user'], condition=models.Q(dashboard_user__isnull=False), name='venue_employee_dashboard_user_unique'),
-        ]
 
 
 class VenueStaffLink(models.Model):

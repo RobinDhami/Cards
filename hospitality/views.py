@@ -706,37 +706,6 @@ def _team_payload(member):
     }
 
 
-def _team_role_label(role):
-    return dict(OrganizationTeamMember.ROLE_CHOICES).get(role, '')
-
-
-def _ensure_employee_for_team_member(venue, member):
-    """Give every active dashboard account one employee record for this venue."""
-    if not member.user_id or member.status != 'active' or member.role == 'none':
-        return None
-    employee = venue.staff_profiles.filter(dashboard_user_id=member.user_id).first()
-    if employee:
-        if not employee.position:
-            employee.position = _team_role_label(member.role)
-            employee.save(update_fields=['position', 'updated_at'])
-        return employee
-    user = member.user
-    name = user.get_full_name().strip() or user.username
-    normalized_name = re.sub(r'[^a-z0-9]+', '', name.lower())
-    employee = next((item for item in venue.staff_profiles.filter(dashboard_user__isnull=True) if re.sub(r'[^a-z0-9]+', '', item.name.lower()) == normalized_name), None)
-    if employee:
-        employee.dashboard_user = user
-        if not employee.position:
-            employee.position = _team_role_label(member.role)
-        employee.save(update_fields=['dashboard_user', 'position', 'updated_at'])
-        return employee
-    return VenueStaffProfile.objects.create(
-        venue=venue, dashboard_user=user, name=name,
-        position=_team_role_label(member.role), is_active=True,
-        display_order=venue.staff_profiles.count(),
-    )
-
-
 def _service_plan_payload(organization, include_internal=False):
     ensure_organization_modules(organization)
     plan, _ = OrganizationServicePlan.objects.get_or_create(organization=organization)
@@ -972,9 +941,6 @@ def venue_settings_api(request, organization_id):
         member.extra_capabilities = sorted({str(item) for item in extra_capabilities})
         member.status = 'active' if user else 'invited'
         member.save()
-        if member.user_id:
-            venue, _ = VenueProfile.objects.get_or_create(organization=organization)
-            _ensure_employee_for_team_member(venue, member)
         return JsonResponse({'ok': True, 'member': _team_payload(member)}, status=201)
     member = get_object_or_404(OrganizationTeamMember, pk=data.get('id'), organization=organization)
     if request.method == 'PATCH' and action == 'activate':
@@ -994,8 +960,6 @@ def venue_settings_api(request, organization_id):
         member.user = User.objects.create_user(username=username, email=member.invite_email, password=password)
         member.status = 'active'
         member.save(update_fields=['user', 'status', 'updated_at'])
-        venue, _ = VenueProfile.objects.get_or_create(organization=organization)
-        _ensure_employee_for_team_member(venue, member)
         return JsonResponse({'ok': True, 'member': _team_payload(member)})
     if request.method == 'PATCH' and action == 'role':
         new_role = str(data.get('role') or '')
@@ -1004,8 +968,6 @@ def venue_settings_api(request, organization_id):
         if member.role == 'owner' and new_role != 'owner' and organization.team_members.filter(role='owner', status='active').count() <= 1:
             return JsonResponse({'error': 'Assign another owner before changing the last owner.'}, status=400)
         member.role = new_role; member.save(update_fields=['role', 'updated_at'])
-        venue, _ = VenueProfile.objects.get_or_create(organization=organization)
-        _ensure_employee_for_team_member(venue, member)
         return JsonResponse({'ok': True})
     if request.method == 'PATCH' and action == 'capabilities':
         extra_capabilities = data.get('extraCapabilities', [])
@@ -1501,7 +1463,7 @@ def _staff_link_value(link_type, value):
     return value
 
 
-def _staff_payload(request, staff, include_private=False, team_member=None):
+def _staff_payload(request, staff, include_private=False):
     assignment = getattr(staff, 'card_assignment', None)
     payload = {
         'id': staff.pk, 'publicIdentifier': staff.public_identifier, 'name': staff.name,
@@ -1526,13 +1488,6 @@ def _staff_payload(request, staff, include_private=False, team_member=None):
         payload['shift'] = staff.shift
         payload['identityType'] = staff.identity_type
         payload['identityNumber'] = staff.identity_number
-        payload['dashboardAccess'] = None if not team_member else {
-            'memberId': team_member.pk,
-            'username': team_member.user.username if team_member.user_id else '',
-            'role': team_member.role,
-            'roleLabel': _team_role_label(team_member.role),
-            'extraCapabilities': team_member.extra_capabilities,
-        }
         payload['hasEditorAccess'] = bool(staff.editor_user_id)
         payload['editorUsername'] = staff.editor_user.username if staff.editor_user_id else ''
         payload['editLoginUrl'] = request.build_absolute_uri(f'/venue/{staff.venue.public_identifier}/staff/{staff.public_identifier}/edit-login/')
@@ -1638,8 +1593,6 @@ def venue_staff_cards_manage_api(request, organization_id):
     venue = _venue_for(request, organization_id, 'staff')
     if not venue:
         return JsonResponse({'error': 'Not authorized.'}, status=403)
-    for team_member in venue.organization.team_members.select_related('user').filter(status='active', user__isnull=False):
-        _ensure_employee_for_team_member(venue, team_member)
     data = ((_body(request) if request.content_type.startswith('application/json') else request.POST) or {})
     try:
         with transaction.atomic():
@@ -1712,17 +1665,14 @@ def venue_staff_cards_manage_api(request, organization_id):
         }
         _record_operational_activity(venue, f'staff_{action or "updated"}', activity_labels.get(action, 'Updated staff or card settings'), request)
 
-    staff = venue.staff_profiles.prefetch_related('links').select_related('card_assignment__physical_card', 'editor_user', 'dashboard_user')
-    team_by_user_id = {
-        item.user_id: item for item in venue.organization.team_members.select_related('user').filter(status='active', user__isnull=False)
-    }
+    staff = venue.staff_profiles.prefetch_related('links').select_related('card_assignment__physical_card', 'editor_user')
     touchpoints = venue.touchpoints.select_related('card_assignment__physical_card')
     eligible_cards = CardBatchCard.objects.filter(
         Q(organization=venue.organization) | (Q(organization__isnull=True) if request.user.is_superuser else Q(pk__in=[])),
         venue_assignment__isnull=True, student_profile__isnull=True, professional_profile__isnull=True,
     ).exclude(status__in=['faulty', 'reprinted']).order_by('card_label', 'id')
     return JsonResponse({
-        'staff': [_staff_payload(request, item, include_private=True, team_member=team_by_user_id.get(item.dashboard_user_id)) for item in staff],
+        'staff': [_staff_payload(request, item, include_private=True) for item in staff],
         'touchpoints': [_touchpoint_payload(request, item) for item in touchpoints],
         'availableCards': [{'id': card.pk, 'label': card.card_label or f'Card #{card.pk}', 'status': card.status} for card in eligible_cards],
         'summary': {'staff': staff.count(), 'active': staff.filter(is_active=True).count(), 'assigned': venue.card_assignments.count()},
