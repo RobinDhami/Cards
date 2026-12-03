@@ -65,6 +65,7 @@ class HospitalityWorkspaceTests(TestCase):
         self.assertEqual(self.client.post(f'/api/organizations/{self.org.pk}/venue/settings/', data='{"action":"invite","email":"new@example.com","role":"manager"}', content_type='application/json').status_code, 403)
 
         self.client.force_login(reception)
+        self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/overview/?days=7').status_code, 200)
         self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/rewards/members/').status_code, 200)
         self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/orders/').status_code, 200)
         self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/inventory/').status_code, 403)

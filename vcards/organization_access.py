@@ -7,13 +7,16 @@ from .models import College, OrganizationModuleAccess, OrganizationTeamMember
 
 ROLE_CAPABILITIES = {
     'owner': {'overview', 'profile', 'menu', 'feedback', 'staff', 'loyalty', 'ordering', 'billing', 'inventory', 'analytics', 'settings', 'team'},
+    # Every dashboard role can open the workspace overview. It is the shared
+    # landing screen; the role-specific capabilities below control the actual
+    # operational modules they can use.
     'manager': {'overview', 'menu', 'ordering', 'billing', 'inventory', 'analytics'},
-    'waiter': {'ordering'},
-    'kitchen': {'ordering'},
-    'barista': {'ordering'},
-    'cashier': {'billing'},
-    'inventory_manager': {'inventory'},
-    'reception': {'loyalty', 'ordering'},
+    'waiter': {'overview', 'ordering'},
+    'kitchen': {'overview', 'ordering'},
+    'barista': {'overview', 'ordering'},
+    'cashier': {'overview', 'billing'},
+    'inventory_manager': {'overview', 'inventory'},
+    'reception': {'overview', 'loyalty', 'ordering'},
 }
 
 MODULE_CAPABILITIES = {
