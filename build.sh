@@ -21,5 +21,11 @@ pnpm --dir "$APP_DIR/frontend" install --frozen-lockfile
 # being written, leaving visitors on the loading shell.
 pnpm --dir "$APP_DIR/frontend" exec vite build --base=/static/react/ --outDir=../theme/static/react
 
+# cPanel serves public static URLs from public_html/static. Keep the React
+# bundle there as well so /static/react/assets/* does not depend on Passenger
+# or WhiteNoise handling static requests.
+mkdir -p "$APP_DIR/static/react"
+cp -R "$APP_DIR/theme/static/react/." "$APP_DIR/static/react/"
+
 python "$APP_DIR/manage.py" migrate --noinput
 python "$APP_DIR/manage.py" collectstatic --no-input
