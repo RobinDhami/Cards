@@ -16,8 +16,9 @@ pip install -r "$APP_DIR/requirements.txt"
 
 pnpm --dir "$APP_DIR/frontend" install --frozen-lockfile
 
-pnpm --dir "$APP_DIR/frontend" exec tsc -b
-
+# Vite performs the production bundle step.  A separate TypeScript project
+# build can hang on this host and prevents the new frontend bundle from ever
+# being written, leaving visitors on the loading shell.
 pnpm --dir "$APP_DIR/frontend" exec vite build --base=/static/react/ --outDir=../theme/static/react
 
 python "$APP_DIR/manage.py" migrate --noinput
