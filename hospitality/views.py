@@ -1463,7 +1463,59 @@ def _staff_link_value(link_type, value):
     return value
 
 
-def _staff_payload(request, staff, include_private=False):
+_DASHBOARD_ROLE_LABELS = dict(OrganizationTeamMember.ROLE_CHOICES)
+
+
+def _dashboard_employee_name(member):
+    if not member.user_id:
+        return ''
+    return (member.user.get_full_name().strip() or member.user.username).strip()
+
+
+def _dashboard_employee_key(value):
+    return re.sub(r'[^a-z0-9]+', '', str(value or '').lower())
+
+
+def _sync_dashboard_employees(venue):
+    """Keep dashboard team accounts visible in the café employee directory.
+
+    This intentionally uses the employee name as the soft link, so it works on
+    existing installations without requiring a database migration. Removing a
+    dashboard role leaves the employee profile in place; it simply disappears
+    from the access map on the next read.
+    """
+    members = list(OrganizationTeamMember.objects.filter(
+        organization_id=venue.organization_id, status='active', user__isnull=False,
+    ).select_related('user'))
+    employees = list(venue.staff_profiles.all())
+    by_name = {_dashboard_employee_key(item.name): item for item in employees}
+    access = {}
+    for member in members:
+        name = _dashboard_employee_name(member)
+        if not name or member.role == 'none':
+            continue
+        key = _dashboard_employee_key(name)
+        employee = by_name.get(key)
+        if employee is None:
+            employee = VenueStaffProfile.objects.create(
+                venue=venue, name=name,
+                position=_DASHBOARD_ROLE_LABELS.get(member.role, ''),
+                is_active=True, display_order=len(employees),
+            )
+            employees.append(employee)
+            by_name[key] = employee
+        elif not employee.position:
+            employee.position = _DASHBOARD_ROLE_LABELS.get(member.role, '')
+            employee.save(update_fields=['position', 'updated_at'])
+        access[key] = {
+            'memberId': member.pk, 'username': member.user.username,
+            'role': member.role, 'roleLabel': _DASHBOARD_ROLE_LABELS.get(member.role, member.role),
+            'extraCapabilities': member.extra_capabilities or [],
+        }
+    return access
+
+
+def _staff_payload(request, staff, include_private=False, dashboard_access=None):
     assignment = getattr(staff, 'card_assignment', None)
     payload = {
         'id': staff.pk, 'publicIdentifier': staff.public_identifier, 'name': staff.name,
@@ -1473,6 +1525,8 @@ def _staff_payload(request, staff, include_private=False):
         'publicUrl': request.build_absolute_uri(f'/venue/{staff.venue.public_identifier}/staff/{staff.public_identifier}/'),
         'assignedCard': None,
     }
+    if dashboard_access is not None:
+        payload['dashboardAccess'] = dashboard_access.get(_dashboard_employee_key(staff.name))
     if assignment and include_private:
         payload['assignedCard'] = {
             'assignmentId': assignment.pk, 'cardId': assignment.physical_card_id,
@@ -1665,6 +1719,7 @@ def venue_staff_cards_manage_api(request, organization_id):
         }
         _record_operational_activity(venue, f'staff_{action or "updated"}', activity_labels.get(action, 'Updated staff or card settings'), request)
 
+    dashboard_access = _sync_dashboard_employees(venue)
     staff = venue.staff_profiles.prefetch_related('links').select_related('card_assignment__physical_card', 'editor_user')
     touchpoints = venue.touchpoints.select_related('card_assignment__physical_card')
     eligible_cards = CardBatchCard.objects.filter(
@@ -1672,7 +1727,7 @@ def venue_staff_cards_manage_api(request, organization_id):
         venue_assignment__isnull=True, student_profile__isnull=True, professional_profile__isnull=True,
     ).exclude(status__in=['faulty', 'reprinted']).order_by('card_label', 'id')
     return JsonResponse({
-        'staff': [_staff_payload(request, item, include_private=True) for item in staff],
+        'staff': [_staff_payload(request, item, include_private=True, dashboard_access=dashboard_access) for item in staff],
         'touchpoints': [_touchpoint_payload(request, item) for item in touchpoints],
         'availableCards': [{'id': card.pk, 'label': card.card_label or f'Card #{card.pk}', 'status': card.status} for card in eligible_cards],
         'summary': {'staff': staff.count(), 'active': staff.filter(is_active=True).count(), 'assigned': venue.card_assignments.count()},
