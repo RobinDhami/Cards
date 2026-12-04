@@ -1004,7 +1004,14 @@ def _ensure_default_categories(venue):
 def venue_profile_manage_api(request, organization_id):
     # Menu editors need only enough read context to label their menu. They
     # cannot update public-profile fields.
-    capability = 'profile' if request.method != 'GET' else ('profile' if _authorized(request, organization_id, 'profile') else 'menu')
+    # Every dashboard role needs the shared venue context to render its shell;
+    # read-only roles can use their Overview capability without gaining profile
+    # or menu editing access.
+    capability = 'profile' if request.method != 'GET' else (
+        'profile' if _authorized(request, organization_id, 'profile') else
+        'menu' if _authorized(request, organization_id, 'menu') else
+        'overview'
+    )
     venue = _venue_for(request, organization_id, capability)
     if not venue:
         return JsonResponse({'error': 'Not authorized.'}, status=403)

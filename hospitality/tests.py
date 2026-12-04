@@ -54,6 +54,7 @@ class HospitalityWorkspaceTests(TestCase):
         OrganizationModuleAccess.objects.update_or_create(organization=self.org, module_key='ordering', defaults={'is_enabled': True, 'enabled_at': timezone.now()})
 
         self.client.force_login(waiter)
+        self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/').status_code, 200)
         self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/menu/items/').status_code, 403)
         self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/orders/').status_code, 200)
         self.assertEqual(self.client.post(f'/api/organizations/{self.org.pk}/venue/settings/', data='{"action":"invite","email":"new@example.com","role":"manager"}', content_type='application/json').status_code, 403)
@@ -65,6 +66,7 @@ class HospitalityWorkspaceTests(TestCase):
         self.assertEqual(self.client.post(f'/api/organizations/{self.org.pk}/venue/settings/', data='{"action":"invite","email":"new@example.com","role":"manager"}', content_type='application/json').status_code, 403)
 
         self.client.force_login(reception)
+        self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/').status_code, 200)
         self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/overview/?days=7').status_code, 200)
         self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/rewards/members/').status_code, 200)
         self.assertEqual(self.client.get(f'/api/organizations/{self.org.pk}/venue/orders/').status_code, 200)
