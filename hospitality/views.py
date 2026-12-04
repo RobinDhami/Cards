@@ -1671,7 +1671,8 @@ def venue_staff_cards_manage_api(request, organization_id):
                 if str(data.get('remove_photo') or '').lower() in {'1', 'true', 'yes', 'on'}: staff.photo = None
                 editor_username = str(data.get('editor_username') or '').strip()
                 editor_password = str(data.get('editor_password') or '')
-                if editor_username:
+                update_editor_login = str(data.get('update_editor_login') or '').lower() in {'1', 'true', 'yes', 'on'}
+                if update_editor_login and editor_username:
                     User = get_user_model()
                     if staff.editor_user_id:
                         if User.objects.filter(username__iexact=editor_username).exclude(pk=staff.editor_user_id).exists():
