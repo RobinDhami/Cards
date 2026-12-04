@@ -101,8 +101,11 @@ function TableQr({ table, orders, onOpenSession, onReleaseSession, canManageQr }
         <span className={`hospitality-table-state is-${tableState.tone}`}>{tableState.label}</span>
         <small>{table.session ? `${tableState.detail} · code ${table.session.accessCode}` : tableState.detail}</small>
         <div className="hospitality-table-actions">
-          <button className="manage-button is-primary" type="button" onClick={() => onOpenSession(table)}>{table.session ? "Show table code" : "Open table"}</button>
-          {table.session ? <button className="manage-button" type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button> : null}
+          {table.session ? (
+            <button className="manage-button is-danger" type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
+          ) : (
+            <button className="manage-button is-primary" type="button" onClick={() => onOpenSession(table)}>Open table</button>
+          )}
           {canManageQr ? <a className="manage-button" href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`}>Download QR</a> : null}
         </div>
       </section>
