@@ -33,6 +33,7 @@ import QrCode from "lucide-react/dist/esm/icons/qr-code.js";
 import ShoppingCart from "lucide-react/dist/esm/icons/shopping-cart.js";
 import ReceiptText from "lucide-react/dist/esm/icons/receipt-text.js";
 import Headphones from "lucide-react/dist/esm/icons/headphones.js";
+import LogOut from "lucide-react/dist/esm/icons/log-out.js";
 import { FaApple } from "react-icons/fa6";
 import { SocialIcon } from "../../components/social/SocialIcon";
 import { socialIconAssets } from "../../components/social/socialIconAssets";
@@ -334,12 +335,23 @@ function VenueShell({
   // see every extra workspace area assigned to them in Settings.
   const navigation = baseNavigation;
   const [moreOpen, setMoreOpen] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
   const [darkTheme, setDarkTheme] = useState(() => window.localStorage.getItem("tap2connect:hospitality-theme") !== "light");
   const toggleTheme = () => setDarkTheme((current) => {
     const next = !current;
     window.localStorage.setItem("tap2connect:hospitality-theme", next ? "dark" : "light");
     return next;
   });
+  async function signOut() {
+    if (isSigningOut) return;
+    setIsSigningOut(true);
+    try {
+      const response = await apiFetch<{ redirectPath?: string }>("/api/session/logout/", { method: "POST" });
+      window.location.assign(response.redirectPath || "/login/");
+    } catch {
+      window.location.assign("/logout/");
+    }
+  }
   return (
     <ManageShell
       brand={school?.name || "Hospitality"}
@@ -379,12 +391,12 @@ function VenueShell({
       }
     >
       {children}
-      {school?.id ? <HospitalityMobileNav organizationId={school.id} section={section} navigation={navigation} moreOpen={moreOpen} onMoreOpenChange={setMoreOpen} darkTheme={darkTheme} onToggleTheme={toggleTheme} /> : null}
+      {school?.id ? <HospitalityMobileNav organizationId={school.id} section={section} navigation={navigation} moreOpen={moreOpen} onMoreOpenChange={setMoreOpen} darkTheme={darkTheme} onToggleTheme={toggleTheme} onSignOut={() => void signOut()} isSigningOut={isSigningOut} /> : null}
     </ManageShell>
   );
 }
 
-function HospitalityMobileNav({ organizationId, section, navigation, moreOpen, onMoreOpenChange, darkTheme, onToggleTheme }: {
+function HospitalityMobileNav({ organizationId, section, navigation, moreOpen, onMoreOpenChange, darkTheme, onToggleTheme, onSignOut, isSigningOut }: {
   organizationId: number;
   section: HospitalityAdminSection;
   navigation: ReturnType<typeof schoolWorkspaceNav>;
@@ -392,6 +404,8 @@ function HospitalityMobileNav({ organizationId, section, navigation, moreOpen, o
   onMoreOpenChange: (open: boolean) => void;
   darkTheme: boolean;
   onToggleTheme: () => void;
+  onSignOut: () => void;
+  isSigningOut: boolean;
 }) {
   const primary = [
     { label: 'Bills', section: 'bills' as const, icon: ReceiptText, href: organizationWorkspaceHref(organizationId, 'bills') },
@@ -414,7 +428,7 @@ function HospitalityMobileNav({ organizationId, section, navigation, moreOpen, o
       })}
       <button className={moreIsActive ? 'is-active' : ''} type="button" aria-label="More navigation options" aria-expanded={moreOpen} onClick={() => onMoreOpenChange(!moreOpen)}><MoreHorizontal size={21} /><span>More</span></button>
     </nav>
-    {moreOpen ? <section className="hospitality-mobile-more-sheet" role="dialog" aria-modal="true" aria-label="More workspace sections"><header><strong>More</strong><button type="button" onClick={() => onMoreOpenChange(false)} aria-label="Close more navigation"><X size={18} /></button></header><div>{moreItems.map((item) => { const Icon = item.icon; return <a key={item.href} className={item.active ? 'is-active' : ''} href={item.href} onClick={() => onMoreOpenChange(false)}><Icon size={19} /><span>{item.label}</span><ChevronRight size={17} /></a> })}<a href={organizationWorkspaceHref(organizationId, 'support')} onClick={() => onMoreOpenChange(false)}><Headphones size={19} /><span>Support</span><ChevronRight size={17} /></a><button className="hospitality-mobile-more-action" type="button" onClick={onToggleTheme}>{darkTheme ? <Sun size={19} /> : <Moon size={19} />}<span>{darkTheme ? 'Light theme' : 'Dark theme'}</span><ChevronRight size={17} /></button></div></section> : null}
+    {moreOpen ? <section className="hospitality-mobile-more-sheet" role="dialog" aria-modal="true" aria-label="More workspace sections"><header><strong>More</strong><button type="button" onClick={() => onMoreOpenChange(false)} aria-label="Close more navigation"><X size={18} /></button></header><div>{moreItems.map((item) => { const Icon = item.icon; return <a key={item.href} className={item.active ? 'is-active' : ''} href={item.href} onClick={() => onMoreOpenChange(false)}><Icon size={19} /><span>{item.label}</span><ChevronRight size={17} /></a> })}<a href={organizationWorkspaceHref(organizationId, 'support')} onClick={() => onMoreOpenChange(false)}><Headphones size={19} /><span>Support</span><ChevronRight size={17} /></a><button className="hospitality-mobile-more-action" type="button" onClick={onToggleTheme}>{darkTheme ? <Sun size={19} /> : <Moon size={19} />}<span>{darkTheme ? 'Light theme' : 'Dark theme'}</span><ChevronRight size={17} /></button><button className="hospitality-mobile-more-action is-sign-out" type="button" onClick={onSignOut} disabled={isSigningOut}><LogOut size={19} /><span>{isSigningOut ? 'Signing out…' : 'Sign out'}</span><ChevronRight size={17} /></button></div></section> : null}
   </>;
 }
 
