@@ -782,6 +782,17 @@ def venue_settings_api(request, organization_id):
             program, _ = VenueRewardsProgram.objects.get_or_create(venue=venue)
             response['rewardsProgram'] = _rewards_program_payload(program)
             response['team'] = [{**_team_payload(member), 'isCurrentUser': member.user_id == request.user.id} for member in organization.team_members.select_related('user').all()]
+            dashboard_access = _sync_dashboard_employees(venue)
+            response['employees'] = [
+                {
+                    'id': staff.pk,
+                    'name': staff.name,
+                    'position': staff.position,
+                    'email': (organization.team_members.filter(user__username=access.get(_dashboard_employee_key(staff.name), {}).get('username')).values_list('user__email', flat=True).first() or '') if access.get(_dashboard_employee_key(staff.name)) else '',
+                    'username': access.get(_dashboard_employee_key(staff.name), {}).get('username', ''),
+                }
+                for staff in venue.staff_profiles.order_by('name', 'id')
+            ]
         return JsonResponse(response)
     if request.method == 'PATCH':
         data = _body(request) or {}
