@@ -122,5 +122,12 @@ def react_app(request, *args, **kwargs):
         }).replace('<', '\\u003c')
         html = html.replace('<head>', f'<head><script>window.__TAP2CONNECT_ORGANIZATION__={context};</script>', 1)
     response = HttpResponse(html, content_type='text/html; charset=utf-8')
-    response['Cache-Control'] = 'no-cache'
+    # The entry HTML contains hashed bundle names. Never let the reverse proxy
+    # cache it across deploys, otherwise clients can receive an old bundle map
+    # and get stuck on the bootstrap loading screen while the new assets exist.
+    response['Cache-Control'] = 'no-store, no-cache, max-age=0, must-revalidate'
+    response['Pragma'] = 'no-cache'
+    response['Expires'] = '0'
+    response['Surrogate-Control'] = 'no-store'
+    response['CDN-Cache-Control'] = 'no-store'
     return response
