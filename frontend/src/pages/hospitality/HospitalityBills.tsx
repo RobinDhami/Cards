@@ -748,7 +748,7 @@ export function HospitalityBills({
                     onClick={() => printReceipt(selected)}
                   >
                     <ReceiptText size={16} />
-                    Print receipt
+                    Print / save PDF
                   </button>
                 </>
               )}

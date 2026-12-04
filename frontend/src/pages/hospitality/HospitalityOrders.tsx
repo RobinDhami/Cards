@@ -138,6 +138,7 @@ export function HospitalityOrders({
   const [queue, setQueue] = useState<Queue>("waiter");
   const [workspaceView, setWorkspaceView] = useState<WorkspaceView>("orders");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState("");
   const [codes, setCodes] = useState<Record<number, string>>({});
   const [editing, setEditing] = useState<Order | null>(null);
@@ -159,6 +160,7 @@ export function HospitalityOrders({
   }, [isKitchen]);
 
   const load = useCallback(async () => {
+    setLoading(true);
     try {
       const data = await apiFetch<{
         orders: Order[];
@@ -183,6 +185,8 @@ export function HospitalityOrders({
       setWaiterCalls(data.waiterCalls);
     } catch (reason) {
       setError(displayError(reason));
+    } finally {
+      setLoading(false);
     }
   }, [organizationId]);
   useEffect(() => {
@@ -453,7 +457,8 @@ export function HospitalityOrders({
     <div className="hospitality-orders-page">
       {error ? (
         <div className="manage-alert" role="alert">
-          {error}
+          <span>{error}</span>
+          <button type="button" className="manage-button" onClick={() => void load()}>Try again</button>
         </div>
       ) : null}
       {notice ? <div className="manage-alert is-success">{notice}</div> : null}
@@ -518,6 +523,7 @@ export function HospitalityOrders({
             </button>
           </nav>
         ) : null}
+        {loading && !orders.length ? <div className="manage-state" role="status">Loading live orders…</div> : null}
         {workspaceView === "orders" || isKitchen ? <>
         {role === "owner" || role === "manager" ? (
           <nav

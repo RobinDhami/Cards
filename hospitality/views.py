@@ -1918,6 +1918,36 @@ def _receipt_snapshot(bill):
     }
 
 
+def _consume_inventory_for_bill(bill, actor):
+    """Deduct recipe ingredients once when a bill is settled.
+
+    Each movement carries a bill/order/item marker, so retries and receipt
+    refreshes never deduct the same stock twice. Missing recipes are skipped;
+    cafés can add them later without blocking checkout.
+    """
+    orders = bill.orders.prefetch_related('items__menu_item__inventory_ingredients__inventory_item')
+    for order in orders:
+        for order_item in order.items.all():
+            if not order_item.menu_item_id:
+                continue
+            marker = f'sale:bill:{bill.pk}:order:{order.pk}:item:{order_item.pk}'
+            if VenueInventoryMovement.objects.filter(inventory_item__venue=bill.venue, note=marker).exists():
+                continue
+            for recipe in order_item.menu_item.inventory_ingredients.all():
+                inventory = recipe.inventory_item
+                change = -(recipe.quantity * order_item.quantity)
+                inventory.quantity_on_hand = max(Decimal('0.000'), inventory.quantity_on_hand + change)
+                inventory.save(update_fields=['quantity_on_hand', 'updated_at'])
+                VenueInventoryMovement.objects.create(
+                    inventory_item=inventory,
+                    quantity_change=change,
+                    quantity_after=inventory.quantity_on_hand,
+                    movement_type='sale',
+                    note=marker,
+                    actor=actor,
+                )
+
+
 def _bill_payload(bill, rewarded_references=None):
     receipt = getattr(bill, 'receipt', None)
     return {
@@ -2593,6 +2623,7 @@ def venue_bills_manage_api(request, organization_id):
                             'issued_by': request.user,
                         },
                     )
+                    _consume_inventory_for_bill(bill, request.user)
                     message = f'Payment recorded. Receipt {receipt.receipt_number} is ready.'
                 elif action == 'void':
                     if bill.status != 'open':
