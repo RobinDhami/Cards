@@ -361,6 +361,7 @@ function VenueShell({
       title={details.title}
       subtitle={details.subtitle}
       userName={shell.user.displayName}
+      userAvatar={school?.logo}
       userRole=""
       accent="#2563eb"
       showNotifications={false}

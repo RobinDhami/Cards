@@ -27,6 +27,7 @@ type ManageShellProps = {
   title: string
   subtitle?: string
   userName?: string
+  userAvatar?: string
   userRole?: string
   actions?: ReactNode
   notificationsHref?: string
@@ -50,6 +51,7 @@ export function ManageShell({
   title,
   subtitle,
   userName = 'Account',
+  userAvatar,
   userRole = 'Workspace',
   actions,
   notificationsHref,
@@ -119,7 +121,9 @@ export function ManageShell({
         })}
       </nav>
       <div className="manage-account">
-        <span className="manage-avatar">{userName.slice(0, 2).toUpperCase()}</span>
+        <span className="manage-avatar">
+          {userAvatar ? <img src={userAvatar} alt="" /> : userName.slice(0, 2).toUpperCase()}
+        </span>
         <span>
           <strong>{userName}</strong>
           {userRole ? <small>{userRole}</small> : null}
