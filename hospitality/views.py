@@ -788,8 +788,8 @@ def venue_settings_api(request, organization_id):
                     'id': staff.pk,
                     'name': staff.name,
                     'position': staff.position,
-                    'email': (organization.team_members.filter(user__username=access.get(_dashboard_employee_key(staff.name), {}).get('username')).values_list('user__email', flat=True).first() or '') if access.get(_dashboard_employee_key(staff.name)) else '',
-                    'username': access.get(_dashboard_employee_key(staff.name), {}).get('username', ''),
+                    'email': (organization.team_members.filter(user__username=dashboard_access.get(_dashboard_employee_key(staff.name), {}).get('username')).values_list('user__email', flat=True).first() or '') if dashboard_access.get(_dashboard_employee_key(staff.name)) else '',
+                    'username': dashboard_access.get(_dashboard_employee_key(staff.name), {}).get('username', ''),
                 }
                 for staff in venue.staff_profiles.order_by('name', 'id')
             ]
