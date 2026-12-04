@@ -2199,9 +2199,9 @@ def venue_orders_manage_api(request, organization_id):
         action = str(data.get('action') or '')
         if role in {'kitchen', 'barista'} and action:
             return JsonResponse({'error': 'Kitchen staff can only update preparation status.'}, status=403)
-        if role in {'waiter', 'reception'} and action not in {'', 'approve', 'edit', 'take_order', 'open_table_session', 'acknowledge_waiter_call'}:
-            return JsonResponse({'error': 'Front-desk staff can take orders, open tables, verify, edit, and acknowledge table requests only.'}, status=403)
-        order = None if action in {'acknowledge_waiter_call', 'open_table_session', 'take_order'} else get_object_or_404(VenueOrder, venue=venue, pk=data.get('id'))
+        if role in {'waiter', 'reception'} and action not in {'', 'approve', 'edit', 'take_order', 'open_table_session', 'release_table_session', 'acknowledge_waiter_call'}:
+            return JsonResponse({'error': 'Front-desk staff can take orders, open or release tables, verify, edit, and acknowledge table requests only.'}, status=403)
+        order = None if action in {'acknowledge_waiter_call', 'open_table_session', 'release_table_session', 'take_order'} else get_object_or_404(VenueOrder, venue=venue, pk=data.get('id'))
         if action == 'acknowledge_waiter_call':
             call = get_object_or_404(VenueWaiterCall, venue=venue, pk=data.get('waiterCallId'), status='pending')
             call.status = 'acknowledged'; call.acknowledged_at = timezone.now()
@@ -2229,6 +2229,25 @@ def venue_orders_manage_api(request, organization_id):
                     action_label = 'Active'
             _record_operational_activity(venue, 'table_session_opened', f'{action_label} table session for {table.name}', request, {'table': table.name, 'sessionId': session.public_identifier})
             return JsonResponse({'session': _table_session_payload(session, include_code=True), 'message': f'Table {table.name} is open. Share code {session.access_code} with the customer.'})
+        elif action == 'release_table_session':
+            table = get_object_or_404(VenueTouchpoint, venue=venue, pk=data.get('tableId'), destination='ordering', is_active=True)
+            now = timezone.now()
+            with transaction.atomic():
+                session = VenueTableSession.objects.select_for_update().filter(venue=venue, table=table, status='open').first()
+                if not session:
+                    return JsonResponse({'ok': True, 'message': f'{table.name} is already available.'})
+                active_orders = session.orders.exclude(status__in={'completed', 'cancelled', 'expired'}).count()
+                if active_orders and not bool(data.get('confirm')):
+                    return JsonResponse({
+                        'error': f'{table.name} has {active_orders} active order(s). Confirm release to close the table session without deleting its order history.',
+                        'code': 'table_has_orders',
+                        'activeOrders': active_orders,
+                    }, status=409)
+                session.status = 'cancelled'
+                session.closed_at = now
+                session.save(update_fields=['status', 'closed_at'])
+            _record_operational_activity(venue, 'table_session_released', f'Released table session for {table.name}', request, {'table': table.name, 'sessionId': session.public_identifier, 'activeOrders': active_orders})
+            return JsonResponse({'ok': True, 'message': f'{table.name} was released. Existing orders remain in history.' if active_orders else f'{table.name} is available again.'})
         elif action == 'take_order':
             table = get_object_or_404(VenueTouchpoint, venue=venue, pk=data.get('tableId'), destination='ordering', is_active=True)
             rows = data.get('items')

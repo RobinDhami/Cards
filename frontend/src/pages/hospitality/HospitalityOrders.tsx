@@ -78,7 +78,7 @@ const statusLabel: Record<string, string> = {
   expired: "Expired",
 };
 
-function TableQr({ table, orders, onOpenSession, canManageQr }: { table: Table; orders: Order[]; onOpenSession: (table: Table) => void; canManageQr: boolean }) {
+function TableQr({ table, orders, onOpenSession, onReleaseSession, canManageQr }: { table: Table; orders: Order[]; onOpenSession: (table: Table) => void; onReleaseSession: (table: Table, hasActiveOrders: boolean) => void; canManageQr: boolean }) {
   const [image, setImage] = useState("");
   const activeOrders = orders.filter((order) => order.table === table.name && !["completed", "cancelled", "expired"].includes(order.status));
   const tableState = !table.session ? { label: "Available", detail: "Ready for guests", tone: "available" } : activeOrders.length ? { label: "Occupied", detail: `${activeOrders.length} active order${activeOrders.length === 1 ? "" : "s"}`, tone: "occupied" } : { label: "Open", detail: "Waiting for an order", tone: "open" };
@@ -102,6 +102,7 @@ function TableQr({ table, orders, onOpenSession, canManageQr }: { table: Table; 
         <small>{table.session ? `${tableState.detail} · code ${table.session.accessCode}` : tableState.detail}</small>
         <div className="hospitality-table-actions">
           <button className="manage-button is-primary" type="button" onClick={() => onOpenSession(table)}>{table.session ? "Show table code" : "Open table"}</button>
+          {table.session ? <button className="manage-button" type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button> : null}
           {canManageQr ? <a className="manage-button" href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`}>Download QR</a> : null}
         </div>
       </section>
@@ -263,6 +264,20 @@ export function HospitalityOrders({
       const result = await apiFetch<{ message: string }>(`/api/organizations/${organizationId}/venue/orders/`, {
         method: "PATCH",
         body: jsonBody({ action: "open_table_session", tableId: table.id }),
+      });
+      setNotice(result.message);
+      await load();
+    } catch (reason) {
+      setError(displayError(reason));
+    }
+  }
+  async function releaseTableSession(table: Table, hasActiveOrders: boolean) {
+    if (hasActiveOrders && !window.confirm(`Release ${table.name}? Its active orders will stay in history, but the table session will close.`)) return;
+    setError("");
+    try {
+      const result = await apiFetch<{ message: string }>(`/api/organizations/${organizationId}/venue/orders/`, {
+        method: "PATCH",
+        body: jsonBody({ action: "release_table_session", tableId: table.id, confirm: hasActiveOrders }),
       });
       setNotice(result.message);
       await load();
@@ -722,7 +737,7 @@ export function HospitalityOrders({
             </form> : <p className="hospitality-table-help">Open a table before handing the current six-digit code to a guest.</p>}
           <div className="hospitality-order-tables">
             {tables.map((table) => (
-              <TableQr key={table.id} table={table} orders={orders} onOpenSession={openTableSession} canManageQr={role === "owner" || role === "manager"} />
+              <TableQr key={table.id} table={table} orders={orders} onOpenSession={openTableSession} onReleaseSession={releaseTableSession} canManageQr={role === "owner" || role === "manager"} />
             ))}
             {!tables.length ? (
               <div className="hospitality-orders-empty">

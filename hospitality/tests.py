@@ -859,6 +859,36 @@ class HospitalityWorkspaceTests(TestCase):
         )
         self.assertEqual(self.client.post(f'/api/venue/{self.venue.public_identifier}/waiter-call/', data=json.dumps({'table': str(table.public_identifier), 'session': order_data['session']}), content_type='application/json').status_code, 200)
 
+    def test_waiter_can_release_empty_table_and_must_confirm_active_orders(self):
+        OrganizationModuleAccess.objects.update_or_create(
+            organization=self.org, module_key='ordering',
+            defaults={'is_enabled': True, 'enabled_at': timezone.now()},
+        )
+        waiter = get_user_model().objects.create_user(username='release-waiter', password='pass')
+        OrganizationTeamMember.objects.create(organization=self.org, user=waiter, role='waiter', status='active')
+        table = VenueTouchpoint.objects.create(venue=self.venue, name='Release 1', destination='ordering')
+        self.client.force_login(waiter)
+        url = f'/api/organizations/{self.org.pk}/venue/orders/'
+        opened = self.client.patch(url, data=json.dumps({'action': 'open_table_session', 'tableId': table.pk}), content_type='application/json')
+        self.assertEqual(opened.status_code, 200, opened.content)
+        released = self.client.patch(url, data=json.dumps({'action': 'release_table_session', 'tableId': table.pk}), content_type='application/json')
+        self.assertEqual(released.status_code, 200, released.content)
+        session = VenueTableSession.objects.get(venue=self.venue, table=table)
+        self.assertEqual(session.status, 'cancelled')
+
+        reopened = self.client.patch(url, data=json.dumps({'action': 'open_table_session', 'tableId': table.pk}), content_type='application/json')
+        self.assertEqual(reopened.status_code, 200, reopened.content)
+        VenueOrder.objects.create(
+            venue=self.venue, table=table, table_session=VenueTableSession.objects.get(venue=self.venue, table=table, status='open'),
+            order_number=1, status='accepted', total='12.00', final_total='12.00',
+        )
+        needs_confirmation = self.client.patch(url, data=json.dumps({'action': 'release_table_session', 'tableId': table.pk}), content_type='application/json')
+        self.assertEqual(needs_confirmation.status_code, 409, needs_confirmation.content)
+        self.assertEqual(needs_confirmation.json()['code'], 'table_has_orders')
+        confirmed = self.client.patch(url, data=json.dumps({'action': 'release_table_session', 'tableId': table.pk, 'confirm': True}), content_type='application/json')
+        self.assertEqual(confirmed.status_code, 200, confirmed.content)
+        self.assertEqual(VenueOrder.objects.get(venue=self.venue, table=table).status, 'accepted')
+
     def test_full_ten_order_five_table_service_to_receipt_flow(self):
         """Exercise the customer, waiter, kitchen, and billing paths together."""
         OrganizationModuleAccess.objects.update_or_create(
