@@ -33,6 +33,7 @@ export function HospitalityStaffCards({ organizationId }: { organizationId: numb
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [saving, setSaving] = useState(false)
+  const [originalEditorUsername, setOriginalEditorUsername] = useState('')
 
   const load = useCallback(async () => {
     try {
@@ -48,6 +49,7 @@ export function HospitalityStaffCards({ organizationId }: { organizationId: numb
   }), [data, query, status])
 
   function editStaff(staff?: Staff) {
+    setOriginalEditorUsername(staff?.editorUsername || '')
     setDraft(staff ? { id: staff.id, name: staff.name, position: staff.position, phone: staff.phone || '', address: staff.address || '', joining_date: staff.joiningDate || '', shift: staff.shift || '', identity_type: staff.identityType || '', identity_number: staff.identityNumber || '', bio: staff.bio, is_active: staff.isActive, links: staff.links.map((link) => ({ ...link })), photo: null, editor_username: staff.editorUsername || '', editor_password: '' } : { ...blankDraft, links: [] })
     setDrawer(true); setError('')
   }
@@ -62,7 +64,9 @@ export function HospitalityStaffCards({ organizationId }: { organizationId: numb
     try {
       const body = new FormData(); body.append('action', draft.id ? 'update_staff' : 'create_staff')
       if (draft.id) body.append('id', String(draft.id))
-      body.append('name', draft.name); body.append('position', draft.position); body.append('phone', draft.phone); body.append('address', draft.address); body.append('joining_date', draft.joining_date); body.append('shift', draft.shift); body.append('identity_type', draft.identity_type); body.append('identity_number', draft.identity_number); body.append('bio', draft.bio); body.append('is_active', String(draft.is_active)); body.append('links', JSON.stringify(draft.links)); body.append('editor_username', draft.editor_username); body.append('editor_password', draft.editor_password)
+      body.append('name', draft.name); body.append('position', draft.position); body.append('phone', draft.phone); body.append('address', draft.address); body.append('joining_date', draft.joining_date); body.append('shift', draft.shift); body.append('identity_type', draft.identity_type); body.append('identity_number', draft.identity_number); body.append('bio', draft.bio); body.append('is_active', String(draft.is_active)); body.append('links', JSON.stringify(draft.links))
+      const loginChanged = !draft.id || draft.editor_username !== originalEditorUsername || Boolean(draft.editor_password)
+      if (loginChanged) { body.append('editor_username', draft.editor_username); body.append('editor_password', draft.editor_password) }
       if (draft.photo) body.append('photo', draft.photo)
       await apiFetch(`/api/organizations/${organizationId}/venue/staff-cards/`, { method: 'POST', body })
       setDrawer(false); setNotice(draft.id ? 'Staff profile updated.' : 'Staff profile created.'); await load()
