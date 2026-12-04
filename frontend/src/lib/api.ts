@@ -104,7 +104,10 @@ async function ensureCsrfToken(forceRefresh = false) {
         if (!response.ok) {
           throw new ApiError(payload?.message ?? responseFallbackMessage(response.status), response.status)
         }
-        csrfToken = payload?.csrfToken ?? cookieValue('csrftoken')
+        // Prefer the token actually stored in the browser cookie. Some reverse
+        // proxies can serve a masked response token from a different cache
+        // variation; the cookie is the source Django validates against.
+        csrfToken = cookieValue('csrftoken') || payload?.csrfToken || ''
         return csrfToken
       })
       .finally(() => {
