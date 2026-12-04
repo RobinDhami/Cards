@@ -348,6 +348,10 @@
 }
 
 .manage-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   border: 1px solid #fecaca;
   border-radius: 7px;
   background: #fff1f2;
@@ -355,6 +359,7 @@
   color: #9f1239;
   font-size: 11px;
 }
+.manage-alert .manage-button { flex: none; min-height: 30px; padding: 6px 10px; font-size: 11px; }
 
 .manage-alert.is-success {
   border-color: #a7f3d0;

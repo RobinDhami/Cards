@@ -70,9 +70,9 @@ export function HospitalityInventory({ organizationId }: { organizationId: numbe
       setRecipeItem(null); setNotice(`Recipe saved for ${recipeItem.name}.`); await load()
     } catch (reason) { setError(displayError(reason)) }
   }
-  if (loading) return <div className="manage-state">Loading inventory…</div>
+  if (loading) return <div className="manage-state" role="status">Loading inventory…</div>
   return <main className="hospitality-inventory">
-    {error ? <div className="manage-alert">{error}</div> : null}{notice ? <div className="manage-notice">{notice}</div> : null}
+    {error ? <div className="manage-alert" role="alert"><span>{error}</span><button type="button" className="manage-button" onClick={() => void load()}>Try again</button></div> : null}{notice ? <div className="manage-notice" role="status">{notice}</div> : null}
     <header className="inventory-header"><div><h2>Inventory</h2></div><button className="manage-button is-primary" onClick={() => setDraft(blank())}><Plus size={16} /> Add item</button></header>
     <section className="inventory-summary" aria-label="Inventory summary"><div><PackagePlus size={19} /><span><strong>{active.length}</strong> active items</span></div><div className={low.length ? 'is-warning' : ''}><AlertTriangle size={19} /><span><strong>{low.length}</strong> low stock</span></div><div><ClipboardList size={19} /><span><strong>{movements.length}</strong> recent movements</span></div></section>
     {low.length ? <section className="inventory-low-stock"><AlertTriangle size={18} /><div><strong>Low stock</strong><span>{low.map((item) => `${item.name} (${numeric(item.quantityOnHand)} ${item.unit})`).join(' · ')}</span></div></section> : null}
