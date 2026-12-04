@@ -9,7 +9,7 @@ from django.utils import timezone
 from datetime import timedelta
 
 from vcards.models import CardBatch, CardBatchCard, College, OrganizationModuleAccess, OrganizationServicePlan, OrganizationTeamMember
-from .models import LoyaltyCustomer, VenueAnalyticsEvent, VenueBill, VenueBillPayment, VenueCardAssignment, VenueFeedback, VenueInventoryItem, VenueLink, VenueLoyaltyMembership, VenueMenuCategory, VenueMenuItem, VenueMenuItemIngredient, VenueMenuItemVariant, VenueOrder, VenueOrderItem, VenueProfile, VenueReceipt, VenueRewardsProgram, VenueRewardsTransaction, VenueStaffProfile, VenueTouchpoint
+from .models import LoyaltyCustomer, VenueAnalyticsEvent, VenueBill, VenueBillPayment, VenueCardAssignment, VenueFeedback, VenueInventoryItem, VenueLink, VenueLoyaltyMembership, VenueMenuCategory, VenueMenuItem, VenueMenuItemIngredient, VenueMenuItemVariant, VenueOrder, VenueOrderItem, VenueProfile, VenueReceipt, VenueRewardsProgram, VenueRewardsTransaction, VenueStaffProfile, VenueTableSession, VenueTouchpoint
 
 
 class HospitalityWorkspaceTests(TestCase):
