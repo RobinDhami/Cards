@@ -8,8 +8,10 @@ unrequested features. Reuse existing patterns and dependencies where possible.
 
 - First determine whether the request changes code, configuration, tests, or
   documentation. Read-only investigation does not require a branch.
-- For every change, create or switch to a dedicated `<task>` branch
-  before editing. Never commit or push directly to `main`.
+- Create or switch to a dedicated `<task>` branch only for major, risky, or
+  multi-area work. Small, isolated changes may stay on the current working
+  branch; do not create a branch solely for them. Never commit or push directly
+  to `main`.
 - Before handoff, complete the required verification below, commit the scoped
   change, and push the branch to `origin` only after the frontend typecheck has
   completed successfully.
@@ -27,3 +29,6 @@ unavailable; if so, report the reason.
 
 For a targeted change, also run the most relevant focused tests. A build or
 test failure must be fixed or clearly reported; do not push it as successful.
+Run a frontend test command only when the project defines one. Do not add test
+tooling or test files solely to satisfy this checklist; add coverage when the
+change introduces behavior that needs it or when the user asks for it.
