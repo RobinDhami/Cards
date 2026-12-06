@@ -8,18 +8,10 @@ import { brandFavicon } from './lib/assets'
 
 const staleChunkReloadKey = 'tap2connect-stale-chunk-reload'
 
-async function recoverFromStaleChunk() {
+function recoverFromStaleChunk() {
   const lastReload = Number(sessionStorage.getItem(staleChunkReloadKey) || 0)
   if (Date.now() - lastReload < 15_000) return
   sessionStorage.setItem(staleChunkReloadKey, String(Date.now()))
-  if ('serviceWorker' in navigator) {
-    const registrations = await navigator.serviceWorker.getRegistrations()
-    await Promise.all(registrations.map((registration) => registration.unregister()))
-  }
-  if ('caches' in window) {
-    const cacheNames = await caches.keys()
-    await Promise.all(cacheNames.map((cacheName) => caches.delete(cacheName)))
-  }
   window.location.reload()
 }
 
@@ -41,7 +33,10 @@ if (favicon) favicon.href = brandFavicon
 
 if ('serviceWorker' in navigator && window.location.protocol !== 'chrome-extension:') {
   window.addEventListener('load', () => {
-    void navigator.serviceWorker.register('/sw.js', { scope: '/' }).then((registration) => registration.update())
+    void navigator.serviceWorker.register('/sw.js', {
+      scope: '/',
+      updateViaCache: 'none',
+    }).then((registration) => registration.update())
   })
 }
 
