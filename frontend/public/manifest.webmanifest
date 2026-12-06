@@ -1,0 +1,19 @@
+{
+  "name": "Tap2Connect Nepal",
+  "short_name": "Tap2Connect",
+  "description": "Tap2Connect Nepal digital profiles and café operations dashboard.",
+  "start_url": "/login/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c1c3b",
+  "theme_color": "#0c1c3b",
+  "icons": [
+    {
+      "src": "/static/branding/tap2connect-favicon-white.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

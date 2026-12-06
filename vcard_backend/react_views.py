@@ -15,6 +15,25 @@ from vcards.platform_access import (
 
 
 REACT_INDEX = Path(settings.BASE_DIR) / 'theme' / 'static' / 'react' / 'index.html'
+PWA_MANIFEST = Path(settings.BASE_DIR) / 'theme' / 'static' / 'react' / 'manifest.webmanifest'
+PWA_SERVICE_WORKER = Path(settings.BASE_DIR) / 'theme' / 'static' / 'react' / 'sw.js'
+
+
+def pwa_manifest(request):
+    try:
+        return HttpResponse(PWA_MANIFEST.read_text(encoding='utf-8'), content_type='application/manifest+json')
+    except FileNotFoundError:
+        return HttpResponse('{}', content_type='application/manifest+json', status=503)
+
+
+def pwa_service_worker(request):
+    try:
+        response = HttpResponse(PWA_SERVICE_WORKER.read_text(encoding='utf-8'), content_type='application/javascript')
+    except FileNotFoundError:
+        return HttpResponse('// PWA service worker is not built yet.', content_type='application/javascript', status=503)
+    response['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+    response['Service-Worker-Allowed'] = '/'
+    return response
 
 
 def legacy_organizations_redirect(request):

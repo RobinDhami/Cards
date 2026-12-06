@@ -8,13 +8,15 @@ from vcards.views import dashboard_qr_export, dashboard_qr_export_download
 from vcard_backend import react_api
 from hospitality import views as hospitality_views
 from vcard_backend.health import health_check
-from vcard_backend.react_views import legacy_organizations_redirect, react_app
+from vcard_backend.react_views import legacy_organizations_redirect, pwa_manifest, pwa_service_worker, react_app
 
 urlpatterns = [
     path('health/', health_check, name='health_check'),
     path('', react_app, name='home'),
     path('robots.txt', robots_txt, name='robots_txt'),
     path('sitemap.xml', sitemap_xml, name='sitemap_xml'),
+    path('manifest.webmanifest', pwa_manifest, name='pwa_manifest'),
+    path('sw.js', pwa_service_worker, name='pwa_service_worker'),
     path('', include('professional_cards.urls')),
     path('login/', react_app, name='dashboard_login'),
     path('platform/login/', react_app, name='platform_login'),
