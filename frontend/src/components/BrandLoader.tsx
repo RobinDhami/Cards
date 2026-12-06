@@ -13,7 +13,6 @@ export function BrandLoader({ label = "Loading…", compact = false }: BrandLoad
         <span className="brand-loader-ring brand-loader-ring-one" />
         <span className="brand-loader-ring brand-loader-ring-two" />
         <span className="brand-loader-mark"><img src={brandMark} alt="" /></span>
-        <span className="brand-loader-signal" />
       </span>
       <span className="brand-loader-name" aria-hidden="true">Tap<span>2</span>Connect</span>
       <span className="brand-loader-track" aria-hidden="true"><span /></span>
