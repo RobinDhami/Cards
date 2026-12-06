@@ -8,7 +8,19 @@ export default defineConfig({
   // Production hosting can keep the existing root asset layout. The local
   // Django setup opts into its own staticfiles directory through setup.ps1.
   base: djangoStaticBuild ? '/static/react/' : '/',
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'version-production-entry',
+      transformIndexHtml(html) {
+        const version = Date.now().toString(36)
+        return html.replace(
+          /(src="\/static\/react\/assets\/index-[^"]+\.js)(")/,
+          `$1?v=${version}$2`,
+        )
+      },
+    },
+  ],
   build: {
     outDir: djangoStaticBuild ? '../theme/static/react' : 'dist',
     emptyOutDir: true,
