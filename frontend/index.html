@@ -38,9 +38,18 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <style>
+      .boot-loader{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(circle at 50% 43%,#fff 0,#fbfaf7 46%,#f4f6fa 100%);color:#0c1c3b;font-family:Inter,Arial,sans-serif}
+      .boot-loader strong{font-size:21px;letter-spacing:-.03em}.boot-loader strong span{color:#266dff}
+      .boot-loader i{display:block;width:128px;height:3px;margin-top:7px;overflow:hidden;border-radius:100px;background:#e4ebf5}
+      .boot-loader i:after{content:"";display:block;width:42%;height:100%;border-radius:inherit;background:#266dff;animation:boot-sweep 1.55s ease-in-out infinite}
+      .boot-loader small{font-size:12px;color:#64748b}
+      @keyframes boot-sweep{0%{transform:translateX(-100%)}50%{transform:translateX(120%)}100%{transform:translateX(255%)}}
+      @media(prefers-reduced-motion:reduce){.boot-loader i:after{animation:none}}
+    </style>
   </head>
   <body>
-    <div id="root"><div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:#fbfaf7;color:#0c1c3b;font:700 18px Arial,sans-serif">Tap2Connect<span style="color:#5e7190;font-size:13px;font-weight:400">Loading the latest version…</span></div></div>
+    <div id="root"><div class="boot-loader" role="status" aria-label="Connecting…"><strong>Tap<span>2</span>Connect</strong><i aria-hidden="true"></i><small>Connecting…</small></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

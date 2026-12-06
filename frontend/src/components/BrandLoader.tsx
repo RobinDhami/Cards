@@ -5,15 +5,19 @@ type BrandLoaderProps = {
   compact?: boolean
 }
 
-/** A small, brand-specific loading mark inspired by the Tap2Connect symbol. */
+/** A lightweight loading state built around the actual Tap2Connect mark. */
 export function BrandLoader({ label = "Loading…", compact = false }: BrandLoaderProps) {
   return (
     <div className={`brand-loader${compact ? " is-compact" : ""}`} role="status" aria-live="polite" aria-label={label}>
-      <span className="brand-loader-mark" aria-hidden="true">
-        <img className="brand-loader-half brand-loader-half-left" src={brandMark} alt="" />
-        <img className="brand-loader-half brand-loader-half-right" src={brandMark} alt="" />
+      <span className="brand-loader-orbit" aria-hidden="true">
+        <span className="brand-loader-ring brand-loader-ring-one" />
+        <span className="brand-loader-ring brand-loader-ring-two" />
+        <span className="brand-loader-mark"><img src={brandMark} alt="" /></span>
+        <span className="brand-loader-signal" />
       </span>
-      <span>{label}</span>
+      <span className="brand-loader-name" aria-hidden="true">Tap<span>2</span>Connect</span>
+      <span className="brand-loader-track" aria-hidden="true"><span /></span>
+      <span className="brand-loader-label">{label}</span>
     </div>
   )
 }
