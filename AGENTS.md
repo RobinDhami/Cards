@@ -8,7 +8,7 @@ unrequested features. Reuse existing patterns and dependencies where possible.
 
 - First determine whether the request changes code, configuration, tests, or
   documentation. Read-only investigation does not require a branch.
-- For every change, create or switch to a dedicated `codex/<task>` branch
+- For every change, create or switch to a dedicated `<task>` branch
   before editing. Never commit or push directly to `main`.
 - Before handoff, complete the required verification below, commit the scoped
   change, and push the branch to `origin` only after the frontend typecheck has
