@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tap2connect-static-v1'
+const CACHE_NAME = 'tap2connect-static-v2'
 
 self.addEventListener('install', (event) => {
   self.skipWaiting()
@@ -20,15 +20,12 @@ self.addEventListener('fetch', (event) => {
   if (!url.pathname.startsWith('/static/react/')) return
 
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const fresh = fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone()
-          void caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
-        }
-        return response
-      })
-      return cached || fresh
-    }),
+    fetch(request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone()
+        void caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+      }
+      return response
+    }).catch(() => caches.match(request)),
   )
 })
