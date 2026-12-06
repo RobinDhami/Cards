@@ -13,10 +13,11 @@ unrequested features. Reuse existing patterns and dependencies where possible.
 - If the current working branch has commits ahead of `origin/main` that have
   not been merged, continue working on that branch for related requests. Do
   not create a new branch merely because a new request arrives.
-- Only create or switch to a new `<task>` branch when the current branch has
-  been merged into `main` (or is otherwise the same as `origin/main`) and the
-  next change needs an implementation branch. Never commit or push directly to
-  `main` unless the user explicitly requests it.
+- Create or switch to a new `<task>` branch only for major, risky, or
+  multi-area changes. Minimal, isolated changes stay on the current branch,
+  even when it is the same as `origin/main`; do not create a branch solely for
+  those changes. Never commit or push directly to `main` unless the user
+  explicitly requests it.
 - Before handoff, complete the required verification below, commit the scoped
   change, and push the branch to `origin` only after the frontend typecheck has
   completed successfully.
