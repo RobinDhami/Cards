@@ -155,6 +155,11 @@
   font-weight: 800;
 }
 .manage-avatar img { width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+.manage-account-menu-wrap { position: relative; flex: none; }
+.manage-account .manage-account-trigger { padding: 0; border: 0; cursor: pointer; overflow: hidden; }
+.manage-account-menu { position: absolute; bottom: calc(100% + 12px); left: 0; z-index: 30; min-width: 190px; padding: 6px; border: 1px solid #415474; border-radius: 12px; background: #17253b; box-shadow: 0 12px 30px #0004; }
+.manage-account-menu a { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 8px; color: #e8f0fc; text-decoration: none; }
+.manage-account-menu a:hover, .manage-account-menu a:focus-visible, .manage-account-menu a[aria-current="page"] { background: #28456b; }
 
 .manage-account strong {
   overflow: hidden;

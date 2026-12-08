@@ -67,7 +67,10 @@ export function ManageShell({
   onSidebarModeChange,
 }: ManageShellProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [accountOpen, setAccountOpen] = useState(false)
   const [isSigningOut, setIsSigningOut] = useState(false)
+  const hospitality = className.includes('manage-app--hospitality')
+  const accountItems = hospitality ? nav.filter((item) => item.label === 'Profile' || item.label === 'Settings') : []
 
   async function signOut() {
     if (isSigningOut) return
@@ -105,7 +108,7 @@ export function ManageShell({
         </span>
       </div>
       <nav className="manage-nav" aria-label={`${brand} navigation`}>
-        {nav.map((item) => {
+        {nav.filter((item) => !hospitality || !accountItems.includes(item)).map((item) => {
           const Icon = item.icon
           return (
             <a
@@ -121,9 +124,17 @@ export function ManageShell({
         })}
       </nav>
       <div className="manage-account">
+        {hospitality && accountItems.length > 0 ? <div className="manage-account-menu-wrap">
+          <button type="button" className="manage-avatar manage-account-trigger" onClick={() => setAccountOpen(!accountOpen)} aria-label="Open account menu" aria-expanded={accountOpen} onKeyDown={(event) => { if (event.key === 'Escape') setAccountOpen(false) }}>
+            {userAvatar ? <img src={userAvatar} alt="" /> : userName.slice(0, 2).toUpperCase()}
+          </button>
+          {accountOpen ? <div className="manage-account-menu" role="menu" aria-label="Account menu">
+            {accountItems.map((item) => { const Icon = item.icon; return <a role="menuitem" href={item.href} key={item.href} aria-current={item.active ? 'page' : undefined}><Icon size={17} aria-hidden="true" />{item.label}</a> })}
+          </div> : null}
+        </div> :
         <span className="manage-avatar">
           {userAvatar ? <img src={userAvatar} alt="" /> : userName.slice(0, 2).toUpperCase()}
-        </span>
+        </span>}
         <span>
           <strong>{userName}</strong>
           {userRole ? <small>{userRole}</small> : null}
