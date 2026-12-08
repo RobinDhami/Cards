@@ -22,7 +22,7 @@
   min-height: 100vh;
   background: var(--manage-page);
   color: var(--manage-ink);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--t2c-font-sans);
 }
 
 .manage-sidebar {
@@ -55,8 +55,8 @@
   border-radius: 8px;
   background: var(--manage-accent);
   color: #fff;
-  font-size: 17px;
-  font-weight: 800;
+  font-size: var(--t2c-text-ui-lg);
+  font-weight: var(--t2c-font-weight-heavy);
 }
 
 .manage-brand-mark img {
@@ -90,7 +90,7 @@
 .manage-brand strong {
   max-width: 154px;
   overflow: hidden;
-  font-size: 13px;
+  font-size: var(--t2c-text-ui);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -99,7 +99,7 @@
 .manage-account small {
   margin-top: 2px;
   color: var(--manage-muted);
-  font-size: 9px;
+  font-size: var(--t2c-text-xxs);
 }
 
 .manage-nav {
@@ -117,8 +117,8 @@
   border-radius: 7px;
   padding: 8px 10px;
   color: #475569;
-  font-size: 11px;
-  font-weight: 650;
+  font-size: var(--t2c-text-meta);
+  font-weight: var(--t2c-font-weight-emphasis);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -151,19 +151,55 @@
   border-radius: 50%;
   background: #e8eefc;
   color: var(--manage-accent);
-  font-size: 10px;
-  font-weight: 800;
+  font-size: var(--t2c-text-micro);
+  font-weight: var(--t2c-font-weight-heavy);
 }
-.manage-avatar img { width:100%; height:100%; object-fit:cover; border-radius:inherit; }
-.manage-account-menu-wrap { position: relative; flex: none; }
-.manage-account .manage-account-trigger { padding: 0; border: 0; cursor: pointer; overflow: hidden; }
-.manage-account-menu { position: absolute; bottom: calc(100% + 12px); left: 0; z-index: 30; min-width: 190px; padding: 6px; border: 1px solid #415474; border-radius: 12px; background: #17253b; box-shadow: 0 12px 30px #0004; }
-.manage-account-menu a { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 8px; color: #e8f0fc; text-decoration: none; }
-.manage-account-menu a:hover, .manage-account-menu a:focus-visible, .manage-account-menu a[aria-current="page"] { background: #28456b; }
+.manage-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.manage-account-menu-wrap {
+  position: relative;
+  flex: none;
+}
+.manage-account .manage-account-trigger {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+.manage-account-menu {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  z-index: 30;
+  min-width: 190px;
+  padding: 6px;
+  border: 1px solid #415474;
+  border-radius: 12px;
+  background: #17253b;
+  box-shadow: 0 12px 30px #0004;
+}
+.manage-account-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: #e8f0fc;
+  text-decoration: none;
+}
+.manage-account-menu a:hover,
+.manage-account-menu a:focus-visible,
+.manage-account-menu a[aria-current='page'] {
+  background: #28456b;
+}
 
 .manage-account strong {
   overflow: hidden;
-  font-size: 10px;
+  font-size: var(--t2c-text-micro);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -187,21 +223,35 @@
   margin-left: 240px;
 }
 
-.manage-app--sidebar-compact .manage-sidebar { width: 64px; }
-.manage-app--sidebar-compact .manage-main { margin-left: 64px; }
-.manage-app--sidebar-compact .manage-brand { justify-content: center; padding-inline: 8px; }
+.manage-app--sidebar-compact .manage-sidebar {
+  width: 64px;
+}
+.manage-app--sidebar-compact .manage-main {
+  margin-left: 64px;
+}
+.manage-app--sidebar-compact .manage-brand {
+  justify-content: center;
+  padding-inline: 8px;
+}
 .manage-app--sidebar-compact .manage-brand > span:not(.manage-brand-mark),
 .manage-app--sidebar-compact .manage-nav a span,
 .manage-app--sidebar-compact .manage-account > span:nth-child(2),
 .manage-app--sidebar-compact .manage-account > button,
-.manage-app--sidebar-compact .manage-account-switch { display: none; }
-.manage-app--sidebar-compact .manage-brand-mark { width: 32px; height: 32px; }
-.manage-app--sidebar-compact .manage-brand-mark img { display: none; }
+.manage-app--sidebar-compact .manage-account-switch {
+  display: none;
+}
+.manage-app--sidebar-compact .manage-brand-mark {
+  width: 32px;
+  height: 32px;
+}
+.manage-app--sidebar-compact .manage-brand-mark img {
+  display: none;
+}
 .manage-app--sidebar-compact .manage-brand-mark::after {
-  content: "T2C";
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  content: 'T2C';
+  font-size: var(--t2c-text-xxs);
+  font-weight: var(--t2c-font-weight-heavy);
+  letter-spacing: var(--t2c-tracking-tight);
 }
 .manage-app--sidebar-compact .manage-sidebar-toggle {
   position: absolute;
@@ -212,11 +262,24 @@
   height: 24px;
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
 }
-.manage-app--sidebar-compact .manage-nav { padding-inline: 10px; }
-.manage-app--sidebar-compact .manage-nav a { justify-content: center; padding-inline: 0; }
-.manage-app--sidebar-compact .manage-account { display: flex; justify-content: center; padding-inline: 8px; }
-.manage-app--sidebar-hidden .manage-main { margin-left: 0; }
-.manage-app--sidebar-hidden .manage-header { display: none; }
+.manage-app--sidebar-compact .manage-nav {
+  padding-inline: 10px;
+}
+.manage-app--sidebar-compact .manage-nav a {
+  justify-content: center;
+  padding-inline: 0;
+}
+.manage-app--sidebar-compact .manage-account {
+  display: flex;
+  justify-content: center;
+  padding-inline: 8px;
+}
+.manage-app--sidebar-hidden .manage-main {
+  margin-left: 0;
+}
+.manage-app--sidebar-hidden .manage-header {
+  display: none;
+}
 
 .manage-header {
   position: sticky;
@@ -239,14 +302,14 @@
 
 .manage-title h1 {
   margin: 0;
-  font-size: 17px;
-  line-height: 1.3;
+  font-size: var(--t2c-text-ui-lg);
+  line-height: var(--t2c-leading-ui);
 }
 
 .manage-title p {
   margin: 3px 0 0;
   color: var(--manage-muted);
-  font-size: 10px;
+  font-size: var(--t2c-text-micro);
 }
 
 .manage-header-actions {
@@ -268,7 +331,7 @@
   padding: 8px 29px 8px 10px;
   color: #334155;
   font: inherit;
-  font-size: 10px;
+  font-size: var(--t2c-text-micro);
 }
 
 .manage-school-select svg {
@@ -317,8 +380,8 @@
   color: #334155;
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--t2c-text-ui);
+  font-weight: var(--t2c-font-weight-medium);
   text-decoration: none;
 }
 
@@ -339,7 +402,7 @@
 }
 
 .manage-card {
-  border: .5px solid var(--manage-line);
+  border: 0.5px solid var(--manage-line);
   border-radius: 6px;
   background: #fff;
 }
@@ -349,7 +412,8 @@
   min-height: 60vh;
   place-items: center;
   color: var(--manage-muted);
-  font: 13px Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--t2c-font-sans);
+  font-size: var(--t2c-text-ui);
 }
 
 .manage-alert {
@@ -362,9 +426,14 @@
   background: #fff1f2;
   padding: 11px 13px;
   color: #9f1239;
-  font-size: 11px;
+  font-size: var(--t2c-text-meta);
 }
-.manage-alert .manage-button { flex: none; min-height: 30px; padding: 6px 10px; font-size: 11px; }
+.manage-alert .manage-button {
+  flex: none;
+  min-height: 30px;
+  padding: 6px 10px;
+  font-size: var(--t2c-text-meta);
+}
 
 .manage-alert.is-success {
   border-color: #a7f3d0;

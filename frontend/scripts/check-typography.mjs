@@ -25,7 +25,10 @@ for (const file of await cssFiles(sourceRoot)) {
 
   const lines = (await readFile(file, 'utf8')).split(/\r?\n/)
   lines.forEach((line, index) => {
-    if (/^\s*(?:font-(?:family|size|weight)|line-height|letter-spacing|font)\s*:/i.test(line)) {
+    if (
+      /^\s*(?:font-(?:family|size|weight)|line-height|letter-spacing|font)\s*:/i.test(line) &&
+      !/\b(?:inherit|var\()/.test(line)
+    ) {
       findings.push(`${filePath}:${index + 1}: ${line.trim()}`)
     }
   })

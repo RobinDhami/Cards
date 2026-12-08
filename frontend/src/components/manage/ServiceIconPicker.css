@@ -29,13 +29,13 @@
 
 .service-icon-picker-trigger strong {
   color: #172554;
-  font-size: 10px;
+  font-size: var(--t2c-text-micro);
 }
 
 .service-icon-picker-trigger small {
   margin-top: 2px;
   color: #64748b;
-  font-size: 8px;
+  font-size: var(--t2c-text-2xs);
 }
 
 .service-icon-modal {
@@ -61,7 +61,7 @@
   background: #ffffff;
   box-shadow: 0 30px 90px rgba(15, 23, 42, 0.28);
   color: #0f172a;
-  font-family: "DM Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--t2c-font-sans);
 }
 
 .service-icon-dialog > header,
@@ -84,14 +84,14 @@
 
 .service-icon-dialog h2 {
   color: #0f2046;
-  font-size: 22px;
-  letter-spacing: -0.025em;
+  font-size: var(--t2c-text-dialog-title-lg);
+  letter-spacing: var(--t2c-tracking-heading);
 }
 
 .service-icon-dialog header p {
   margin-top: 4px;
   color: #64748b;
-  font-size: 11px;
+  font-size: var(--t2c-text-meta);
 }
 
 .service-icon-dialog header > button {
@@ -129,7 +129,7 @@
   outline: 0;
   color: #0f172a;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--t2c-text-xs);
 }
 
 .service-icon-tools > button {
@@ -142,8 +142,8 @@
   background: #f0fdfa;
   padding: 0 12px;
   color: #0f766e;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: var(--t2c-text-micro);
+  font-weight: var(--t2c-font-weight-heavy);
 }
 
 .service-icon-tools > button:disabled {
@@ -166,8 +166,8 @@
   background: #ffffff;
   padding: 7px 11px;
   color: #475569;
-  font-size: 9px;
-  font-weight: 750;
+  font-size: var(--t2c-text-xxs);
+  font-weight: var(--t2c-font-weight-strong);
 }
 
 .service-icon-categories button.is-selected {
@@ -213,14 +213,14 @@
 
 .service-icon-grid strong {
   color: #172554;
-  font-size: 9px;
-  line-height: 1.15;
+  font-size: var(--t2c-text-xxs);
+  line-height: var(--t2c-leading-compact);
   text-align: center;
 }
 
 .service-icon-grid small {
   color: #64748b;
-  font-size: 7px;
+  font-size: var(--t2c-text-3xs);
 }
 
 .service-icon-check {
@@ -240,7 +240,7 @@
   grid-column: 1 / -1;
   padding: 32px;
   color: #64748b;
-  font-size: 11px;
+  font-size: var(--t2c-text-meta);
   text-align: center;
 }
 
@@ -256,8 +256,8 @@
   border-radius: 9px;
   background: #ffffff;
   color: #172554;
-  font-size: 11px;
-  font-weight: 800;
+  font-size: var(--t2c-text-meta);
+  font-weight: var(--t2c-font-weight-heavy);
 }
 
 .service-icon-dialog footer button.is-primary {
