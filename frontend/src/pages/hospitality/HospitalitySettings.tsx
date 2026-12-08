@@ -156,7 +156,7 @@ export function HospitalitySettingsPage() {
     logo={school.logo || undefined} className={`manage-app--hospitality ${darkTheme ? "manage-app--hospitality-theme-dark" : "manage-app--hospitality-theme-light"}`}
     nav={navigation}
     title="Settings"
-    userName={shell.user.displayName} userRole={shell.isSuperAdmin ? "Platform administrator" : roles.find((role) => role.value === shell.role)?.label || "Organization member"}
+    userName={shell.user.displayName} userAvatar={school.logo || undefined} userRole={shell.isSuperAdmin ? "Platform administrator" : roles.find((role) => role.value === shell.role)?.label || "Organization member"}
     accent="#145fe2" showNotifications={false}
     schoolOptions={shell.schools.length > 1 ? shell.schools : undefined} selectedSchool={school.id}
     workspaceSelectorLabel="Organization workspace"
