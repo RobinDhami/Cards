@@ -17,8 +17,8 @@
   border-bottom: 2px solid transparent;
   padding: 0 12px;
   color: var(--manage-muted);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--t2c-text-meta);
+  font-weight: var(--t2c-font-weight-bold);
   text-decoration: none;
 }
 
@@ -55,7 +55,7 @@
 .platform-staff-form h2 {
   margin: 0;
   color: #0f172a;
-  font-size: 13px;
+  font-size: var(--t2c-text-ui);
 }
 
 .platform-staff-card p,
@@ -63,8 +63,8 @@
 .platform-staff-form p {
   margin: 4px 0 0;
   color: var(--manage-muted);
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: var(--t2c-text-micro);
+  line-height: var(--t2c-leading-normal);
 }
 
 .platform-staff-table-wrap {
@@ -87,9 +87,9 @@
 .platform-staff-table th {
   background: #f8fafc;
   color: #64748b;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.055em;
+  font-size: var(--t2c-text-xxs);
+  font-weight: var(--t2c-font-weight-heavy);
+  letter-spacing: var(--t2c-tracking-wide);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -101,7 +101,7 @@
 .platform-staff-table td,
 .platform-staff-table td strong,
 .platform-staff-table td small {
-  font-size: 10px;
+  font-size: var(--t2c-text-micro);
 }
 
 .platform-staff-table td strong,
@@ -132,8 +132,8 @@
   background: #f1f5f9;
   padding: 4px 7px;
   color: #475569;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: var(--t2c-text-xxs);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .platform-status.is-active {
@@ -158,8 +158,8 @@
   color: #475569;
   cursor: pointer;
   font: inherit;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: var(--t2c-text-xxs);
+  font-weight: var(--t2c-font-weight-bold);
   white-space: nowrap;
 }
 
@@ -181,11 +181,11 @@
 
 .platform-staff-empty strong {
   color: #334155;
-  font-size: 12px;
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-staff-empty span {
-  font-size: 10px;
+  font-size: var(--t2c-text-micro);
 }
 
 .platform-staff-modal {
@@ -227,8 +227,8 @@
 .platform-staff-fields label,
 .platform-staff-form legend {
   color: #334155;
-  font-size: 10px;
-  font-weight: 750;
+  font-size: var(--t2c-text-micro);
+  font-weight: var(--t2c-font-weight-strong);
 }
 
 .platform-staff-fields input {
@@ -241,7 +241,7 @@
   padding: 0 10px;
   color: #0f172a;
   font: inherit;
-  font-size: 11px;
+  font-size: var(--t2c-text-meta);
 }
 
 .platform-staff-fields input:focus,
@@ -277,8 +277,8 @@
   padding: 8px;
   color: #475569;
   cursor: pointer;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--t2c-text-micro);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .platform-access-options label.is-selected {
