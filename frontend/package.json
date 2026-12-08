@@ -13,6 +13,7 @@
     "test": "vitest run",
     "build": "pnpm run typecheck && vite build",
     "lint": "oxlint",
+    "typography:check": "node scripts/check-typography.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

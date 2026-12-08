@@ -204,7 +204,7 @@
   box-shadow: var(--t2c-shadow-md);
 }
 
-.t2c-feedback__panel strong {
+.t2c-feedback__title {
   display: block;
   margin-bottom: var(--t2c-space-2);
   color: var(--t2c-color-navy);
