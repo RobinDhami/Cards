@@ -27,6 +27,7 @@
   --t2c-font-weight-strong: 750;
   --t2c-font-weight-heavy: 800;
   --t2c-leading-tight: 1.1;
+  --t2c-leading-flat: 1;
   --t2c-leading-compact: 1.15;
   --t2c-leading-snug: 1.25;
   --t2c-leading-ui: 1.3;
@@ -54,6 +55,7 @@
   --t2c-text-dialog-title: 1.3125rem;
   --t2c-text-dialog-title-lg: 1.375rem;
   --t2c-tracking-normal: 0;
+  --t2c-tracking-label: 0.04em;
   --t2c-tracking-tight: -0.02em;
   --t2c-tracking-heading: -0.025em;
 
