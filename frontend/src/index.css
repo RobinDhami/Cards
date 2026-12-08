@@ -107,3 +107,7 @@ body {
 .route-error-screen h1 { max-width: 520px; margin: 15px 0 8px; font-size: clamp(30px, 6vw, 52px); line-height: 1; letter-spacing: -.055em; }
 .route-error-screen p { margin: 0; color: #5e7190; font-size: 15px; }
 .route-error-screen button { min-height: 46px; margin-top: 24px; padding: 0 22px; border: 0; border-radius: 8px; color: #fff; background: #266dff; font: 700 14px Inter, Arial, sans-serif; cursor: pointer; }
+/* Keep application typography consistent across independently styled pages. */
+html body, html body :where(*):not(svg):not(path) {
+  font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif !important;
+}
