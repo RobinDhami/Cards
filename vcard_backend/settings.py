@@ -107,12 +107,10 @@ INSTALLED_APPS = [
     'card_designer',
     'rest_framework',
     'corsheaders',
-    'tailwind',
     'theme',
     'django_browser_reload',
 ]
 
-TAILWIND_APP_NAME = 'theme'
 INTERNAL_IPS = [
     "127.0.0.1",
 ]

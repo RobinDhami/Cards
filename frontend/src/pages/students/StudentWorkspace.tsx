@@ -34,8 +34,7 @@ import {
 import { ManageShell } from '../../components/manage/ManageShell'
 import { Feedback } from '../../design-system/Feedback'
 import { DigitalContactCard } from '../../features/digital-card/DigitalContactCard'
-import { fetchPublicStudent } from '../../features/digital-card/api'
-import type { PublicStudent } from '../../features/digital-card/types'
+import { usePublicStudent } from '../../features/digital-card/api'
 import { ClubMemberPublicProfile } from '../../features/club-profile/ClubMemberPublicProfile'
 import { apiFetch, displayError, jsonBody } from '../../lib/api'
 import './StudentWorkspace.css'
@@ -105,27 +104,14 @@ export function PublicClubMemberCard() {
 
 export function PublicStudentCard() {
   const studentId = studentIdFromPath()
-  const [profile, setProfile] = useState<PublicStudent | null>(null)
-  const [error, setError] = useState('')
+  const { data: profile, error, isPending } = usePublicStudent(studentId)
 
   useEffect(() => {
-    let current = true
-    fetchPublicStudent(studentId)
-      .then((student) => {
-        if (!current) return
-        setProfile(student)
-        document.title = `${student.name} | Tap2Connect Digital ID`
-      })
-      .catch((reason) => {
-        if (current) setError(displayError(reason))
-      })
-    return () => {
-      current = false
-    }
-  }, [studentId])
+    if (profile) document.title = `${profile.name} | Tap2Connect Digital ID`
+  }, [profile])
 
-  if (error) return <Feedback title="Digital identity unavailable" message={error} />
-  if (!profile) return <Feedback loading message="Loading digital identity…" />
+  if (error) return <Feedback title="Digital identity unavailable" message={displayError(error)} />
+  if (isPending || !profile) return <Feedback loading message="Loading digital identity…" />
 
   if (profile.school.organizationType === 'club' && profile.memberType === 'Member') {
     return <ClubMemberPublicProfile studentId={studentId} actions={profile.actions} />

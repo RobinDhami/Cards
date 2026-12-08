@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createRoot } from 'react-dom/client'
 import './design-system/tokens.css'
 import './design-system/foundations.css'
@@ -7,6 +8,7 @@ import { AppNotices } from './components/AppNotices.tsx'
 import { brandFavicon } from './lib/assets'
 
 const staleChunkReloadKey = 'tap2connect-stale-chunk-reload'
+const queryClient = new QueryClient()
 
 function recoverFromStaleChunk() {
   const lastReload = Number(sessionStorage.getItem(staleChunkReloadKey) || 0)
@@ -22,7 +24,11 @@ window.addEventListener('vite:preloadError', (event) => {
 
 window.addEventListener('unhandledrejection', (event) => {
   const message = String(event.reason?.message || event.reason || '')
-  if (/dynamically imported module|importing a module script failed|error loading dynamically imported module/i.test(message)) {
+  if (
+    /dynamically imported module|importing a module script failed|error loading dynamically imported module/i.test(
+      message,
+    )
+  ) {
     event.preventDefault()
     void recoverFromStaleChunk()
   }
@@ -33,10 +39,12 @@ if (favicon) favicon.href = brandFavicon
 
 if ('serviceWorker' in navigator && window.location.protocol !== 'chrome-extension:') {
   window.addEventListener('load', () => {
-    void navigator.serviceWorker.register('/sw.js', {
-      scope: '/',
-      updateViaCache: 'none',
-    }).then((registration) => registration.update())
+    void navigator.serviceWorker
+      .register('/sw.js', {
+        scope: '/',
+        updateViaCache: 'none',
+      })
+      .then((registration) => registration.update())
   })
 }
 
@@ -46,4 +54,9 @@ if (!rootElement) {
   throw new Error('React root element was not found.')
 }
 
-createRoot(rootElement).render(<><App /><AppNotices /></>)
+createRoot(rootElement).render(
+  <QueryClientProvider client={queryClient}>
+    <App />
+    <AppNotices />
+  </QueryClientProvider>,
+)

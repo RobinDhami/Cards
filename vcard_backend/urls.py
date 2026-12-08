@@ -1,7 +1,7 @@
 from django import views
 from django.conf import settings
 from django.conf.urls.static import static
-from django.urls import include, path
+from django.urls import include, path, re_path
 from django.contrib import admin
 from vcards.views import *
 from vcards.views import dashboard_qr_export, dashboard_qr_export_download
@@ -177,6 +177,9 @@ urlpatterns = [
     # first-party paths cannot be mistaken for an organization slug.
     path('<slug:organization_slug>/dashboard/', react_app, name='organization_vanity_dashboard'),
     path('<slug:organization_slug>/dashboard/<path:workspace_path>', react_app, name='organization_vanity_workspace'),
+    # Keep named routes above for server-side URL reversing. This only lets new
+    # React dashboard/editor subroutes render without a backend URL entry.
+    re_path(r'^(?:dashboard|card-editor)(?:/.*)?$', react_app, name='react_app_fallback'),
 ]
 
 if settings.DEBUG:
