@@ -10,7 +10,7 @@
   "theme_color": "#0c1c3b",
   "icons": [
     {
-      "src": "/static/branding/tap2connect-favicon-white.png",
+      "src": "/static/react/tap2connect-app-icon.png",
       "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any maskable"
