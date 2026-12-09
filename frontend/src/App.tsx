@@ -274,6 +274,25 @@ class RouteErrorBoundary extends Component<{ children: ReactNode }, { hasError: 
 function App() {
   const [, rerender] = useState(0)
   useEffect(() => { const onPopState = () => rerender((value) => value + 1); window.addEventListener('popstate', onPopState); return () => window.removeEventListener('popstate', onPopState) }, [])
+  useEffect(() => {
+    const navigate = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = (event.target as Element | null)?.closest('a[href]') as HTMLAnchorElement | null
+      if (!link || link.target || link.hasAttribute('download')) return
+      const current = window.location.pathname.match(/^\/([a-z0-9-]+)\/dashboard(?:\/([^/]+))?\/?$/i)
+      const destination = new URL(link.href, window.location.href)
+      const next = destination.pathname.match(/^\/([a-z0-9-]+)\/dashboard(?:\/([^/]+))?\/?$/i)
+      const sections = ['overview', 'profile', 'menu', 'feedback', 'staff', 'loyalty', 'members', 'orders', 'bills', 'inventory', 'analytics']
+      if (window.__TAP2CONNECT_ORGANIZATION__?.type !== 'hospitality' || destination.origin !== window.location.origin || !current || !next || current[1] !== next[1] || !sections.includes(current[2] || 'overview') || !sections.includes(next[2] || 'overview')) return
+      event.preventDefault()
+      if (destination.href !== window.location.href) {
+        window.history.pushState({}, '', destination.href)
+        window.dispatchEvent(new PopStateEvent('popstate'))
+      }
+    }
+    document.addEventListener('click', navigate)
+    return () => document.removeEventListener('click', navigate)
+  }, [])
   return (
     <RouteErrorBoundary><Suspense fallback={<div className="route-loading-screen"><BrandLoader label="Connecting…" /></div>}><AppRoutes /></Suspense></RouteErrorBoundary>
   )
