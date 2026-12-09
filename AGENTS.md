@@ -18,23 +18,26 @@ unrequested features. Reuse existing patterns and dependencies where possible.
   even when it is the same as `origin/main`; do not create a branch solely for
   those changes. Never commit or push directly to `main` unless the user
   explicitly requests it.
-- Before handoff, complete the required verification below, commit the scoped
-  change, and push the branch to `origin` only after the frontend typecheck has
+- Before handoff, complete the applicable verification below, commit the
+  scoped change, and push the branch to `origin` only after those checks have
   completed successfully.
 - Report the branch name, commit, verification results, and any checks that
   could not run. Do not open or merge a pull request unless explicitly asked.
 
 ## Required verification
 
-Run all of these before pushing a change unless a command is genuinely
-unavailable; if so, report the reason.
+Run checks for the areas changed before pushing. If a required command is
+genuinely unavailable, report the reason.
 
-1. Backend and Django tests: `python manage.py test`
-2. Django configuration checks: `python manage.py check`
-3. Frontend typecheck and production build: `pnpm --dir frontend build`
+1. Frontend changes: `pnpm --dir frontend build`. Run
+   `pnpm --dir frontend test` when the project defines that script.
+2. Backend or Django changes: `python manage.py test` and
+   `python manage.py check`.
+3. Changes that affect both areas: run both sets of checks. Documentation-only
+   changes do not require application tests.
 
 For a targeted change, also run the most relevant focused tests. A build or
 test failure must be fixed or clearly reported; do not push it as successful.
-Run a frontend test command only when the project defines one. Do not add test
-tooling or test files solely to satisfy this checklist; add coverage when the
-change introduces behavior that needs it or when the user asks for it.
+Do not add test tooling or test files solely to satisfy this checklist; add
+coverage when the change introduces behavior that needs it or when the user
+asks for it.
