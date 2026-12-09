@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 const djangoStaticBuild = process.env.DJANGO_STATIC_BUILD === 'true'
@@ -11,6 +12,7 @@ export default defineConfig({
   base: djangoStaticBuild ? '/static/react/' : '/',
   plugins: [
     react(),
+    tailwindcss(),
     VitePWA({
       strategies: 'generateSW',
       filename: 'sw.js',

@@ -18,6 +18,18 @@ async function cssFiles(directory) {
   return nested.flat()
 }
 
+async function sourceFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true })
+  const nested = await Promise.all(
+    entries.map((entry) => {
+      const path = resolve(directory, entry.name)
+      if (entry.isDirectory()) return sourceFiles(path)
+      return /\.(?:tsx|jsx)$/.test(entry.name) ? [path] : []
+    }),
+  )
+  return nested.flat()
+}
+
 const findings = []
 for (const file of await cssFiles(sourceRoot)) {
   const filePath = relative(frontendRoot, file).replaceAll('\\', '/')
@@ -34,6 +46,21 @@ for (const file of await cssFiles(sourceRoot)) {
   })
 }
 
+const tailwindFindings = []
+const nonSemanticTailwindTypography =
+  /(?:^|\s)(?:text-(?:xs|sm|base|lg|xl|[2-9]xl|\[[^\]]+\])|font-(?:sans|serif|mono|thin|extralight|light|normal|medium|semibold|bold|extrabold|black|\[[^\]]+\])|leading-(?:none|tight|snug|normal|relaxed|loose|\[[^\]]+\])|tracking-(?:tighter|tight|normal|wide|wider|widest|\[[^\]]+\]))(?=\s|["'`{}]|$)/
+for (const file of await sourceFiles(sourceRoot)) {
+  const filePath = relative(frontendRoot, file).replaceAll('\\', '/')
+  if (filePath.startsWith('src/features/card-editor/')) continue
+
+  const lines = (await readFile(file, 'utf8')).split(/\r?\n/)
+  lines.forEach((line, index) => {
+    if (nonSemanticTailwindTypography.test(line)) {
+      tailwindFindings.push(`${filePath}:${index + 1}: ${line.trim()}`)
+    }
+  })
+}
+
 if (findings.length === 0) {
   console.log('Typography guardrail: no legacy declarations found.')
 } else {
@@ -42,4 +69,9 @@ if (findings.length === 0) {
   if (findings.length > 20) console.warn(`${findings.length - 20} more omitted.`)
 }
 
-if (process.argv.includes('--strict') && findings.length > 0) process.exitCode = 1
+if (tailwindFindings.length > 0) {
+  console.error(`Typography guardrail: ${tailwindFindings.length} non-semantic Tailwind typography utilities found.`)
+  console.warn(tailwindFindings.slice(0, 20).join('\n'))
+}
+
+if (tailwindFindings.length > 0 || (process.argv.includes('--strict') && findings.length > 0)) process.exitCode = 1

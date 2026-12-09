@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { createRoot } from 'react-dom/client'
 import './design-system/tokens.css'
+import './tailwind.css'
 import './design-system/typography.css'
 import './design-system/foundations.css'
 import './index.css'

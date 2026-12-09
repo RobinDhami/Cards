@@ -1,7 +1,8 @@
 import { createElement } from 'react'
 import type { HTMLAttributes } from 'react'
 
-export type TextVariant = 'body-lg' | 'body' | 'body-sm' | 'label' | 'caption' | 'overline' | 'button' | 'code'
+export type TextVariant =
+  'body' | 'supporting' | 'label' | 'caption' | 'body-lg' | 'body-sm' | 'overline' | 'button' | 'code'
 type TextElement = 'p' | 'span' | 'small' | 'label' | 'code'
 
 type TextProps = HTMLAttributes<HTMLElement> & {

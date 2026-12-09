@@ -1185,3 +1185,65 @@
   .cafe-public .cafe-social-icon:has(.social-brand-image) { width: 28px; height: 28px; }
   .cafe-public .cafe-social-icon .social-brand-image { width: 28px; height: 28px; }
 }
+
+/* shortcut: PublicCafeProfile.css retains legacy type declarations interleaved
+   with layout revisions; remove those superseded rules when the stylesheet is
+   structurally consolidated. This block is the effective visitor-facing scale. */
+.cafe-public {
+  font-family: var(--t2c-font-sans);
+}
+
+.cafe-public h1 {
+  font-family: var(--t2c-font-sans);
+  font-size: var(--t2c-text-4xl);
+  font-weight: var(--t2c-font-weight-bold);
+  letter-spacing: var(--t2c-tracking-heading);
+  line-height: var(--t2c-leading-tight);
+}
+
+.cafe-public :is(.cafe-section-heading h2, .cafe-feedback-section > header h2, .cafe-loyalty-sheet h2, .hospitality-menu-detail h3, .is-menu > section > article > h3) {
+  font-family: var(--t2c-font-sans);
+  font-size: var(--t2c-text-2xl);
+  font-weight: var(--t2c-font-weight-bold);
+  letter-spacing: var(--t2c-tracking-tight);
+  line-height: var(--t2c-leading-snug);
+}
+
+.cafe-public :is(.cafe-connect h3, .cafe-feedback-heading h3, .hospitality-menu-item strong, .cafe-rating-prompt strong, .cafe-google-review-copy strong) {
+  font-family: var(--t2c-font-sans);
+  font-size: var(--t2c-text-xl);
+  font-weight: var(--t2c-font-weight-semibold);
+  letter-spacing: var(--t2c-tracking-tight);
+  line-height: var(--t2c-leading-snug);
+}
+
+.cafe-public :is(.cafe-description, .cafe-about p, .hospitality-menu-item p, .cafe-table-access p, .cafe-loyalty-sheet h2 + p, .cafe-loyalty-card-state > p) {
+  font-size: var(--t2c-text-md);
+  font-weight: var(--t2c-font-weight-regular);
+  line-height: var(--t2c-leading-normal);
+}
+
+.cafe-public :is(.cafe-location, .cafe-simple-hours > span > span, .hospitality-public-hours summary > .cafe-hours-copy > span, .hospitality-menu-item small, .cafe-google-review-copy small, .cafe-loyalty p, .cafe-loyalty-wallet-actions p, .cafe-loyalty-wallet-note) {
+  font-size: var(--t2c-text-sm);
+  font-weight: var(--t2c-font-weight-regular);
+  line-height: var(--t2c-leading-normal);
+}
+
+.cafe-public :is(.cafe-quick-actions a, .cafe-quick-actions button, .cafe-primary, .hospitality-public-tabs button, .hospitality-public-contact a, .cafe-categories button, .cafe-feedback-section .cafe-message, .cafe-feedback-section .hospitality-feedback-contact-toggle, .cafe-loyalty-sheet label) {
+  font-size: var(--t2c-text-sm);
+  font-weight: var(--t2c-font-weight-semibold);
+  line-height: var(--t2c-leading-snug);
+}
+
+.cafe-public :is(.hospitality-links a, .hospitality-badge, .cafe-weekly-hours-label, .cafe-google-reviews .cafe-google-review-link, .cafe-footer, .cafe-loyalty-member-id small, .cafe-loyalty-sheet form > small) {
+  font-size: var(--t2c-text-xs);
+  font-weight: var(--t2c-font-weight-medium);
+  letter-spacing: var(--t2c-tracking-normal);
+  line-height: var(--t2c-leading-normal);
+}
+
+@media (max-width: 380px) {
+  .cafe-public h1 {
+    font-size: var(--t2c-text-3xl);
+  }
+}
