@@ -56,7 +56,7 @@
   padding: 7px 9px;
   color: #0f766e;
   font-size: var(--t2c-text-2xs);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .image-adjust-trigger > input {
@@ -109,7 +109,7 @@
 
 .image-adjust-dialog h2 {
   color: #0f2046;
-  font-size: var(--t2c-text-dialog-title);
+  font-size: var(--t2c-text-xl);
   letter-spacing: var(--t2c-tracking-heading);
 }
 
@@ -195,7 +195,7 @@
   background: #ffffff;
   color: #334155;
   font-size: var(--t2c-text-meta);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
   text-transform: capitalize;
 }
 
@@ -315,7 +315,7 @@
   padding: 8px 10px;
   color: #334155;
   font-size: var(--t2c-text-xxs);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .image-adjust-error {
@@ -344,7 +344,7 @@
   padding: 0 14px;
   color: #172554;
   font-size: var(--t2c-text-micro);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .image-adjust-dialog footer button.is-primary {

@@ -92,7 +92,7 @@
   overflow: hidden;
   color: #0f172a;
   font-size: var(--t2c-text-sm);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -190,7 +190,7 @@
   background: #eff6ff;
   color: #1d4ed8;
   font-size: var(--t2c-text-xs);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .dashboard-user-meta {
@@ -302,7 +302,7 @@
   overflow: hidden;
   color: #020617;
   font-size: var(--t2c-text-xl);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
   letter-spacing: var(--t2c-tracking-normal);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -366,7 +366,7 @@
   margin: 0;
   color: #020617;
   font-size: var(--t2c-text-sm);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .dashboard-school-summary h2 {
@@ -407,7 +407,7 @@
   border-radius: 9px;
   padding: 10px 12px;
   font-size: var(--t2c-text-xs);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
   text-decoration: none;
 }
 
@@ -473,8 +473,8 @@
 .dashboard-metric-value {
   margin-top: 4px;
   color: #020617;
-  font-size: var(--t2c-text-dashboard-title);
-  font-weight: var(--t2c-font-weight-strong);
+  font-size: var(--t2c-text-2xl);
+  font-weight: var(--t2c-font-weight-bold);
   line-height: var(--t2c-leading-flat);
 }
 
@@ -544,7 +544,7 @@
   margin-bottom: 8px;
   color: #334155;
   font-size: var(--t2c-text-micro);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .dashboard-class-bar {
@@ -737,7 +737,7 @@
 .dashboard-profile-score {
   color: #334155;
   font-size: var(--t2c-text-xs);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .dashboard-list-link {
@@ -746,7 +746,7 @@
   padding: 9px 16px;
   color: var(--dashboard-blue);
   font-size: var(--t2c-text-meta);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
   text-align: center;
   text-decoration: none;
 }
@@ -811,7 +811,7 @@
   background: #ffffff;
   color: #475569;
   font-size: var(--t2c-text-xs);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .dashboard-workflow-index.is-done {
@@ -846,7 +846,7 @@
   margin-top: 16px;
   color: var(--dashboard-blue);
   font-size: var(--t2c-text-xs);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
   text-decoration: none;
 }
 
@@ -1148,7 +1148,7 @@
   overflow: hidden;
   color: #53637b;
   font-size: var(--t2c-text-meta);
-  font-weight: var(--t2c-font-weight-emphasis);
+  font-weight: var(--t2c-font-weight-semibold);
   line-height: var(--t2c-leading-ui);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1158,9 +1158,9 @@
   display: block;
   margin-top: 5px;
   color: #10213d;
-  font-size: var(--t2c-text-dashboard-hero);
-  font-weight: var(--t2c-font-weight-display);
-  letter-spacing: var(--t2c-tracking-display);
+  font-size: var(--t2c-text-2xl);
+  font-weight: var(--t2c-font-weight-bold);
+  letter-spacing: var(--t2c-tracking-heading);
   line-height: var(--t2c-leading-flat);
 }
 
@@ -1195,8 +1195,8 @@
   margin: 0;
   color: #08152c;
   font-size: var(--t2c-text-ui-body);
-  font-weight: var(--t2c-font-weight-display);
-  letter-spacing: var(--t2c-tracking-ui);
+  font-weight: var(--t2c-font-weight-bold);
+  letter-spacing: var(--t2c-tracking-normal);
 }
 
 .platform-panel-heading p {
@@ -1245,8 +1245,8 @@
 .platform-growth-summary strong {
   color: #10213d;
   font-size: var(--t2c-text-2xl);
-  font-weight: var(--t2c-font-weight-display);
-  letter-spacing: var(--t2c-tracking-display);
+  font-weight: var(--t2c-font-weight-bold);
+  letter-spacing: var(--t2c-tracking-heading);
 }
 
 .platform-growth-summary span {
@@ -1277,7 +1277,7 @@
   fill: #718096;
   font-family: var(--t2c-font-sans);
   font-size: var(--t2c-text-micro);
-  font-weight: var(--t2c-font-weight-ui-muted);
+  font-weight: var(--t2c-font-weight-medium);
 }
 
 .platform-chart-area {
@@ -1322,7 +1322,7 @@
 .platform-ranking-position {
   color: #94a3b8;
   font-size: var(--t2c-text-micro);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
   text-align: center;
 }
 
@@ -1342,7 +1342,7 @@
   overflow: hidden;
   color: #22324c;
   font-size: var(--t2c-text-meta);
-  font-weight: var(--t2c-font-weight-ui);
+  font-weight: var(--t2c-font-weight-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1407,9 +1407,9 @@
 
 .platform-composition-donut strong {
   color: #10213d;
-  font-size: var(--t2c-text-dialog-title-lg);
-  font-weight: var(--t2c-font-weight-display);
-  letter-spacing: var(--t2c-tracking-display);
+  font-size: var(--t2c-text-xl);
+  font-weight: var(--t2c-font-weight-bold);
+  letter-spacing: var(--t2c-tracking-heading);
 }
 
 .platform-composition-donut span {
@@ -1463,7 +1463,7 @@
 .platform-composition-row b {
   color: #22324c;
   font-size: var(--t2c-text-xs);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .platform-activity-list {

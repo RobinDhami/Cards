@@ -105,7 +105,7 @@ textarea.form-control {
   padding: 8px 10px;
   color: #334155;
   font-size: var(--t2c-text-micro);
-  font-weight: var(--t2c-font-weight-emphasis);
+  font-weight: var(--t2c-font-weight-semibold);
 }
 
 .form-toggle-row input {

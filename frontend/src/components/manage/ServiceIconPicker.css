@@ -84,7 +84,7 @@
 
 .service-icon-dialog h2 {
   color: #0f2046;
-  font-size: var(--t2c-text-dialog-title-lg);
+  font-size: var(--t2c-text-xl);
   letter-spacing: var(--t2c-tracking-heading);
 }
 
@@ -143,7 +143,7 @@
   padding: 0 12px;
   color: #0f766e;
   font-size: var(--t2c-text-micro);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .service-icon-tools > button:disabled {
@@ -167,7 +167,7 @@
   padding: 7px 11px;
   color: #475569;
   font-size: var(--t2c-text-xxs);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .service-icon-categories button.is-selected {
@@ -257,7 +257,7 @@
   background: #ffffff;
   color: #172554;
   font-size: var(--t2c-text-meta);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .service-icon-dialog footer button.is-primary {

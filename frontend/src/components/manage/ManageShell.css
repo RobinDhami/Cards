@@ -56,7 +56,7 @@
   background: var(--manage-accent);
   color: #fff;
   font-size: var(--t2c-text-ui-lg);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .manage-brand-mark img {
@@ -118,7 +118,7 @@
   padding: 8px 10px;
   color: #475569;
   font-size: var(--t2c-text-meta);
-  font-weight: var(--t2c-font-weight-emphasis);
+  font-weight: var(--t2c-font-weight-semibold);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -152,7 +152,7 @@
   background: #e8eefc;
   color: var(--manage-accent);
   font-size: var(--t2c-text-micro);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
 }
 .manage-avatar img {
   width: 100%;
@@ -250,7 +250,7 @@
 .manage-app--sidebar-compact .manage-brand-mark::after {
   content: 'T2C';
   font-size: var(--t2c-text-xxs);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
   letter-spacing: var(--t2c-tracking-tight);
 }
 .manage-app--sidebar-compact .manage-sidebar-toggle {

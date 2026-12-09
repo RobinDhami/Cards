@@ -8,20 +8,20 @@
   font-size: var(--t2c-text-display);
   font-weight: var(--t2c-font-weight-bold);
   line-height: var(--t2c-leading-tight);
-  letter-spacing: -0.035em;
+  letter-spacing: var(--t2c-tracking-heading);
 }
 
 .t2c-type--h1 {
   font-size: var(--t2c-text-4xl);
   font-weight: var(--t2c-font-weight-bold);
   line-height: var(--t2c-leading-tight);
-  letter-spacing: -0.025em;
+  letter-spacing: var(--t2c-tracking-heading);
 }
 .t2c-type--h2 {
   font-size: var(--t2c-text-3xl);
   font-weight: var(--t2c-font-weight-bold);
   line-height: var(--t2c-leading-snug);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--t2c-tracking-tight);
 }
 .t2c-type--h3 {
   font-size: var(--t2c-text-2xl);
@@ -57,13 +57,13 @@
 .t2c-type--caption {
   font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-medium);
-  line-height: 1.4;
+  line-height: var(--t2c-leading-normal);
 }
 .t2c-type--overline {
   font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   line-height: var(--t2c-leading-snug);
-  letter-spacing: 0.08em;
+  letter-spacing: var(--t2c-tracking-wide);
   text-transform: uppercase;
 }
 .t2c-type--code {

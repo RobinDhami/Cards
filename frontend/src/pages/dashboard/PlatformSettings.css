@@ -88,7 +88,7 @@
   background: #f8fafc;
   color: #64748b;
   font-size: var(--t2c-text-xxs);
-  font-weight: var(--t2c-font-weight-heavy);
+  font-weight: var(--t2c-font-weight-bold);
   letter-spacing: var(--t2c-tracking-wide);
   text-transform: uppercase;
   white-space: nowrap;
@@ -228,7 +228,7 @@
 .platform-staff-form legend {
   color: #334155;
   font-size: var(--t2c-text-micro);
-  font-weight: var(--t2c-font-weight-strong);
+  font-weight: var(--t2c-font-weight-bold);
 }
 
 .platform-staff-fields input {
