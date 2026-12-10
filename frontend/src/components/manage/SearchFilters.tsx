@@ -36,7 +36,7 @@ export function FilterSelect<T extends string>({ label, value, options, onChange
   }
   const selected = options.find(([key]) => key === value)?.[1] ?? label
   return (
-    <details ref={dropdown} className="relative w-full sm:w-48"
+    <details ref={dropdown} className="group relative w-full sm:w-48"
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) close(false) }}
       onKeyDown={(event) => {
         if (event.key === 'Escape' && dropdown.current?.open) {
@@ -45,9 +45,9 @@ export function FilterSelect<T extends string>({ label, value, options, onChange
         }
       }}>
       <summary ref={trigger} aria-label={`${label}: ${selected}`} className={`${control} flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden`}>
-        <span className="truncate">{selected}</span><ChevronDown size={16} aria-hidden="true" className="shrink-0" />
+        <span className="truncate">{selected}</span><ChevronDown size={16} aria-hidden="true" className="shrink-0 motion-safe:transition-transform group-open:rotate-180" />
       </summary>
-      <div role="group" aria-label={label} className="absolute inset-x-0 top-full z-30 mt-1 grid max-h-64 gap-1 overflow-y-auto rounded-xl border border-(--manage-line) bg-(--manage-surface) p-1 shadow-lg">
+      <div role="group" aria-label={label} className="absolute inset-x-0 top-full z-30 mt-1 grid max-h-64 gap-1 overflow-y-auto rounded-xl border border-(--manage-line) bg-(--manage-surface) p-1 shadow-lg motion-safe:transition-[opacity,translate] motion-safe:duration-150 motion-safe:starting:-translate-y-1 motion-safe:starting:opacity-0">
         {options.map(([key, name]) => (
           <button key={key} type="button" aria-pressed={key === value}
             className="rounded-lg px-3 py-2 text-left text-(--manage-ink) type-supporting! hover:bg-primary hover:text-primary-foreground focus-visible:bg-primary focus-visible:text-primary-foreground aria-pressed:bg-(--manage-page)"

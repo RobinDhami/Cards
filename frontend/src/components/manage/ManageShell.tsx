@@ -153,11 +153,11 @@ export function ManageShell({
     <div className={`manage-app manage-app--sidebar-${sidebarMode} ${className}`.trim()} style={{ '--manage-accent': accent } as React.CSSProperties}>
       {sidebarMode !== 'hidden' ? sidebar : null}
       <div
-        className={`manage-overlay${menuOpen ? ' is-open' : ''}`}
+        className={`manage-overlay motion-safe:transition-opacity motion-safe:duration-200 motion-safe:starting:opacity-0${menuOpen ? ' is-open' : ''}`}
         onClick={() => setMenuOpen(false)}
         aria-hidden="true"
       />
-      <div className={`manage-mobile-drawer${menuOpen ? ' is-open' : ''}`}>
+      <div className={`manage-mobile-drawer motion-safe:transition-transform motion-safe:duration-200 motion-safe:starting:-translate-x-full${menuOpen ? ' is-open' : ''}`}>
         <button
           className="manage-icon-button manage-close"
           type="button"
