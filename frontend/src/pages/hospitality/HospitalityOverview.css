@@ -40,6 +40,16 @@
   .hospitality-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .hospitality-visitors-panel,.hospitality-recent-feedback{grid-column:1/-1}.hospitality-quick-panel{grid-column:auto}
 }
+
+.manage-app--hospitality .hospitality-quick-action > :is(.hospitality-quick-icon, strong, .hospitality-quick-arrow) {
+  grid-row: 1;
+}
+
+.manage-app--hospitality .hospitality-quick-action > strong {
+  font-size: var(--t2c-text-sm);
+  font-weight: var(--t2c-font-weight-semibold);
+  line-height: var(--t2c-leading-snug);
+}
 @media(max-width:620px){
   .hospitality-overview{gap:12px}
   .hospitality-activity-summary>div{gap:9px}.hospitality-activity-summary article,.hospitality-activity-summary article:nth-child(n){min-height:88px;padding:12px}

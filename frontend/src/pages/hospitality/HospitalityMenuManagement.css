@@ -81,6 +81,33 @@
   .menu-list-empty{min-height:180px;padding:20px}
 }
 
+.manage-app--hospitality .category-management-head,
+.manage-app--hospitality .category-management-row {
+  align-items: center;
+  font-size: var(--t2c-text-sm);
+  line-height: var(--t2c-leading-normal);
+}
+
+.manage-app--hospitality .category-management-head,
+.manage-app--hospitality .category-management-identity strong {
+  font-weight: var(--t2c-font-weight-semibold);
+  font-size: var(--t2c-text-sm);
+}
+
+.manage-app--hospitality .category-management-head > :last-child {
+  text-align: right;
+}
+
+.manage-app--hospitality .category-items-count {
+  font-size: var(--t2c-text-sm);
+  font-weight: var(--t2c-font-weight-regular);
+}
+
+.manage-app--hospitality .category-visibility {
+  font-size: var(--t2c-text-xs);
+  font-weight: var(--t2c-font-weight-semibold);
+}
+
 @media (max-width:420px){
   .menu-management-actions{grid-template-columns:1fr}
   .menu-management-actions>div:not(.menu-attribute-tabs){justify-content:flex-start}

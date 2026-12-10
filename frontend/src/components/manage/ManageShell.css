@@ -302,14 +302,15 @@
 
 .manage-title h1 {
   margin: 0;
-  font-size: var(--t2c-text-ui-lg);
-  line-height: var(--t2c-leading-ui);
+  font-size: var(--t2c-text-2xl);
+  font-weight: var(--t2c-font-weight-bold);
+  line-height: var(--t2c-leading-tight);
 }
 
 .manage-title p {
   margin: 3px 0 0;
   color: var(--manage-muted);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .manage-header-actions {
