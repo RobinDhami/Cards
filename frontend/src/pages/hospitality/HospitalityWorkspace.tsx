@@ -47,6 +47,7 @@ import {
 } from "../../components/manage/FormControls";
 import { ManageShell } from "../../components/manage/ManageShell";
 import { DashboardHeaderTools } from "../../components/manage/DashboardHeaderTools";
+import { Heading, Text } from "../../design-system/typography";
 import { apiFetch, apiHref, displayError, jsonBody, queryString } from "../../lib/api";
 import { currentOrganizationId, organizationWorkspaceHref, vanityDashboardMatch } from "../../lib/organizationRoute";
 import { schoolWorkspaceNav } from "../school/schoolWorkspaceNav";
@@ -65,7 +66,6 @@ import { HospitalityBills } from "./HospitalityBills";
 import { HospitalityInventory } from "./HospitalityInventory";
 import "./HospitalityWorkspace.css";
 import "./HospitalityDashboardSystem.css";
-import "./PublicCafeProfile.css";
 
 export type Venue = {
   organization: { id: number; name: string; slogan?: string };
@@ -1876,13 +1876,13 @@ function CafeSocialIcon({ type, icon }: { type: string; icon?: string }) {
 }
 
 function CafeLoyaltyPanel({ programName, programType, stampGoal, pointsToReward, pointsPerCurrency, hasCard, onJoin }: { programName: string; programType: 'rewards' | 'points' | 'stamps'; stampGoal: number; pointsToReward: number; pointsPerCurrency: string; hasCard: boolean; onJoin: () => void }) {
-  return <section className="cafe-loyalty" aria-labelledby="cafe-loyalty-title">
-    <span className="cafe-loyalty-mark" aria-hidden="true"><Gift size={20} /></span>
-    <div>
-      <strong id="cafe-loyalty-title">{programName}</strong>
-      <p>{programType === 'stamps' ? `Collect ${stampGoal} stamps to earn ${programName}.` : programType === 'points' ? `Earn ${pointsPerCurrency} point${pointsPerCurrency === '1.00' ? '' : 's'} per rupee. ${pointsToReward} points earns ${programName}.` : `Earn rewards on every eligible visit.`}</p>
+  return <section className="grid grid-cols-[42px_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-[#e8dfd4] bg-[#fffdf9] p-3.5 shadow-[0_4px_14px_#38201608] max-[380px]:grid-cols-[38px_minmax(0,1fr)] max-[380px]:gap-2.5" aria-labelledby="cafe-loyalty-title">
+    <span className="grid size-[42px] place-items-center rounded-full bg-[#fff0d8] [color:#b56a13] max-[380px]:size-[38px]" aria-hidden="true"><Gift size={20} /></span>
+    <div className="min-w-0">
+      <Heading as="h3" variant="card-title" id="cafe-loyalty-title">{programName}</Heading>
+      <Text as="p" variant="supporting" className="mt-0.5">{programType === 'stamps' ? `Collect ${stampGoal} stamps to earn ${programName}.` : programType === 'points' ? `Earn ${pointsPerCurrency} point${pointsPerCurrency === '1.00' ? '' : 's'} per rupee. ${pointsToReward} points earns ${programName}.` : `Earn rewards on every eligible visit.`}</Text>
     </div>
-    <button type="button" onClick={onJoin}>{hasCard ? 'View loyalty card' : 'Join rewards'}</button>
+    <button className="min-h-[38px] rounded-[10px] border-0 bg-[var(--cafe-brand)] px-3 type-label text-white max-[380px]:col-start-2 max-[380px]:w-full" type="button" onClick={onJoin}>{hasCard ? 'View loyalty card' : 'Join rewards'}</button>
   </section>;
 }
 
@@ -1938,41 +1938,41 @@ function CafeLoyaltySheet({
     }).then((image) => { if (active) setQrImage(image); });
     return () => { active = false; };
   }, [activeMembership.memberId, stage]);
-  return <div className="cafe-loyalty-sheet-wrap" role="presentation">
-    <button className="cafe-loyalty-backdrop" type="button" aria-label="Close rewards" onClick={onClose} />
-    <section className="cafe-loyalty-sheet" role="dialog" aria-modal="true" aria-labelledby="cafe-loyalty-sheet-title">
-      <span className="cafe-loyalty-sheet-handle" aria-hidden="true" />
-      <button className="cafe-loyalty-close" type="button" onClick={onClose} aria-label="Close rewards" autoFocus={stage === "card"}><X size={20} /></button>
-      {stage === "join" ? <form onSubmit={(event) => onSubmit(event, country.prefix ? `${country.prefix}${phone.replace(/\D/g, "")}` : phone)}>
-        <span className="cafe-loyalty-sheet-icon" aria-hidden="true"><Coffee size={24} /></span>
-        <h2 id="cafe-loyalty-sheet-title">Join {programName}</h2>
-        <p>Enter your name and phone number to join and keep one loyalty card with {cafeName}.</p>
-        <label>Full name<input autoFocus value={name} onChange={(event) => onNameChange(event.target.value)} autoComplete="name" placeholder="Your name" /></label>
-        <label>Mobile number
-          <span className="cafe-loyalty-phone-field">
-            <select className="cafe-loyalty-country" aria-label="Country code" value={countryId} onChange={(event) => setCountryId(event.target.value as typeof countryId)}>
+  return <div className="fixed inset-0 z-[120]" role="presentation">
+    <button className="absolute inset-0 w-full border-0 bg-[#21130eb8]" type="button" aria-label="Close rewards" onClick={onClose} />
+    <section className="absolute inset-x-0 bottom-0 mx-auto grid max-w-[560px] max-h-[min(80dvh,620px)] w-full gap-3 overflow-y-auto rounded-t-[24px] bg-[#fffdf9] px-[22px] pb-7 pt-[22px] shadow-[0_-20px_56px_#21130e2b] max-[380px]:px-[18px]" role="dialog" aria-modal="true" aria-labelledby="cafe-loyalty-sheet-title">
+      <span className="mx-auto mb-1.5 block h-1 w-[38px] rounded-full bg-[#d7d0c7]" aria-hidden="true" />
+      <button className="absolute right-3 top-3 grid size-9 place-items-center rounded-full border-0 bg-transparent [color:var(--cafe-ink)]" type="button" onClick={onClose} aria-label="Close rewards" autoFocus={stage === "card"}><X size={20} /></button>
+      {stage === "join" ? <form className="grid gap-3.5" onSubmit={(event) => onSubmit(event, country.prefix ? `${country.prefix}${phone.replace(/\D/g, "")}` : phone)}>
+        <span className="grid size-[46px] place-items-center rounded-full bg-[#f7eadc] [color:var(--cafe-brand)]" aria-hidden="true"><Coffee size={24} /></span>
+        <Heading as="h2" variant="section-title" id="cafe-loyalty-sheet-title">Join {programName}</Heading>
+        <Text as="p" variant="body" className="-mt-2">Enter your name and phone number to join and keep one loyalty card with {cafeName}.</Text>
+        <label className="grid gap-2 type-label">Full name<input className="min-h-12 rounded-[11px] border border-[#dcd1c2] px-3 [color:var(--cafe-ink)]" autoFocus value={name} onChange={(event) => onNameChange(event.target.value)} autoComplete="name" placeholder="Your name" /></label>
+        <label className="grid gap-2 type-label">Mobile number
+          <span className="flex min-h-12 overflow-hidden rounded-[11px] border border-[#dcd1c2] bg-white">
+            <select className="w-28 shrink-0 border-0 border-r border-[#e8dfd4] bg-white px-2 type-label [color:var(--cafe-ink)]" aria-label="Country code" value={countryId} onChange={(event) => setCountryId(event.target.value as typeof countryId)}>
               {loyaltyPhoneCountries.map((item) => <option key={item.id} value={item.id}>{item.flag} {item.label} ({item.prefix || "E.164"})</option>)}
             </select>
-            <input autoFocus value={phone} onChange={(event) => onPhoneChange(event.target.value)} type="tel" inputMode="tel" autoComplete="tel-national" placeholder={country.placeholder} required />
+            <input className="min-h-12 w-full border-0 px-3 [color:var(--cafe-ink)]" autoFocus value={phone} onChange={(event) => onPhoneChange(event.target.value)} type="tel" inputMode="tel" autoComplete="tel-national" placeholder={country.placeholder} required />
           </span>
         </label>
-        <button className="cafe-primary" type="submit" disabled={joining}>{joining ? "Opening your card…" : "Continue"}</button>
-        <small>Already a member? Enter the same number to open your card.</small>
-        {message ? <p className="cafe-loyalty-message" role="status">{message}</p> : null}
-      </form> : <div className="cafe-loyalty-card-state">
-        <h2 id="cafe-loyalty-sheet-title">{programName}</h2>
-        {programType === 'stamps' ? <><p>{activeMembership.stampCount} of {activeMembership.stampGoal} stamps</p><div className="cafe-loyalty-stamps" aria-label={`${activeMembership.stampCount} of ${activeMembership.stampGoal} stamps collected`}>{Array.from({ length: activeMembership.stampGoal }, (_, index) => <span className={index < activeMembership.stampCount ? "is-filled" : ""} key={index}><Coffee size={18} /></span>)}</div></> : <p>{programType === 'points' ? `${Number(activeMembership.rewardBalance || 0).toFixed(0)} of ${pointsToReward} points` : `Rs. ${Number(activeMembership.rewardBalance || 0).toFixed(2)} ${programName}`}</p>}
-        <div className="cafe-loyalty-member-id"><small>Member ID</small><strong>{activeMembership.memberId}</strong></div>
-        <p className="cafe-loyalty-card-note">Show this card at {cafeName} to collect {programType === 'stamps' ? 'a stamp' : programType === 'points' ? 'points' : 'rewards'}.</p>
-        <div className="cafe-loyalty-wallet-row">
-          <div className="cafe-loyalty-qr">{qrImage ? <img src={qrImage} alt={`Rewards QR code for ${activeMembership.memberId}`} /> : <span>Preparing QR…</span>}</div>
-          <div className="cafe-loyalty-wallet-actions">
-            <p>Scan at {cafeName} to collect {programType === 'stamps' ? 'a stamp' : programType === 'points' ? 'points' : 'rewards'}.</p>
-            <button type="button" disabled title="Wallet pass setup is coming next"><FaApple aria-hidden="true" /> Add to Apple Wallet</button>
-            <button type="button" disabled title="Wallet pass setup is coming next"><img src={socialIconAssets.googleReview} alt="" aria-hidden="true" /> Add to Google Wallet</button>
+        <button className="min-h-10 rounded-[10px] border-0 bg-[var(--cafe-brand)] px-3 type-label text-white" type="submit" disabled={joining}>{joining ? "Opening your card…" : "Continue"}</button>
+        <Text as="small" variant="caption" className="text-center">Already a member? Enter the same number to open your card.</Text>
+        {message ? <Text as="p" variant="label" role="status" className="text-center [color:var(--cafe-brand)]">{message}</Text> : null}
+      </form> : <div className="grid gap-3.5">
+        <Heading as="h2" variant="section-title" id="cafe-loyalty-sheet-title">{programName}</Heading>
+        {programType === 'stamps' ? <><Text as="p" variant="label">{activeMembership.stampCount} of {activeMembership.stampGoal} stamps</Text><div className="flex flex-wrap gap-2 py-1 max-[380px]:gap-1.5" aria-label={`${activeMembership.stampCount} of ${activeMembership.stampGoal} stamps collected`}>{Array.from({ length: activeMembership.stampGoal }, (_, index) => <span className={`grid size-[42px] place-items-center rounded-full border-2 border-dashed border-[#d8d0c6] [color:#b7afa5] max-[380px]:size-[39px] ${index < activeMembership.stampCount ? "border-[var(--cafe-brand)] bg-[var(--cafe-brand)] text-white" : ""}`} key={index}><Coffee size={18} /></span>)}</div></> : <Text as="p" variant="label">{programType === 'points' ? `${Number(activeMembership.rewardBalance || 0).toFixed(0)} of ${pointsToReward} points` : `Rs. ${Number(activeMembership.rewardBalance || 0).toFixed(2)} ${programName}`}</Text>}
+        <div className="grid gap-1 border-t border-[var(--cafe-line)] pt-3.5"><Text as="small" variant="caption" className="uppercase">Member ID</Text><Text as="span" variant="label" className="[overflow-wrap:anywhere]">{activeMembership.memberId}</Text></div>
+        <Text as="p" variant="supporting">Show this card at {cafeName} to collect {programType === 'stamps' ? 'a stamp' : programType === 'points' ? 'points' : 'rewards'}.</Text>
+        <div className="grid grid-cols-[116px_minmax(0,1fr)] items-center gap-3 border-t border-[var(--cafe-line)] pt-3.5 max-[380px]:grid-cols-[102px_minmax(0,1fr)] max-[380px]:gap-2.5">
+          <div className="grid size-[116px] place-items-center overflow-hidden rounded-xl border border-[#e2d7c8] bg-white text-center type-caption [color:var(--cafe-muted)] max-[380px]:size-[102px]">{qrImage ? <img className="size-full object-contain" src={qrImage} alt={`Rewards QR code for ${activeMembership.memberId}`} /> : <span>Preparing QR…</span>}</div>
+          <div className="grid gap-2">
+            <Text as="p" variant="supporting">Scan at {cafeName} to collect {programType === 'stamps' ? 'a stamp' : programType === 'points' ? 'points' : 'rewards'}.</Text>
+            <button className="flex min-h-9 items-center justify-center gap-2 rounded-[9px] border border-black bg-black px-2 type-label text-white disabled:cursor-not-allowed" type="button" disabled title="Wallet pass setup is coming next"><FaApple aria-hidden="true" /> Add to Apple Wallet</button>
+            <button className="flex min-h-9 items-center justify-center gap-2 rounded-[9px] border border-[#d6d6d6] bg-white px-2 type-label [color:#292929] disabled:cursor-not-allowed max-[380px]:type-caption" type="button" disabled title="Wallet pass setup is coming next"><img className="size-4 object-contain" src={socialIconAssets.googleReview} alt="" aria-hidden="true" /> Add to Google Wallet</button>
           </div>
         </div>
-        <small className="cafe-loyalty-wallet-note">Wallet passes will be available after the Apple and Google pass setup is complete.</small>
+        <Text as="small" variant="supporting">Wallet passes will be available after the Apple and Google pass setup is complete.</Text>
       </div>}
     </section>
   </div>;
@@ -2216,6 +2216,7 @@ export function PublicHospitalityProfile() {
   const socialLinks = [...venue.links].sort((left, right) =>
     (socialPriority[left.link_type] ?? 99) - (socialPriority[right.link_type] ?? 99)
   );
+  const hasCover = Boolean(venue.venue.coverImage);
   const openMenu = () => { setActiveTab("menu"); track("menu_open", "menu"); };
   async function shareProfile() {
     try {
@@ -2245,28 +2246,28 @@ export function PublicHospitalityProfile() {
     setShareMessage("Contact card downloaded");
   }
   return (
-    <main className={`hospitality-public cafe-public ${activeTab === "menu" ? "is-menu" : ""}`} style={{ "--cafe-brand": /^#[0-9a-f]{6}$/i.test(venue.venue.primaryColor) ? venue.venue.primaryColor : "#3e5948" } as CSSProperties}>
-      <header className="cafe-header">
-        <div className="cafe-toolbar">
-          <button type="button" aria-label="Back to café home" onClick={() => { setActiveTab("home"); setSelectedCategory(null); }}><ArrowLeft size={21} /></button>
-          <span className="cafe-toolbar-actions">{tableAccessGranted ? <button type="button" className="cafe-cart-icon" aria-label="View order" onClick={() => setCartOpen(true)}><ShoppingCart size={22} /><b>{orderItems.reduce((total, item) => total + item.quantity, 0)}</b></button> : null}<button type="button" aria-label="Share café profile" onClick={() => void shareProfile()}><Share2 size={21} /></button></span>
+    <main className={`mx-auto my-[18px] min-h-screen w-full max-w-[560px] rounded-[26px] border border-[var(--cafe-line)] bg-[#fffdf8] [color:var(--cafe-ink)] [--cafe-ink:#34160d] [--cafe-muted:#6d7180] [--cafe-line:#e8e1d7] shadow-[0_12px_45px_#38201612] max-[560px]:my-0 max-[560px]:min-h-dvh max-[560px]:rounded-none max-[560px]:border-0 max-[560px]:shadow-none [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#bd8445] ${activeTab === "menu" ? "max-[520px]:pb-[78px]" : ""}`} style={{ "--cafe-brand": /^#[0-9a-f]{6}$/i.test(venue.venue.primaryColor) ? venue.venue.primaryColor : "#3e5948" } as CSSProperties}>
+      <header className="relative pb-2 text-left">
+        <div className="absolute inset-x-5 top-5 z-[2] flex justify-between max-[560px]:inset-x-[17px] max-[560px]:top-[17px]">
+          <button className="grid size-[46px] place-items-center rounded-full border-0 bg-[#fffdfa] [color:var(--cafe-ink)] shadow-[0_8px_24px_#32170d26] max-[560px]:size-[42px]" type="button" aria-label="Back to café home" onClick={() => { setActiveTab("home"); setSelectedCategory(null); }}><ArrowLeft size={24} /></button>
+          <span className="flex gap-2">{tableAccessGranted ? <button className="relative grid size-[46px] place-items-center rounded-full border-0 bg-[#fffdfa] [color:var(--cafe-ink)] shadow-[0_8px_24px_#32170d26] max-[560px]:size-[42px]" type="button" aria-label="View order" onClick={() => setCartOpen(true)}><ShoppingCart size={24} /><Text as="span" variant="label" className="absolute -right-[7px] -top-[7px] grid size-[23px] place-items-center rounded-full border-2 border-white bg-[#1261d8] text-white">{orderItems.reduce((total, item) => total + item.quantity, 0)}</Text></button> : null}<button className="grid size-[46px] place-items-center rounded-full border-0 bg-[#fffdfa] [color:var(--cafe-ink)] shadow-[0_8px_24px_#32170d26] max-[560px]:size-[42px]" type="button" aria-label="Share café profile" onClick={() => void shareProfile()}><Share2 size={24} /></button></span>
         </div>
-        {shareMessage ? <p role="status" className="cafe-share-status">{shareMessage}</p> : null}
-        {venue.venue.coverImage ? <img className="cafe-cover" src={venue.venue.coverImage} alt={`${venue.organization.name} café`} fetchPriority="high" /> : null}
-        <div className="cafe-identity">
-          {venue.venue.logo ? <img className="hospitality-public-logo" src={venue.venue.logo} alt="" /> : <span className="cafe-monogram" aria-hidden="true">{initials}</span>}
-          <div><h1>{venue.organization.name}</h1>
-          {venue.venue.address ? <p className="cafe-location"><MapPin size={15} />{venue.venue.address}</p> : null}
-          {venue.organization.slogan ? <p className="cafe-description">{venue.organization.slogan} <Leaf size={17} /></p> : null}</div>
+        {shareMessage ? <Text as="p" variant="caption" role="status" className="absolute right-4 top-[68px] z-[3] rounded-lg bg-white px-3 py-2">{shareMessage}</Text> : null}
+        {hasCover ? <img className="block h-[250px] w-full object-cover [border-radius:0_0_52%_8%/0_0_9%_5%] max-[560px]:h-[170px] max-[410px]:h-40" src={venue.venue.coverImage} alt={`${venue.organization.name} café`} fetchPriority="high" /> : null}
+        <div className={`px-7 max-[560px]:px-[22px] max-[410px]:px-[18px] ${hasCover ? "" : "pt-[70px]"}`}>
+          {venue.venue.logo ? <img className={`relative mb-2 flex size-[106px] items-center justify-center rounded-full border-[6px] border-[#fffcf5] bg-[var(--cafe-brand)] object-contain text-white shadow-[0_3px_9px_#38201625] max-[560px]:size-[92px] max-[410px]:size-[86px] ${hasCover ? "-mt-[92px] max-[560px]:-mt-[46px] max-[410px]:-mt-[43px]" : "mt-0"}`} src={venue.venue.logo} alt="" /> : <span className={`relative mb-2 flex size-[106px] items-center justify-center rounded-full border-[6px] border-[#fffcf5] bg-[var(--cafe-brand)] [font-family:Georgia,serif] [font-size:38px] text-white shadow-[0_3px_9px_#38201625] max-[560px]:size-[92px] max-[410px]:size-[86px] ${hasCover ? "-mt-[92px] max-[560px]:-mt-[46px] max-[410px]:-mt-[43px]" : "mt-0"}`} aria-hidden="true">{initials}</span>}
+          <div><Heading as="h1" variant="page-title" className="mb-[5px] [overflow-wrap:anywhere]">{venue.organization.name}</Heading>
+          {venue.venue.address ? <Text as="p" variant="supporting" className="flex items-start gap-[7px]"><MapPin className="mt-0.5 shrink-0" size={18} />{venue.venue.address}</Text> : null}
+          {venue.organization.slogan ? <Text as="p" variant="body" className="mt-1.5 hidden items-center gap-2 max-[560px]:flex"><Leaf className="shrink-0 [color:var(--cafe-brand)]" size={17} />{venue.organization.slogan}</Text> : null}</div>
         </div>
-        <div className="cafe-entry-actions">
-          <div className="cafe-quick-actions">
-            {venue.venue.phone ? <a href={`tel:${venue.venue.phone}`} onClick={() => track("social_click", "call")}><Phone size={17} />Call</a> : null}
-            <button type="button" onClick={saveContact}><UserPlus size={17} />Save contact</button>
+        <div className="w-full px-6 pb-[5px] pt-4 max-[560px]:px-[22px] max-[560px]:pb-1 max-[560px]:pt-3.5 max-[410px]:px-[18px]">
+          <div className="grid w-full grid-cols-2 gap-3.5">
+            {venue.venue.phone ? <a className="flex min-h-11 min-w-0 items-center justify-center gap-2.5 rounded-[14px] border-0 bg-[var(--cafe-brand)] px-2.5 py-2 no-underline text-white shadow-[0_10px_22px_color-mix(in_srgb,var(--cafe-brand)_18%,transparent)]" href={`tel:${venue.venue.phone}`} onClick={() => track("social_click", "call")}><Phone size={20} />Call</a> : null}
+            <button className="flex min-h-11 min-w-0 items-center justify-center gap-2.5 rounded-[14px] border-2 border-[var(--cafe-brand)] bg-[#fffdf8] px-2.5 py-2 [color:var(--cafe-brand)]" type="button" onClick={saveContact}><UserPlus size={20} />Save contact</button>
           </div>
         </div>
       </header>
-      <nav className="hospitality-public-tabs">
+      <nav className="sticky top-0 z-20 mx-5 grid grid-cols-2 border-b border-[#e8e1d7] bg-[#fffdf8] [&>button]:min-h-11 [&>button]:type-label [&>button]:border-b-2 [&>button]:border-transparent [&>button[aria-pressed=true]]:border-[var(--cafe-brand)]">
         <button
           aria-pressed={activeTab === "home"}
           className={activeTab === "home" ? "is-active" : ""}
@@ -2283,12 +2284,12 @@ export function PublicHospitalityProfile() {
         </button>
       </nav>
       {activeTab === "home" ? (
-        <section>
-          {specialItems.length ? <section className="cafe-specials" aria-labelledby="cafe-specials-title">
-            <div className="cafe-section-heading"><h2 id="cafe-specials-title">Our Specials</h2></div>
-            <div className="cafe-specials-rail">
-              {specialItems.map((entry) => <button type="button" className="cafe-special-card" aria-label={`View details for ${entry.name}`} key={entry.id ?? `${entry.categoryName}:${entry.name}`} onClick={() => { setSelectedMenuItem(entry); track("menu_item_click", "special", entry.name); }}>
-                {entry.image ? <img src={entry.image} alt="" loading="lazy" /> : <span className="cafe-special-placeholder"><Utensils size={24} /></span>}
+        <section className="grid gap-4 px-4 py-3">
+          {specialItems.length ? <section className="min-w-0" aria-labelledby="cafe-specials-title">
+            <div className="mb-2"><Heading as="h2" variant="section-title" id="cafe-specials-title">Our Specials</Heading></div>
+            <div className="flex gap-2 overflow-x-auto">
+              {specialItems.map((entry) => <button type="button" className="w-24 shrink-0 overflow-hidden rounded-xl [&>img]:h-14 [&>img]:w-full [&>img]:object-cover" aria-label={`View details for ${entry.name}`} key={entry.id ?? `${entry.categoryName}:${entry.name}`} onClick={() => { setSelectedMenuItem(entry); track("menu_item_click", "special", entry.name); }}>
+                {entry.image ? <img src={entry.image} alt="" loading="lazy" /> : <span className="grid h-14 place-items-center bg-[#f0e8dc]"><Utensils size={24} /></span>}
               </button>)}
             </div>
           </section> : null}
@@ -2301,75 +2302,75 @@ export function PublicHospitalityProfile() {
             hasCard={Boolean(loyaltyMembership)}
             onJoin={() => { setLoyaltyMessage(""); setLoyaltySheet(loyaltyMembership ? "card" : "join"); }}
           /> : null}
-          {(scheduleEntries.length || venue.venue.openingHours) ? (hasVariableHours ? <details className="hospitality-public-hours">
-            <summary><span aria-hidden="true" className={`cafe-hours-status ${hoursStatusClass}`} /><span className="cafe-hours-copy"><small>Today</small><strong>{isClosedToday ? "Closed" : todaySchedule ? "Open" : todayLabel}</strong>{!isClosedToday ? <span>{todayHours}</span> : null}</span><span className="cafe-hours-action">View weekly hours <ChevronRight size={18} /></span></summary>
-            {scheduleEntries.length ? <dl><div className="cafe-weekly-hours-label">Weekly hours</div>{openingScheduleRows(venue.venue.openingSchedule).map((row) => <div key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl> : <p>{venue.venue.openingHours}</p>}
-          </details> : <div className="cafe-simple-hours"><span aria-hidden="true" className={`cafe-hours-status ${hoursStatusClass}`} /><span><strong>{todayLabel}</strong><span>{todayHours}</span></span></div>) : null}
-          {(venue.venue.email || venue.venue.whatsapp || venue.venue.website || venue.links.length > 0) ? <div className="cafe-connect"><div className="hospitality-links">
-            {venue.venue.whatsapp && !socialLinks.some((link) => link.link_type === 'whatsapp') ? <a href={`https://wa.me/${venue.venue.whatsapp.replace(/\D/g, "")}`} onClick={() => track("social_click", "whatsapp")} target="_blank" rel="noreferrer"><span className="cafe-social-icon is-whatsapp"><CafeSocialIcon type="whatsapp" /></span>WhatsApp</a> : null}
+          {(scheduleEntries.length || venue.venue.openingHours) ? (hasVariableHours ? <details className="overflow-hidden rounded-2xl border border-[#e6ded4] bg-[#fffdf9] shadow-[0_2px_8px_#38201608]">
+            <summary className="flex min-h-[74px] cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden"><span aria-hidden="true" className={`size-3 shrink-0 rounded-full border-[3px] border-[#fffaf4] shadow-[0_0_0_2px] ${hoursStatusClass === "is-open" ? "bg-[#238b57] [color:#238b5738]" : hoursStatusClass === "is-closed" ? "bg-[#c24c42] [color:#c24c4238]" : "bg-[#8d867c] [color:#8d867c38]"}`} /><span className="grid min-w-[66px] gap-0.5"><Text as="small" variant="caption" className="uppercase">Today</Text><Text as="span" variant="label">{isClosedToday ? "Closed" : todaySchedule ? "Open" : todayLabel}</Text>{!isClosedToday ? <Text as="span" variant="supporting">{todayHours}</Text> : null}</span><span className="ml-auto inline-flex min-h-10 items-center gap-1 rounded-full bg-[var(--cafe-brand)] px-3 type-label text-white">View weekly hours <ChevronRight size={18} /></span></summary>
+            {scheduleEntries.length ? <dl className="m-0 border-t border-[var(--cafe-line)] px-4 pb-3.5 pt-3"><Text as="span" variant="caption" className="mb-2 uppercase">Weekly hours</Text>{openingScheduleRows(venue.venue.openingSchedule).map((row) => <div className="flex justify-between gap-4 py-1 type-supporting" key={row.label}><dt>{row.label}</dt><dd className="m-0 text-right">{row.value}</dd></div>)}</dl> : <Text as="p" variant="supporting" className="border-t border-[var(--cafe-line)] px-4 py-3.5 whitespace-pre-line">{venue.venue.openingHours}</Text>}
+          </details> : <div className="flex min-h-14 items-center gap-3 rounded-2xl border border-[#e6ded4] bg-[#fffdf9] px-4 py-3 shadow-[0_2px_8px_#38201608]"><span aria-hidden="true" className={`size-3 shrink-0 rounded-full border-[3px] border-[#fffaf4] shadow-[0_0_0_2px] ${hoursStatusClass === "is-open" ? "bg-[#238b57] [color:#238b5738]" : hoursStatusClass === "is-closed" ? "bg-[#c24c42] [color:#c24c4238]" : "bg-[#8d867c] [color:#8d867c38]"}`} /><span className="grid gap-0.5"><Text as="span" variant="label">{todayLabel}</Text><Text as="span" variant="supporting">{todayHours}</Text></span></div>) : null}
+          {(venue.venue.email || venue.venue.whatsapp || venue.venue.website || venue.links.length > 0) ? <div className="rounded-2xl border border-[#e6ded4] bg-white px-2.5 py-4"><div className="grid auto-cols-[calc((100%-30px)/4)] grid-flow-col gap-2.5 overflow-x-auto snap-x [&>a]:snap-start [&>a]:flex [&>a]:flex-col [&>a]:items-center [&>a]:gap-2 [&>a]:type-caption [&>a]:no-underline">
+            {venue.venue.whatsapp && !socialLinks.some((link) => link.link_type === 'whatsapp') ? <a href={`https://wa.me/${venue.venue.whatsapp.replace(/\D/g, "")}`} onClick={() => track("social_click", "whatsapp")} target="_blank" rel="noreferrer"><span className="grid size-12 place-items-center rounded-full bg-[#f4eee6] [color:var(--cafe-brand)] max-[380px]:size-11 [&_img]:size-[30px] [&_img]:object-contain [&_svg]:size-6"><CafeSocialIcon type="whatsapp" /></span>WhatsApp</a> : null}
             {socialLinks.map((link) => (
               <a href={link.value} key={link.id} onClick={() => track("social_click", `social_${link.link_type}`)} target="_blank" rel="noreferrer">
-                <span className={`cafe-social-icon is-${link.link_type}`}><CafeSocialIcon type={link.link_type} icon={link.icon} /></span>{link.label || link.link_type}
+                <span className="grid size-12 place-items-center rounded-full bg-[#f4eee6] [color:var(--cafe-brand)] max-[380px]:size-11 [&_img]:size-[30px] [&_img]:object-contain [&_svg]:size-6"><CafeSocialIcon type={link.link_type} icon={link.icon} /></span>{link.label || link.link_type}
               </a>
             ))}
-            {venue.venue.website && !socialLinks.some((link) => link.link_type === 'website') ? <a href={venue.venue.website} onClick={() => track("social_click", "website")} target="_blank" rel="noreferrer"><span className="cafe-social-icon is-website"><CafeSocialIcon type="website" /></span>Website</a> : null}
-            {venue.venue.email && !socialLinks.some((link) => link.link_type === 'email') ? <a href={`mailto:${venue.venue.email}`}><span className="cafe-social-icon is-email"><CafeSocialIcon type="email" /></span>Email</a> : null}
+            {venue.venue.website && !socialLinks.some((link) => link.link_type === 'website') ? <a href={venue.venue.website} onClick={() => track("social_click", "website")} target="_blank" rel="noreferrer"><span className="grid size-12 place-items-center rounded-full bg-[#f4eee6] [color:var(--cafe-brand)] max-[380px]:size-11 [&_img]:size-[30px] [&_img]:object-contain [&_svg]:size-6"><CafeSocialIcon type="website" /></span>Website</a> : null}
+            {venue.venue.email && !socialLinks.some((link) => link.link_type === 'email') ? <a href={`mailto:${venue.venue.email}`}><span className="grid size-12 place-items-center rounded-full bg-[#f4eee6] [color:var(--cafe-brand)] max-[380px]:size-11 [&_img]:size-[30px] [&_img]:object-contain [&_svg]:size-6"><CafeSocialIcon type="email" /></span>Email</a> : null}
           </div></div> : null}
-          {venue.feedbackEnabled ? <section className="cafe-feedback-section" aria-labelledby="cafe-feedback-title">
+          {venue.feedbackEnabled ? <section className="my-2 [&>header]:mb-3 [&>header]:grid [&>header]:gap-2" aria-labelledby="cafe-feedback-title">
               <header>
-                <h2 id="cafe-feedback-title">Customer feedback</h2>
-                {venue.rating.count > 0 ? <div className="cafe-feedback-score" aria-label={`${venue.rating.average.toFixed(1)} out of 5 from ${venue.rating.count} ${venue.rating.count === 1 ? "rating" : "ratings"}`}>
+                <Heading as="h2" variant="section-title" id="cafe-feedback-title">Customer feedback</Heading>
+                {venue.rating.count > 0 ? <div className="flex items-center gap-2 type-supporting [&>span]:inline-flex [&>span]:[color:#e69a17]" aria-label={`${venue.rating.average.toFixed(1)} out of 5 from ${venue.rating.count} ${venue.rating.count === 1 ? "rating" : "ratings"}`}>
                   <strong>{venue.rating.average.toFixed(1)}</strong>
                   <span aria-hidden="true">{[1, 2, 3, 4, 5].map((rating) => <Star key={rating} size={18} fill={rating <= Math.round(venue.rating.average) ? "currentColor" : "none"} />)}</span>
                   <small>{venue.rating.count} {venue.rating.count === 1 ? "rating" : "ratings"}</small>
                 </div> : null}
               </header>
-              <form id="feedback" onSubmit={submitFeedback} className="hospitality-feedback">
-                <div className="cafe-rating-prompt">
-                  <div><strong>How was your visit?</strong><span>Your feedback is private to this café.</span></div>
-                  <div className="cafe-stars" role="group" aria-label="Rating">
+              <form id="feedback" onSubmit={submitFeedback} className="grid gap-[17px] rounded-[18px] border border-[#dfd7cd] bg-white p-[18px]">
+                <div className="grid gap-3">
+                  <div><Heading as="h3" variant="card-title">How was your visit?</Heading><Text as="span" variant="supporting">Your feedback is private to this café.</Text></div>
+                  <div className="flex w-full max-w-[250px] justify-between [&>button]:grid [&>button]:size-11 [&>button]:place-items-center [&>button]:[color:#737784] [&>button[data-selected=true]]:[color:#b56900]" role="group" aria-label="Rating">
                     {[1, 2, 3, 4, 5].map((rating) => <button key={rating} type="button" aria-label={`Rate ${rating} out of 5`} aria-pressed={feedback.rating === rating} data-selected={rating <= feedback.rating ? "true" : undefined} onClick={() => { setFeedback({ ...feedback, rating }); track("rating_click", "rating", String(rating)); }}><Star size={27} fill={rating <= feedback.rating ? "currentColor" : "none"} /></button>)}
                   </div>
                 </div>
-                <label className="cafe-message">Message <span>(optional)</span><TextArea value={feedback.comment} maxLength={2000} onChange={(e) => setFeedback({ ...feedback, comment: e.target.value })} placeholder="Tell us more…" /></label>
-                <label className="hospitality-feedback-contact-toggle"><input type="checkbox" checked={feedback.shareContact} onChange={(e) => setFeedback({ ...feedback, shareContact: e.target.checked })} /> Let the café contact me about this feedback</label>
-                {feedback.shareContact ? <div className="hospitality-feedback-contact-fields">
+                <label className="grid gap-2 type-label [&>textarea]:min-h-24">Message <span>(optional)</span><TextArea value={feedback.comment} maxLength={2000} onChange={(e) => setFeedback({ ...feedback, comment: e.target.value })} placeholder="Tell us more…" /></label>
+                <label className="flex items-center gap-2 type-label [&>input]:size-[19px] [&>input]:accent-[var(--cafe-brand)]"><input type="checkbox" checked={feedback.shareContact} onChange={(e) => setFeedback({ ...feedback, shareContact: e.target.checked })} /> Let the café contact me about this feedback</label>
+                {feedback.shareContact ? <div className="grid grid-cols-2 gap-2 type-supporting max-[410px]:grid-cols-1 [&>label]:grid [&>small]:col-span-full">
                     <label>Name <span>(optional)</span><TextInput value={feedback.contactName} maxLength={120} onChange={(e) => setFeedback({ ...feedback, contactName: e.target.value })} /></label>
                     <label>Email <span>(optional)</span><TextInput type="email" value={feedback.contactEmail} onChange={(e) => setFeedback({ ...feedback, contactEmail: e.target.value })} /></label>
                     <label>Phone <span>(optional)</span><TextInput type="tel" value={feedback.contactPhone} maxLength={40} onChange={(e) => setFeedback({ ...feedback, contactPhone: e.target.value })} /></label>
                     <small>These details are visible only to this business and are never displayed publicly.</small>
                 </div>
                 : null}
-                <label className="hospitality-feedback-honeypot" aria-hidden="true">Company website<input tabIndex={-1} autoComplete="off" value={feedback.company_website} onChange={(e) => setFeedback({ ...feedback, company_website: e.target.value })} /></label>
-                <button type="submit" className="cafe-primary" disabled={sendingFeedback}>{sendingFeedback ? "Sending…" : "Send feedback"}</button>
+                <label className="sr-only" aria-hidden="true">Company website<input tabIndex={-1} autoComplete="off" value={feedback.company_website} onChange={(e) => setFeedback({ ...feedback, company_website: e.target.value })} /></label>
+                <button type="submit" className="flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--cafe-brand)] px-3 py-2 type-label text-white disabled:opacity-60" disabled={sendingFeedback}>{sendingFeedback ? "Sending…" : "Send feedback"}</button>
                 {feedbackMessage ? <small role="status">{feedbackMessage}</small> : null}
               </form>
             </section> : null}
-          {venue.venue.mapUrl ? <article className="cafe-map">
+          {venue.venue.mapUrl ? <article className="h-[170px] overflow-hidden rounded-2xl border border-[#eee6da] [&>iframe]:size-full [&>div]:flex [&>div]:gap-3 [&>div]:p-4">
             {venue.venue.address ? <iframe title={`Map for ${venue.organization.name}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${venue.organization.name}, ${venue.venue.address}`)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : <div><MapPin size={28} />{venue.organization.name}</div>}
           </article> : null}
-          {venue.venue.googleReviewUrl ? <article className="cafe-google-reviews">
-            <div className="cafe-google-review-copy"><img src={socialIconAssets.googleReview} alt="" /><span><strong>Review us on Google</strong><small>Share your public review</small></span></div>
-            <a className="cafe-google-review-link" href={venue.venue.googleReviewUrl} onClick={() => track("google_review_click", "google_review")} target="_blank" rel="noreferrer">Write a review</a>
+          {venue.venue.googleReviewUrl ? <article className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#eee6da] bg-[#fffaf4] px-4 py-3">
+            <div className="flex items-center gap-2.5 [&>img]:size-10 [&>span]:grid [&_small]:type-supporting"><img src={socialIconAssets.googleReview} alt="" /><span><strong>Review us on Google</strong><small>Share your public review</small></span></div>
+            <a className="rounded-full bg-[var(--cafe-brand)] px-4 py-2.5 type-label text-white no-underline" href={venue.venue.googleReviewUrl} onClick={() => track("google_review_click", "google_review")} target="_blank" rel="noreferrer">Write a review</a>
           </article> : null}
         </section>
       ) : (
-        <section>
-          <h2 className="cafe-menu-title">Our menu</h2>
-          <label className="cafe-menu-search"><Search size={18} aria-hidden="true" /><span className="sr-only">Search menu</span><input type="search" value={menuSearch} onChange={(event) => setMenuSearch(event.target.value)} placeholder="Search menu" /></label>
-          {venue.categories.length ? <nav className="cafe-categories" aria-label="Menu categories">
+        <section className="grid gap-4 px-4 py-3">
+          <Heading as="h2" variant="section-title" className="sr-only">Our menu</Heading>
+          <label className="flex items-center gap-2 rounded-xl border border-[#e6ded4] bg-white px-3 [&>input]:min-h-11 [&>input]:min-w-0 [&>input]:flex-1"><Search size={18} aria-hidden="true" /><span className="sr-only">Search menu</span><input type="search" value={menuSearch} onChange={(event) => setMenuSearch(event.target.value)} placeholder="Search menu" /></label>
+          {venue.categories.length ? <nav className="my-3 flex flex-wrap gap-2 [&>button]:rounded-xl [&>button]:bg-[#f1e8da] [&>button]:px-4 [&>button]:py-2 [&>button]:type-label [&>button[aria-pressed=true]]:bg-[var(--cafe-brand)] [&>button[aria-pressed=true]]:text-white" aria-label="Menu categories">
             <button type="button" className={selectedCategory === null ? "is-active" : ""} aria-pressed={selectedCategory === null} onClick={() => setSelectedCategory(null)}>All</button>
             {venue.categories.map((category) => <button type="button" key={category.slug} className={selectedCategory === category.slug ? "is-active" : ""} aria-pressed={selectedCategory === category.slug} onClick={() => setSelectedCategory(category.slug)}>{category.name}</button>)}
           </nav> : null}
-          {!menuCategories.length ? <p className="cafe-empty">No menu items match your search.</p> : null}
+          {!menuCategories.length ? <p className="py-5 type-supporting">No menu items match your search.</p> : null}
           {menuCategories.map((category) => (
             <article key={category.slug}>
-              <h3>{category.name}<span>{category.items?.length || 0} {category.items?.length === 1 ? "item" : "items"}</span></h3>
+              <Heading as="h3" variant="card-title">{category.name}<span>{category.items?.length || 0} {category.items?.length === 1 ? "item" : "items"}</span></Heading>
               {category.items?.map((entry) => (
-                <div role="button" tabIndex={0} className="hospitality-menu-item" key={entry.id} onClick={() => { setSelectedMenuItem(entry); track("menu_item_click", "menu_item", entry.name); }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedMenuItem(entry); } }} aria-label={`View details for ${entry.name}`}>
+                <div role="button" tabIndex={0} className="relative mb-2 grid min-h-[85px] cursor-pointer grid-cols-[155px_minmax(0,1fr)] grid-rows-[1fr_auto] gap-x-3 overflow-hidden rounded-xl border border-[#eee6da] bg-[#fffaf4] max-[520px]:grid-cols-[84px_minmax(0,1fr)] max-[520px]:bg-white [&:not(:has(img))]:grid-cols-1 [&:not(:has(img))]:pl-3 [&>div]:min-w-0 [&>div]:py-2 [&>div]:pr-3 [&_p]:type-supporting [&_strong]:type-card-title" key={entry.id} onClick={() => { setSelectedMenuItem(entry); track("menu_item_click", "menu_item", entry.name); }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedMenuItem(entry); } }} aria-label={`View details for ${entry.name}`}>
                   {entry.image ? (
                     <img
-                      className="hospitality-menu-image"
+                      className="row-span-2 h-full min-h-20 w-full object-cover"
                       src={entry.image}
                       alt=""
                     />
@@ -2377,58 +2378,58 @@ export function PublicHospitalityProfile() {
                   <div>
                     <strong>{entry.name}</strong>
                     {itemIsOffer(entry) ? (
-                      <small className="hospitality-badge is-offer">{itemOfferLabel(entry)}</small>
+                      <small className="mr-1 rounded bg-[#e3f3e8] px-1.5 type-caption [color:#166534]">{itemOfferLabel(entry)}</small>
                     ) : null}
                     {itemIsTodaySpecial(entry) ? (
-                      <small className="hospitality-badge is-special"><span aria-hidden="true">★</span>Today’s special</small>
+                      <small className="mr-1 rounded bg-[#fff2d9] px-1.5 type-caption [color:#845920]"><span aria-hidden="true">★</span>Today’s special</small>
                     ) : null}
                     {entry.isAvailable === false ? (
-                      <small className="hospitality-badge is-sold-out">Sold out</small>
+                      <small className="rounded bg-[#f4e0dd] px-1.5 type-caption [color:#9c4141]">Sold out</small>
                     ) : null}
                     <p>{entry.description}</p>
                     {entry.priceVariants?.length ? <small>{entry.priceVariants.map((variant) => `${variant.label}: Rs. ${variant.price}`).join(" · ")}</small> : null}
                   </div>
-                  <span className="cafe-menu-pricing">
+                  <span className="flex flex-wrap items-baseline gap-2 pb-2 pr-12 type-label [&>del]:type-caption">
                     {itemHasReducedPrice(entry) ? <del>Rs. {itemOriginalPrice(entry)}</del> : null}
                     <b>Rs. {entry.price}</b>
                   </span>
-                  {orderingAvailable && entry.isAvailable !== false ? <button type="button" className="cafe-menu-add" aria-label={`Add ${entry.name} to order`} onClick={(event) => { event.stopPropagation(); if (entry.priceVariants?.length || entry.addOns?.length || entry.spiceLevels?.length) setSelectedMenuItem(entry); else addOrderItem(entry); }}><Plus size={18} /></button> : null}
+                  {orderingAvailable && entry.isAvailable !== false ? <button type="button" className="absolute bottom-2.5 right-2.5 grid size-7 place-items-center rounded-full bg-[var(--cafe-brand)] text-white hover:scale-105" aria-label={`Add ${entry.name} to order`} onClick={(event) => { event.stopPropagation(); if (entry.priceVariants?.length || entry.addOns?.length || entry.spiceLevels?.length) setSelectedMenuItem(entry); else addOrderItem(entry); }}><Plus size={18} /></button> : null}
                 </div>
               ))}
             </article>
           ))}
         </section>
       )}
-      {selectedMenuItem ? <section ref={detailRef} className="hospitality-menu-detail" role="dialog" aria-modal="true" aria-labelledby="hospitality-menu-detail-title">
-        <button className="cafe-menu-detail-close" type="button" onClick={() => setSelectedMenuItem(null)} aria-label="Close menu item details"><X size={18} /></button>
+      {selectedMenuItem ? <section ref={detailRef} className="fixed left-1/2 top-1/2 z-[100] max-h-[85dvh] w-[calc(100%-32px)] max-w-[440px] -translate-x-1/2 -translate-y-1/2 overflow-auto rounded-2xl border border-[var(--cafe-line)] bg-[#fffdf8] p-6 shadow-[0_0_0_100vmax_#38201680] [&>img]:mb-3 [&>img]:max-h-[260px] [&>img]:w-full [&>img]:rounded-lg [&>img]:object-cover" role="dialog" aria-modal="true" aria-labelledby="hospitality-menu-detail-title">
+        <button className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-[var(--cafe-brand)] text-white" type="button" onClick={() => setSelectedMenuItem(null)} aria-label="Close menu item details"><X size={18} /></button>
         {selectedMenuItem.image ? <img src={selectedMenuItem.image} alt="" /> : null}
-        {(itemIsTodaySpecial(selectedMenuItem) || itemIsOffer(selectedMenuItem)) ? <div className="cafe-detail-badges">
-          {itemIsTodaySpecial(selectedMenuItem) ? <span className="is-special">Today’s special</span> : null}
-          {itemIsOffer(selectedMenuItem) ? <span className="is-offer">{itemOfferLabel(selectedMenuItem)}</span> : null}
+        {(itemIsTodaySpecial(selectedMenuItem) || itemIsOffer(selectedMenuItem)) ? <div className="mb-2 flex flex-wrap gap-2">
+          {itemIsTodaySpecial(selectedMenuItem) ? <span className="rounded bg-[#fff2d9] px-2 type-caption [color:#845920]">Today’s special</span> : null}
+          {itemIsOffer(selectedMenuItem) ? <span className="rounded bg-[#e3f3e8] px-2 type-caption [color:#166534]">{itemOfferLabel(selectedMenuItem)}</span> : null}
         </div> : null}
-        <h3 id="hospitality-menu-detail-title">{selectedMenuItem.name}</h3>
-        <p>{selectedMenuItem.description || 'No additional description has been provided.'}</p>
+        <Heading as="h3" variant="card-title" id="hospitality-menu-detail-title">{selectedMenuItem.name}</Heading>
+        <Text as="p" variant="body">{selectedMenuItem.description || 'No additional description has been provided.'}</Text>
         {selectedMenuItem.priceVariants?.length ? <ul>{selectedMenuItem.priceVariants.map((variant) => <li key={variant.label}>{variant.label}: Rs. {variant.price}</li>)}</ul> : null}
-        {orderingAvailable && selectedMenuItem.priceVariants?.length ? <label className="cafe-order-option">Size<select value={selectedVariant} onChange={(event) => setSelectedVariant(event.target.value)}>{selectedMenuItem.priceVariants.map((variant) => <option key={variant.label} value={variant.label}>{variant.label} · Rs. {variant.price}</option>)}</select></label> : null}
-        {orderingAvailable && selectedMenuItem.addOns?.length ? <fieldset className="cafe-order-options"><legend>Add-ons</legend>{selectedMenuItem.addOns.map((addOn) => <label key={addOn.name}><input type="checkbox" checked={selectedAddOns.includes(addOn.name)} onChange={(event) => setSelectedAddOns((items) => event.target.checked ? [...items, addOn.name] : items.filter((item) => item !== addOn.name))} /> {addOn.name} · Rs. {addOn.price}</label>)}</fieldset> : null}
-        {orderingAvailable && selectedMenuItem.spiceLevels?.length ? <label className="cafe-order-option">Spice level<select value={selectedSpiceLevel} onChange={(event) => setSelectedSpiceLevel(event.target.value)}>{selectedMenuItem.spiceLevels.map((level) => <option key={level} value={level}>{level}</option>)}</select></label> : null}
-        <div className="cafe-detail-price">
+        {orderingAvailable && selectedMenuItem.priceVariants?.length ? <label className="my-3 grid gap-1.5 type-label [&>select]:min-h-10 [&>select]:rounded-lg [&>select]:border [&>select]:px-2">Size<select value={selectedVariant} onChange={(event) => setSelectedVariant(event.target.value)}>{selectedMenuItem.priceVariants.map((variant) => <option key={variant.label} value={variant.label}>{variant.label} · Rs. {variant.price}</option>)}</select></label> : null}
+        {orderingAvailable && selectedMenuItem.addOns?.length ? <fieldset className="my-3 grid gap-1.5 type-label [&_input]:accent-[var(--cafe-brand)]"><legend>Add-ons</legend>{selectedMenuItem.addOns.map((addOn) => <label key={addOn.name}><input type="checkbox" checked={selectedAddOns.includes(addOn.name)} onChange={(event) => setSelectedAddOns((items) => event.target.checked ? [...items, addOn.name] : items.filter((item) => item !== addOn.name))} /> {addOn.name} · Rs. {addOn.price}</label>)}</fieldset> : null}
+        {orderingAvailable && selectedMenuItem.spiceLevels?.length ? <label className="my-3 grid gap-1.5 type-label [&>select]:min-h-10 [&>select]:rounded-lg [&>select]:border [&>select]:px-2">Spice level<select value={selectedSpiceLevel} onChange={(event) => setSelectedSpiceLevel(event.target.value)}>{selectedMenuItem.spiceLevels.map((level) => <option key={level} value={level}>{level}</option>)}</select></label> : null}
+        <div className="mt-3 flex items-baseline gap-2 type-label">
           {itemHasReducedPrice(selectedMenuItem) ? <span>Was <del>Rs. {itemOriginalPrice(selectedMenuItem)}</del></span> : null}
           <strong>{itemHasReducedPrice(selectedMenuItem) ? 'Now ' : ''}Rs. {selectedMenuItem.price}</strong>
         </div>
-        {orderingAvailable && selectedMenuItem.isAvailable !== false ? <button type="button" className="cafe-primary cafe-menu-detail-add" aria-label={`Add ${selectedMenuItem.name} to order`} onClick={() => addOrderItem(selectedMenuItem, { variant: selectedVariant, addOns: selectedAddOns, spiceLevel: selectedSpiceLevel })}><Plus size={21} /></button> : null}
+        {orderingAvailable && selectedMenuItem.isAvailable !== false ? <button type="button" className="ml-auto mt-3 grid size-11 place-items-center rounded-full bg-[var(--cafe-brand)] text-white" aria-label={`Add ${selectedMenuItem.name} to order`} onClick={() => addOrderItem(selectedMenuItem, { variant: selectedVariant, addOns: selectedAddOns, spiceLevel: selectedSpiceLevel })}><Plus size={21} /></button> : null}
       </section> : null}
-      {orderingAvailable && tableAccessOpen ? <><button className="cafe-order-backdrop" type="button" aria-label="Close table code entry" onClick={() => setTableAccessOpen(false)} /><section className="cafe-table-access" role="dialog" aria-modal="true" aria-labelledby="cafe-table-access-title"><span className="cafe-table-access-icon"><LockKeyhole size={21} /></span><h2 id="cafe-table-access-title">Enter table code</h2><p>Ask your waiter for the current six-digit code for this table.</p><form onSubmit={(event) => { event.preventDefault(); void unlockTableOrdering(); }}><input autoFocus inputMode="numeric" pattern="[0-9]*" maxLength={6} value={tableAccessCode} onChange={(event) => setTableAccessCode(event.target.value.replace(/\D/g, ''))} placeholder="000000" aria-label="Six-digit table code" /><button className="cafe-primary" type="submit" disabled={unlockingTable}>{unlockingTable ? 'Checking…' : 'Unlock ordering'}</button></form>{tableAccessMessage ? <small role="status">{tableAccessMessage}</small> : null}</section></> : null}
+      {orderingAvailable && tableAccessOpen ? <><button className="fixed inset-0 z-[34] bg-[#10264455]" type="button" aria-label="Close table code entry" onClick={() => setTableAccessOpen(false)} /><section className="fixed left-1/2 top-1/2 z-[35] w-[calc(100%-32px)] max-w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-[20px] bg-white p-6 text-center shadow-xl [&>form]:mt-4 [&>form]:grid [&>form]:gap-2.5 [&_input]:min-h-12 [&_input]:rounded-xl [&_input]:border [&_input]:text-center [&>small]:text-red-700" role="dialog" aria-modal="true" aria-labelledby="cafe-table-access-title"><span className="mx-auto mb-3 grid size-11 place-items-center rounded-full bg-[#eaf2ff] [color:var(--cafe-brand)]"><LockKeyhole size={21} /></span><Heading as="h2" variant="section-title" id="cafe-table-access-title">Enter table code</Heading><Text as="p" variant="supporting">Ask your waiter for the current six-digit code for this table.</Text><form onSubmit={(event) => { event.preventDefault(); void unlockTableOrdering(); }}><input autoFocus inputMode="numeric" pattern="[0-9]*" maxLength={6} value={tableAccessCode} onChange={(event) => setTableAccessCode(event.target.value.replace(/\D/g, ''))} placeholder="000000" aria-label="Six-digit table code" /><button className="flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--cafe-brand)] px-3 py-2 type-label text-white disabled:opacity-60" type="submit" disabled={unlockingTable}>{unlockingTable ? 'Checking…' : 'Unlock ordering'}</button></form>{tableAccessMessage ? <small role="status">{tableAccessMessage}</small> : null}</section></> : null}
       {tableAccessGranted && cartOpen ? <>
-        <button className="cafe-order-backdrop" type="button" aria-label="Close order" onClick={() => setCartOpen(false)} />
-        <aside className="cafe-order-cart" aria-live="polite">
+        <button className="fixed inset-0 z-[34] bg-[#10264455]" type="button" aria-label="Close order" onClick={() => setCartOpen(false)} />
+        <aside className="fixed bottom-4 right-4 z-[35] grid max-h-[85dvh] w-[calc(100%-32px)] max-w-[360px] gap-2 overflow-auto rounded-2xl border border-[#d9e2ea] bg-white p-3.5 shadow-xl [&>header]:flex [&>header]:justify-between [&>header>span]:flex [&>header>span]:gap-2 [&>div]:flex [&>div]:justify-between [&>label]:grid [&_input]:min-h-9 [&_input]:rounded-lg [&_input]:border [&_input]:px-2" aria-live="polite">
           <header><span><ShoppingCart size={18} /> Your order</span><button type="button" aria-label="Close order" onClick={() => setCartOpen(false)}><X size={18} /></button></header>
-          {orderSent ? <section className="cafe-order-confirmation"><strong>Order sent to kitchen</strong><span>Your table code already confirmed that you are seated here.</span><small>We will update the status here while your café team prepares it.</small><button type="button" onClick={() => { setOrderSent(false); setOrderMessage(''); setCartOpen(false); }}>Continue browsing</button></section> : <>
+          {orderSent ? <section className="grid gap-2 p-2 text-center type-supporting [&>strong]:type-card-title"><strong>Order sent to kitchen</strong><span>Your table code already confirmed that you are seated here.</span><small>We will update the status here while your café team prepares it.</small><button type="button" onClick={() => { setOrderSent(false); setOrderMessage(''); setCartOpen(false); }}>Continue browsing</button></section> : <>
             {orderItems.length ? orderItems.map((item) => <div key={item.id}><span>{item.quantity}× {item.name}{item.variant ? ` · ${item.variant}` : ''}{item.addOns?.length ? ` · ${item.addOns.join(', ')}` : ''}{item.spiceLevel ? ` · ${item.spiceLevel}` : ''}</span><button type="button" aria-label={`Remove ${item.name}`} onClick={() => setOrderItems((rows) => rows.filter((row) => row.id !== item.id))}><X size={15} /></button></div>) : <p>Your cart is empty. Add items from the menu.</p>}
-            {orderItems.length ? <><label>Your name <input value={orderName} onChange={(event) => setOrderName(event.target.value)} placeholder="Optional" /></label><button className="cafe-primary" type="button" disabled={placingOrder} onClick={() => void placeOrder()}>{placingOrder ? 'Sending…' : 'Place order'}</button></> : null}
+            {orderItems.length ? <><label>Your name <input value={orderName} onChange={(event) => setOrderName(event.target.value)} placeholder="Optional" /></label><button className="flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--cafe-brand)] px-3 py-2 type-label text-white disabled:opacity-60" type="button" disabled={placingOrder} onClick={() => void placeOrder()}>{placingOrder ? 'Sending…' : 'Place order'}</button></> : null}
             {orderMessage ? <p>{orderMessage}</p> : null}
           </>}
-          {tableOrders.length ? <section className="cafe-table-order-status" aria-label="Table order status">
+          {tableOrders.length ? <section className="mt-1 grid gap-2 border-t pt-3 type-supporting [&>header]:flex [&>header]:justify-between [&_ol]:grid [&_ol]:gap-2 [&_li]:flex [&_li]:justify-between [&_li]:gap-2 [&_li]:rounded-xl [&_li]:bg-[#f5f8fc] [&_li]:p-2.5 [&_li>span]:grid [&_em]:self-center [&_em]:rounded-full [&_em]:bg-blue-100 [&_em]:px-2 [&_em]:not-italic [&_em]:type-caption [&_li.is-preparing_em]:bg-amber-100 [&_li.is-ready_em]:bg-green-100 [&_li.is-completed_em]:bg-green-100 [&_li.is-cancelled_em]:bg-red-100 [&_li.is-expired_em]:bg-red-100" aria-label="Table order status">
             <header><strong>Table order status</strong><small>Updates automatically</small></header>
             <ol>{tableOrders.map((order) => {
               const status = publicTableOrderStatus[order.status] || { label: 'Order received', detail: 'Your café team is handling your order.' };
@@ -2437,11 +2438,11 @@ export function PublicHospitalityProfile() {
           </section> : null}
         </aside>
       </> : null}
-      {orderingAvailable ? <div className="cafe-table-service-actions">
-        <button className="cafe-call-waiter" type="button" aria-label={callingWaiter ? 'Requesting waiter' : 'Request waiter'} disabled={callingWaiter} onClick={() => void callWaiter()}><span className="cafe-call-waiter-icon"><Bell size={19} /></span><span className="cafe-call-waiter-label">{callingWaiter ? 'Requesting…' : 'Request waiter'}</span></button>
+      {orderingAvailable ? <div className="fixed bottom-[22px] right-[18px] z-30 max-[520px]:bottom-[18px] max-[520px]:right-3.5">
+        <button className="grid size-14 place-items-center rounded-full bg-[var(--cafe-brand)] text-white shadow-lg disabled:opacity-65" type="button" aria-label={callingWaiter ? 'Requesting waiter' : 'Request waiter'} disabled={callingWaiter} onClick={() => void callWaiter()}><span className="grid place-items-center"><Bell size={19} /></span><span className="sr-only">{callingWaiter ? 'Requesting…' : 'Request waiter'}</span></button>
       </div> : null}
-      {waiterCallMessage ? <p className="cafe-waiter-call-message" role="status">{waiterCallMessage}</p> : null}
-      <footer className="cafe-footer">Powered by <a href="/">Tap2Connect</a></footer>
+      {waiterCallMessage ? <p className="fixed bottom-[88px] right-[18px] z-[31] w-[calc(100%-36px)] max-w-[330px] rounded-xl bg-[#173c2e] px-3 py-2.5 type-supporting text-white shadow-lg" role="status">{waiterCallMessage}</p> : null}
+      <footer className="mx-[18px] py-[18px] text-center type-caption [color:#70685f]">Powered by <a href="/">Tap2Connect</a></footer>
       {loyaltySheet !== "closed" ? <CafeLoyaltySheet
         cafeName={venue.organization.name}
         programName={loyaltyProgram.programName}
