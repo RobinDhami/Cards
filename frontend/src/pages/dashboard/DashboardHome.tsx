@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { BrandLoader } from '../../components/BrandLoader'
 import type { ComponentType, SVGProps } from 'react'
 import BadgeCheck from 'lucide-react/dist/esm/icons/badge-check.js'
 import Building2 from 'lucide-react/dist/esm/icons/building-2.js'
@@ -348,7 +349,7 @@ export function DashboardHome() {
     return <div className="dashboard-state-screen"><div className="dashboard-state-card"><strong>Dashboard unavailable</strong>{error}</div></div>
   }
   if (!data) {
-    return <div className="dashboard-state-screen"><div className="dashboard-state-card"><strong>Loading dashboard</strong>Preparing your dashboard...</div></div>
+    return <div className="route-loading-screen"><BrandLoader label="Connecting…" /></div>
   }
 
   const school = data.currentSchool

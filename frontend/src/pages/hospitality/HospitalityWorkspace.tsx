@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, FormEvent, ReactNode } from "react";
+import { BrandLoader } from "../../components/BrandLoader";
 import { create } from "zustand";
 import QRCode from "qrcode";
 import MessageSquare from "lucide-react/dist/esm/icons/message-square.js";
@@ -1510,10 +1511,10 @@ function HospitalityAdminPanel() {
   }
 
   if (!venue || !shell)
-    return (
-      <div className="manage-state">
-        {error || "Loading hospitality profile…"}
-      </div>
+    return error ? (
+      <div className="manage-state" role="alert">{error}</div>
+    ) : (
+      <div className="route-loading-screen"><BrandLoader label="Connecting…" /></div>
     );
   const updateVenue = (field: keyof Venue["venue"], value: string) =>
     setVenue({ ...venue, venue: { ...venue.venue, [field]: value } });

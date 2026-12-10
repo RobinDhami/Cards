@@ -78,6 +78,7 @@ export function ManageShell({
   const hospitality = className.includes('manage-app--hospitality')
   const workspaceStyles = hospitality ? `${workspaceStyleManageAppHospitality} ${className.includes('manage-app--hospitality-theme-dark') ? workspaceStyleManageAppHospitalityThemeDark : workspaceStyleManageAppHospitalityThemeLight}` : ''
   const hospitalityTheme = hospitality ? [
+    '[&_.manage-button]:rounded-full! [&_.manage-icon-button]:rounded-xl!',
     'type-supporting max-[640px]:w-full max-[640px]:min-w-0 max-[640px]:overflow-x-hidden',
     '[&_.manage-main]:max-[640px]:min-w-0 [&_.manage-content]:max-[640px]:min-w-0',
     '[&_h1]:text-(--manage-ink)! [&_h2]:text-(--manage-ink)! [&_h3]:text-(--manage-ink)!',
