@@ -152,8 +152,8 @@ function ShareQrDialog({ url, name, onClose, onDownloaded }: { url: string; name
 }
 
 function QuickAction({ href, icon: Icon, title, onClick, className = '' }: { href?: string; icon: typeof Plus; title: string; onClick?: () => void; className?: string }) {
-  const content = <><span className="hospitality-quick-icon"><Icon size={19} aria-hidden="true" /></span><strong>{title}</strong><ChevronRight className="hospitality-quick-arrow" size={17} aria-hidden="true" /></>
-  const classes = `hospitality-quick-action ${className}`.trim()
+  const content = <><span className="grid size-9 place-items-center rounded-full bg-[#e5f5ef] text-[#0b765e]"><Icon size={19} aria-hidden="true" /></span><span className="min-w-0 type-body">{title}</span><ChevronRight className="max-md:hidden" size={17} aria-hidden="true" /></>
+  const classes = `grid min-h-14 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl border border-current/15 px-3 py-2 text-left text-inherit no-underline hover:bg-black/5 dark:hover:bg-white/5 max-md:grid-cols-[auto_minmax(0,1fr)] ${className}`.trim()
   return href ? <a className={classes} href={href}>{content}</a> : <button className={classes} type="button" onClick={onClick}>{content}</button>
 }
 

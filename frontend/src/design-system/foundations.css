@@ -45,7 +45,7 @@
 .t2c-field > span {
   color: var(--t2c-color-ink);
   font-size: var(--t2c-text-sm);
-  font-weight: var(--t2c-font-weight-semibold);
+  font-weight: 700;
 }
 
 .t2c-control {
@@ -86,15 +86,6 @@
 .t2c-table :is(th, td) {
   padding: var(--t2c-space-3) var(--t2c-space-4);
   text-align: left;
-  vertical-align: middle;
-}
-
-.t2c-table tbody {
-  font-weight: var(--t2c-font-weight-regular);
-}
-
-.t2c-table :is(th, td):last-child:has(.t2c-icon-button) {
-  text-align: right;
 }
 
 .t2c-table th {

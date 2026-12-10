@@ -180,8 +180,8 @@ export function ManageShell({
             <Menu size={19} />
           </button>
           <div className="manage-title">
-            <h1>{title}</h1>
-            {subtitle ? <p>{subtitle}</p> : null}
+            <h1 className="type-page-title">{title}</h1>
+            {subtitle ? <p className="type-supporting">{subtitle}</p> : null}
           </div>
           <div className="manage-header-actions">
             {schoolOptions && schoolOptions.length > 0 ? (
