@@ -37,27 +37,39 @@
 
 /* Soft dark workspace: keep the sidebar deepest and the working surface lighter. */
 .manage-app--hospitality-theme-dark {
-  --manage-page: #111827;
-  --manage-surface: #1f2937;
-  --manage-ink: #f8fafc;
-  --manage-muted: #94a3b8;
-  --manage-line: rgba(148, 163, 184, .22);
-  --manage-accent: #3b82f6;
+  --manage-page: #0d1117;
+  --manage-surface: #161b22;
+  --manage-ink: #e6edf3;
+  --manage-muted: #8b949e;
+  --manage-line: #30363d;
+  --manage-accent: #58a6ff;
+  --manage-selected: #21262d;
   color-scheme: dark;
-  background: #111827;
-  color: #f8fafc;
+  background: var(--manage-page);
+  color: var(--manage-ink);
 }
-.manage-app--hospitality-theme-dark > .manage-main { background: #111827; }
-.manage-app--hospitality-theme-dark .manage-header { border-bottom-color: rgba(148,163,184,.18); background: #111827; }
+.manage-app--hospitality.manage-app--hospitality-theme-dark > .manage-sidebar,
+.manage-app--hospitality.manage-app--hospitality-theme-dark .manage-mobile-drawer > .manage-sidebar {
+  background: var(--manage-surface) !important;
+  border-color: var(--manage-line);
+}
+
+.manage-app--hospitality.manage-app--hospitality-theme-dark .manage-nav a.is-active {
+  background: var(--manage-selected);
+  color: var(--manage-accent);
+}
+
+.manage-app--hospitality-theme-dark > .manage-main { background: var(--manage-page); }
+.manage-app--hospitality-theme-dark .manage-header { border-bottom-color: var(--manage-line); background: var(--manage-page); }
 .manage-app--hospitality-theme-dark .manage-title h1,
 .manage-app--hospitality-theme-dark .manage-content h1,
 .manage-app--hospitality-theme-dark .manage-content h2,
 .manage-app--hospitality-theme-dark .manage-content h3,
-.manage-app--hospitality-theme-dark .manage-content strong { color: #f8fafc; }
+.manage-app--hospitality-theme-dark .manage-content strong { color: var(--manage-ink); }
 .manage-app--hospitality-theme-dark .manage-title p,
 .manage-app--hospitality-theme-dark .manage-content p,
 .manage-app--hospitality-theme-dark .manage-content small,
-.manage-app--hospitality-theme-dark .manage-muted { color: #94a3b8; }
+.manage-app--hospitality-theme-dark .manage-muted { color: var(--manage-muted); }
 .manage-app--hospitality-theme-dark :is(.manage-card, .hospitality-overview-panel, .hospitality-activity-summary,
   .hospitality-readiness, .hospitality-attention-panel, .hospitality-feedback-card,
   .feedback-inbox, .feedback-detail, .feedback-google-separate, .hospitality-analytics-panel,
@@ -65,78 +77,78 @@
   .business-profile-form-card, .business-profile-preview-panel, .hospitality-settings-card,
   .rewards-program-form, .rewards-program-preview, .rewards-member-table-card,
   .operational-activity__list, .operational-activity__intro) {
-  border-color: rgba(148,163,184,.2) !important;
-  background: #1f2937 !important;
-  color: #e2e8f0;
+  border-color: var(--manage-line) !important;
+  background: var(--manage-surface) !important;
+  color: var(--manage-ink);
   box-shadow: none !important;
 }
-.manage-app--hospitality-theme-dark :is(.hospitality-readiness, .hospitality-attention-panel) { background: #243244 !important; }
+.manage-app--hospitality-theme-dark :is(.hospitality-readiness, .hospitality-attention-panel) { background: var(--manage-selected) !important; }
 .manage-app--hospitality-theme-dark :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea,
   .form-control, .manage-school-select select, .hospitality-menu-toolbar > label,
   .feedback-filters select, .feedback-detail-form select, .feedback-detail-form textarea) {
-  border-color: rgba(148,163,184,.28) !important;
-  background: #111827 !important;
-  color: #f8fafc !important;
+  border-color: var(--manage-line) !important;
+  background: var(--manage-page) !important;
+  color: var(--manage-ink) !important;
 }
 .manage-app--hospitality-theme-dark :is(.manage-button, .manage-icon-button, .category-row-actions > button,
   .hospitality-menu-rail > button, .hospitality-menu-filters button, .feedback-status-tabs button) {
-  border-color: rgba(148,163,184,.26);
-  background: #273449;
-  color: #e2e8f0;
+  border-color: var(--manage-line);
+  background: var(--manage-selected);
+  color: var(--manage-ink);
 }
 .manage-app--hospitality-theme-dark :is(.manage-button.is-primary, .manage-header-actions .manage-button,
   .hospitality-readiness .manage-button.is-primary) { border-color: #2563eb; background: #2563eb; color: #fff; }
 .manage-app--hospitality-theme-dark :is(.manage-button.is-primary:hover, .manage-header-actions .manage-button:hover) { background: #3b82f6; }
 .manage-app--hospitality-theme-dark :is(th, .menu-table-head, .hospitality-menu-table-head,
-  .hospitality-team-head, .hospitality-touchpoint-head) { background: #172235; color: #cbd5e1; }
+  .hospitality-team-head, .hospitality-touchpoint-head) { background: var(--manage-surface); color: var(--manage-ink); }
 .manage-app--hospitality-theme-dark :is( .hospitality-menu-row,
-  .feedback-row, .hospitality-feedback-list article, .hospitality-team-table > div) { border-color: rgba(148,163,184,.15); }
+  .feedback-row, .hospitality-feedback-list article, .hospitality-team-table > div) { border-color: var(--manage-line); }
 .manage-app--hospitality-theme-dark :is(.hospitality-menu-rail > button.is-active, .hospitality-menu-filters button.is-active,
   .feedback-status-tabs button.is-active) { background: #1d4ed8; color: #fff; }
-.manage-app--hospitality-theme-dark :is(.hospitality-chart-gridline, .hospitality-chart-labels) { color: #64748b; }
+.manage-app--hospitality-theme-dark :is(.hospitality-chart-gridline, .hospitality-chart-labels) { color: var(--manage-muted); }
 .manage-app--hospitality-theme-dark .hospitality-overview-heading h2,
 .manage-app--hospitality-theme-dark .hospitality-overview-panel > header h2,
 .manage-app--hospitality-theme-dark .hospitality-attention-panel h2,
-.manage-app--hospitality-theme-dark .hospitality-activity-summary h2 { color: #f8fafc; }
-.manage-app--hospitality-theme-dark .hospitality-activity-summary article { border-color: rgba(148,163,184,.15); }
+.manage-app--hospitality-theme-dark .hospitality-activity-summary h2 { color: var(--manage-ink); }
+.manage-app--hospitality-theme-dark .hospitality-activity-summary article { border-color: var(--manage-line); }
 .manage-app--hospitality-theme-dark .hospitality-readiness h2 { color: #dbeafe; }
 .manage-app--hospitality-theme-dark .hospitality-readiness-progress span,
-.manage-app--hospitality-theme-dark .hospitality-readiness-progress strong { color: #cbd5e1; }
-.manage-app--hospitality-theme-dark .hospitality-quick-action { border-color: rgba(148,163,184,.2); background: #273449; color: #e2e8f0; }
-.manage-app--hospitality-theme-dark .hospitality-quick-action:hover { background: #334155; }
+.manage-app--hospitality-theme-dark .hospitality-readiness-progress strong { color: var(--manage-ink); }
+.manage-app--hospitality-theme-dark .hospitality-quick-action { border-color: var(--manage-line); background: var(--manage-selected); color: var(--manage-ink); }
+.manage-app--hospitality-theme-dark .hospitality-quick-action:hover { background: var(--manage-line); }
 .manage-app--hospitality-theme-dark .hospitality-overview-empty,
 .manage-app--hospitality-theme-dark .hospitality-chart-empty,
-.manage-app--hospitality-theme-dark .hospitality-analytics-empty { color: #94a3b8; }
-.manage-app--hospitality-theme-dark .hospitality-theme-toggle { border-color: rgba(148,163,184,.28); background: #273449; color: #fbbf24; }
-.manage-app--hospitality-theme-dark .manage-header-actions > .manage-icon-button { border-color: rgba(148,163,184,.28); background: #273449; color: #cbd5e1; }
-.manage-app--hospitality-theme-dark .dashboard-header-tools .manage-icon-button { border-color: rgba(148,163,184,.28); background: #273449; color: #cbd5e1; }
-.manage-app--hospitality-theme-dark .dashboard-search-dialog { border-color: rgba(148,163,184,.24); background:#1f2937; }
-.manage-app--hospitality-theme-dark .dashboard-search-results a { color:#e2e8f0; }
-.manage-app--hospitality-theme-dark .dashboard-search-results a:hover { background:#273449; color:#fff; }
-.manage-app--hospitality-theme-dark .feedback-page { color:#e2e8f0; }
+.manage-app--hospitality-theme-dark .hospitality-analytics-empty { color: var(--manage-muted); }
+.manage-app--hospitality-theme-dark .hospitality-theme-toggle { border-color: var(--manage-line); background: var(--manage-selected); color: #fbbf24; }
+.manage-app--hospitality-theme-dark .manage-header-actions > .manage-icon-button { border-color: var(--manage-line); background: var(--manage-selected); color: var(--manage-ink); }
+.manage-app--hospitality-theme-dark .dashboard-header-tools .manage-icon-button { border-color: var(--manage-line); background: var(--manage-selected); color: var(--manage-ink); }
+.manage-app--hospitality-theme-dark .dashboard-search-dialog { border-color: var(--manage-line); background:var(--manage-surface); }
+.manage-app--hospitality-theme-dark .dashboard-search-results a { color:var(--manage-ink); }
+.manage-app--hospitality-theme-dark .dashboard-search-results a:hover { background:var(--manage-selected); color:#fff; }
+.manage-app--hospitality-theme-dark .feedback-page { color:var(--manage-ink); }
 .manage-app--hospitality-theme-dark .feedback-metrics article,
-.manage-app--hospitality-theme-dark :is(.feedback-inbox,.feedback-detail,.feedback-google-separate) { border-color:rgba(148,163,184,.2); background:#1f2937; }
+.manage-app--hospitality-theme-dark :is(.feedback-inbox,.feedback-detail,.feedback-google-separate) { border-color:var(--manage-line); background:var(--manage-surface); }
 .manage-app--hospitality-theme-dark .feedback-filters,
 .manage-app--hospitality-theme-dark .feedback-detail>header,
-.manage-app--hospitality-theme-dark :is(.feedback-context,.feedback-contact,.feedback-no-contact) { border-color:rgba(148,163,184,.18); }
-.manage-app--hospitality-theme-dark .feedback-row { border-color:rgba(148,163,184,.15); background:#1f2937; }
-.manage-app--hospitality-theme-dark .feedback-row:hover { background:#273449; }
-.manage-app--hospitality-theme-dark .feedback-row.is-selected { background:#243244; box-shadow:inset 0 0 0 1px #3b82f6; }
-.manage-app--hospitality-theme-dark :is(.feedback-metrics strong,.feedback-row-copy strong,.feedback-detail blockquote,.feedback-detail-form label,.feedback-empty h2,.feedback-google-separate strong) { color:#f8fafc; }
-.manage-app--hospitality-theme-dark :is(.feedback-metrics small,.feedback-metrics p,.feedback-row-copy>span:last-child,.feedback-row-meta time,.feedback-context,.feedback-no-contact,.feedback-google-separate p) { color:#94a3b8; }
-.manage-app--hospitality-theme-dark .hospitality-settings-tabs { border-color:rgba(148,163,184,.18); }
-.manage-app--hospitality-theme-dark .hospitality-settings-tabs button { color:#94a3b8; }
+.manage-app--hospitality-theme-dark :is(.feedback-context,.feedback-contact,.feedback-no-contact) { border-color:var(--manage-line); }
+.manage-app--hospitality-theme-dark .feedback-row { border-color:var(--manage-line); background:var(--manage-surface); }
+.manage-app--hospitality-theme-dark .feedback-row:hover { background:var(--manage-selected); }
+.manage-app--hospitality-theme-dark .feedback-row.is-selected { background:var(--manage-selected); box-shadow:inset 0 0 0 1px #3b82f6; }
+.manage-app--hospitality-theme-dark :is(.feedback-metrics strong,.feedback-row-copy strong,.feedback-detail blockquote,.feedback-detail-form label,.feedback-empty h2,.feedback-google-separate strong) { color:var(--manage-ink); }
+.manage-app--hospitality-theme-dark :is(.feedback-metrics small,.feedback-metrics p,.feedback-row-copy>span:last-child,.feedback-row-meta time,.feedback-context,.feedback-no-contact,.feedback-google-separate p) { color:var(--manage-muted); }
+.manage-app--hospitality-theme-dark .hospitality-settings-tabs { border-color:var(--manage-line); }
+.manage-app--hospitality-theme-dark .hospitality-settings-tabs button { color:var(--manage-muted); }
 .manage-app--hospitality-theme-dark .hospitality-settings-tabs button.is-active { border-color:#60a5fa; color:#93c5fd; }
 .manage-app--hospitality-theme-dark .hospitality-settings-callout { border-color:#35547a; background:#172a43; color:#bfdbfe; }
 .manage-app--hospitality-theme-dark .hospitality-role-grid article,
 .manage-app--hospitality-theme-dark .hospitality-team-table,
 .manage-app--hospitality-theme-dark .hospitality-role-permissions>div,
-.manage-app--hospitality-theme-dark .hospitality-preference-list label { border-color:rgba(148,163,184,.18); }
+.manage-app--hospitality-theme-dark .hospitality-preference-list label { border-color:var(--manage-line); }
 .manage-app--hospitality-theme-dark .hospitality-role-grid article.is-current { border-color:#3b82f6; background:#172a43; }
-.manage-app--hospitality-theme-dark :is(.hospitality-settings-heading h2,.hospitality-section-title h2,.hospitality-settings-card h2,.hospitality-invite label,.hospitality-advanced-form label,.hospitality-preference-list strong,.hospitality-unavailable strong) { color:#f8fafc; }
-.manage-app--hospitality-theme-dark :is(.hospitality-settings-heading p,.hospitality-section-title p,.hospitality-muted,.hospitality-role-grid p,.hospitality-role-permissions p,.hospitality-unavailable p,.hospitality-advanced-form p) { color:#94a3b8; }
+.manage-app--hospitality-theme-dark :is(.hospitality-settings-heading h2,.hospitality-section-title h2,.hospitality-settings-card h2,.hospitality-invite label,.hospitality-advanced-form label,.hospitality-preference-list strong,.hospitality-unavailable strong) { color:var(--manage-ink); }
+.manage-app--hospitality-theme-dark :is(.hospitality-settings-heading p,.hospitality-section-title p,.hospitality-muted,.hospitality-role-grid p,.hospitality-role-permissions p,.hospitality-unavailable p,.hospitality-advanced-form p) { color:var(--manage-muted); }
 .manage-app--hospitality-theme-dark .hospitality-team-head,
-.manage-app--hospitality-theme-dark .hospitality-unavailable { border-color:rgba(148,163,184,.18); background:#172235; color:#cbd5e1; }
+.manage-app--hospitality-theme-dark .hospitality-unavailable { border-color:var(--manage-line); background:var(--manage-surface); color:var(--manage-ink); }
 
 /* The theme control returns the work surface to the light slate palette without changing the sidebar. */
 .manage-app--hospitality-theme-light {
@@ -214,13 +226,13 @@
   .menu-list-identity strong { font-size: 12px; }
   .menu-list-identity small { font-size: 10px; }
 }
-.manage-app--hospitality-theme-dark :is(.menu-category-panel) { border-color: rgba(148,163,184,.2); background: #1f2937; color: #e2e8f0; }
-.manage-app--hospitality-theme-dark :is(.menu-category-panel h2,.menu-category-panel>button,.menu-category-row>button,.menu-list-identity strong,.category-management-identity strong) { color: #f8fafc; }
-.manage-app--hospitality-theme-dark :is(.menu-category-panel header span,.menu-list-identity small,.category-items-count) { color: #94a3b8; }
-.manage-app--hospitality-theme-dark :is(.menu-category-create) { border-color: rgba(148,163,184,.28); background: #111827; color: #cbd5e1; }
-.manage-app--hospitality-theme-dark .menu-row-actions button { border: 1px solid rgba(148,163,184,.2); background: #273449; color: #cbd5e1; }
+.manage-app--hospitality-theme-dark :is(.menu-category-panel) { border-color: var(--manage-line); background: var(--manage-surface); color: var(--manage-ink); }
+.manage-app--hospitality-theme-dark :is(.menu-category-panel h2,.menu-category-panel>button,.menu-category-row>button,.menu-list-identity strong,.category-management-identity strong) { color: var(--manage-ink); }
+.manage-app--hospitality-theme-dark :is(.menu-category-panel header span,.menu-list-identity small,.category-items-count) { color: var(--manage-muted); }
+.manage-app--hospitality-theme-dark :is(.menu-category-create) { border-color: var(--manage-line); background: var(--manage-page); color: var(--manage-ink); }
+.manage-app--hospitality-theme-dark .menu-row-actions button { border: 1px solid var(--manage-line); background: var(--manage-selected); color: var(--manage-ink); }
 .manage-app--hospitality-theme-dark .menu-list-identity>img,
-.manage-app--hospitality-theme-dark .menu-list-identity>span { background: #273449; }
+.manage-app--hospitality-theme-dark .menu-list-identity>span { background: var(--manage-selected); }
 
 @media (max-width:640px) {
   .menu-management-grid.menu-management-grid--items { grid-template-columns: 1fr; }
@@ -232,7 +244,7 @@
   .menu-list-identity small { font-size: 11px; }
   .menu-row-actions { grid-column: 2; min-width: 0; justify-content: flex-start; gap: 6px; border-top: 1px solid #edf1f5; padding-top: 8px; }
   .menu-row-actions button { width: 32px; height: 32px; }
-  .manage-app--hospitality-theme-dark .menu-row-actions { border-top-color: rgba(148,163,184,.15); }
+  .manage-app--hospitality-theme-dark .menu-row-actions { border-top-color: var(--manage-line); }
 }
 
 /* The phone shell uses a compact action row after the legacy mobile rules. */
@@ -248,12 +260,12 @@
 
 @media (max-width:960px) {
   .manage-app--hospitality-theme-dark .hospitality-activity-summary { border-color:transparent!important; background:transparent!important; }
-  .manage-app--hospitality-theme-dark .hospitality-activity-summary article { border-color:rgba(148,163,184,.22)!important; background:#1f2937!important; }
+  .manage-app--hospitality-theme-dark .hospitality-activity-summary article { border-color:var(--manage-line)!important; background:var(--manage-surface)!important; }
   .manage-app--hospitality-theme-dark .hospitality-activity-summary :is(small,em) { color:#aebbd0!important; }
-  .manage-app--hospitality-theme-dark .hospitality-activity-summary strong { color:#f8fafc!important; }
-  .manage-app--hospitality-theme-dark .hospitality-quick-action { border-color:rgba(148,163,184,.22); background:#1f2937; color:#f8fafc; }
-  .manage-app--hospitality-theme-dark .hospitality-mobile-setup-tasks { border-color:rgba(148,163,184,.2); }
+  .manage-app--hospitality-theme-dark .hospitality-activity-summary strong { color:var(--manage-ink)!important; }
+  .manage-app--hospitality-theme-dark .hospitality-quick-action { border-color:var(--manage-line); background:var(--manage-surface); color:var(--manage-ink); }
+  .manage-app--hospitality-theme-dark .hospitality-mobile-setup-tasks { border-color:var(--manage-line); }
   .manage-app--hospitality-theme-dark .hospitality-mobile-setup-tasks>div,
-  .manage-app--hospitality-theme-dark .hospitality-mobile-setup-tasks article { border-color:rgba(148,163,184,.18); }
-  .manage-app--hospitality-theme-dark .hospitality-mobile-setup-tasks strong { color:#f8fafc; }
+  .manage-app--hospitality-theme-dark .hospitality-mobile-setup-tasks article { border-color:var(--manage-line); }
+  .manage-app--hospitality-theme-dark .hospitality-mobile-setup-tasks strong { color:var(--manage-ink); }
 }

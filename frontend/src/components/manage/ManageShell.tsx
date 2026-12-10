@@ -103,8 +103,8 @@ export function ManageShell({
           </button>
         ) : null}
         <span>
-          <strong>{brand}</strong>
-          {brandDetail ? <small>{brandDetail}</small> : null}
+          <span className="block type-supporting!">{brand}</span>
+          {brandDetail ? <small className="type-caption!">{brandDetail}</small> : null}
         </span>
       </div>
       <nav className="manage-nav" aria-label={`${brand} navigation`}>
@@ -112,13 +112,13 @@ export function ManageShell({
           const Icon = item.icon
           return (
             <a
-              className={item.active ? 'is-active' : ''}
+              className={item.active ? 'type-supporting! is-active' : 'type-supporting!'}
               href={item.href}
               key={item.href}
               onClick={() => setMenuOpen(false)}
             >
               <Icon size={17} aria-hidden="true" />
-              <span>{item.label}</span>
+              <span className="type-supporting!">{item.label}</span>
             </a>
           )
         })}
@@ -129,15 +129,15 @@ export function ManageShell({
             {userAvatar ? <img src={userAvatar} alt="" /> : userName.slice(0, 2).toUpperCase()}
           </button>
           {accountOpen ? <div className="manage-account-menu" role="menu" aria-label="Account menu">
-            {accountItems.map((item) => { const Icon = item.icon; return <a role="menuitem" href={item.href} key={item.href} aria-current={item.active ? 'page' : undefined}><Icon size={17} aria-hidden="true" />{item.label}</a> })}
+            {accountItems.map((item) => { const Icon = item.icon; return <a role="menuitem" className="type-supporting!" href={item.href} key={item.href} aria-current={item.active ? 'page' : undefined}><Icon size={17} aria-hidden="true" />{item.label}</a> })}
           </div> : null}
         </div> :
         <span className="manage-avatar">
           {userAvatar ? <img src={userAvatar} alt="" /> : userName.slice(0, 2).toUpperCase()}
         </span>}
         <span>
-          <strong>{userName}</strong>
-          {userRole ? <small>{userRole}</small> : null}
+          <span className="block type-supporting!">{userName}</span>
+          {userRole ? <small className="type-caption!">{userRole}</small> : null}
         </span>
         <a className="manage-account-switch" href="/workspaces/" title="Switch workspace" aria-label="Switch workspace">
           <PanelsTopLeft size={16} />
