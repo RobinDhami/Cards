@@ -1,0 +1,34 @@
+@import './design-system/tokens.css';
+@import './tailwind.css';
+@import './design-system/typography.css';
+@import './design-system/buttons.css';
+@import './design-system/foundations.css';
+
+:root {
+  color-scheme: light;
+  --t2c-theme-background: var(--t2c-color-page);
+  --t2c-theme-surface: var(--t2c-color-white);
+  --t2c-theme-surface-subtle: var(--t2c-color-surface-subtle);
+  --t2c-theme-foreground: var(--t2c-color-ink);
+  --t2c-theme-muted: var(--t2c-color-muted);
+  --t2c-theme-border: var(--t2c-color-border);
+  --t2c-theme-border-strong: var(--t2c-color-border-strong);
+  --t2c-theme-primary: var(--t2c-color-blue);
+  --t2c-theme-primary-foreground: var(--t2c-color-white);
+  --t2c-theme-primary-soft: var(--t2c-color-blue-soft);
+  --t2c-theme-success: var(--t2c-color-success);
+  --t2c-theme-success-soft: var(--t2c-color-success-soft);
+  --t2c-theme-danger: var(--t2c-color-danger);
+  --t2c-theme-danger-soft: var(--t2c-color-danger-soft);
+
+  color: var(--t2c-theme-foreground);
+  font-family: var(--t2c-font-sans);
+  background: var(--t2c-theme-background);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--t2c-theme-background);
+}

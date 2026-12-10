@@ -5,16 +5,20 @@
   --font-sans: var(--t2c-font-sans);
   --font-mono: var(--t2c-font-mono);
 
-  --color-ink: var(--t2c-color-ink);
-  --color-muted: var(--t2c-color-muted);
-  --color-page: var(--t2c-color-page);
-  --color-surface: var(--t2c-color-white);
-  --color-border: var(--t2c-color-border);
-  --color-primary: var(--t2c-color-blue);
-  --color-primary-strong: var(--t2c-color-blue-strong);
-  --color-primary-soft: var(--t2c-color-blue-soft);
-  --color-success: var(--t2c-color-success);
-  --color-danger: var(--t2c-color-danger);
+  --color-background: var(--t2c-theme-background);
+  --color-surface: var(--t2c-theme-surface);
+  --color-surface-subtle: var(--t2c-theme-surface-subtle);
+  --color-foreground: var(--t2c-theme-foreground);
+  --color-muted: var(--t2c-theme-muted);
+  --color-border: var(--t2c-theme-border);
+  --color-border-strong: var(--t2c-theme-border-strong);
+  --color-primary: var(--t2c-theme-primary);
+  --color-primary-foreground: var(--t2c-theme-primary-foreground);
+  --color-primary-soft: var(--t2c-theme-primary-soft);
+  --color-success: var(--t2c-theme-success);
+  --color-success-soft: var(--t2c-theme-success-soft);
+  --color-danger: var(--t2c-theme-danger);
+  --color-danger-soft: var(--t2c-theme-danger-soft);
 
   --text-xs: var(--t2c-text-xs);
   --text-sm: var(--t2c-text-sm);
