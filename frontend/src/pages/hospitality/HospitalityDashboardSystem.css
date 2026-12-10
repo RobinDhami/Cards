@@ -35,34 +35,6 @@
 .manage-app--hospitality .hospitality-analytics-stat strong,
 .manage-app--hospitality .feedback-metrics strong { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
 
-/* Soft dark workspace: keep the sidebar deepest and the working surface lighter. */
-.manage-app--hospitality.manage-app--hospitality-theme-dark {
-  color-scheme: dark;
-  background: var(--manage-page);
-  color: var(--manage-ink);
-}
-.manage-app--hospitality:is(.manage-app--hospitality-theme-dark, .manage-app--hospitality-theme-light) :is(.manage-sidebar) {
-  background: var(--manage-page) !important;
-  color: var(--manage-ink);
-  border-color: var(--manage-line);
-}
-
-.manage-app--hospitality:is(.manage-app--hospitality-theme-dark, .manage-app--hospitality-theme-light) .manage-sidebar :is(.manage-brand, .manage-nav a, .manage-account, .manage-account > button) {
-  color: var(--manage-ink);
-  border-color: var(--manage-line);
-}
-
-.manage-app--hospitality:is(.manage-app--hospitality-theme-dark, .manage-app--hospitality-theme-light) .manage-sidebar :is(.manage-brand, .manage-account) small {
-  color: var(--manage-muted);
-}
-
-.manage-app--hospitality:is(.manage-app--hospitality-theme-dark, .manage-app--hospitality-theme-light) .manage-nav a:is(.is-active, :hover) {
-  background: var(--manage-selected);
-  color: var(--manage-accent);
-}
-
-.manage-app--hospitality-theme-dark > .manage-main { background: var(--manage-page); }
-.manage-app--hospitality-theme-dark .manage-header { border-bottom-color: var(--manage-line); background: var(--manage-page); }
 .manage-app--hospitality-theme-dark .manage-title h1,
 .manage-app--hospitality-theme-dark .manage-content h1,
 .manage-app--hospitality-theme-dark .manage-content h2,
@@ -92,7 +64,7 @@
   background: var(--manage-page) !important;
   color: var(--manage-ink) !important;
 }
-.manage-app--hospitality-theme-dark :is(.manage-button, .manage-icon-button, .category-row-actions > button,
+.manage-app--hospitality-theme-dark :is(.manage-button, .manage-icon-button,
   .hospitality-menu-rail > button, .hospitality-menu-filters button, .feedback-status-tabs button) {
   border-color: var(--manage-line);
   background: var(--manage-selected);
@@ -116,8 +88,6 @@
 .manage-app--hospitality-theme-dark .hospitality-readiness h2 { color: #dbeafe; }
 .manage-app--hospitality-theme-dark .hospitality-readiness-progress span,
 .manage-app--hospitality-theme-dark .hospitality-readiness-progress strong { color: var(--manage-ink); }
-.manage-app--hospitality-theme-dark .hospitality-quick-action { border-color: var(--manage-line); background: var(--manage-selected); color: var(--manage-ink); }
-.manage-app--hospitality-theme-dark .hospitality-quick-action:hover { background: var(--manage-line); }
 .manage-app--hospitality-theme-dark .hospitality-overview-empty,
 .manage-app--hospitality-theme-dark .hospitality-chart-empty,
 .manage-app--hospitality-theme-dark .hospitality-analytics-empty { color: var(--manage-muted); }
@@ -152,19 +122,6 @@
 .manage-app--hospitality-theme-dark .hospitality-team-head,
 .manage-app--hospitality-theme-dark .hospitality-unavailable { border-color:var(--manage-line); background:var(--manage-surface); color:var(--manage-ink); }
 
-/* The theme control returns the work surface to the light slate palette without changing the sidebar. */
-.manage-app--hospitality-theme-light {
-  --manage-page: #f5f8fc;
-  --manage-surface: #fff;
-  --manage-ink: #0f172a;
-  --manage-muted: #475569;
-  --manage-line: rgba(0,0,0,.08);
-  background: #f5f8fc;
-  color-scheme: light;
-  color: #0f172a;
-}
-.manage-app--hospitality-theme-light > .manage-main,
-.manage-app--hospitality-theme-light .manage-header { background: #f5f8fc; }
 .manage-app--hospitality-theme-light .manage-title h1,
 .manage-app--hospitality-theme-light .manage-content :is(h1,h2,h3,strong) { color: #0f172a; }
 .manage-app--hospitality-theme-light .manage-title p,
@@ -179,12 +136,10 @@
 .manage-app--hospitality-theme-light :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .form-control,
   .manage-school-select select, .hospitality-menu-toolbar > label, .feedback-filters select,
   .feedback-detail-form select, .feedback-detail-form textarea) { border-color: #cbd5e1 !important; background: #fff !important; color: #0f172a !important; }
-.manage-app--hospitality-theme-light :is(.manage-button, .manage-icon-button, .category-row-actions > button,
+.manage-app--hospitality-theme-light :is(.manage-button, .manage-icon-button,
   .hospitality-menu-rail > button, .hospitality-menu-filters button, .feedback-status-tabs button) { border-color: #cbd5e1; background: #fff; color: #334155; }
 .manage-app--hospitality-theme-light .hospitality-theme-toggle { background: #fff; color: #475569; }
 .manage-app--hospitality-theme-light .dashboard-header-tools .manage-icon-button { border-color:#cbd5e1; background:#fff; color:#334155; }
-.manage-app--hospitality-theme-light .hospitality-quick-action { border-color:#e1e8f1; background:#fff; color:#19314f; }
-.manage-app--hospitality-theme-light .hospitality-quick-action:hover { border-color:#9bcaba; background:#f7fbf9; }
 .manage-app--hospitality-theme-light .hospitality-overview-heading h2,
 .manage-app--hospitality-theme-light .hospitality-overview-panel > header h2,
 .manage-app--hospitality-theme-light .hospitality-attention-panel h2,
@@ -222,7 +177,6 @@
   .manage-app--hospitality > .manage-main,
   .manage-app--hospitality .manage-content { overflow-x: hidden; }
   .menu-management-grid--items .menu-category-panel { display: none; }
-  .menu-row-actions { grid-column: auto; min-width: 164px; flex-wrap: nowrap; border-top: 0; padding-top: 0; justify-content: flex-end; }
   .menu-list-identity > img,
   .menu-list-identity > span { width: 48px; height: 48px; }
   .menu-list-identity strong { font-size: 12px; }
@@ -232,7 +186,6 @@
 .manage-app--hospitality-theme-dark :is(.menu-category-panel h2,.menu-category-panel>button,.menu-category-row>button,.menu-list-identity strong,.category-management-identity strong) { color: var(--manage-ink); }
 .manage-app--hospitality-theme-dark :is(.menu-category-panel header span,.menu-list-identity small,.category-items-count) { color: var(--manage-muted); }
 .manage-app--hospitality-theme-dark :is(.menu-category-create) { border-color: var(--manage-line); background: var(--manage-page); color: var(--manage-ink); }
-.manage-app--hospitality-theme-dark .menu-row-actions button { border: 1px solid var(--manage-line); background: var(--manage-selected); color: var(--manage-ink); }
 .manage-app--hospitality-theme-dark .menu-list-identity>img,
 .manage-app--hospitality-theme-dark .menu-list-identity>span { background: var(--manage-selected); }
 
@@ -244,9 +197,6 @@
   .menu-list-identity > span { width: 54px; height: 54px; }
   .menu-list-identity strong { font-size: 14px; }
   .menu-list-identity small { font-size: 11px; }
-  .menu-row-actions { grid-column: 2; min-width: 0; justify-content: flex-start; gap: 6px; border-top: 1px solid #edf1f5; padding-top: 8px; }
-  .menu-row-actions button { width: 32px; height: 32px; }
-  .manage-app--hospitality-theme-dark .menu-row-actions { border-top-color: var(--manage-line); }
 }
 
 /* The phone shell uses a compact action row after the legacy mobile rules. */
@@ -265,7 +215,6 @@
   .manage-app--hospitality-theme-dark .hospitality-activity-summary article { border-color:var(--manage-line)!important; background:var(--manage-surface)!important; }
   .manage-app--hospitality-theme-dark .hospitality-activity-summary :is(small,em) { color:#aebbd0!important; }
   .manage-app--hospitality-theme-dark .hospitality-activity-summary strong { color:var(--manage-ink)!important; }
-  .manage-app--hospitality-theme-dark .hospitality-quick-action { border-color:var(--manage-line); background:var(--manage-surface); color:var(--manage-ink); }
   .manage-app--hospitality-theme-dark .hospitality-mobile-setup-tasks { border-color:var(--manage-line); }
   .manage-app--hospitality-theme-dark .hospitality-mobile-setup-tasks>div,
   .manage-app--hospitality-theme-dark .hospitality-mobile-setup-tasks article { border-color:var(--manage-line); }

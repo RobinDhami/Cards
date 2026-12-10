@@ -34,6 +34,7 @@ body {
 }
 
 .manage-app--hospitality.manage-app--hospitality-theme-dark {
+  color-scheme: dark;
   --manage-page: #0d1117;
   --manage-surface: #161b22;
   --manage-ink: #e6edf3;
@@ -44,5 +45,11 @@ body {
 }
 
 .manage-app--hospitality.manage-app--hospitality-theme-light {
+  color-scheme: light;
+  --manage-page: #f5f8fc;
+  --manage-surface: var(--t2c-theme-surface);
+  --manage-ink: var(--t2c-theme-foreground);
+  --manage-muted: #475569;
+  --manage-line: rgba(0, 0, 0, .08);
   --manage-selected: var(--t2c-theme-primary-soft);
 }

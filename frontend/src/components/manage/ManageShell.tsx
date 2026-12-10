@@ -86,7 +86,7 @@ export function ManageShell({
   }
 
   const sidebar = (
-    <aside className="manage-sidebar">
+    <aside className={`manage-sidebar ${hospitality ? 'border-(--manage-line)! bg-(--manage-page)! text-(--manage-ink)! [&_.manage-brand]:border-(--manage-line)! [&_.manage-account]:border-(--manage-line)! [&_small]:text-(--manage-muted)! [&_.manage-account>button]:border-(--manage-line)! [&_.manage-account>button]:text-(--manage-ink)!' : ''}`}>
       <div className="manage-brand">
         <span className="manage-brand-mark">
           {logo ? <img src={logo} alt="" /> : brand.slice(0, 1).toUpperCase()}
@@ -112,7 +112,7 @@ export function ManageShell({
           const Icon = item.icon
           return (
             <a
-              className={item.active ? 'type-supporting! is-active' : 'type-supporting!'}
+              className={`type-supporting! ${item.active ? 'is-active' : ''} ${hospitality ? 'text-(--manage-ink)! hover:bg-(--manage-selected)! hover:text-(--manage-accent)! [&.is-active]:bg-(--manage-selected)! [&.is-active]:text-(--manage-accent)!' : ''}`}
               href={item.href}
               key={item.href}
               onClick={() => setMenuOpen(false)}
@@ -150,7 +150,7 @@ export function ManageShell({
   )
 
   return (
-    <div className={`manage-app manage-app--sidebar-${sidebarMode} ${className}`.trim()} style={{ '--manage-accent': accent } as React.CSSProperties}>
+    <div className={`manage-app manage-app--sidebar-${sidebarMode} ${className} ${hospitality ? 'bg-(--manage-page)! text-(--manage-ink)!' : ''}`.trim()} style={{ '--manage-accent': accent } as React.CSSProperties}>
       {sidebarMode !== 'hidden' ? sidebar : null}
       <div
         className={`manage-overlay motion-safe:transition-opacity motion-safe:duration-200 motion-safe:starting:opacity-0${menuOpen ? ' is-open' : ''}`}
@@ -169,8 +169,8 @@ export function ManageShell({
         {sidebar}
       </div>
 
-      <main className="manage-main">
-        <header className="manage-header">
+      <main className={`manage-main ${hospitality ? 'bg-(--manage-page)!' : ''}`}>
+        <header className={`manage-header ${hospitality ? 'border-(--manage-line)! bg-(--manage-page)! text-(--manage-ink)!' : ''}`}>
           <button
             className="manage-icon-button manage-menu"
             type="button"
