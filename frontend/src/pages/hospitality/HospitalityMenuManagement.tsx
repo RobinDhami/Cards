@@ -262,11 +262,11 @@ export function HospitalityMenuManagement({ organizationId, publicIdentifier }: 
   if (loading && !items.length) return <div className="manage-state">Loading menu…</div>
   return (
     <section className={`menu-management${draft ? ' is-editing' : ''}`}>
-      <header className="menu-management-actions border-b-0!">
-        <div className="menu-attribute-tabs gap-5!" role="tablist" aria-label="Menu filters">
-          {([['categories', 'Categories'], ['items', 'Items'], ['specials', 'Specials'], ['offers', 'Offers']] as const).map(([key, label]) => <button type="button" role="tab" aria-selected={menuTab === key} className={menuTab === key ? 'type-supporting! pb-1! is-active' : 'type-supporting! pb-1!'} onClick={() => { setMenuTab(key); setSelected([]) }} key={key}>{label}</button>)}
+      <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 max-w-full gap-5 overflow-x-auto" role="tablist" aria-label="Menu filters">
+          {([['categories', 'Categories'], ['items', 'Items'], ['specials', 'Specials'], ['offers', 'Offers']] as const).map(([key, label]) => <button type="button" role="tab" aria-selected={menuTab === key} className="shrink-0 whitespace-nowrap border-b-2 border-transparent px-0.5 pb-1 pt-2 text-(--manage-muted) type-supporting! aria-selected:border-(--manage-accent) aria-selected:text-(--manage-accent)" onClick={() => { setMenuTab(key); setSelected([]) }} key={key}>{label}</button>)}
         </div>
-        <div>{menuTab === 'categories' ? <button type="button" className="manage-button is-primary type-supporting!" onClick={() => { setEditingCategory(null); setCategoryName(''); setError(''); categoryDialog.current?.showModal() }}><Plus size={15} /> Add category</button> : <><a className="manage-button menu-icon-action" href={`/venue/${publicIdentifier}/?tab=menu`} target="_blank" rel="noreferrer" aria-label="Preview menu" title="Preview menu"><Eye size={15} /></a><button type="button" className="manage-button is-primary" disabled={!categories.length} onClick={() => setDraft(emptyDraft(categories[0]?.id))}><Plus size={15} /> Add item</button></>}</div>
+        <div className="flex flex-wrap items-center gap-2">{menuTab === 'categories' ? <button type="button" className="manage-button is-primary type-supporting!" onClick={() => { setEditingCategory(null); setCategoryName(''); setError(''); categoryDialog.current?.showModal() }}><Plus size={15} /> Add category</button> : <><a className="manage-button menu-icon-action" href={`/venue/${publicIdentifier}/?tab=menu`} target="_blank" rel="noreferrer" aria-label="Preview menu" title="Preview menu"><Eye size={15} /></a><button type="button" className="manage-button is-primary" disabled={!categories.length} onClick={() => setDraft(emptyDraft(categories[0]?.id))}><Plus size={15} /> Add item</button></>}</div>
       </header>
       {error ? <div className="manage-alert" role="alert">{error}</div> : null}
       {notice ? <div className="manage-alert is-success" role="status">{notice}</div> : null}
