@@ -10,6 +10,8 @@ import X from "lucide-react/dist/esm/icons/x.js";
 import { apiFetch, displayError, jsonBody } from "../../lib/api";
 import "./HospitalityBills.css";
 
+const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
+
 type BillItem = {
   id: number;
   name: string;
@@ -671,7 +673,7 @@ export function HospitalityBills({
                             placeholder="Scan or enter member code"
                           />
                           <button
-                            className="manage-button"
+                            className={`manage-button ${workspaceStyleManageButton}`}
                             type="button"
                             disabled={saving || !memberCode.trim()}
                             onClick={() =>
@@ -698,7 +700,7 @@ export function HospitalityBills({
               {selected.status === "open" ? (
                 <>
                   {canManageBills ? <button
-                    className="manage-button is-danger"
+                    className={`manage-button is-danger ${workspaceStyleManageButton}`}
                     type="button"
                     disabled={saving || reason.trim().length < 3}
                     onClick={() => void mutate("void", { reason })}
@@ -707,7 +709,7 @@ export function HospitalityBills({
                   </button> : null}
                   <span />
                   {canManageBills ? <button
-                    className="manage-button"
+                    className={`manage-button ${workspaceStyleManageButton}`}
                     type="button"
                     disabled={saving}
                     onClick={() => void saveCharges()}
@@ -715,7 +717,7 @@ export function HospitalityBills({
                     Save charges
                   </button> : null}
                   <button
-                    className="manage-button is-primary"
+                    className={`manage-button is-primary ${workspaceStyleManageButton}`}
                     type="button"
                     disabled={saving}
                     onClick={() => void settle()}
@@ -728,7 +730,7 @@ export function HospitalityBills({
               ) : (
                 <>
                   {canManageBills ? <button
-                    className="manage-button is-danger"
+                    className={`manage-button is-danger ${workspaceStyleManageButton}`}
                     type="button"
                     disabled={
                       saving ||
@@ -742,7 +744,7 @@ export function HospitalityBills({
                   </button> : null}
                   <span />
                   <button
-                    className="manage-button is-primary"
+                    className={`manage-button is-primary ${workspaceStyleManageButton}`}
                     type="button"
                     disabled={!selected.receipt}
                     onClick={() => printReceipt(selected)}

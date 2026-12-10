@@ -19,6 +19,8 @@ import { notify } from "../../lib/notices";
 import { Field, TextInput } from "../../components/manage/FormControls";
 import "./HospitalityOrders.css";
 
+const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
+
 type OrderItem = {
   id?: number;
   menuItemId?: number | null;
@@ -102,11 +104,11 @@ function TableQr({ table, orders, onOpenSession, onReleaseSession, canManageQr }
         <small>{table.session ? `${tableState.detail} · code ${table.session.accessCode}` : tableState.detail}</small>
         <div className="hospitality-table-actions">
           {table.session ? (
-            <button className="manage-button is-danger" type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
+            <button className={`manage-button is-danger ${workspaceStyleManageButton}`} type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
           ) : (
-            <button className="manage-button is-primary" type="button" onClick={() => onOpenSession(table)}>Open table</button>
+            <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" onClick={() => onOpenSession(table)}>Open table</button>
           )}
-          {canManageQr ? <a className="manage-button" href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`}>Download QR</a> : null}
+          {canManageQr ? <a className={`manage-button ${workspaceStyleManageButton}`} href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`}>Download QR</a> : null}
         </div>
       </section>
     </article>
@@ -458,7 +460,7 @@ export function HospitalityOrders({
       {error ? (
         <div className="manage-alert" role="alert">
           <span>{error}</span>
-          <button type="button" className="manage-button" onClick={() => void load()}>Try again</button>
+          <button type="button" className={`manage-button ${workspaceStyleManageButton}`} onClick={() => void load()}>Try again</button>
         </div>
       ) : null}
       {notice ? <div className="manage-alert is-success">{notice}</div> : null}
@@ -477,7 +479,7 @@ export function HospitalityOrders({
           </div>
           {(role === "owner" || role === "manager") && kitchenUrl ? (
             <a
-              className="manage-button"
+              className={`manage-button ${workspaceStyleManageButton}`}
               href={kitchenUrl}
               target="_blank"
               rel="noreferrer"
@@ -485,9 +487,9 @@ export function HospitalityOrders({
               <ChefHat size={16} /> Open kitchen display
             </a>
           ) : null}
-          {!isKitchen ? <button className="manage-button is-primary" type="button" onClick={openTakeOrder} disabled={!tables.length || !menuItems.length}><Plus size={16} /> Take order</button> : null}
+          {!isKitchen ? <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" onClick={openTakeOrder} disabled={!tables.length || !menuItems.length}><Plus size={16} /> Take order</button> : null}
           {browserAlerts !== 'granted' && browserAlerts !== 'unsupported' ? (
-            <button className="manage-button" type="button" onClick={() => void enableBrowserAlerts()}>
+            <button className={`manage-button ${workspaceStyleManageButton}`} type="button" onClick={() => void enableBrowserAlerts()}>
               <BellRing size={16} /> Enable order alerts
             </button>
           ) : null}
@@ -742,7 +744,7 @@ export function HospitalityOrders({
               <Field label="Table name">
                 <TextInput required value={tableName} onChange={(event) => setTableName(event.target.value)} placeholder="e.g. Table 1, Patio 2, Counter" />
               </Field>
-              <button className="manage-button is-primary"><Plus size={18} /> Add table</button>
+              <button className={`manage-button is-primary ${workspaceStyleManageButton}`}><Plus size={18} /> Add table</button>
             </form> : <p className="hospitality-table-help">Open a table before handing the current six-digit code to a guest.</p>}
           <div className="hospitality-order-tables">
             {tables.map((table) => (
@@ -924,14 +926,14 @@ export function HospitalityOrders({
             </div>
             <footer>
               <button
-                className="manage-button"
+                className={`manage-button ${workspaceStyleManageButton}`}
                 type="button"
                 onClick={() => setEditing(null)}
               >
                 Cancel
               </button>
               <button
-                className="manage-button is-primary"
+                className={`manage-button is-primary ${workspaceStyleManageButton}`}
                 type="button"
                 onClick={() => void saveEdit()}
               >
@@ -941,7 +943,7 @@ export function HospitalityOrders({
           </section>
         </div>
       ) : null}
-      {takingOrder ? <div className="hospitality-order-edit-backdrop" role="presentation"><section className="hospitality-order-edit hospitality-order-edit--expanded hospitality-take-order" role="dialog" aria-modal="true" aria-labelledby="take-order-title"><header><div><h2 id="take-order-title">Take order</h2></div><button type="button" onClick={() => setTakingOrder(false)} aria-label="Close"><X size={20} /></button></header><div className="hospitality-order-edit-items"><div className="hospitality-order-take-details"><label>Table<select value={takenTableId} onChange={(event) => setTakenTableId(event.target.value)}>{tables.map((table) => <option key={table.id} value={table.id}>{table.name}</option>)}</select></label><label>Customer name <small>(optional)</small><input value={takenCustomerName} maxLength={120} onChange={(event) => setTakenCustomerName(event.target.value)} placeholder="Customer name" /></label></div>{takenItems.map((item, index) => <div className="hospitality-order-edit-row" key={`${item.menuItemId}-${index}`}><select value={item.menuItemId} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, menuItemId: Number(event.target.value) } : row))}>{menuItems.map((menuItem) => <option key={menuItem.id} value={menuItem.id}>{menuItem.name} · Rs. {menuItem.price}</option>)}</select><input type="number" min="1" max="50" value={item.quantity} aria-label={`Quantity for item ${index + 1}`} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, quantity: Math.max(1, Number(event.target.value) || 1) } : row))} /><input value={item.note} aria-label={`Request for item ${index + 1}`} placeholder="Item request" maxLength={300} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, note: event.target.value } : row))} /><button className="hospitality-order-icon is-reject" type="button" aria-label="Remove item" disabled={takenItems.length === 1} onClick={() => setTakenItems((items) => items.filter((_, rowIndex) => rowIndex !== index))}><Trash2 size={15} /></button></div>)}<button className="hospitality-order-add-item" type="button" onClick={addTakenItem} disabled={!menuItems.length}><Plus size={16} /> Add item</button><label className="hospitality-order-request"><span>Order request <small>(optional)</small></span><textarea value={takenNote} placeholder="Add a request" maxLength={1000} onChange={(event) => setTakenNote(event.target.value)} /></label><strong className="hospitality-order-take-total">Total: Rs. {takenTotal.toFixed(2)}</strong></div><footer><button className="manage-button" type="button" onClick={() => setTakingOrder(false)}>Cancel</button><button className="manage-button is-primary" type="button" disabled={!takenTableId || !takenItems.length} onClick={() => void submitTakenOrder()}><Check size={16} /> Send to kitchen</button></footer></section></div> : null}
+      {takingOrder ? <div className="hospitality-order-edit-backdrop" role="presentation"><section className="hospitality-order-edit hospitality-order-edit--expanded hospitality-take-order" role="dialog" aria-modal="true" aria-labelledby="take-order-title"><header><div><h2 id="take-order-title">Take order</h2></div><button type="button" onClick={() => setTakingOrder(false)} aria-label="Close"><X size={20} /></button></header><div className="hospitality-order-edit-items"><div className="hospitality-order-take-details"><label>Table<select value={takenTableId} onChange={(event) => setTakenTableId(event.target.value)}>{tables.map((table) => <option key={table.id} value={table.id}>{table.name}</option>)}</select></label><label>Customer name <small>(optional)</small><input value={takenCustomerName} maxLength={120} onChange={(event) => setTakenCustomerName(event.target.value)} placeholder="Customer name" /></label></div>{takenItems.map((item, index) => <div className="hospitality-order-edit-row" key={`${item.menuItemId}-${index}`}><select value={item.menuItemId} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, menuItemId: Number(event.target.value) } : row))}>{menuItems.map((menuItem) => <option key={menuItem.id} value={menuItem.id}>{menuItem.name} · Rs. {menuItem.price}</option>)}</select><input type="number" min="1" max="50" value={item.quantity} aria-label={`Quantity for item ${index + 1}`} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, quantity: Math.max(1, Number(event.target.value) || 1) } : row))} /><input value={item.note} aria-label={`Request for item ${index + 1}`} placeholder="Item request" maxLength={300} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, note: event.target.value } : row))} /><button className="hospitality-order-icon is-reject" type="button" aria-label="Remove item" disabled={takenItems.length === 1} onClick={() => setTakenItems((items) => items.filter((_, rowIndex) => rowIndex !== index))}><Trash2 size={15} /></button></div>)}<button className="hospitality-order-add-item" type="button" onClick={addTakenItem} disabled={!menuItems.length}><Plus size={16} /> Add item</button><label className="hospitality-order-request"><span>Order request <small>(optional)</small></span><textarea value={takenNote} placeholder="Add a request" maxLength={1000} onChange={(event) => setTakenNote(event.target.value)} /></label><strong className="hospitality-order-take-total">Total: Rs. {takenTotal.toFixed(2)}</strong></div><footer><button className={`manage-button ${workspaceStyleManageButton}`} type="button" onClick={() => setTakingOrder(false)}>Cancel</button><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" disabled={!takenTableId || !takenItems.length} onClick={() => void submitTakenOrder()}><Check size={16} /> Send to kitchen</button></footer></section></div> : null}
       {cancelling ? (
         <div className="hospitality-order-edit-backdrop" role="presentation">
           <section
@@ -979,14 +981,14 @@ export function HospitalityOrders({
             </label>
             <footer>
               <button
-                className="manage-button"
+                className={`manage-button ${workspaceStyleManageButton}`}
                 type="button"
                 onClick={() => setCancelling(null)}
               >
                 Keep order
               </button>
               <button
-                className="manage-button is-danger"
+                className={`manage-button is-danger ${workspaceStyleManageButton}`}
                 type="button"
                 disabled={cancellationReason.trim().length < 3}
                 onClick={() => void cancelOrder()}
@@ -1045,14 +1047,14 @@ export function HospitalityOrders({
             </label>
             <footer>
               <button
-                className="manage-button"
+                className={`manage-button ${workspaceStyleManageButton}`}
                 type="button"
                 onClick={() => setMergeTarget(null)}
               >
                 Cancel
               </button>
               <button
-                className="manage-button is-primary"
+                className={`manage-button is-primary ${workspaceStyleManageButton}`}
                 type="button"
                 disabled={!mergeSourceId}
                 onClick={() => void mergeOrders()}

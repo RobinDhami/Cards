@@ -12,6 +12,8 @@ import { apiFetch, displayError, jsonBody } from "../../lib/api";
 import { notify } from "../../lib/notices";
 import "./HospitalityRewardsMembers.css";
 
+const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
+
 type ProgramType = "rewards" | "points" | "stamps";
 type Member = {
   memberId: string;
@@ -473,7 +475,7 @@ export function HospitalityRewardsMembers({
         </select>
         <button
           type="button"
-          className="manage-button is-primary rewards-members__scan"
+          className={`manage-button is-primary rewards-members__scan ${workspaceStyleManageButton}`}
           onClick={() => {
             setScannerMessage("");
             setManualCode("");
@@ -637,14 +639,14 @@ export function HospitalityRewardsMembers({
             <footer>
               <button
                 type="button"
-                className="manage-button"
+                className={`manage-button ${workspaceStyleManageButton}`}
                 onClick={() => setEditing(null)}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="manage-button is-primary"
+                className={`manage-button is-primary ${workspaceStyleManageButton}`}
                 onClick={() => void saveMember()}
               >
                 Save member
@@ -710,7 +712,7 @@ export function HospitalityRewardsMembers({
                 />
               </label>
               <button
-                className="manage-button"
+                className={`manage-button ${workspaceStyleManageButton}`}
                 type="submit"
                 disabled={!manualCode.trim()}
               >
@@ -808,7 +810,7 @@ export function HospitalityRewardsMembers({
                 />
               </label>
               <button
-                className="manage-button is-primary"
+                className={`manage-button is-primary ${workspaceStyleManageButton}`}
                 disabled={
                   !program?.isActive ||
                   ((programType(program) !== "stamps" ||
@@ -856,7 +858,7 @@ export function HospitalityRewardsMembers({
                 </label>
               )}
               <button
-                className="manage-button"
+                className={`manage-button ${workspaceStyleManageButton}`}
                 disabled={
                   !program?.isActive ||
                   (programType(program) === "rewards" &&

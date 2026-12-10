@@ -18,6 +18,9 @@ import X from 'lucide-react/dist/esm/icons/x.js'
 import { organizationWorkspaceHref } from '../../lib/organizationRoute'
 import './HospitalityOverview.css'
 
+const workspaceStyleHospitalityChartEmpty = "[display:grid] [min-height:190px] [place-items:center] [color:#7b8f99] [font-size:12px] [text-align:center]"
+const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
+
 type Feedback = { id: number; rating: number; comment: string; status: string; created_at: string }
 export type HospitalityOverviewData = {
   days: number
@@ -71,22 +74,22 @@ function VisitorsChart({ values }: { values: HospitalityOverviewData['dailyVisit
   const polyline = points.map((point) => `${point.x},${point.y}`).join(' ')
   const hasData = values.some((point) => point.count > 0)
   return (
-    <section className="hospitality-overview-panel hospitality-visitors-panel">
+    <section className="border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-overview-panel hospitality-visitors-panel">
       <header><div><h2>Daily profile visits</h2></div></header>
       {hasData ? <>
         <div className="hospitality-chart-wrap">
           <svg viewBox="0 0 100 100" role="img" aria-label={`Daily profile visits: ${values.map((point) => `${point.date}, ${point.count}`).join('; ')}`} preserveAspectRatio="none">
-            {[20, 40, 60, 80].map((y) => <line key={y} x1="7" x2="94" y1={y} y2={y} className="hospitality-chart-gridline" />)}
+            {[20, 40, 60, 80].map((y) => <line key={y} x1="7" x2="94" y1={y} y2={y} className="hospitality-chart-gridline text-(--manage-muted)!" />)}
             <polyline points={polyline} className="hospitality-chart-line" />
             {points.map((point) => <circle key={point.date} cx={point.x} cy={point.y} r="1.3" className="hospitality-chart-point"><title>{point.date}: {point.count} visits</title></circle>)}
           </svg>
         </div>
-        <div className="hospitality-chart-labels" aria-hidden="true">
+        <div className="hospitality-chart-labels text-(--manage-muted)!" aria-hidden="true">
           {points.filter((_, index) => index === 0 || index === points.length - 1 || index % Math.ceil(points.length / 5) === 0).map((point) => (
             <span key={point.date}>{new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date(`${point.date}T12:00:00`))}</span>
           ))}
         </div>
-      </> : <div className="hospitality-chart-empty"><span><ArrowUpRight size={21} /></span><strong>No activity yet</strong></div>}
+      </> : <div className={`hospitality-chart-empty type-caption text-(--manage-muted)! ${workspaceStyleHospitalityChartEmpty}`}><span><ArrowUpRight size={21} /></span><strong>No activity yet</strong></div>}
     </section>
   )
 }
@@ -143,8 +146,8 @@ function ShareQrDialog({ url, name, onClose, onDownloaded }: { url: string; name
         <label className="hospitality-qr-url">Profile link<input readOnly value={url} onFocus={(event) => event.currentTarget.select()} /></label>
         {message ? <p className="hospitality-qr-message" role="status">{message}</p> : null}
         <div className="hospitality-qr-actions">
-          <button type="button" className="manage-button" onClick={() => void copyLink()}><Clipboard size={15} />Copy link</button>
-          <a className="manage-button is-primary" href={image || undefined} download={`${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-profile-qr.png`} aria-disabled={!image} onClick={onDownloaded}><Download size={15} />Download QR</a>
+          <button type="button" className={`manage-button ${workspaceStyleManageButton}`} onClick={() => void copyLink()}><Clipboard size={15} />Copy link</button>
+          <a className={`manage-button is-primary ${workspaceStyleManageButton}`} href={image || undefined} download={`${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-profile-qr.png`} aria-disabled={!image} onClick={onDownloaded}><Download size={15} />Download QR</a>
         </div>
       </section>
     </div>
@@ -203,26 +206,26 @@ export function HospitalityOverview({ organizationId, publicIdentifier, organiza
       {error ? <div className="manage-alert" role="alert">{error} <button type="button" onClick={onRetry}>Retry</button></div> : null}
       {loading && !data ? <div className="hospitality-overview-loading" role="status">Loading your overview…</div> : null}
       {data ? <>
-        <section className="hospitality-readiness">
+        <section className="border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-readiness [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)!">
           <div><h2>{readyForCustomers ? `${organizationName} is ready` : `Set up ${organizationName}`}</h2></div>
-          <div className="hospitality-readiness-progress"><span>Pilot setup <strong>{doneCount} of {checklist.length} complete</strong></span><i><b style={{ width: `${progress}%` }} /></i></div>
+          <div className="hospitality-readiness-progress [&_span]:text-(--manage-ink)! [&_strong]:text-(--manage-ink)!"><span>Pilot setup <strong>{doneCount} of {checklist.length} complete</strong></span><i><b style={{ width: `${progress}%` }} /></i></div>
           <div className="hospitality-readiness-actions">
-            {!readyForCustomers && !data.readiness.profileReady ? <a className="manage-button" href={organizationWorkspaceHref(organizationId, 'profile')}><Check size={15} />Complete profile</a> : null}
-            <button type="button" className="manage-button is-primary" onClick={() => setShareOpen(true)}><QrCode size={15} />Share QR code</button>
+            {!readyForCustomers && !data.readiness.profileReady ? <a className={`manage-button ${workspaceStyleManageButton}`} href={organizationWorkspaceHref(organizationId, 'profile')}><Check size={15} />Complete profile</a> : null}
+            <button type="button" className={`manage-button is-primary ${workspaceStyleManageButton}`} onClick={() => setShareOpen(true)}><QrCode size={15} />Share QR code</button>
           </div>
-          {incompleteSteps.length ? <details className="hospitality-mobile-setup-tasks"><summary>View {incompleteSteps.length} setup {incompleteSteps.length === 1 ? 'task' : 'tasks'}<ChevronRight size={16} /></summary><div>{incompleteSteps.map((step) => {
+          {incompleteSteps.length ? <details className="hospitality-mobile-setup-tasks border-(--manage-line)! [&_article]:border-(--manage-line)! [&>div]:border-(--manage-line)! [&_strong]:text-(--manage-ink)!"><summary>View {incompleteSteps.length} setup {incompleteSteps.length === 1 ? 'task' : 'tasks'}<ChevronRight size={16} /></summary><div>{incompleteSteps.map((step) => {
             const action = stepActions[step.key]
             return <article key={step.key}><span className="hospitality-setup-check" /><strong>{step.label}</strong>{action.href ? <a href={action.href}>{action.label}<ChevronRight size={15} /></a> : <button type="button" onClick={action.onClick}>{action.label}<ChevronRight size={15} /></button>}</article>
           })}</div></details> : null}
         </section>
-        <section className="hospitality-attention-panel">
+        <section className="border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-attention-panel [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)!">
           <header><div><h2>{incompleteSteps.length ? 'Needs attention' : 'Setup complete'}</h2></div></header>
           {incompleteSteps.length ? <div className="hospitality-attention-list">{incompleteSteps.map((step) => {
             const action = stepActions[step.key]
             return <article key={step.key}><span className="hospitality-setup-check" aria-label="Incomplete" /><div><strong>{step.label}</strong></div>{action.href ? <a href={action.href}>{action.label}<ChevronRight size={15} /></a> : <button type="button" onClick={action.onClick}>{action.label}<ChevronRight size={15} /></button>}</article>
           })}</div> : <div className="hospitality-attention-complete"><Check size={17} />No setup blockers. You can begin the café pilot.</div>}
         </section>
-        <section className={`hospitality-activity-summary${loading ? ' is-refreshing' : ''}`} aria-busy={loading}>
+        <section className={`border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-activity-summary [&_article]:border-(--manage-line)! max-[960px]:border-transparent! max-[960px]:bg-transparent! max-[960px]:[&_article]:bg-(--manage-surface)! ${loading ? ' is-refreshing' : ''}`} aria-busy={loading}>
           <header><div><h2>Customer activity</h2></div></header>
           <div className="hospitality-activity-metrics hospitality-activity-metrics--desktop">{metricDetails.map(({ key, label, icon: Icon }) => <article key={key}><Icon size={19} /><span><small>{label}</small><strong>{data.metrics[key].toLocaleString()}</strong><em>Last {days} days</em></span></article>)}</div>
           <div className="hospitality-activity-metrics hospitality-activity-metrics--mobile">{(hasLoyalty ? [
@@ -234,15 +237,15 @@ export function HospitalityOverview({ organizationId, publicIdentifier, organiza
         </section>
         <div className="hospitality-overview-grid">
           <VisitorsChart values={data.dailyVisits} />
-          <section className="hospitality-overview-panel hospitality-recent-feedback">
+          <section className="border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-overview-panel hospitality-recent-feedback">
             <header><div><h2>Recent feedback</h2></div><a href={organizationWorkspaceHref(organizationId, 'feedback')}>View all</a></header>
             {data.recentFeedback.length ? <div className="hospitality-feedback-list">{data.recentFeedback.map((entry) => <article key={entry.id}>
               <div className="hospitality-feedback-rating" aria-label={`${entry.rating} out of 5 stars`}>{'★'.repeat(entry.rating)}<span>{'★'.repeat(5 - entry.rating)}</span></div>
               <div className="hospitality-feedback-copy"><strong>Anonymous customer <time dateTime={entry.created_at}>{relativeDate(entry.created_at)}</time></strong><p>{entry.comment || 'Rating only; no comment provided.'}</p></div>
               <span className={`hospitality-feedback-status is-${entry.status}`}>{entry.status}</span>
-            </article>)}</div> : <div className="hospitality-overview-empty">No feedback yet.</div>}
+            </article>)}</div> : <div className="hospitality-overview-empty type-caption text-(--manage-muted)!">No feedback yet.</div>}
           </section>
-          <section className="hospitality-overview-panel hospitality-quick-panel">
+          <section className="border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-overview-panel hospitality-quick-panel">
             <header><div><h2>Quick actions</h2></div></header>
             <div className="hospitality-quick-list">
               {hasLoyalty ? <QuickAction className="hospitality-quick-action--mobile" href={organizationWorkspaceHref(organizationId, 'members', 'scan=1')} icon={QrCode} title="Scan member" /> : null}

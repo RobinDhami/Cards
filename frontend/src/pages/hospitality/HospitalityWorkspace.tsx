@@ -64,8 +64,69 @@ import { HospitalityActivityNotifications } from "./HospitalityActivityNotificat
 import { HospitalityOrders } from "./HospitalityOrders";
 import { HospitalityBills } from "./HospitalityBills";
 import { HospitalityInventory } from "./HospitalityInventory";
-import "./HospitalityWorkspace.css";
-import "./HospitalityDashboardSystem.css";
+
+const workspaceStyleHospitalityMobileMoreBackdrop = "[display:none] [@media_(max-width:960px)]:[position:fixed] [@media_(max-width:960px)]:[z-index:46] [@media_(max-width:960px)]:[inset:0] [@media_(max-width:960px)]:[display:block] [@media_(max-width:960px)]:[border:0] [@media_(max-width:960px)]:[background:rgba(15,23,42,.35)]"
+const workspaceStyleHospitalityMobileNav = "[display:none] [@media_(max-width:960px)]:[position:fixed] [@media_(max-width:960px)]:[z-index:45] [@media_(max-width:960px)]:[right:0] [@media_(max-width:960px)]:[bottom:0] [@media_(max-width:960px)]:[left:0] [@media_(max-width:960px)]:[display:grid] [@media_(max-width:960px)]:[grid-template-columns:repeat(2,minmax(0,1fr))_66px_repeat(2,minmax(0,1fr))] [@media_(max-width:960px)]:[min-height:68px] [@media_(max-width:960px)]:[align-items:end] [@media_(max-width:960px)]:[border-top:1px_solid_#e2e8f0] [@media_(max-width:960px)]:[background:rgba(255,255,255,.97)] [@media_(max-width:960px)]:[padding:7px_max(8px,env(safe-area-inset-right))_calc(7px_+_env(safe-area-inset-bottom))_max(8px,env(safe-area-inset-left))] [@media_(max-width:960px)]:[box-shadow:0_-8px_24px_rgba(15,23,42,.08)] [@media_(max-width:960px)]:[backdrop-filter:blur(12px)] [@media_(max-width:960px)]:[&>a:not(.hospitality-mobile-scan)]:[display:grid] [@media_(max-width:960px)]:[&>a:not(.hospitality-mobile-scan)]:[min-height:50px] [@media_(max-width:960px)]:[&>a:not(.hospitality-mobile-scan)]:[place-items:center] [@media_(max-width:960px)]:[&>a:not(.hospitality-mobile-scan)]:[align-content:center] [@media_(max-width:960px)]:[&>a:not(.hospitality-mobile-scan)]:[gap:3px] [@media_(max-width:960px)]:[&>a:not(.hospitality-mobile-scan)]:[border:0] [@media_(max-width:960px)]:[&>a:not(.hospitality-mobile-scan)]:[background:transparent] [@media_(max-width:960px)]:[&>a:not(.hospitality-mobile-scan)]:[color:#64748b] [@media_(max-width:960px)]:[&>a:not(.hospitality-mobile-scan)]:[font:600_10px/1.1_inherit] [@media_(max-width:960px)]:[&>a:not(.hospitality-mobile-scan)]:[text-decoration:none] [@media_(max-width:960px)]:[&>button]:[display:grid] [@media_(max-width:960px)]:[&>button]:[min-height:50px] [@media_(max-width:960px)]:[&>button]:[place-items:center] [@media_(max-width:960px)]:[&>button]:[align-content:center] [@media_(max-width:960px)]:[&>button]:[gap:3px] [@media_(max-width:960px)]:[&>button]:[border:0] [@media_(max-width:960px)]:[&>button]:[background:transparent] [@media_(max-width:960px)]:[&>button]:[color:#64748b] [@media_(max-width:960px)]:[&>button]:[font:600_10px/1.1_inherit] [@media_(max-width:960px)]:[&>button]:[text-decoration:none] [@media_(max-width:960px)]:[&>a.is-active]:[color:#2563eb] [@media_(max-width:960px)]:[&>button.is-active]:[color:#2563eb] [@media_(max-width:960px)]:[&>a_svg]:[stroke-width:2] [@media_(max-width:960px)]:[&>button_svg]:[stroke-width:2] [@media_(max-width:520px)]:[grid-template-columns:repeat(2,minmax(0,1fr))_58px_repeat(2,minmax(0,1fr))] [@media_(max-width:520px)]:[min-height:66px]"
+const workspaceStyleHospitalityMobileScan = "[@media_(max-width:960px)]:[display:grid] [@media_(max-width:960px)]:[align-self:start] [@media_(max-width:960px)]:[justify-items:center] [@media_(max-width:960px)]:[gap:3px] [@media_(max-width:960px)]:[margin-top:-30px] [@media_(max-width:960px)]:[color:#2563eb] [@media_(max-width:960px)]:[text-decoration:none] [@media_(max-width:960px)]:[font:700_10px/1.1_inherit] [@media_(max-width:960px)]:[&>span]:[display:grid] [@media_(max-width:960px)]:[&>span]:[width:58px] [@media_(max-width:960px)]:[&>span]:[height:58px] [@media_(max-width:960px)]:[&>span]:[place-items:center] [@media_(max-width:960px)]:[&>span]:[border:4px_solid_#f8fafc] [@media_(max-width:960px)]:[&>span]:[border-radius:50%] [@media_(max-width:960px)]:[&>span]:[background:#2563eb] [@media_(max-width:960px)]:[&>span]:[color:#fff] [@media_(max-width:960px)]:[&>span]:[box-shadow:0_7px_18px_rgba(37,99,235,.3)] [@media_(max-width:960px)]:[&_small]:[font:700_10px/1.1_inherit] [@media_(max-width:520px)]:[&>span]:[width:54px] [@media_(max-width:520px)]:[&>span]:[height:54px]"
+const workspaceStyleHospitalityMobileMoreSheet = "[display:none] [@media_(max-width:960px)]:[position:fixed] [@media_(max-width:960px)]:[z-index:47] [@media_(max-width:960px)]:[right:0] [@media_(max-width:960px)]:[bottom:calc(68px_+_env(safe-area-inset-bottom))] [@media_(max-width:960px)]:[left:0] [@media_(max-width:960px)]:[display:block] [@media_(max-width:960px)]:[overflow:hidden] [@media_(max-width:960px)]:[border-radius:18px_18px_0_0] [@media_(max-width:960px)]:[background:#fff] [@media_(max-width:960px)]:[box-shadow:0_-18px_48px_rgba(15,23,42,.2)] [@media_(max-width:960px)]:[&_header]:[display:flex] [@media_(max-width:960px)]:[&_header]:[align-items:center] [@media_(max-width:960px)]:[&_header]:[justify-content:space-between] [@media_(max-width:960px)]:[&_header]:[border-bottom:1px_solid_#e6edf5] [@media_(max-width:960px)]:[&_header]:[padding:15px_18px] [@media_(max-width:960px)]:[&_header_strong]:[font-size:15px] [@media_(max-width:960px)]:[&_header_strong]:[color:#0f172a] [@media_(max-width:960px)]:[&_header_button]:[display:grid] [@media_(max-width:960px)]:[&_header_button]:[width:44px] [@media_(max-width:960px)]:[&_header_button]:[height:44px] [@media_(max-width:960px)]:[&_header_button]:[place-items:center] [@media_(max-width:960px)]:[&_header_button]:[border:1px_solid_#dbe4ee] [@media_(max-width:960px)]:[&_header_button]:[border-radius:10px] [@media_(max-width:960px)]:[&_header_button]:[background:#fff] [@media_(max-width:960px)]:[&_header_button]:[color:#334155] [@media_(max-width:960px)]:[&>div]:[display:grid] [@media_(max-width:960px)]:[&>div]:[grid-template-columns:1fr_1fr] [@media_(max-width:960px)]:[&>div]:[padding:8px] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[display:flex] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[min-height:48px] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[align-items:center] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[gap:9px] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[border:0] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[border-radius:9px] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[background:transparent] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[padding:12px] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[color:#334155] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[font:600_12px/1.2_inherit] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[text-align:left] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)]:[text-decoration:none] [@media_(max-width:960px)]:[&_a.is-active]:[background:#eff6ff] [@media_(max-width:960px)]:[&_a.is-active]:[color:#2563eb] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)_svg:last-child]:[margin-left:auto] [@media_(max-width:960px)]:[&_:is(a,.hospitality-mobile-more-action)_svg:last-child]:[color:#94a3b8] [&_.hospitality-mobile-more-action.is-sign-out]:[color:#b4232d]"
+const workspaceStyleHospitalityVisualGrid = "[display:grid] [grid-template-columns:repeat(2,minmax(0,1fr))] [gap:16px] [margin-bottom:16px] [&>article]:[padding:22px] [&_header_h2]:[margin:0] [&_header_h2]:[color:#203f4c] [&_header_h2]:[font-size:17px] [&_header_p]:[margin:5px_0_18px] [&_header_p]:[color:#78909b] [&_header_p]:[font-size:12px] [@media(max-width:900px)]:[grid-template-columns:1fr]"
+const workspaceStyleHospitalityDonutLayout = "[display:grid] [grid-template-columns:180px_1fr] [align-items:center] [gap:24px] [@media(max-width:520px)]:[grid-template-columns:1fr] [@media(max-width:520px)]:[justify-items:center]"
+const workspaceStyleHospitalityDonut = "[position:relative] [display:grid] [width:170px] [height:170px] [place-items:center] [border-radius:50%] [&::after]:[content:''] [&::after]:[position:absolute] [&::after]:[inset:28px] [&::after]:[border-radius:50%] [&::after]:[background:#fff] [&::after]:[box-shadow:inset_0_0_0_1px_#edf2f4] [&>span]:[position:relative] [&>span]:[z-index:1] [&>span]:[text-align:center] [&_strong]:[display:block] [&_small]:[display:block] [&_strong]:[color:#173f49] [&_strong]:[font-size:28px] [&_small]:[color:#78909b] [&_small]:[font-size:10px]"
+const workspaceStyleHospitalityChartLegend = "[display:grid] [gap:9px] [&>div]:[display:grid] [&>div]:[grid-template-columns:10px_1fr_auto] [&>div]:[align-items:center] [&>div]:[gap:8px] [&>div]:[color:#536b76] [&>div]:[font-size:11px] [&_i]:[width:9px] [&_i]:[height:9px] [&_i]:[border-radius:3px] [&_strong]:[color:#244753] [@media(max-width:520px)]:[width:100%]"
+const workspaceStyleHospitalityTrendCard = "[&_svg]:[width:100%] [&_svg]:[height:190px] [&_svg]:[overflow:visible] [&_svg]:[border-bottom:1px_solid_#e4ecef]"
+const workspaceStyleHospitalityTrendLabels = "[display:flex] [justify-content:space-between] [gap:12px] [margin-top:8px] [color:#82929b] [font-size:10px] [&_strong]:[color:#0f766e]"
+const workspaceStyleHospitalityChartEmpty = "[display:grid] [min-height:190px] [place-items:center] [color:#7b8f99] [font-size:12px] [text-align:center]"
+const workspaceStyleHospitalityAnalytics = "[display:grid] [gap:16px]"
+const workspaceStyleHospitalityAnalyticsGrid = "[display:grid] [grid-template-columns:repeat(3,minmax(0,1fr))] [gap:14px] [&_article]:[display:flex] [&_article]:[min-height:116px] [&_article]:[flex-direction:column] [&_article]:[justify-content:space-between] [&_article]:[padding:20px] [&_article]:[background:linear-gradient(145deg,#fff,#f3faf9)] [&_span]:[color:#687d89] [&_span]:[font-size:13px] [&_span]:[font-weight:700] [&_strong]:[color:#123f4b] [&_strong]:[font-size:32px] [@media(max-width:800px)]:[grid-template-columns:repeat(2,minmax(0,1fr))]"
+const workspaceStyleHospitalityAnalyticsColumns = "[display:grid] [grid-template-columns:repeat(2,minmax(0,1fr))] [gap:16px] [&>.manage-card]:[padding:22px] [&_header_h2]:[margin:0] [&_header_h2]:[color:#203f4c] [&_header_h2]:[font-size:17px] [&_header_p]:[margin:5px_0_20px] [&_header_p]:[color:#78909b] [&_header_p]:[font-size:12px] [@media(max-width:800px)]:[grid-template-columns:1fr]"
+const workspaceStyleHospitalityDailyChart = "[display:grid] [gap:11px] [&>div]:[display:grid] [&>div]:[grid-template-columns:72px_1fr_34px] [&>div]:[align-items:center] [&>div]:[gap:9px] [&>div]:[font-size:12px] [&_i]:[overflow:hidden] [&_i]:[height:8px] [&_i]:[border-radius:99px] [&_i]:[background:#e6eff2] [&_i_b]:[display:block] [&_i_b]:[height:100%] [&_i_b]:[border-radius:inherit] [&_i_b]:[background:linear-gradient(90deg,#0b7e87,#32b5a4)] [&_strong]:[text-align:right] [&_strong]:[color:#375663]"
+const workspaceStyleHospitalityRatingBreakdown = "[display:grid] [gap:11px] [&>div]:[display:grid] [&>div]:[grid-template-columns:72px_1fr_34px] [&>div]:[align-items:center] [&>div]:[gap:9px] [&>div]:[font-size:12px] [&_i]:[overflow:hidden] [&_i]:[height:8px] [&_i]:[border-radius:99px] [&_i]:[background:#e6eff2] [&_i_b]:[display:block] [&_i_b]:[height:100%] [&_i_b]:[border-radius:inherit] [&_i_b]:[background:linear-gradient(90deg,#e6a91e,#f2cd64)] [&_strong]:[text-align:right] [&_strong]:[color:#375663]"
+const workspaceStyleHospitalityRanking = "[display:grid] [gap:11px] [&_div]:[display:flex] [&_div]:[justify-content:space-between] [&_div]:[padding:11px_12px] [&_div]:[border-radius:10px] [&_div]:[background:#f5f9fa] [&_div]:[color:#4b6470] [&_strong]:[color:#0a7881]"
+const workspaceStyleHospitalityMenuManager = "[display:grid] [grid-template-columns:230px_minmax(0,1fr)] [gap:12px] [min-height:calc(100vh_-_108px)] [transition:margin-right_.2s_ease] [&.is-drawer-open]:[margin-right:378px] [@media(max-width:1250px)]:[&.is-drawer-open]:[margin-right:0] [@media(max-width:850px)]:[grid-template-columns:1fr]"
+const workspaceStyleHospitalityMenuRail = "[overflow:hidden] [border:1px_solid_#dfe6ee] [border-radius:9px] [background:#fff] [align-self:stretch] [padding:10px] [&>button]:[display:flex] [&>button]:[width:100%] [&>button]:[min-height:43px] [&>button]:[align-items:center] [&>button]:[gap:9px] [&>button]:[border:0] [&>button]:[border-bottom:1px_solid_#edf1f5] [&>button]:[background:#fff] [&>button]:[padding:9px_10px] [&>button]:[color:#233550] [&>button]:[text-align:left] [&>button]:[cursor:pointer] [&>button_strong]:[min-width:0] [&>button_strong]:[flex:1] [&>button_strong]:[font-size:11px] [&>button>span]:[display:grid] [&>button>span]:[min-width:27px] [&>button>span]:[height:27px] [&>button>span]:[place-items:center] [&>button>span]:[border-radius:50%] [&>button>span]:[background:#f0f4f7] [&>button>span]:[color:#31445c] [&>button>span]:[font-size:10px] [&>button>span]:[font-weight:750] [&>button.is-active]:[border-bottom-color:transparent] [&>button.is-active]:[border-radius:7px] [&>button.is-active]:[background:#eaf3ff] [&>button.is-active]:[color:#0b3f78] [&>button.is-active>span]:[background:#d9e9fb] [&>.hospitality-add-category]:[justify-content:center] [&>.hospitality-add-category]:[margin-top:8px] [&>.hospitality-add-category]:[border:1px_solid_#d5dfea] [&>.hospitality-add-category]:[border-radius:7px] [&>.hospitality-add-category]:[font-weight:750] [@media(max-width:850px)]:[align-self:auto]"
+const workspaceStyleHospitalityMenuRailHeading = "[display:flex] [align-items:center] [justify-content:space-between] [padding:4px_6px_10px] [&_h2]:[margin:0] [&_h2]:[color:#101f38] [&_h2]:[font-size:15px] [&_h2]:[line-height:1.3] [&>span]:[color:#718096] [&>span]:[font-size:10px]"
+const workspaceStyleHospitalityCategoryCreate = "[display:grid] [gap:8px] [margin-top:8px] [padding:9px] [border:1px_solid_#dce5ed] [border-radius:8px] [background:#f8fafc] [&>div]:[display:flex] [&>div]:[justify-content:flex-end] [&>div]:[gap:6px] [&_.manage-button]:[min-height:30px] [&_.manage-button]:[padding:6px_9px]"
+const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
+const workspaceStyleHospitalityMenuFilters = "[&_button]:[display:flex] [&_button]:[width:100%] [&_button]:[min-height:43px] [&_button]:[align-items:center] [&_button]:[gap:9px] [&_button]:[border:0] [&_button]:[border-bottom:1px_solid_#edf1f5] [&_button]:[background:#fff] [&_button]:[padding:9px_10px] [&_button]:[color:#233550] [&_button]:[text-align:left] [&_button]:[cursor:pointer] [&_button_strong]:[min-width:0] [&_button_strong]:[flex:1] [&_button_strong]:[font-size:11px] [&_button>span]:[display:grid] [&_button>span]:[min-width:27px] [&_button>span]:[height:27px] [&_button>span]:[place-items:center] [&_button>span]:[border-radius:50%] [&_button>span]:[background:#f0f4f7] [&_button>span]:[color:#31445c] [&_button>span]:[font-size:10px] [&_button>span]:[font-weight:750] [&_button.is-active]:[border-bottom-color:transparent] [&_button.is-active]:[border-radius:7px] [&_button.is-active]:[background:#eaf3ff] [&_button.is-active]:[color:#0b3f78] [&_button.is-active>span]:[background:#d9e9fb] [margin-top:20px] [border-top:1px_solid_#e2e8f0] [padding-top:12px] [&_h3]:[margin:0] [&_h3]:[padding:0_6px_8px] [&_h3]:[color:#10223d] [&_h3]:[font-size:12px] [&_button_svg]:[color:#38516f] [@media(max-width:850px)]:[display:grid] [@media(max-width:850px)]:[grid-template-columns:1fr_1fr] [@media(max-width:850px)]:[gap:6px] [@media(max-width:850px)]:[&_h3]:[grid-column:1/-1]"
+const workspaceStyleHospitalityMenuTablePanel = "[overflow:hidden] [border:1px_solid_#dfe6ee] [border-radius:9px] [background:#fff] [&_h2]:[margin:0] [&_h2]:[color:#101f38] [&_h2]:[font-size:15px] [&_h2]:[line-height:1.3] [min-width:0] [padding:12px] [&>header]:[display:flex] [&>header]:[align-items:flex-start] [&>header]:[justify-content:space-between] [&>header]:[gap:14px] [&>header]:[padding:3px_6px_14px] [&>header_p]:[margin:4px_0_0] [&>header_p]:[color:#718096] [&>header_p]:[font-size:10px] [&_.manage-button.is-primary]:[background:#123c68] [@media(max-width:520px)]:[padding:9px]"
+const workspaceStyleHospitalityMenuToolbar = "[display:grid] [grid-template-columns:minmax(0,1fr)_165px] [gap:8px] [margin-bottom:12px] [&>label]:[display:flex] [&>label]:[min-height:38px] [&>label]:[align-items:center] [&>label]:[gap:8px] [&>label]:[border:1px_solid_#d5dfea] [&>label]:[border-radius:7px] [&>label]:[padding:0_11px] [&>label]:[color:#61738a] [&_input]:[width:100%] [&_input]:[border:0] [&_input]:[background:transparent] [&_input]:[color:#1e293b] [&_input]:[font:inherit] [&_input]:[font-size:11px] [&_input]:[outline:0] [@media(max-width:520px)]:[grid-template-columns:1fr]"
+const workspaceStyleHospitalityMenuTable = "[overflow:hidden] [border-top:1px_solid_#e5eaf0]"
+const workspaceStyleHospitalityMenuTableHead = "[display:grid] [grid-template-columns:minmax(240px,1fr)_110px_112px_30px] [align-items:center] [gap:10px] [min-height:40px] [background:#f8fafc] [padding:0_10px] [color:#40516a] [font-size:9px] [font-weight:800] [@media(max-width:850px)]:[grid-template-columns:minmax(190px,1fr)_90px_30px] [@media(max-width:850px)]:[&_span:nth-child(3)]:[display:none] [@media(max-width:520px)]:[display:none]"
+const workspaceStyleHospitalityMenuRow = "[display:grid] [grid-template-columns:minmax(240px,1fr)_110px_112px_30px] [align-items:center] [gap:10px] [min-height:70px] [border-top:1px_solid_#e7ecf1] [padding:9px_10px] [&>b]:[color:#152945] [&>b]:[font-size:10px] [@media(max-width:850px)]:[grid-template-columns:minmax(190px,1fr)_90px_30px] [@media(max-width:850px)]:[&>.hospitality-availability]:[display:none] [@media(max-width:520px)]:[grid-template-columns:minmax(0,1fr)_auto_28px] [@media(max-width:520px)]:[&>b]:[white-space:nowrap]"
+const workspaceStyleHospitalityMenuItemMain = "[display:flex] [min-width:0] [align-items:center] [gap:11px] [&>img]:[width:50px] [&>img]:[height:50px] [&>img]:[flex:none] [&>img]:[border-radius:7px] [&>img]:[object-fit:cover] [&>div]:[min-width:0] [&_strong]:[display:flex] [&_strong]:[min-width:0] [&_strong]:[align-items:center] [&_strong]:[gap:6px] [&_strong]:[color:#10223d] [&_strong]:[font-size:11px] [&_strong_small]:[border-radius:99px] [&_strong_small]:[background:#fff0cb] [&_strong_small]:[padding:4px_7px] [&_strong_small]:[color:#7b5b18] [&_strong_small]:[font-size:8px] [&_strong_small]:[white-space:nowrap] [&>div>span]:[display:block] [&>div>span]:[margin-top:4px] [&>div>span]:[color:#718096] [&>div>span]:[font-size:10px] [@media(max-width:520px)]:[&>img]:[width:42px] [@media(max-width:520px)]:[&>img]:[height:42px] [@media(max-width:520px)]:[&_strong]:[align-items:flex-start] [@media(max-width:520px)]:[&_strong]:[flex-direction:column] [@media(max-width:520px)]:[&_strong_small]:[display:none]"
+const workspaceStyleHospitalityMenuRowPlaceholder = "[width:50px] [height:50px] [flex:none] [border-radius:7px] [object-fit:cover] [display:grid] [place-items:center] [background:#edf4f6] [color:#4f6c79] [@media(max-width:520px)]:[width:42px] [@media(max-width:520px)]:[height:42px]"
+const workspaceStyleHospitalityAvailability = "[display:inline-flex] [min-height:29px] [align-items:center] [justify-content:center] [gap:6px] [border:0] [border-radius:99px] [background:#e2f7ea] [padding:6px_9px] [color:#18814c] [font-size:9px] [font-weight:800] [cursor:pointer] [&_i]:[width:7px] [&_i]:[height:7px] [&_i]:[border-radius:50%] [&_i]:[background:#22aa66] [&.is-unavailable]:[background:#fde7e9] [&.is-unavailable]:[color:#b83f4a] [&.is-unavailable_i]:[background:#dc4b58]"
+const workspaceStyleHospitalityRowMenu = "[display:grid] [width:28px] [height:28px] [place-items:center] [border:0] [border-radius:6px] [background:transparent] [color:#36516e] [cursor:pointer] [&:hover]:[background:#edf3f7]"
+const workspaceStyleHospitalityMenuEmpty = "[display:grid] [min-height:240px] [place-items:center] [align-content:center] [gap:7px] [color:#78909e] [text-align:center] [&_strong]:[color:#2a4456] [&_strong]:[font-size:12px] [&_p]:[margin:0] [&_p]:[font-size:10px]"
+const workspaceStyleHospitalityDrawerBackdrop = "[position:fixed] [inset:0] [z-index:34] [border:0] [background:rgba(15,23,42,.12)] [cursor:default] [@media(max-width:1250px)]:[background:rgba(15,23,42,.28)]"
+const workspaceStyleHospitalityItemDrawer = "[position:fixed] [top:0] [right:0] [bottom:0] [z-index:35] [display:flex] [width:378px] [flex-direction:column] [border-left:1px_solid_#dbe3eb] [background:#fff] [box-shadow:-16px_0_35px_rgba(15,23,42,.12)] [&>header]:[display:flex] [&>header]:[align-items:flex-start] [&>header]:[justify-content:space-between] [&>header]:[padding:19px_20px_16px] [&>header_h2]:[margin:0] [&>header_h2]:[color:#10213a] [&>header_h2]:[font-size:18px] [&>header_p]:[margin:4px_0_0] [&>header_p]:[color:#718096] [&>header_p]:[font-size:10px] [&>header_button]:[display:grid] [&>header_button]:[width:30px] [&>header_button]:[height:30px] [&>header_button]:[place-items:center] [&>header_button]:[border:0] [&>header_button]:[background:transparent] [&>header_button]:[color:#273a54] [&>header_button]:[cursor:pointer] [&>form]:[display:flex] [&>form]:[min-height:0] [&>form]:[flex:1] [&>form]:[flex-direction:column] [&_.form-label]:[font-size:10px] [&_.form-control]:[min-height:40px] [&_footer]:[display:grid] [&_footer]:[grid-template-columns:1fr_1.2fr] [&_footer]:[gap:9px] [&_footer]:[margin-top:auto] [&_footer]:[border-top:1px_solid_#e3e8ee] [&_footer]:[padding:14px_20px] [&_footer]:[background:#fff] [&_footer_.manage-button]:[min-height:40px] [&_footer_.is-primary]:[background:#123c68] [@media(max-width:520px)]:[width:min(100%,390px)]"
+const workspaceStyleHospitalityDrawerFields = "[display:grid] [gap:14px] [overflow-y:auto] [padding:10px_20px_20px] [@media(max-width:520px)]:[padding-inline:16px]"
+const workspaceStyleHospitalityPhotoUpload = "[display:grid] [min-height:94px] [place-items:center] [align-content:center] [gap:5px] [border:1px_dashed_#cbd8e4] [border-radius:8px] [color:#314e6d] [cursor:pointer] [&_strong]:[font-size:10px] [&_small]:[color:#8492a6] [&_small]:[font-size:8px] [&_input]:[position:absolute] [&_input]:[width:1px] [&_input]:[height:1px] [&_input]:[opacity:0]"
+const workspaceStyleHospitalityDrawerToggle = "[display:flex] [align-items:center] [gap:10px] [border-top:1px_solid_#edf1f4] [padding:12px_3px] [color:#233650] [&>span]:[min-width:0] [&>span]:[flex:1] [&_strong]:[display:block] [&_small]:[display:block] [&_strong]:[font-size:10px] [&_small]:[margin-top:3px] [&_small]:[color:#8291a4] [&_small]:[font-size:8px] [&_input]:[position:absolute] [&_input]:[opacity:0] [&_i]:[position:relative] [&_i]:[width:34px] [&_i]:[height:19px] [&_i]:[border-radius:99px] [&_i]:[background:#cbd5e1] [&_i::after]:[content:''] [&_i::after]:[position:absolute] [&_i::after]:[top:2px] [&_i::after]:[left:2px] [&_i::after]:[width:15px] [&_i::after]:[height:15px] [&_i::after]:[border-radius:50%] [&_i::after]:[background:#fff] [&_i::after]:[transition:.15s_ease] [&_input:checked+i]:[background:#123c68] [&_input:checked+i::after]:[transform:translateX(15px)]"
+const workspaceStyleHospitalityDrawerCheck = "[display:flex] [align-items:center] [gap:10px] [border-top:1px_solid_#edf1f4] [padding:12px_3px] [color:#233650] [&>span]:[min-width:0] [&>span]:[flex:1] [&_strong]:[display:block] [&_small]:[display:block] [&_strong]:[font-size:10px] [&_small]:[margin-top:3px] [&_small]:[color:#8291a4] [&_small]:[font-size:8px] [&>input]:[width:15px] [&>input]:[height:15px] [&>input]:[accent-color:#123c68]"
+const workspaceStyleHospitalityOfferSettings = "[border-top:1px_solid_#edf1f4] [&>button]:[display:flex] [&>button]:[width:100%] [&>button]:[align-items:center] [&>button]:[gap:10px] [&>button]:[border:0] [&>button]:[background:transparent] [&>button]:[padding:14px_3px] [&>button]:[color:#233650] [&>button]:[text-align:left] [&>button]:[cursor:pointer] [&>button>span]:[flex:1] [&>button_strong]:[display:block] [&>button_small]:[display:block] [&>button_strong]:[font-size:10px] [&>button_small]:[margin-top:3px] [&>button_small]:[color:#8291a4] [&>button_small]:[font-size:8px] [&>div]:[display:grid] [&>div]:[gap:11px] [&>div]:[padding:0_3px_10px]"
+const workspaceStyleHospitalityProfileGrid = "[display:grid] [grid-template-columns:minmax(0,1.4fr)_minmax(280px,.8fr)] [gap:16px] [@media(max-width:800px)]:[grid-template-columns:1fr]"
+const workspaceStyleHospitalityContactSource = "[grid-column:1/-1] [margin:12px_0_18px] [padding:16px] [border:1px_solid_#dfe8ee] [border-radius:12px] [background:#f8fbfc] [&>div_strong]:[display:block] [&>div_span]:[display:block] [&>div_strong]:[color:#203d4a] [&>div_strong]:[font-size:13px] [&>div_span]:[color:#748793] [&>div_span]:[font-size:11px] [&_dl_dt]:[color:#748793] [&_dl_dt]:[font-size:11px] [&_dl]:[display:grid] [&_dl]:[grid-template-columns:repeat(2,minmax(0,1fr))] [&_dl]:[gap:9px_18px] [&_dl]:[margin:14px_0] [&_dl_div]:[min-width:0] [&_dl_dd]:[overflow-wrap:anywhere] [&_dl_dd]:[margin:3px_0_0] [&_dl_dd]:[color:#29414d] [&_dl_dd]:[font-size:12px] [&_dl_dd_a]:[display:inline-flex] [&_dl_dd_a]:[align-items:center] [&_dl_dd_a]:[gap:5px] [&_dl_dd_a]:[color:#0b4bcb] [&_dl_dd_a]:[font-size:11px] [&_dl_dd_a]:[font-weight:700] [&>a]:[display:inline-flex] [&>a]:[align-items:center] [&>a]:[gap:5px] [&>a]:[color:#0b4bcb] [&>a]:[font-size:11px] [&>a]:[font-weight:700] [&>a]:[text-decoration:none] [@media(max-width:650px)]:[&_dl]:[grid-template-columns:1fr]"
+const workspaceStyleHospitalityCheckRow = "[display:flex] [align-items:center] [gap:8px] [color:#526674] [font-size:13px] [margin:4px_0_18px]"
+const workspaceStyleHospitalityProfileSaved = "[align-self:center] [color:#15803d] [font-size:12px] [font-weight:700]"
+const workspaceStyleHospitalityLinkForm = "[display:grid] [gap:9px]"
+const workspaceStyleHospitalityLinksAdmin = "[display:grid] [gap:8px] [margin-top:16px] [&_div]:[display:grid] [&_div]:[gap:3px] [&_div]:[padding:10px_12px] [&_div]:[border-radius:10px] [&_div]:[background:#f6f9fb] [&_span]:[overflow:hidden] [&_span]:[color:#718392] [&_span]:[font-size:12px] [&_span]:[text-overflow:ellipsis] [&_span]:[white-space:nowrap] [&>div]:[position:relative] [&_.hospitality-link-actions]:[display:flex] [&_.hospitality-link-actions]:[gap:8px] [&_.hospitality-link-actions]:[white-space:normal]"
+const workspaceStyleHospitalityLinkActions = "[&_button]:[display:inline-flex] [&_button]:[align-items:center] [&_button]:[gap:4px] [&_button]:[border:0] [&_button]:[background:transparent] [&_button]:[padding:3px_0] [&_button]:[color:#426177] [&_button]:[font:inherit] [&_button]:[font-size:11px] [&_button]:[cursor:pointer] [&_button:last-child]:[color:#a43b43]"
+const workspaceStyleHospitalityMenuAdmin = "[display:grid] [gap:16px] [grid-template-columns:300px_minmax(0,1fr)] [align-items:start] [&>section.manage-card:first-child]:[grid-row:1/span_2] [&>section.manage-card:first-child]:[border:0] [&>section.manage-card:first-child]:[background:transparent] [&>section.manage-card:first-child>.form-section]:[position:sticky] [&>section.manage-card:first-child>.form-section]:[top:90px] [&>.form-section]:[grid-column:2] [&>.hospitality-item-grid]:[grid-column:2] [&_.form-section-body>.form-grid>.manage-button]:[justify-self:start] [&_.form-section-body>.form-grid>.manage-button]:[min-width:150px] [&_.form-file]:[min-height:72px] [&_.hospitality-checks]:[padding:10px_12px] [&_.hospitality-checks]:[border-radius:8px] [&_.hospitality-checks]:[background:#f7fafb] [@media(max-width:900px)]:[grid-template-columns:1fr] [@media(max-width:900px)]:[&>section.manage-card:first-child]:[grid-row:auto] [@media(max-width:900px)]:[&>section.manage-card:first-child>.form-section]:[position:static] [@media(max-width:900px)]:[&>.form-section]:[grid-column:1] [@media(max-width:900px)]:[&>.hospitality-item-grid]:[grid-column:1]"
+const workspaceStyleHospitalityInlineForm = "[display:grid] [gap:8px] [&_input]:[flex:1] [grid-template-columns:1fr] [&_.manage-button]:[width:100%]"
+const workspaceStyleHospitalityCategoryList = "[display:grid] [gap:8px] [margin-top:12px] [max-height:420px] [overflow-y:auto]"
+const workspaceStyleHospitalityCategory = "[display:flex] [justify-content:space-between] [padding:11px] [border:1px_solid_#e2e8f0] [border-radius:8px] [&_small]:[color:#41616c] [align-items:center] [border-color:#dbe5eb] [background:#f8fbfc] [&_strong]:[font-size:11px] [&_small]:[padding:3px_7px] [&_small]:[border-radius:99px] [&_small]:[background:#e7f2f4]"
+const workspaceStyleHospitalityCategoryPicker = "[display:flex] [flex-wrap:wrap] [gap:8px] [margin-bottom:10px] [&_button]:[border:1px_solid_#cbdce4] [&_button]:[border-radius:99px] [&_button]:[background:#fff] [&_button]:[padding:8px_13px] [&_button]:[color:#46616e] [&_button]:[font-weight:700] [&_button]:[cursor:pointer] [&_button.is-selected]:[border-color:#118a91] [&_button.is-selected]:[background:#e4f7f5] [&_button.is-selected]:[color:#075c65] [&_button.is-selected]:[box-shadow:0_0_0_3px_#118a9118] [padding:10px] [border:1px_solid_#d8e5ea] [border-radius:8px] [background:#f7fafb]"
+const workspaceStyleHospitalityChecks = "[&_label]:[display:flex] [&_label]:[align-items:center] [&_label]:[gap:8px] [&_label]:[color:#526674] [&_label]:[font-size:13px] [display:flex] [gap:18px] [grid-column:1/-1] [@media(max-width:800px)]:[flex-direction:column]"
+const workspaceStyleHospitalityItemGrid = "[display:grid] [grid-template-columns:repeat(auto-fill,minmax(250px,1fr))] [gap:14px]"
+const workspaceStyleHospitalityItemCard = "[display:grid] [grid-template-columns:84px_1fr] [gap:13px] [overflow:hidden] [border:1px_solid_#dfe9ee] [border-radius:15px] [background:#fff] [box-shadow:0_5px_14px_#123b4a0b] [&>div]:[position:relative] [&>div]:[min-height:100px] [&_img]:[width:100%] [&_img]:[height:100%] [&_img]:[min-height:100px] [&_img]:[object-fit:cover] [&>div_span]:[position:absolute] [&>div_span]:[bottom:6px] [&>div_span]:[left:6px] [&>div_span]:[padding:3px_6px] [&>div_span]:[border-radius:5px] [&>div_span]:[background:#ffffffdd] [&>div_span]:[color:#365766] [&>div_span]:[font-size:10px] [&>div_span]:[font-weight:800] [&_section]:[padding:14px_12px_14px_0] [&_section_strong]:[display:block] [&_section_b]:[display:block] [&_section_b]:[margin-top:5px] [&_section_b]:[color:#0c7884] [&_section_p]:[margin:6px_0] [&_section_p]:[color:#718392] [&_section_p]:[font-size:12px] [&_section_small]:[color:#946a00] [&_section_small]:[font-weight:800] [&_section_small]:[font-size:11px]"
+const workspaceStyleHospitalityItemPlaceholder = "[width:100%] [height:100%] [min-height:100px] [object-fit:cover] [display:grid] [place-items:center] [background:linear-gradient(145deg,#dff3f0,#eef5f7)] [color:#118a91]"
+const workspaceStyleHospitalityFeedbackAdmin = "[display:grid] [gap:12px]"
+const workspaceStyleHospitalityFeedbackSummary = "[display:flex] [align-items:baseline] [gap:10px] [padding:22px] [border-radius:16px] [background:#fff7dc] [border:1px_solid_#f3df9c] [color:#755d1a] [&_strong]:[font-size:34px] [&_strong]:[color:#a77500]"
+const workspaceStyleHospitalityFeedbackCard = "[display:grid] [grid-template-columns:1fr_1.7fr_135px] [align-items:center] [gap:18px] [padding:18px_20px] [border:1px_solid_#e0e9ee] [border-radius:15px] [background:#fff] [&_strong]:[color:#d09100] [&_strong]:[letter-spacing:1px] [&_small]:[display:block] [&_small]:[margin-top:5px] [&_small]:[color:#8493a0] [&_small]:[font-size:11px] [&_p]:[margin:0] [&_p]:[color:#465d6b] [@media(max-width:800px)]:[grid-template-columns:1fr]"
+const workspaceStyleMutedStars = "[color:#dbe3e8] [letter-spacing:1px]"
+const workspaceStyleHospitalityEmpty = "[text-align:center] [padding:46px_20px] [color:#68808c] [&_svg]:[color:#118a91] [&_h3]:[margin:10px_0_4px] [&_h3]:[color:#274654] [&_p]:[margin:0]"
+const workspaceStyleHospitalityPublicState = "[min-height:100vh] [display:grid] [place-items:center]"
 
 export type Venue = {
   organization: { id: number; name: string; slogan?: string };
@@ -375,7 +436,7 @@ function VenueShell({
         <>
           {school?.id ? <HospitalityActivityNotifications organizationId={school.id} /> : null}
           {school?.id ? <DashboardHeaderTools nav={navigation} organizationId={school.id} enableSupport canRaiseSupport={!shell.isSuperAdmin} /> : null}
-          <button type="button" className="manage-icon-button hospitality-theme-toggle" onClick={toggleTheme} aria-label={darkTheme ? "Use light theme" : "Use dark theme"} title={darkTheme ? "Use light theme" : "Use dark theme"}>
+          <button type="button" className="manage-icon-button hospitality-theme-toggle border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)! [[class*=hospitality-theme-dark]_&]:text-amber-300!" onClick={toggleTheme} aria-label={darkTheme ? "Use light theme" : "Use dark theme"} title={darkTheme ? "Use light theme" : "Use dark theme"}>
             {darkTheme ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <a
@@ -416,20 +477,20 @@ function HospitalityMobileNav({ organizationId, section, navigation, moreOpen, o
   const moreItems = navigation.filter((item) => !['Bills', 'Menu', 'Ordering'].includes(item.label));
   const moreIsActive = moreItems.some((item) => item.active);
   return <>
-    {moreOpen ? <button className="hospitality-mobile-more-backdrop" type="button" aria-label="Close more navigation" onClick={() => onMoreOpenChange(false)} /> : null}
-    <nav className="hospitality-mobile-nav" aria-label="Mobile workspace navigation">
+    {moreOpen ? <button className={`hospitality-mobile-more-backdrop ${workspaceStyleHospitalityMobileMoreBackdrop}`} type="button" aria-label="Close more navigation" onClick={() => onMoreOpenChange(false)} /> : null}
+    <nav className={`hospitality-mobile-nav ${workspaceStyleHospitalityMobileNav}`} aria-label="Mobile workspace navigation">
       {primary.slice(0, 2).map((item) => {
         const Icon = item.icon;
         return <a key={item.section} className={section === item.section ? 'is-active' : ''} href={item.href}><Icon size={20} /><span>{item.label}</span></a>;
       })}
-      <a className="hospitality-mobile-scan" href={organizationWorkspaceHref(organizationId, 'members', 'scan=1')} aria-label="Scan member QR"><span><QrCode size={23} /></span><small>Scan</small></a>
+      <a className={`hospitality-mobile-scan ${workspaceStyleHospitalityMobileScan}`} href={organizationWorkspaceHref(organizationId, 'members', 'scan=1')} aria-label="Scan member QR"><span><QrCode size={23} /></span><small>Scan</small></a>
       {primary.slice(2).map((item) => {
         const Icon = item.icon;
         return <a key={item.section} className={section === item.section ? 'is-active' : ''} href={item.href}><Icon size={20} /><span>{item.label}</span></a>;
       })}
       <button className={moreIsActive ? 'is-active' : ''} type="button" aria-label="More navigation options" aria-expanded={moreOpen} onClick={() => onMoreOpenChange(!moreOpen)}><MoreHorizontal size={21} /><span>More</span></button>
     </nav>
-    {moreOpen ? <section className="hospitality-mobile-more-sheet" role="dialog" aria-modal="true" aria-label="More workspace sections"><header><strong>More</strong><button type="button" onClick={() => onMoreOpenChange(false)} aria-label="Close more navigation"><X size={18} /></button></header><div>{moreItems.map((item) => { const Icon = item.icon; return <a key={item.href} className={item.active ? 'is-active' : ''} href={item.href} onClick={() => onMoreOpenChange(false)}><Icon size={19} /><span>{item.label}</span><ChevronRight size={17} /></a> })}<a href={organizationWorkspaceHref(organizationId, 'support')} onClick={() => onMoreOpenChange(false)}><Headphones size={19} /><span>Support</span><ChevronRight size={17} /></a><button className="hospitality-mobile-more-action" type="button" onClick={onToggleTheme}>{darkTheme ? <Sun size={19} /> : <Moon size={19} />}<span>{darkTheme ? 'Light theme' : 'Dark theme'}</span><ChevronRight size={17} /></button><button className="hospitality-mobile-more-action is-sign-out" type="button" onClick={onSignOut} disabled={isSigningOut}><LogOut size={19} /><span>{isSigningOut ? 'Signing out…' : 'Sign out'}</span><ChevronRight size={17} /></button></div></section> : null}
+    {moreOpen ? <section className={`hospitality-mobile-more-sheet ${workspaceStyleHospitalityMobileMoreSheet}`} role="dialog" aria-modal="true" aria-label="More workspace sections"><header><strong>More</strong><button type="button" onClick={() => onMoreOpenChange(false)} aria-label="Close more navigation"><X size={18} /></button></header><div>{moreItems.map((item) => { const Icon = item.icon; return <a key={item.href} className={item.active ? 'is-active' : ''} href={item.href} onClick={() => onMoreOpenChange(false)}><Icon size={19} /><span>{item.label}</span><ChevronRight size={17} /></a> })}<a href={organizationWorkspaceHref(organizationId, 'support')} onClick={() => onMoreOpenChange(false)}><Headphones size={19} /><span>Support</span><ChevronRight size={17} /></a><button className="hospitality-mobile-more-action" type="button" onClick={onToggleTheme}>{darkTheme ? <Sun size={19} /> : <Moon size={19} />}<span>{darkTheme ? 'Light theme' : 'Dark theme'}</span><ChevronRight size={17} /></button><button className="hospitality-mobile-more-action is-sign-out" type="button" onClick={onSignOut} disabled={isSigningOut}><LogOut size={19} /><span>{isSigningOut ? 'Signing out…' : 'Sign out'}</span><ChevronRight size={17} /></button></div></section> : null}
   </>;
 }
 
@@ -479,7 +540,7 @@ export function HospitalityAnalyticsVisuals({ analytics }: { analytics: LegacyAn
     )
     .join(" ");
   return (
-    <section className="hospitality-visual-grid">
+    <section className={`hospitality-visual-grid ${workspaceStyleHospitalityVisualGrid}`}>
       <article className="manage-card hospitality-donut-card">
         <header>
           <h2>Social click share</h2>
@@ -487,9 +548,9 @@ export function HospitalityAnalyticsVisuals({ analytics }: { analytics: LegacyAn
             Dynamic distribution across every active social and contact channel.
           </p>
         </header>
-        <div className="hospitality-donut-layout">
+        <div className={`hospitality-donut-layout ${workspaceStyleHospitalityDonutLayout}`}>
           <div
-            className="hospitality-donut"
+            className={`hospitality-donut ${workspaceStyleHospitalityDonut}`}
             style={{ background: socialGradient }}
           >
             <span>
@@ -497,7 +558,7 @@ export function HospitalityAnalyticsVisuals({ analytics }: { analytics: LegacyAn
               <small>total clicks</small>
             </span>
           </div>
-          <div className="hospitality-chart-legend">
+          <div className={`hospitality-chart-legend ${workspaceStyleHospitalityChartLegend}`}>
             {analytics.socialClicks.length ? (
               analytics.socialClicks.map((entry, index) => (
                 <div key={entry.target}>
@@ -522,7 +583,7 @@ export function HospitalityAnalyticsVisuals({ analytics }: { analytics: LegacyAn
           </div>
         </div>
       </article>
-      <article className="manage-card hospitality-trend-card">
+      <article className={`manage-card hospitality-trend-card ${workspaceStyleHospitalityTrendCard}`}>
         <header>
           <h2>Engagement trend</h2>
           <p>All tracked profile actions over the latest active days.</p>
@@ -559,7 +620,7 @@ export function HospitalityAnalyticsVisuals({ analytics }: { analytics: LegacyAn
                 strokeLinejoin="round"
               />
             </svg>
-            <div className="hospitality-trend-labels">
+            <div className={`hospitality-trend-labels ${workspaceStyleHospitalityTrendLabels}`}>
               <span>{analytics.daily[0]?.date}</span>
               <strong>
                 {analytics.daily.reduce((sum, entry) => sum + entry.count, 0)}{" "}
@@ -569,7 +630,7 @@ export function HospitalityAnalyticsVisuals({ analytics }: { analytics: LegacyAn
             </div>
           </>
         ) : (
-          <div className="hospitality-chart-empty">
+          <div className={`hospitality-chart-empty ${workspaceStyleHospitalityChartEmpty}`}>
             Activity will appear as customers interact with the profile.
           </div>
         )}
@@ -592,8 +653,8 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
     ...analytics.daily.map((entry) => entry.count),
   );
   return (
-    <section className="hospitality-analytics">
-      <div className="hospitality-analytics-grid">
+    <section className={`hospitality-analytics ${workspaceStyleHospitalityAnalytics}`}>
+      <div className={`hospitality-analytics-grid ${workspaceStyleHospitalityAnalyticsGrid}`}>
         {metrics.map(([label, value]) => (
           <article className="manage-card" key={label}>
             <span>{label}</span>
@@ -601,7 +662,7 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
           </article>
         ))}
       </div>
-      <div className="hospitality-analytics-columns">
+      <div className={`hospitality-analytics-columns ${workspaceStyleHospitalityAnalyticsColumns}`}>
         <section className="manage-card">
           <header>
             <div>
@@ -609,7 +670,7 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
               <p>Tracked public-profile actions over the last 14 days.</p>
             </div>
           </header>
-          <div className="hospitality-daily-chart">
+          <div className={`hospitality-daily-chart ${workspaceStyleHospitalityDailyChart}`}>
             {analytics.daily.length ? (
               analytics.daily.map((entry) => (
                 <div key={entry.date}>
@@ -634,7 +695,7 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
             )}
           </div>
         </section>
-        <section className="manage-card hospitality-rating-breakdown">
+        <section className={`manage-card hospitality-rating-breakdown ${workspaceStyleHospitalityRatingBreakdown}`}>
           <header>
             <div>
               <h2>Customer ratings</h2>
@@ -661,7 +722,7 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
           ))}
         </section>
       </div>
-      <div className="hospitality-analytics-columns">
+      <div className={`hospitality-analytics-columns ${workspaceStyleHospitalityAnalyticsColumns}`}>
         <section className="manage-card">
           <header>
             <div>
@@ -669,7 +730,7 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
               <p>Every public social and contact link.</p>
             </div>
           </header>
-          <div className="hospitality-ranking">
+          <div className={`hospitality-ranking ${workspaceStyleHospitalityRanking}`}>
             {analytics.socialClicks.length ? (
               analytics.socialClicks.map((entry) => (
                 <div key={entry.target}>
@@ -689,7 +750,7 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
               <p>Items customers showed interest in.</p>
             </div>
           </header>
-          <div className="hospitality-ranking">
+          <div className={`hospitality-ranking ${workspaceStyleHospitalityRanking}`}>
             {analytics.menuItems.length ? (
               analytics.menuItems.map((entry) => (
                 <div key={entry.target}>
@@ -804,10 +865,10 @@ export function HospitalityMenuManager({
 
   return (
     <div
-      className={`hospitality-menu-manager${drawerOpen ? " is-drawer-open" : ""}`}
+      className={`hospitality-menu-manager${drawerOpen ? " is-drawer-open" : ""} ${workspaceStyleHospitalityMenuManager}`}
     >
-      <aside className="hospitality-menu-rail">
-        <div className="hospitality-menu-rail-heading">
+      <aside className={`hospitality-menu-rail ${workspaceStyleHospitalityMenuRail}`}>
+        <div className={`hospitality-menu-rail-heading ${workspaceStyleHospitalityMenuRailHeading}`}>
           <h2>Categories</h2>
           <span>{rows.length} items</span>
         </div>
@@ -840,7 +901,7 @@ export function HospitalityMenuManager({
         ))}
         {categoryFormOpen ? (
           <form
-            className="hospitality-category-create"
+            className={`hospitality-category-create ${workspaceStyleHospitalityCategoryCreate}`}
             onSubmit={async (event) => {
               await onAddCategory(event);
               setCategoryFormOpen(false);
@@ -856,12 +917,12 @@ export function HospitalityMenuManager({
             <div>
               <button
                 type="button"
-                className="manage-button"
+                className={`manage-button ${workspaceStyleManageButton}`}
                 onClick={() => setCategoryFormOpen(false)}
               >
                 Cancel
               </button>
-              <button className="manage-button is-primary">Add</button>
+              <button className={`manage-button is-primary ${workspaceStyleManageButton}`}>Add</button>
             </div>
           </form>
         ) : (
@@ -873,7 +934,7 @@ export function HospitalityMenuManager({
             <Plus size={15} /> Add category
           </button>
         )}
-        <div className="hospitality-menu-filters">
+        <div className={`hospitality-menu-filters ${workspaceStyleHospitalityMenuFilters}`}>
           <h3>Filters</h3>
           <button
             type="button"
@@ -906,7 +967,7 @@ export function HospitalityMenuManager({
         </div>
       </aside>
 
-      <section className="hospitality-menu-table-panel">
+      <section className={`hospitality-menu-table-panel ${workspaceStyleHospitalityMenuTablePanel}`}>
         <header>
           <div>
             <h2>{selectedCategoryName}</h2>
@@ -914,14 +975,14 @@ export function HospitalityMenuManager({
           </div>
           <button
             type="button"
-            className="manage-button is-primary"
+            className={`manage-button is-primary ${workspaceStyleManageButton}`}
             onClick={openItemDrawer}
             disabled={!venue.categories.length}
           >
             <Plus size={15} /> Add item
           </button>
         </header>
-        <div className="hospitality-menu-toolbar">
+        <div className={`hospitality-menu-toolbar ${workspaceStyleHospitalityMenuToolbar}`}>
           <label>
             <Search size={16} />
             <input
@@ -940,20 +1001,20 @@ export function HospitalityMenuManager({
             <option value="unavailable">Unavailable</option>
           </SelectInput>
         </div>
-        <div className="hospitality-menu-table">
-          <div className="hospitality-menu-table-head">
+        <div className={`hospitality-menu-table ${workspaceStyleHospitalityMenuTable}`}>
+          <div className={`hospitality-menu-table-head ${workspaceStyleHospitalityMenuTableHead}`}>
             <span>Item</span>
             <span>Price</span>
             <span>Status</span>
             <span />
           </div>
           {visibleRows.map((entry) => (
-            <article className="hospitality-menu-row" key={entry.id}>
-              <div className="hospitality-menu-item-main">
+            <article className={`hospitality-menu-row ${workspaceStyleHospitalityMenuRow}`} key={entry.id}>
+              <div className={`hospitality-menu-item-main ${workspaceStyleHospitalityMenuItemMain}`}>
                 {entry.image ? (
                   <img src={entry.image} alt="" />
                 ) : (
-                  <span className="hospitality-menu-row-placeholder">
+                  <span className={`hospitality-menu-row-placeholder ${workspaceStyleHospitalityMenuRowPlaceholder}`}>
                     <Utensils size={18} />
                   </span>
                 )}
@@ -973,7 +1034,7 @@ export function HospitalityMenuManager({
               <b>{menuPrice(entry.price)}</b>
               <button
                 type="button"
-                className={`hospitality-availability ${entry.is_available === false ? "is-unavailable" : ""}`}
+                className={`hospitality-availability ${entry.is_available === false ? "is-unavailable" : ""} ${workspaceStyleHospitalityAvailability}`}
                 onClick={() => void onToggleAvailability(entry)}
               >
                 <i />
@@ -981,7 +1042,7 @@ export function HospitalityMenuManager({
               </button>
               <button
                 type="button"
-                className="hospitality-row-menu"
+                className={`hospitality-row-menu ${workspaceStyleHospitalityRowMenu}`}
                 title="Toggle availability"
                 aria-label={`Toggle availability for ${entry.name}`}
                 onClick={() => void onToggleAvailability(entry)}
@@ -991,7 +1052,7 @@ export function HospitalityMenuManager({
             </article>
           ))}
           {!visibleRows.length ? (
-            <div className="hospitality-menu-empty">
+            <div className={`hospitality-menu-empty ${workspaceStyleHospitalityMenuEmpty}`}>
               <Utensils size={22} />
               <strong>No menu items found</strong>
               <p>Change the filters or add a new item to this menu.</p>
@@ -1004,11 +1065,11 @@ export function HospitalityMenuManager({
         <>
           <button
             type="button"
-            className="hospitality-drawer-backdrop"
+            className={`hospitality-drawer-backdrop ${workspaceStyleHospitalityDrawerBackdrop}`}
             aria-label="Close add item panel"
             onClick={() => setDrawerOpen(false)}
           />
-          <aside className="hospitality-item-drawer" aria-label="Add menu item">
+          <aside className={`hospitality-item-drawer ${workspaceStyleHospitalityItemDrawer}`} aria-label="Add menu item">
             <header>
               <div>
                 <h2>Add item</h2>
@@ -1023,7 +1084,7 @@ export function HospitalityMenuManager({
               </button>
             </header>
             <form onSubmit={(event) => void submitItem(event)}>
-              <div className="hospitality-drawer-fields">
+              <div className={`hospitality-drawer-fields ${workspaceStyleHospitalityDrawerFields}`}>
                 <Field label="Item name">
                   <TextInput
                     required
@@ -1071,7 +1132,7 @@ export function HospitalityMenuManager({
                   />
                 </Field>
                 <Field label="Photo (optional)">
-                  <label className="hospitality-photo-upload">
+                  <label className={`hospitality-photo-upload ${workspaceStyleHospitalityPhotoUpload}`}>
                     <ImageIcon size={21} />
                     <strong>{item.image?.name || "+ Upload photo"}</strong>
                     <small>JPG or PNG</small>
@@ -1087,7 +1148,7 @@ export function HospitalityMenuManager({
                     />
                   </label>
                 </Field>
-                <label className="hospitality-drawer-toggle">
+                <label className={`hospitality-drawer-toggle ${workspaceStyleHospitalityDrawerToggle}`}>
                   <span>
                     <strong>Available</strong>
                     <small>Item will be visible on the menu</small>
@@ -1101,7 +1162,7 @@ export function HospitalityMenuManager({
                   />
                   <i />
                 </label>
-                <label className="hospitality-drawer-check">
+                <label className={`hospitality-drawer-check ${workspaceStyleHospitalityDrawerCheck}`}>
                   <input
                     type="checkbox"
                     checked={item.is_today_special}
@@ -1117,7 +1178,7 @@ export function HospitalityMenuManager({
                     <small>Highlight this item as today&apos;s special</small>
                   </span>
                 </label>
-                <div className="hospitality-offer-settings">
+                <div className={`hospitality-offer-settings ${workspaceStyleHospitalityOfferSettings}`}>
                   <button
                     type="button"
                     onClick={() => setOfferSettingsOpen((current) => !current)}
@@ -1131,7 +1192,7 @@ export function HospitalityMenuManager({
                   </button>
                   {offerSettingsOpen ? (
                     <div>
-                      <label className="hospitality-drawer-check">
+                      <label className={`hospitality-drawer-check ${workspaceStyleHospitalityDrawerCheck}`}>
                         <input
                           type="checkbox"
                           checked={item.is_offer}
@@ -1170,13 +1231,13 @@ export function HospitalityMenuManager({
               <footer>
                 <button
                   type="button"
-                  className="manage-button"
+                  className={`manage-button ${workspaceStyleManageButton}`}
                   onClick={() => setDrawerOpen(false)}
                 >
                   Cancel
                 </button>
                 <button
-                  className="manage-button is-primary"
+                  className={`manage-button is-primary ${workspaceStyleManageButton}`}
                   disabled={saving}
                 >
                   {saving ? "Saving…" : "Save item"}
@@ -1501,7 +1562,7 @@ function HospitalityAdminPanel() {
       {activeTab === "inventory" ? <HospitalityInventory organizationId={id} /> : null}
       <div hidden>
         {venue && legacyProfileEnabled ? (
-          <div className="hospitality-profile-grid">
+          <div className={`hospitality-profile-grid ${workspaceStyleHospitalityProfileGrid}`}>
             <form onSubmit={saveProfile}>
               <FormSection
                 title="Home profile"
@@ -1552,7 +1613,7 @@ function HospitalityAdminPanel() {
                     <TextInput type="color" value={venue!.venue.secondaryColor} onChange={(e) => updateVenue("secondaryColor", e.target.value)} />
                   </Field>
                 </div>
-                <div className="hospitality-contact-source">
+                <div className={`hospitality-contact-source ${workspaceStyleHospitalityContactSource}`}>
                   <div><strong>Organization contact details</strong><span>These are shared with the organization and used on the public profile.</span></div>
                   <dl>
                     <div><dt>Phone</dt><dd>{organizationContact.phone || "Not added"}</dd></div>
@@ -1563,7 +1624,7 @@ function HospitalityAdminPanel() {
                   </dl>
                   <a href={organizationWorkspaceHref(id, "settings")}>Edit shared details in Settings</a>
                 </div>
-                <label className="hospitality-check-row">
+                <label className={`hospitality-check-row ${workspaceStyleHospitalityCheckRow}`}>
                   <input
                     type="checkbox"
                     checked={venue!.feedbackEnabled}
@@ -1573,18 +1634,18 @@ function HospitalityAdminPanel() {
                   />
                   Allow anonymous customer feedback
                 </label>
-                <button className="manage-button is-primary" disabled={profileSaving}>
+                <button className={`manage-button is-primary ${workspaceStyleManageButton}`} disabled={profileSaving}>
                   <Save size={14} />
                   {profileSaving ? "Saving…" : "Save profile"}
                 </button>
-                {profileSaved ? <small className="hospitality-profile-saved" role="status">Profile saved successfully.</small> : null}
+                {profileSaved ? <small className={`hospitality-profile-saved ${workspaceStyleHospitalityProfileSaved}`} role="status">Profile saved successfully.</small> : null}
               </FormSection>
             </form>
             <FormSection
               title="Social links"
               description="Add the channels customers use to find you."
             >
-              <form onSubmit={addLink} className="hospitality-link-form">
+              <form onSubmit={addLink} className={`hospitality-link-form ${workspaceStyleHospitalityLinkForm}`}>
                 <SelectInput
                   value={link.link_type}
                   onChange={(e) =>
@@ -1607,18 +1668,18 @@ function HospitalityAdminPanel() {
                   onChange={(e) => setLink({ ...link, value: e.target.value })}
                   placeholder="Paste the full profile URL"
                 />
-                <button className="manage-button">
+                <button className={`manage-button ${workspaceStyleManageButton}`}>
                   <Plus size={14} />
                   {link.id ? "Save link" : "Add link"}
                 </button>
-                {link.id ? <button type="button" className="manage-button" onClick={() => setLink({ link_type: "instagram", label: "Instagram", value: "" })}>Cancel</button> : null}
+                {link.id ? <button type="button" className={`manage-button ${workspaceStyleManageButton}`} onClick={() => setLink({ link_type: "instagram", label: "Instagram", value: "" })}>Cancel</button> : null}
               </form>
-              <div className="hospitality-links-admin">
+              <div className={`hospitality-links-admin ${workspaceStyleHospitalityLinksAdmin}`}>
                 {venue!.links.map((entry) => (
                   <div key={entry.id}>
                     <strong>{entry.label || entry.link_type}</strong>
                     <span>{entry.value}</span>
-                    <span className="hospitality-link-actions">
+                    <span className={`hospitality-link-actions ${workspaceStyleHospitalityLinkActions}`}>
                       <button type="button" aria-label={`Edit ${entry.label}`} onClick={() => setLink(entry)}><Pencil size={14} /> Edit</button>
                       <button type="button" aria-label={`Remove ${entry.label}`} onClick={() => void deleteLink(entry.id)}><Trash2 size={14} /> Remove</button>
                     </span>
@@ -1628,7 +1689,7 @@ function HospitalityAdminPanel() {
             </FormSection>
           </div>
         ) : activeTab === "menu" ? (
-          <div className="hospitality-menu-admin">
+          <div className={`hospitality-menu-admin ${workspaceStyleHospitalityMenuAdmin}`}>
             <section className="manage-card">
               <FormSection
                 title="Menu categories"
@@ -1636,21 +1697,21 @@ function HospitalityAdminPanel() {
               >
                 <form
                   onSubmit={addCategory}
-                  className="hospitality-inline-form"
+                  className={`hospitality-inline-form ${workspaceStyleHospitalityInlineForm}`}
                 >
                   <TextInput
                     value={categoryName}
                     onChange={(e) => setCategoryName(e.target.value)}
                     placeholder="Breakfast, Rooms, Drinks…"
                   />
-                  <button className="manage-button">
+                  <button className={`manage-button ${workspaceStyleManageButton}`}>
                     <Plus size={14} />
                     Add category
                   </button>
                 </form>
-                <div className="hospitality-category-list">
+                <div className={`hospitality-category-list ${workspaceStyleHospitalityCategoryList}`}>
                   {venue!.categories.map((category) => (
-                    <div key={category.id} className="hospitality-category">
+                    <div key={category.id} className={`hospitality-category ${workspaceStyleHospitalityCategory}`}>
                       <strong>{category.name}</strong>
                       <small>{category.items?.length || 0} items</small>
                     </div>
@@ -1664,7 +1725,7 @@ function HospitalityAdminPanel() {
             >
               <form onSubmit={addItem} className="form-grid">
                 <Field label="Choose category" wide>
-                  <div className="hospitality-category-picker">
+                  <div className={`hospitality-category-picker ${workspaceStyleHospitalityCategoryPicker}`}>
                     {venue!.categories.map((category) => (
                       <button
                         type="button"
@@ -1749,7 +1810,7 @@ function HospitalityAdminPanel() {
                     placeholder="Ingredients, room details, or what customers should know"
                   />
                 </Field>
-                <div className="hospitality-checks">
+                <div className={`hospitality-checks ${workspaceStyleHospitalityChecks}`}>
                   <label>
                     <input
                       type="checkbox"
@@ -1771,21 +1832,21 @@ function HospitalityAdminPanel() {
                     Today’s special
                   </label>
                 </div>
-                <button className="manage-button is-primary">
+                <button className={`manage-button is-primary ${workspaceStyleManageButton}`}>
                   <Plus size={14} />
                   Add menu item
                 </button>
               </form>
             </FormSection>
-            <div className="hospitality-item-grid">
+            <div className={`hospitality-item-grid ${workspaceStyleHospitalityItemGrid}`}>
               {venue!.categories.flatMap((category) =>
                 (category.items || []).map((entry) => (
-                  <article className="hospitality-item-card" key={entry.id}>
+                  <article className={`hospitality-item-card ${workspaceStyleHospitalityItemCard}`} key={entry.id}>
                     <div>
                       {entry.image ? (
                         <img src={entry.image} alt="" />
                       ) : (
-                        <div className="hospitality-item-placeholder">
+                        <div className={`hospitality-item-placeholder ${workspaceStyleHospitalityItemPlaceholder}`}>
                           <Utensils size={20} />
                         </div>
                       )}
@@ -1809,18 +1870,18 @@ function HospitalityAdminPanel() {
             </div>
           </div>
         ) : (
-          <section className="hospitality-feedback-admin">
-            <div className="hospitality-feedback-summary">
+          <section className={`hospitality-feedback-admin ${workspaceStyleHospitalityFeedbackAdmin}`}>
+            <div className={`hospitality-feedback-summary ${workspaceStyleHospitalityFeedbackSummary}`}>
               <strong>{venue.rating.average.toFixed(1)}</strong>
               <span>out of 5 · {venue.rating.count} public ratings</span>
             </div>
             {feedback.length ? (
               feedback.map((entry) => (
-                <article className="hospitality-feedback-card" key={entry.id}>
+                <article className={`hospitality-feedback-card ${workspaceStyleHospitalityFeedbackCard}`} key={entry.id}>
                   <div>
                     <strong>
                       {"★".repeat(entry.rating)}
-                      <span className="muted-stars">
+                      <span className={`muted-stars ${workspaceStyleMutedStars}`}>
                         {"★".repeat(5 - entry.rating)}
                       </span>
                     </strong>
@@ -1840,7 +1901,7 @@ function HospitalityAdminPanel() {
                 </article>
               ))
             ) : (
-              <div className="manage-card hospitality-empty">
+              <div className={`manage-card hospitality-empty ${workspaceStyleHospitalityEmpty}`}>
                 <MessageSquare size={24} />
                 <h3>No feedback yet</h3>
                 <p>
@@ -2135,7 +2196,7 @@ export function PublicHospitalityProfile() {
   }, [identifier, setLoyaltyMembership, venue?.loyalty?.enabled]);
   if (!venue)
     return (
-      <main className="hospitality-public-state">{loadError ? "This café profile could not be loaded. Please refresh to try again." : "Loading café profile…"}</main>
+      <main className={`hospitality-public-state ${workspaceStyleHospitalityPublicState}`}>{loadError ? "This café profile could not be loaded. Please refresh to try again." : "Loading café profile…"}</main>
     );
   async function submitFeedback(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

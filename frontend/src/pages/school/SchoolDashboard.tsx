@@ -37,7 +37,8 @@ import { schoolWorkspaceNav, withSchool } from './schoolWorkspaceNav'
 import { dashboardMetrics, moduleConfig } from './organizationModuleConfig'
 import { HospitalitySettingsPage } from '../hospitality/HospitalitySettings'
 import './SchoolDashboard.css'
-import '../hospitality/HospitalityDashboardSystem.css'
+
+const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
 
 type Choice = { value: string; label: string }
 
@@ -189,7 +190,7 @@ function SchoolShell({
         <>
           {!shell.isSuperAdmin && school ? <span className="school-workspace-label">{school.name}</span> : null}
           {school ? <DashboardHeaderTools nav={navigation} organizationId={school.id} enableSupport canRaiseSupport={!shell.isSuperAdmin} /> : null}
-          <button type="button" className="manage-icon-button hospitality-theme-toggle" onClick={toggleTheme} aria-label={darkTheme ? 'Use light theme' : 'Use dark theme'} title={darkTheme ? 'Use light theme' : 'Use dark theme'}>{darkTheme ? <Sun size={16} /> : <Moon size={16} />}</button>
+          <button type="button" className="manage-icon-button hospitality-theme-toggle border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)! [[class*=hospitality-theme-dark]_&]:text-amber-300!" onClick={toggleTheme} aria-label={darkTheme ? 'Use light theme' : 'Use dark theme'} title={darkTheme ? 'Use light theme' : 'Use dark theme'}>{darkTheme ? <Sun size={16} /> : <Moon size={16} />}</button>
           {actions}
         </>
       )}
@@ -318,7 +319,7 @@ export function SchoolsPage() {
       shell={shell}
       title="Organizations"
       subtitle={`${filteredSchools.length} of ${schools.length} organizations on the platform`}
-      actions={shell.isSuperAdmin ? <button className="manage-button is-primary" type="button" onClick={() => setCreateOpen((current) => !current)}><Plus size={14} />Add organization</button> : undefined}
+      actions={shell.isSuperAdmin ? <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateOpen((current) => !current)}><Plus size={14} />Add organization</button> : undefined}
     >
       {error ? <div className="manage-alert school-message">{error}</div> : null}
       <section className="school-organization-filters manage-card" aria-label="Organization filters">
@@ -344,7 +345,7 @@ export function SchoolsPage() {
             <Field label="Admin password"><TextInput type="password" value={newSchool.adminPassword} onChange={(event) => setNewSchool((current) => ({ ...current, adminPassword: event.target.value }))} required /></Field>
           </div>
           {newSchool.organizationType === 'hospitality' ? <section className="school-module-picker" aria-labelledby="hospitality-modules-title"><div><h3 id="hospitality-modules-title">Hospitality modules</h3><p>Choose what this café purchased. Overview and Profile are always included.</p></div><div className="school-module-options">{hospitalityModuleChoices.map((module) => <label key={module.key} className={newSchool.modules.includes(module.key) ? 'is-selected' : ''}><input type="checkbox" checked={newSchool.modules.includes(module.key)} disabled={module.locked} onChange={(event) => setNewSchool((current) => ({ ...current, modules: event.target.checked ? [...current.modules, module.key] : current.modules.filter((key) => key !== module.key) }))} /><span><strong>{module.label}</strong>{module.hint ? <small>{module.hint}</small> : null}</span></label>)}</div><Field label="Technical owner" hint="Support contact only; this does not grant workspace access."><SelectInput value={newSchool.technicalOwnerId} onChange={(event) => setNewSchool((current) => ({ ...current, technicalOwnerId: event.target.value }))}><option value="">Not assigned</option>{supportStaff.map((person) => <option key={person.id} value={person.id}>{person.name}{person.email ? ` · ${person.email}` : ''}</option>)}</SelectInput></Field></section> : null}
-          <div><button className="manage-button" type="button" onClick={() => setCreateOpen(false)}>Cancel</button><button className="manage-button is-primary" type="submit" disabled={creating}>{creating ? 'Creating…' : 'Create organization'}</button></div>
+          <div><button className={`manage-button ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateOpen(false)}>Cancel</button><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={creating}>{creating ? 'Creating…' : 'Create organization'}</button></div>
         </form>
       ) : null}
 
@@ -363,8 +364,8 @@ export function SchoolsPage() {
             </div>
             <footer>
               <span>{school.adminUsername ? `Admin: ${school.adminUsername}` : 'No admin assigned'}</span>
-              {shell.isSuperAdmin ? <a className="manage-button" href={organizationHomeHref(school)}>Open workspace</a> : null}
-              {shell.isSuperAdmin ? <a className="manage-button" href={`/dashboard/organizations/${school.id}/settings/`}><Settings size={13} />Edit organization</a> : null}
+              {shell.isSuperAdmin ? <a className={`manage-button ${workspaceStyleManageButton}`} href={organizationHomeHref(school)}>Open workspace</a> : null}
+              {shell.isSuperAdmin ? <a className={`manage-button ${workspaceStyleManageButton}`} href={`/dashboard/organizations/${school.id}/settings/`}><Settings size={13} />Edit organization</a> : null}
             </footer>
           </article>
         ))}
@@ -415,7 +416,7 @@ export function OrganizationWorkspaceOverview() {
           <h2>{organization?.name}</h2>
           <p>{organization?.address || 'No address has been added.'}</p>
         </div>
-        {shell.isSuperAdmin ? <a className="manage-button" href="/dashboard/organizations/">Back to Organizations</a> : null}
+        {shell.isSuperAdmin ? <a className={`manage-button ${workspaceStyleManageButton}`} href="/dashboard/organizations/">Back to Organizations</a> : null}
       </section>
 
       <section className="school-report-metrics">
@@ -425,10 +426,10 @@ export function OrganizationWorkspaceOverview() {
       <section className="manage-card school-workspace-actions">
         <div><h2>Manage this organization</h2><p>These actions stay scoped to {organization?.name} while you remain signed in.</p></div>
         <div>
-          <a className="manage-button is-primary" href={`${workspaceRoot}/members/`}><UserRound size={14} />Members</a>
-          {organization?.organizationType === 'hospitality' ? <a className="manage-button is-primary" href={`${workspaceRoot}/hospitality/`}><Building2 size={14} />Profile & Menu</a> : null}
-          <a className="manage-button" href={`${workspaceRoot}/bulk-upload/`}><Upload size={14} />Bulk Upload</a>
-          <a className="manage-button" href={`${workspaceRoot}/settings/`}><Settings size={14} />Settings</a>
+          <a className={`manage-button is-primary ${workspaceStyleManageButton}`} href={`${workspaceRoot}/members/`}><UserRound size={14} />Members</a>
+          {organization?.organizationType === 'hospitality' ? <a className={`manage-button is-primary ${workspaceStyleManageButton}`} href={`${workspaceRoot}/hospitality/`}><Building2 size={14} />Profile & Menu</a> : null}
+          <a className={`manage-button ${workspaceStyleManageButton}`} href={`${workspaceRoot}/bulk-upload/`}><Upload size={14} />Bulk Upload</a>
+          <a className={`manage-button ${workspaceStyleManageButton}`} href={`${workspaceRoot}/settings/`}><Settings size={14} />Settings</a>
         </div>
       </section>
     </SchoolShell>
@@ -502,7 +503,7 @@ function MemberCreatePanel({
         {memberType === 'teacher' || memberType === 'staff' ? <Field label="Department"><TextInput value={values.department} onChange={(event) => setValues((current) => ({ ...current, department: event.target.value }))} /></Field> : null}
         {memberType === 'member' ? <><Field label="Committee"><TextInput value={values.committee} onChange={(event) => setValues((current) => ({ ...current, committee: event.target.value }))} /></Field><Field label="Membership term"><TextInput value={values.membership_term} onChange={(event) => setValues((current) => ({ ...current, membership_term: event.target.value }))} /></Field><Field label="Join date"><TextInput type="date" value={values.join_date} onChange={(event) => setValues((current) => ({ ...current, join_date: event.target.value }))} /></Field></> : null}
       </div>
-      <div><button className="manage-button" type="button" onClick={onCancel}>Cancel</button><button className="manage-button is-primary" type="submit" disabled={saving}>{saving ? 'Creating…' : `Add ${memberType}`}</button></div>
+      <div><button className={`manage-button ${workspaceStyleManageButton}`} type="button" onClick={onCancel}>Cancel</button><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={saving}>{saving ? 'Creating…' : `Add ${memberType}`}</button></div>
     </form>
   )
 }
@@ -568,10 +569,10 @@ export function MembersPage({ memberType }: { memberType: string }) {
   const workspaceRoot = isAllMembers ? `/dashboard/organizations/${schoolId}` : ''
   const createActions = isAllMembers ? (
     <>
-      {config.memberTypes.map((choice, index) => <button className={`manage-button${index === 0 ? ' is-primary' : ''}`} type="button" onClick={() => setCreateType(choice.value)} key={choice.value}><Plus size={14} />Add {choice.label.slice(0, -1)}</button>)}
+      {config.memberTypes.map((choice, index) => <button className={`manage-button${index === 0 ? ' is-primary' : ''} ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateType(choice.value)} key={choice.value}><Plus size={14} />Add {choice.label.slice(0, -1)}</button>)}
     </>
   ) : (
-    <button className="manage-button is-primary" type="button" onClick={() => setCreateType(memberType)}><Plus size={14} />Add {memberType}</button>
+    <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateType(memberType)}><Plus size={14} />Add {memberType}</button>
   )
 
   return (
@@ -806,7 +807,7 @@ export function SchoolSettingsPage() {
         <div className="manage-alert is-success school-message">
           <strong>Public business information has one home.</strong>
           <span>Name, contact details, location, images, links, hours, and colours are now managed in Business Profile.</span>
-          <a className="manage-button" href={`/dashboard/organizations/${school.id}/hospitality/?tab=profile`}>Open Business Profile</a>
+          <a className={`manage-button ${workspaceStyleManageButton}`} href={`/dashboard/organizations/${school.id}/hospitality/?tab=profile`}>Open Business Profile</a>
         </div>
         <form onSubmit={saveHospitalitySettings}>
           {error ? <div className="manage-alert school-message">{error}</div> : null}
@@ -825,7 +826,7 @@ export function SchoolSettingsPage() {
             </div>
           </FormSection>
           {shell.isSuperAdmin ? <FormSection title="Hospitality modules" description="Choose the modules included in this café’s package. Overview and Profile are always included."><div className="school-module-options">{hospitalityModuleChoices.map((module) => <label key={module.key} className={hospitalityModules.includes(module.key) ? 'is-selected' : ''}><input type="checkbox" checked={hospitalityModules.includes(module.key)} disabled={module.locked} onChange={(event) => setHospitalityModules((current) => event.target.checked ? [...current, module.key] : current.filter((key) => key !== module.key))} /><span><strong>{module.label}</strong>{module.hint ? <small>{module.hint}</small> : null}</span></label>)}</div><div className="school-technical-owner"><Field label="Technical owner" hint="Support contact only; this does not grant workspace access."><SelectInput value={technicalOwnerId} onChange={(event) => setTechnicalOwnerId(event.target.value)}><option value="">Not assigned</option>{supportStaff.map((person) => <option key={person.id} value={person.id}>{person.name}{person.email ? ` · ${person.email}` : ''}</option>)}</SelectInput></Field></div></FormSection> : null}
-          <div className="form-actions"><button className="manage-button is-primary" type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save organization configuration'}</button></div>
+          <div className="form-actions"><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save organization configuration'}</button></div>
         </form>
       </SchoolShell>
     )
@@ -892,7 +893,7 @@ export function SchoolSettingsPage() {
             <Field label="New password" hint="Leave blank to keep the current password."><TextInput type="password" value={values.adminPassword ?? ''} onChange={(event) => update('adminPassword', event.target.value)} /></Field>
           </div>
         </FormSection>
-        <div className="form-actions"><button className="manage-button is-primary" type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save settings'}</button></div>
+        <div className="form-actions"><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save settings'}</button></div>
       </form>
     </SchoolShell>
   )
@@ -948,7 +949,7 @@ export function BulkUploadPage() {
           <p>Required columns: <code>name</code> and <code>phone</code>. {config.bulkHint}</p>
           <Field label="Member category"><SelectInput value={memberType} onChange={(event) => setMemberType(event.target.value)}>{config.memberTypes.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
           <FileInput label="CSV or Excel file" accept=".csv,.xlsx,.xls" onChange={setFile} />
-          <div className="form-actions"><a className="manage-button" href={`/api/dashboard/bulk-upload/template/${queryString({ school: schoolId })}`} download><Download size={14} />Download Import Template</a><button className="manage-button is-primary" type="submit" disabled={!file || uploading}><Upload size={14} />{uploading ? 'Uploading…' : 'Run upload'}</button></div>
+          <div className="form-actions"><a className={`manage-button ${workspaceStyleManageButton}`} href={`/api/dashboard/bulk-upload/template/${queryString({ school: schoolId })}`} download><Download size={14} />Download Import Template</a><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={!file || uploading}><Upload size={14} />{uploading ? 'Uploading…' : 'Run upload'}</button></div>
         </form>
         <article className="manage-card school-upload-results">
           <h2>Upload result</h2>
@@ -1013,7 +1014,7 @@ export function StudentCredentialsPage() {
         {success ? <div className="manage-alert is-success">{success}</div> : null}
         <Field label="Member username"><TextInput value={username} onChange={(event) => setUsername(event.target.value)} required /></Field>
         <Field label="Temporary password" hint="Leave blank to keep the current password. Minimum eight characters."><TextInput type="password" value={password} onChange={(event) => setPassword(event.target.value)} /></Field>
-        <div><a className="manage-button" href={organizationWorkspace ? `/dashboard/organizations/${schoolId}/members/` : withSchool('/dashboard/students/', schoolId)}>Cancel</a><button className="manage-button is-primary" type="submit"><Save size={14} />Save credentials</button></div>
+        <div><a className={`manage-button ${workspaceStyleManageButton}`} href={organizationWorkspace ? `/dashboard/organizations/${schoolId}/members/` : withSchool('/dashboard/students/', schoolId)}>Cancel</a><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit"><Save size={14} />Save credentials</button></div>
       </form>
     </SchoolShell>
   )
@@ -1083,8 +1084,8 @@ export function PrintControlsPage({ mode }: { mode: 'print' | 'qr' }) {
           ) : (
             <p>Download member data and one QR PNG per selected digital card in a ZIP archive.</p>
           )}
-          <button className="manage-button is-primary" type="submit" disabled={selected.size === 0}>{mode === 'qr' ? <Download size={14} /> : <Eye size={14} />}{mode === 'qr' ? 'Download QR ZIP' : 'Open preview'}</button>
-          {mode === 'print' ? <button className="manage-button" type="submit" formAction={backendHref(endpoints.pdf)} disabled={selected.size === 0}><Printer size={14} />Export PDF</button> : null}
+          <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={selected.size === 0}>{mode === 'qr' ? <Download size={14} /> : <Eye size={14} />}{mode === 'qr' ? 'Download QR ZIP' : 'Open preview'}</button>
+          {mode === 'print' ? <button className={`manage-button ${workspaceStyleManageButton}`} type="submit" formAction={backendHref(endpoints.pdf)} disabled={selected.size === 0}><Printer size={14} />Export PDF</button> : null}
         </aside>
         <section className="manage-card school-print-members">
           <header><label><input type="checkbox" checked={selected.size === members.length && members.length > 0} onChange={(event) => setSelected(event.target.checked ? new Set(members.map((member) => member.id)) : new Set())} />Select all</label><span>{members.length} records</span></header>
