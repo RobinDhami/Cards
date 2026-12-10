@@ -33,7 +33,7 @@ body {
   background: var(--t2c-theme-background);
 }
 
-.manage-app--hospitality-theme-dark {
+.manage-app--hospitality.manage-app--hospitality-theme-dark {
   --manage-page: #0d1117;
   --manage-surface: #161b22;
   --manage-ink: #e6edf3;
@@ -41,4 +41,8 @@ body {
   --manage-line: #30363d;
   --manage-accent: #58a6ff;
   --manage-selected: #21262d;
+}
+
+.manage-app--hospitality.manage-app--hospitality-theme-light {
+  --manage-selected: var(--t2c-theme-primary-soft);
 }

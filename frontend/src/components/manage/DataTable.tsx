@@ -17,7 +17,7 @@ export function DataTable({ label, columns, empty, children }: {
           </tr>
         </thead>
         <tbody>
-          {empty ? <tr><td colSpan={columns.length} className="text-center text-muted">{empty}</td></tr> : children}
+          {empty ? <tr><td colSpan={columns.length} className="text-center text-(--manage-muted)">{empty}</td></tr> : children}
         </tbody>
       </table>
     </div>

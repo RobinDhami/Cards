@@ -36,18 +36,27 @@
 .manage-app--hospitality .feedback-metrics strong { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
 
 /* Soft dark workspace: keep the sidebar deepest and the working surface lighter. */
-.manage-app--hospitality-theme-dark {
+.manage-app--hospitality.manage-app--hospitality-theme-dark {
   color-scheme: dark;
   background: var(--manage-page);
   color: var(--manage-ink);
 }
-.manage-app--hospitality.manage-app--hospitality-theme-dark > .manage-sidebar,
-.manage-app--hospitality.manage-app--hospitality-theme-dark .manage-mobile-drawer > .manage-sidebar {
-  background: var(--manage-surface) !important;
+.manage-app--hospitality:is(.manage-app--hospitality-theme-dark, .manage-app--hospitality-theme-light) :is(.manage-sidebar) {
+  background: var(--manage-page) !important;
+  color: var(--manage-ink);
   border-color: var(--manage-line);
 }
 
-.manage-app--hospitality.manage-app--hospitality-theme-dark .manage-nav a.is-active {
+.manage-app--hospitality:is(.manage-app--hospitality-theme-dark, .manage-app--hospitality-theme-light) .manage-sidebar :is(.manage-brand, .manage-nav a, .manage-account, .manage-account > button) {
+  color: var(--manage-ink);
+  border-color: var(--manage-line);
+}
+
+.manage-app--hospitality:is(.manage-app--hospitality-theme-dark, .manage-app--hospitality-theme-light) .manage-sidebar :is(.manage-brand, .manage-account) small {
+  color: var(--manage-muted);
+}
+
+.manage-app--hospitality:is(.manage-app--hospitality-theme-dark, .manage-app--hospitality-theme-light) .manage-nav a:is(.is-active, :hover) {
   background: var(--manage-selected);
   color: var(--manage-accent);
 }
