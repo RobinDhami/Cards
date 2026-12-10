@@ -78,6 +78,13 @@
   line-height: var(--t2c-leading-snug);
 }
 
+@utility type-table-heading {
+  font-family: var(--t2c-font-sans);
+  font-size: var(--t2c-text-md);
+  font-weight: var(--t2c-font-weight-semibold);
+  line-height: var(--t2c-leading-snug);
+}
+
 @utility type-body {
   font-family: var(--t2c-font-sans);
   font-size: var(--t2c-text-md);

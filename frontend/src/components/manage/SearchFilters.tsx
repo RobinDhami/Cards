@@ -1,10 +1,12 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react'
+import { useRef } from 'react'
+import type { InputHTMLAttributes, ReactNode } from 'react'
+import ChevronDown from 'lucide-react/dist/esm/icons/chevron-down.js'
 import Search from 'lucide-react/dist/esm/icons/search.js'
 
-const control = 'min-h-11 min-w-0 rounded-xl! border border-border bg-surface px-3 type-supporting! text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60'
+const control = 'min-h-11 min-w-0 rounded-xl! border border-(--manage-line) bg-(--manage-surface) px-3 type-supporting! text-(--manage-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60'
 
 export function SearchFilters({ children }: { children: ReactNode }) {
-  return <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">{children}</div>
+  return <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:[&>details:nth-child(2)]:ml-auto">{children}</div>
 }
 
 type SearchInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'aria-label'> & {
@@ -20,16 +22,38 @@ export function SearchInput({ label, className = '', ...props }: SearchInputProp
   )
 }
 
-type FilterSelectProps = Omit<SelectHTMLAttributes<HTMLSelectElement>, 'aria-label'> & {
+export function FilterSelect<T extends string>({ label, value, options, onChange }: {
   label: string
-}
-
-export function FilterSelect({ label, className = '', ...props }: FilterSelectProps) {
+  value: T
+  options: readonly (readonly [T, string])[]
+  onChange: (value: T) => void
+}) {
+  const dropdown = useRef<HTMLDetailsElement>(null)
+  const trigger = useRef<HTMLElement>(null)
+  function close(restoreFocus: boolean) {
+    if (dropdown.current) dropdown.current.open = false
+    if (restoreFocus) trigger.current?.focus()
+  }
+  const selected = options.find(([key]) => key === value)?.[1] ?? label
   return (
-    <select
-      {...props}
-      aria-label={label}
-      className={`${control} w-full sm:w-48 supports-[appearance:base-select]:[appearance:base-select] supports-[appearance:base-select]:[&::picker(select)]:[appearance:base-select] [&::picker(select)]:mt-1 [&::picker(select)]:rounded-xl [&::picker(select)]:border [&::picker(select)]:border-border [&::picker(select)]:bg-surface [&::picker(select)]:p-1 [&>option]:rounded-lg [&>option]:px-3 [&>option]:py-2 ${className}`}
-    />
+    <details ref={dropdown} className="relative w-full sm:w-48"
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) close(false) }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && dropdown.current?.open) {
+          event.stopPropagation()
+          close(true)
+        }
+      }}>
+      <summary ref={trigger} aria-label={`${label}: ${selected}`} className={`${control} flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden`}>
+        <span className="truncate">{selected}</span><ChevronDown size={16} aria-hidden="true" className="shrink-0" />
+      </summary>
+      <div role="group" aria-label={label} className="absolute inset-x-0 top-full z-30 mt-1 grid max-h-64 gap-1 overflow-y-auto rounded-xl border border-(--manage-line) bg-(--manage-surface) p-1 shadow-lg">
+        {options.map(([key, name]) => (
+          <button key={key} type="button" aria-pressed={key === value}
+            className="rounded-lg px-3 py-2 text-left text-(--manage-ink) type-supporting! hover:bg-primary hover:text-primary-foreground focus-visible:bg-primary focus-visible:text-primary-foreground aria-pressed:bg-(--manage-page)"
+            onClick={() => { onChange(key); close(true) }}>{name}</button>
+        ))}
+      </div>
+    </details>
   )
 }

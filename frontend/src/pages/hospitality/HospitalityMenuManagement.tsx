@@ -7,6 +7,7 @@ import Eye from 'lucide-react/dist/esm/icons/eye.js'
 import Grid2X2 from 'lucide-react/dist/esm/icons/grid-2x2.js'
 import Pencil from 'lucide-react/dist/esm/icons/pencil.js'
 import Plus from 'lucide-react/dist/esm/icons/plus.js'
+import { Modal } from '../../components/manage/Modal'
 import { DataTable } from '../../components/manage/DataTable'
 import { FilterSelect, SearchFilters, SearchInput } from '../../components/manage/SearchFilters'
 import Tag from 'lucide-react/dist/esm/icons/tag.js'
@@ -261,32 +262,31 @@ export function HospitalityMenuManagement({ organizationId, publicIdentifier }: 
   if (loading && !items.length) return <div className="manage-state">Loading menu…</div>
   return (
     <section className={`menu-management${draft ? ' is-editing' : ''}`}>
-      <header className="menu-management-actions">
-        <div className="menu-attribute-tabs" role="tablist" aria-label="Menu filters">
-          {([['categories', 'Categories'], ['items', 'Items'], ['specials', 'Specials'], ['offers', 'Offers']] as const).map(([key, label]) => <button type="button" role="tab" aria-selected={menuTab === key} className={menuTab === key ? 'type-supporting! is-active' : 'type-supporting!'} onClick={() => { setMenuTab(key); setSelected([]) }} key={key}>{label}</button>)}
+      <header className="menu-management-actions border-b-0!">
+        <div className="menu-attribute-tabs gap-5!" role="tablist" aria-label="Menu filters">
+          {([['categories', 'Categories'], ['items', 'Items'], ['specials', 'Specials'], ['offers', 'Offers']] as const).map(([key, label]) => <button type="button" role="tab" aria-selected={menuTab === key} className={menuTab === key ? 'type-supporting! pb-1! is-active' : 'type-supporting! pb-1!'} onClick={() => { setMenuTab(key); setSelected([]) }} key={key}>{label}</button>)}
         </div>
-        <div>{menuTab === 'categories' ? <button type="button" className="manage-button is-primary" onClick={() => { setEditingCategory(null); setCategoryName(''); setError(''); categoryDialog.current?.showModal() }}><Plus size={15} /> Add category</button> : <><a className="manage-button menu-icon-action" href={`/venue/${publicIdentifier}/?tab=menu`} target="_blank" rel="noreferrer" aria-label="Preview menu" title="Preview menu"><Eye size={15} /></a><button type="button" className="manage-button is-primary" disabled={!categories.length} onClick={() => setDraft(emptyDraft(categories[0]?.id))}><Plus size={15} /> Add item</button></>}</div>
+        <div>{menuTab === 'categories' ? <button type="button" className="manage-button is-primary type-supporting!" onClick={() => { setEditingCategory(null); setCategoryName(''); setError(''); categoryDialog.current?.showModal() }}><Plus size={15} /> Add category</button> : <><a className="manage-button menu-icon-action" href={`/venue/${publicIdentifier}/?tab=menu`} target="_blank" rel="noreferrer" aria-label="Preview menu" title="Preview menu"><Eye size={15} /></a><button type="button" className="manage-button is-primary" disabled={!categories.length} onClick={() => setDraft(emptyDraft(categories[0]?.id))}><Plus size={15} /> Add item</button></>}</div>
       </header>
       {error ? <div className="manage-alert" role="alert">{error}</div> : null}
       {notice ? <div className="manage-alert is-success" role="status">{notice}</div> : null}
       {menuTab === 'categories' ? <section className="min-w-0">
-        <dialog ref={categoryDialog} aria-labelledby="add-category-title" className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-border bg-surface p-6 text-foreground shadow-xl backdrop:bg-black/50">
+        <Modal dialogRef={categoryDialog} title="Add category">
           <form onSubmit={saveCategory} className="grid gap-4">
-            <h2 id="add-category-title" className="type-section-title">Add category</h2>
             <Field label="Category name"><TextInput autoFocus required value={categoryName} onChange={(event) => setCategoryName(event.target.value)} /></Field>
             {error ? <p role="alert" className="type-supporting text-danger">{error}</p> : null}
             <div className="flex justify-end gap-2">
-              <button type="button" className="manage-button" onClick={() => categoryDialog.current?.close()}>Cancel</button>
-              <button type="submit" className="manage-button is-primary" disabled={!categoryName.trim()}>Save category</button>
+              <button type="button" className="manage-button type-supporting!" onClick={() => categoryDialog.current?.close()}>Cancel</button>
+              <button type="submit" className="manage-button is-primary type-supporting!" disabled={!categoryName.trim()}>Save category</button>
             </div>
           </form>
-        </dialog>
-        <SearchFilters><SearchInput label="Search categories" value={categoryQuery} onChange={(event) => setCategoryQuery(event.target.value)} placeholder="Search categories..." /><FilterSelect label="Filter category status" value={categoryStatus} onChange={(event) => setCategoryStatus(event.target.value as 'all' | 'visible' | 'hidden')}><option value="all">All status</option><option value="visible">Visible</option><option value="hidden">Hidden</option></FilterSelect></SearchFilters>
+        </Modal>
+        <SearchFilters><SearchInput label="Search categories" value={categoryQuery} onChange={(event) => setCategoryQuery(event.target.value)} placeholder="Search categories..." /><FilterSelect label="Filter category status" value={categoryStatus} onChange={setCategoryStatus} options={[['all', 'All statuses'], ['visible', 'Visible'], ['hidden', 'Hidden']]} /></SearchFilters>
         <DataTable label="Menu categories" columns={['Category', 'Items', 'Status', 'Actions']} empty={!visibleCategories.length ? 'No categories found.' : undefined}>
-          {visibleCategories.map((category) => { const itemCount = counts.get(category.id) || 0; const categoryIndex = categories.findIndex((item) => item.id === category.id); return <tr key={category.id}><td>{editingCategory?.id === category.id ? <form onSubmit={saveCategory}><TextInput autoFocus value={editingCategory.name} onChange={(event) => setEditingCategory({ ...editingCategory, name: event.target.value })} /><button type="submit" className="manage-button is-primary">Save</button><button type="button" className="manage-button" onClick={() => setEditingCategory(null)}>Cancel</button></form> : <span className="type-body">{category.name}</span>}</td>
+          {visibleCategories.map((category) => { const itemCount = counts.get(category.id) || 0; const categoryIndex = categories.findIndex((item) => item.id === category.id); return <tr key={category.id}><td>{editingCategory?.id === category.id ? <form onSubmit={saveCategory}><TextInput autoFocus value={editingCategory.name} onChange={(event) => setEditingCategory({ ...editingCategory, name: event.target.value })} /><button type="submit" className="manage-button is-primary">Save</button><button type="button" className="manage-button" onClick={() => setEditingCategory(null)}>Cancel</button></form> : <span className="type-supporting">{category.name}</span>}</td>
           <td className="text-muted">{itemCount} {itemCount === 1 ? 'item' : 'items'}</td>
           <td><button type="button" className={`category-visibility type-supporting${category.is_active ? '' : ' is-hidden'}`} onClick={() => void patchCategory(category, { is_active: !category.is_active })}><i />{category.is_active ? 'Visible' : 'Hidden'}</button></td>
-          <td><div className="category-row-actions"><button type="button" aria-label={`Edit ${category.name}`} title="Edit category" onClick={() => setEditingCategory(category)}><Pencil size={18} /></button><button type="button" disabled={categoryIndex === 0} aria-label={`Move ${category.name} up`} title="Move up" onClick={() => void moveCategory(category, -1)}><ArrowUp size={18} /></button><button type="button" disabled={categoryIndex === categories.length - 1} aria-label={`Move ${category.name} down`} title="Move down" onClick={() => void moveCategory(category, 1)}><ArrowDown size={18} /></button><button type="button" className="is-danger" aria-label={`Delete ${category.name}`} title="Delete category" onClick={() => { setDeletingCategory(category); setMoveTarget('') }}><Trash2 size={18} /></button></div></td></tr>})}
+          <td><div className="category-row-actions justify-center!"><button type="button" aria-label={`Edit ${category.name}`} title="Edit category" onClick={() => setEditingCategory(category)}><Pencil size={18} /></button><button type="button" disabled={categoryIndex === 0} aria-label={`Move ${category.name} up`} title="Move up" onClick={() => void moveCategory(category, -1)}><ArrowUp size={18} /></button><button type="button" disabled={categoryIndex === categories.length - 1} aria-label={`Move ${category.name} down`} title="Move down" onClick={() => void moveCategory(category, 1)}><ArrowDown size={18} /></button><button type="button" className="is-danger" aria-label={`Delete ${category.name}`} title="Delete category" onClick={() => { setDeletingCategory(category); setMoveTarget('') }}><Trash2 size={18} /></button></div></td></tr>})}
         </DataTable>
       </section> : <div className="menu-management-grid menu-management-grid--items">
         <aside className="menu-category-panel">
@@ -300,9 +300,9 @@ export function HospitalityMenuManagement({ organizationId, publicIdentifier }: 
         <div className="min-w-0">
           <SearchFilters>
             <SearchInput label="Search menu items" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search menu items…" />
-            <FilterSelect label="Filter category" value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}><option value="all">All categories</option>{categories.map((category) => <option value={category.id} key={category.id}>{category.name}</option>)}</FilterSelect>
-            <FilterSelect label="Filter availability" value={availability} onChange={(event) => setAvailability(event.target.value)}><option value="all">All availability</option><option value="available">Available</option><option value="sold-out">Sold out</option></FilterSelect>
-            <FilterSelect label="Filter publication" value={publication} onChange={(event) => setPublication(event.target.value)}><option value="all">All publication</option><option value="published">Published</option><option value="unpublished">Unpublished</option></FilterSelect>
+            <FilterSelect label="Filter category" value={categoryFilter} onChange={setCategoryFilter} options={[['all', 'All categories'], ...categories.map((category) => [String(category.id), category.name] as const)]} />
+            <FilterSelect label="Filter availability" value={availability} onChange={setAvailability} options={[[ 'all', 'All availability'], ['available', 'Available'], ['sold-out', 'Sold out']]} />
+            <FilterSelect label="Filter publication" value={publication} onChange={setPublication} options={[[ 'all', 'All publication'], ['published', 'Published'], ['unpublished', 'Unpublished']]} />
           </SearchFilters>
           {selected.length ? <div className="menu-bulk-bar"><strong>{selected.length} selected</strong><button type="button" onClick={() => void bulkAvailability(true)}>Mark available</button><button type="button" onClick={() => void bulkAvailability(false)}>Mark sold out</button><button type="button" onClick={() => setSelected([])}>Clear</button></div> : null}
           <DataTable label="Menu items" columns={['Selection', 'Item', 'Category', 'Price (NPR)', 'Availability', 'Published', 'Actions']} empty={!visibleItems.length ? 'No menu items found. Adjust the filters or add an item.' : undefined}>
@@ -312,7 +312,7 @@ export function HospitalityMenuManagement({ organizationId, publicIdentifier }: 
               <td>{categoryNames.get(item.category_id) || 'Unknown'}</td><td className="whitespace-nowrap tabular-nums">{npr(item.price)}</td>
               <td><button type="button" className={`menu-status is-${item.is_available ? 'available' : 'sold-out'}`} onClick={() => void patchItem(item.id, { is_available: !item.is_available })}><i />{item.is_available ? 'Available' : 'Sold out'}</button></td>
               <td><label className="menu-switch"><input type="checkbox" checked={item.is_published} onChange={(event) => void patchItem(item.id, { is_published: event.target.checked })} /><i /><span>{item.is_published ? 'Published' : 'Unpublished'}</span></label></td>
-              <td><div className="menu-row-actions"><button type="button" aria-label={`Edit ${item.name}`} title="Edit" onClick={() => setDraft(itemDraft(item))}><Pencil size={15} /></button><button type="button" aria-label={`Duplicate ${item.name}`} title="Duplicate" onClick={() => void duplicateItem(item.id)}><Copy size={15} /></button><button type="button" disabled={index === 0 && visibleItems.length === items.length} aria-label={`Move ${item.name} up`} title="Move up" onClick={() => void moveItem(item.id, -1)}><ArrowUp size={15} /></button><button type="button" disabled={index === visibleItems.length - 1 && visibleItems.length === items.length} aria-label={`Move ${item.name} down`} title="Move down" onClick={() => void moveItem(item.id, 1)}><ArrowDown size={15} /></button><button type="button" className="is-danger" aria-label={`Delete ${item.name}`} title="Delete" onClick={() => setDeletingItem(item)}><Trash2 size={15} /></button></div></td>
+              <td><div className="menu-row-actions justify-center!"><button type="button" aria-label={`Edit ${item.name}`} title="Edit" onClick={() => setDraft(itemDraft(item))}><Pencil size={15} /></button><button type="button" aria-label={`Duplicate ${item.name}`} title="Duplicate" onClick={() => void duplicateItem(item.id)}><Copy size={15} /></button><button type="button" disabled={index === 0 && visibleItems.length === items.length} aria-label={`Move ${item.name} up`} title="Move up" onClick={() => void moveItem(item.id, -1)}><ArrowUp size={15} /></button><button type="button" disabled={index === visibleItems.length - 1 && visibleItems.length === items.length} aria-label={`Move ${item.name} down`} title="Move down" onClick={() => void moveItem(item.id, 1)}><ArrowDown size={15} /></button><button type="button" className="is-danger" aria-label={`Delete ${item.name}`} title="Delete" onClick={() => setDeletingItem(item)}><Trash2 size={15} /></button></div></td>
             </tr>)}
           </DataTable>
         </div>
