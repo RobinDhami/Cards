@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import ArrowDown from 'lucide-react/dist/esm/icons/arrow-down.js'
 import ArrowUp from 'lucide-react/dist/esm/icons/arrow-up.js'
@@ -74,7 +74,7 @@ export function HospitalityMenuManagement({ organizationId, publicIdentifier }: 
   const [menuTab, setMenuTab] = useState<MenuTab>('categories')
   const [categoryQuery, setCategoryQuery] = useState('')
   const [categoryStatus, setCategoryStatus] = useState<'all' | 'visible' | 'hidden'>('all')
-  const [showCategoryCreate, setShowCategoryCreate] = useState(false)
+  const categoryDialog = useRef<HTMLDialogElement>(null)
   const [selected, setSelected] = useState<number[]>([])
   const [draft, setDraft] = useState<Draft | null>(null)
   const [saving, setSaving] = useState(false)
@@ -225,7 +225,7 @@ export function HospitalityMenuManagement({ organizationId, publicIdentifier }: 
         method: editingCategory ? 'PATCH' : 'POST',
         body: jsonBody(editingCategory ? { id: editingCategory.id, name } : { name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''), display_order: categories.length }),
       })
-      setEditingCategory(null); setCategoryName(''); await load()
+      setEditingCategory(null); setCategoryName(''); categoryDialog.current?.close(); await load()
     } catch (reason) { setError(displayError(reason)) }
   }
 
@@ -263,14 +263,24 @@ export function HospitalityMenuManagement({ organizationId, publicIdentifier }: 
     <section className={`menu-management${draft ? ' is-editing' : ''}`}>
       <header className="menu-management-actions">
         <div className="menu-attribute-tabs" role="tablist" aria-label="Menu filters">
-          {([['categories', 'Categories'], ['items', 'Items'], ['specials', 'Specials'], ['offers', 'Offers']] as const).map(([key, label]) => <button type="button" role="tab" aria-selected={menuTab === key} className={menuTab === key ? 'is-active' : ''} onClick={() => { setMenuTab(key); setSelected([]) }} key={key}>{label}</button>)}
+          {([['categories', 'Categories'], ['items', 'Items'], ['specials', 'Specials'], ['offers', 'Offers']] as const).map(([key, label]) => <button type="button" role="tab" aria-selected={menuTab === key} className={menuTab === key ? 'type-supporting! is-active' : 'type-supporting!'} onClick={() => { setMenuTab(key); setSelected([]) }} key={key}>{label}</button>)}
         </div>
-        <div>{menuTab === 'categories' ? <button type="button" className="manage-button is-primary" onClick={() => { setShowCategoryCreate(true); setEditingCategory(null) }}><Plus size={15} /> Add category</button> : <><a className="manage-button menu-icon-action" href={`/venue/${publicIdentifier}/?tab=menu`} target="_blank" rel="noreferrer" aria-label="Preview menu" title="Preview menu"><Eye size={15} /></a><button type="button" className="manage-button is-primary" disabled={!categories.length} onClick={() => setDraft(emptyDraft(categories[0]?.id))}><Plus size={15} /> Add item</button></>}</div>
+        <div>{menuTab === 'categories' ? <button type="button" className="manage-button is-primary" onClick={() => { setEditingCategory(null); setCategoryName(''); setError(''); categoryDialog.current?.showModal() }}><Plus size={15} /> Add category</button> : <><a className="manage-button menu-icon-action" href={`/venue/${publicIdentifier}/?tab=menu`} target="_blank" rel="noreferrer" aria-label="Preview menu" title="Preview menu"><Eye size={15} /></a><button type="button" className="manage-button is-primary" disabled={!categories.length} onClick={() => setDraft(emptyDraft(categories[0]?.id))}><Plus size={15} /> Add item</button></>}</div>
       </header>
       {error ? <div className="manage-alert" role="alert">{error}</div> : null}
       {notice ? <div className="manage-alert is-success" role="status">{notice}</div> : null}
-      {menuTab === 'categories' ? <section className="category-management-panel">
-        {showCategoryCreate ? <form className="category-create-inline" onSubmit={(event) => { void saveCategory(event); setShowCategoryCreate(false) }}><TextInput autoFocus aria-label="Category name" value={categoryName} onChange={(event) => setCategoryName(event.target.value)} placeholder="Category name" /><button className="manage-button is-primary" disabled={!categoryName.trim()}>Save category</button><button type="button" className="manage-button" onClick={() => { setShowCategoryCreate(false); setCategoryName('') }}>Cancel</button></form> : null}
+      {menuTab === 'categories' ? <section className="min-w-0">
+        <dialog ref={categoryDialog} aria-labelledby="add-category-title" className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-border bg-surface p-6 text-foreground shadow-xl backdrop:bg-black/50">
+          <form onSubmit={saveCategory} className="grid gap-4">
+            <h2 id="add-category-title" className="type-section-title">Add category</h2>
+            <Field label="Category name"><TextInput autoFocus required value={categoryName} onChange={(event) => setCategoryName(event.target.value)} /></Field>
+            {error ? <p role="alert" className="type-supporting text-danger">{error}</p> : null}
+            <div className="flex justify-end gap-2">
+              <button type="button" className="manage-button" onClick={() => categoryDialog.current?.close()}>Cancel</button>
+              <button type="submit" className="manage-button is-primary" disabled={!categoryName.trim()}>Save category</button>
+            </div>
+          </form>
+        </dialog>
         <SearchFilters><SearchInput label="Search categories" value={categoryQuery} onChange={(event) => setCategoryQuery(event.target.value)} placeholder="Search categories..." /><FilterSelect label="Filter category status" value={categoryStatus} onChange={(event) => setCategoryStatus(event.target.value as 'all' | 'visible' | 'hidden')}><option value="all">All status</option><option value="visible">Visible</option><option value="hidden">Hidden</option></FilterSelect></SearchFilters>
         <DataTable label="Menu categories" columns={['Category', 'Items', 'Status', 'Actions']} empty={!visibleCategories.length ? 'No categories found.' : undefined}>
           {visibleCategories.map((category) => { const itemCount = counts.get(category.id) || 0; const categoryIndex = categories.findIndex((item) => item.id === category.id); return <tr key={category.id}><td>{editingCategory?.id === category.id ? <form onSubmit={saveCategory}><TextInput autoFocus value={editingCategory.name} onChange={(event) => setEditingCategory({ ...editingCategory, name: event.target.value })} /><button type="submit" className="manage-button is-primary">Save</button><button type="button" className="manage-button" onClick={() => setEditingCategory(null)}>Cancel</button></form> : <span className="type-body">{category.name}</span>}</td>
@@ -287,7 +297,7 @@ export function HospitalityMenuManagement({ organizationId, publicIdentifier }: 
           </div>)} )}
           <form className="menu-add-category" onSubmit={saveCategory}><TextInput aria-label="New category name" value={categoryName} onChange={(event) => setCategoryName(event.target.value)} placeholder="New category" /><button className="manage-button" disabled={!categoryName.trim()}><Plus size={14} /> Add</button></form>
         </aside>
-        <div className="menu-list-panel">
+        <div className="min-w-0">
           <SearchFilters>
             <SearchInput label="Search menu items" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search menu items…" />
             <FilterSelect label="Filter category" value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}><option value="all">All categories</option>{categories.map((category) => <option value={category.id} key={category.id}>{category.name}</option>)}</FilterSelect>
