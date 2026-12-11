@@ -466,11 +466,6 @@ export function HospitalityBills({
               </p>
             </div>
           ) : null}
-          {loading ? (
-            <div className="hospitality-bills-empty">
-              <p>Loading bills…</p>
-            </div>
-          ) : null}
         </div>
       </section>
 

@@ -502,7 +502,7 @@ export function HospitalityRewardsMembers({
           <span className="rewards-members__actions-heading">Actions</span>
         </div>
         {loading ? (
-          <p>Loading members…</p>
+          null
         ) : members.length ? (
           members.map((member) => (
             <article key={member.memberId} className="rewards-member">

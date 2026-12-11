@@ -16,8 +16,42 @@ import X from "lucide-react/dist/esm/icons/x.js";
 import { apiFetch, displayError, jsonBody } from "../../lib/api";
 import { browserAlertPermission, requestBrowserAlerts, sendBrowserAlert } from "../../lib/orderNotifications";
 import { notify } from "../../lib/notices";
-import { Field, TextInput } from "../../components/manage/FormControls";
-import "./HospitalityOrders.css";
+import { Field, SelectInput, TextArea, TextInput } from "../../components/manage/FormControls";
+
+const ordersStyleHospitalityOrderTable = "[display:grid] [grid-template-columns:90px_1fr] [gap:15px] [align-items:center] [border-top:1px_solid_var(--manage-line)] [padding:16px_26px] [&>div]:[display:grid] [&>div]:[width:74px] [&>div]:[height:74px] [&>div]:[place-items:center] [&>div]:[border-radius:12px] [&>div]:[background:#f4f8fd] [&>div]:[color:#176ce4] [&_img]:[width:74px] [&_img]:[height:74px] [&_img]:[border-radius:8px] [&_section]:[display:grid] [&_section]:[gap:5px] [&_strong]:[display:block] [&_small]:[display:block] [&_strong]:[font-size:14px] [&_strong]:[color:var(--manage-ink)] [&_small]:[color:var(--manage-muted)] [&_small]:[font-size:12px] [&_.manage-button]:[width:max-content] [&_.manage-button]:[min-height:34px] [&_.manage-button]:[margin-top:6px] [&_.manage-button]:[padding-inline:12px] [&_.manage-button]:[font-size:11px] [.manage-app--hospitality-theme-dark_&>div]:[background:#172235] [.manage-app--hospitality-theme-dark_&>div]:[color:#60a5fa] [@media(max-width:700px)]:[grid-template-columns:82px_1fr] [@media(max-width:700px)]:[padding-inline:18px] [@media(max-width:700px)]:[&>div]:[width:72px] [@media(max-width:700px)]:[&>div]:[height:72px] [@media(max-width:700px)]:[&_img]:[width:72px] [@media(max-width:700px)]:[&_img]:[height:72px] [&_.hospitality-table-actions_.manage-button]:[margin-top:0]"
+const ordersStyleHospitalityTableState = "[width:max-content] [border-radius:999px] [padding:3px_7px] [background:#e7f6ed] [color:#167347] [font-size:10px] [font-weight:800] [&.is-occupied]:[background:#fff2d9] [&.is-occupied]:[color:#9a5a00] [&.is-open]:[background:#eaf2ff] [&.is-open]:[color:#1764e6] [.manage-app--hospitality-theme-dark_&.is-available]:[background:#123b32] [.manage-app--hospitality-theme-dark_&.is-available]:[color:#71e3b2] [.manage-app--hospitality-theme-dark_&.is-occupied]:[background:#483715] [.manage-app--hospitality-theme-dark_&.is-occupied]:[color:#f8d77e] [.manage-app--hospitality-theme-dark_&.is-open]:[background:#14294c] [.manage-app--hospitality-theme-dark_&.is-open]:[color:#93c5fd]"
+const ordersStyleHospitalityTableActions = "[display:flex] [flex-wrap:wrap] [gap:8px] [margin-top:5px]"
+const ordersStyleManageButton = "[&.is-danger]:[border-color:#c33b52] [&.is-danger]:[background:#c33b52] [&.is-danger]:[color:#fff]"
+const ordersStyleHospitalityOrderIcon = "[display:grid] [width:36px] [height:36px] [place-items:center] [border:1px_solid_var(--manage-line)] [border-radius:8px] [background:var(--manage-surface)] [color:#36516f] [cursor:pointer] [&:hover]:[border-color:#86a8cd] [&:hover]:[background:#eef5fd] [&:hover]:[color:#1764e6] [&:focus-visible]:[outline:3px_solid_#8fc3ff] [&:focus-visible]:[outline-offset:2px] [&:disabled]:[opacity:.38] [&:disabled]:[cursor:not-allowed] [&.is-approve]:[border-color:#1764e6] [&.is-approve]:[background:#1764e6] [&.is-approve]:[color:#fff] [&.is-reject]:[color:#c33b52] [.manage-app--hospitality-theme-dark_&]:[border-color:#475a76] [.manage-app--hospitality-theme-dark_&]:[background:#172235] [.manage-app--hospitality-theme-dark_&]:[color:#cbd5e1] [.manage-app--hospitality-theme-dark_&.is-approve]:[border-color:#2a72e8] [.manage-app--hospitality-theme-dark_&.is-approve]:[background:#2a72e8] [.manage-app--hospitality-theme-dark_&.is-approve]:[color:#fff] [.manage-app--hospitality-theme-dark_&.is-reject]:[color:#fb7185] [&.is-loyalty]:[color:#7c3aed] [&.is-loyalty:hover]:[border-color:#b9a0ed] [&.is-loyalty:hover]:[background:#f4efff] [&.is-loyalty:hover]:[color:#6d28d9] [.manage-app--hospitality-theme-dark_&.is-loyalty]:[color:#c4b5fd] [.manage-app--hospitality-theme-dark_&.is-loyalty:hover]:[border-color:#8b5cf6] [.manage-app--hospitality-theme-dark_&.is-loyalty:hover]:[background:#2e2251] [.manage-app--hospitality-theme-dark_&.is-loyalty:hover]:[color:#ddd6fe]"
+const ordersStyleHospitalityOrdersPage = "[display:grid] [gap:22px] [max-width:1160px] [&_.form-control]:[background:var(--manage-surface)]"
+const ordersStyleHospitalityOrderCard = "[overflow:hidden] [border:1px_solid_var(--manage-line)] [border-radius:15px] [background:var(--manage-surface)] [box-shadow:0_10px_28px_#0a213315] [&>header]:[padding:22px_26px_8px] [&_h2]:[margin:0] [&_h2]:[color:var(--manage-ink)] [&_h2]:[font-size:20px] [&_h2]:[letter-spacing:-.02em] [&_p]:[margin:6px_0_0] [&_p]:[color:var(--manage-muted)] [&_p]:[font-size:14px] [&_form]:[display:grid] [&_form]:[grid-template-columns:minmax(0,1fr)_auto] [&_form]:[gap:18px] [&_form]:[align-items:end] [&_form]:[padding:20px_26px_26px] [&_form_.field]:[margin:0] [&_.manage-button]:[min-height:50px] [&_.manage-button]:[padding-inline:22px] [&_.manage-button]:[font-size:14px] [.manage-app--hospitality-theme-dark_&]:[background:#1f2937] [.manage-app--hospitality-theme-dark_&]:[color:#e2e8f0] [.manage-app--hospitality-theme-dark_&]:[box-shadow:none] [@media(max-width:700px)]:[&>header]:[padding:18px_18px_5px] [@media(max-width:700px)]:[&_form]:[grid-template-columns:1fr] [@media(max-width:700px)]:[&_form]:[padding:16px_18px_20px] [@media(max-width:700px)]:[&_.manage-button]:[width:100%]"
+const ordersStyleHospitalityOrderWorkspace = "[&>header]:[padding-bottom:16px] [&>header]:[display:flex] [&>header]:[align-items:flex-start] [&>header]:[justify-content:space-between] [&>header]:[gap:16px] [&>header>.manage-button]:[flex:none] [&>header>.manage-button]:[min-height:38px] [&>header>.manage-button]:[padding-inline:13px] [&>header>.manage-button]:[font-size:12px] [@media(max-width:700px)]:[&>header]:[align-items:flex-start] [@media(max-width:700px)]:[&>header]:[flex-direction:column] [@media(max-width:700px)]:[&>header>.manage-button]:[width:100%] [overflow:visible] [&>header]:[padding:26px_26px_18px] [&>header>div:first-child]:[margin-right:auto] [&>header_h2]:[font-size:24px] [&>header_p]:[max-width:520px] [@media(max-width:700px)]:[&>header]:[padding:20px_18px_14px] [@media(max-width:700px)]:[&>header_h2]:[font-size:22px]"
+const ordersStyleHospitalityOrderMetrics = "[display:grid] [grid-template-columns:repeat(4,1fr)] [border-top:1px_solid_var(--manage-line)] [border-bottom:1px_solid_var(--manage-line)] [&_span]:[display:flex] [&_span]:[align-items:center] [&_span]:[gap:7px] [&_span]:[min-height:68px] [&_span]:[padding:0_14px] [&_span]:[border-right:1px_solid_var(--manage-line)] [&_span]:[color:#637790] [&_span]:[font-size:12px] [&_span:last-child]:[border-right:1px_solid_var(--manage-line)] [&_svg]:[color:#1764e6] [&_b]:[color:var(--manage-ink)] [&_b]:[font-size:17px] [.manage-app--hospitality-theme-dark_&]:[border-color:rgba(148,163,184,.18)] [.manage-app--hospitality-theme-dark_&_span]:[border-color:#3a4b65] [@media(max-width:700px)]:[grid-template-columns:1fr_1fr] [@media(max-width:700px)]:[&_span]:[min-height:58px] [@media(max-width:700px)]:[&_span]:[padding:0_11px] [@media(max-width:700px)]:[&_span]:[border-bottom:1px_solid_var(--manage-line)] [@media(max-width:700px)]:[&_span:nth-child(2n)]:[border-right:0] [@media(max-width:700px)]:[&_span:nth-last-child(-n+2)]:[border-bottom:0] [gap:10px] [border:0] [padding:0_26px_18px] [&_span]:[border:1px_solid_var(--manage-line)] [&_span]:[border-radius:11px] [&_span]:[background:#f8fbff] [&_span_svg]:[flex:none] [&_span_svg]:[color:#3774d7] [&_span_b]:[font-size:20px] [&_.is-attention_svg]:[color:#bc7a10] [&_.is-ready_svg]:[color:#168454] [.manage-app--hospitality-theme-dark_&_span]:[background:#172235] [@media(max-width:700px)]:[gap:8px] [@media(max-width:700px)]:[padding:0_18px_14px] [@media(max-width:700px)]:[&_span]:[font-size:11px] [@media(max-width:700px)]:[&_span:nth-child(n)]:[border:1px_solid_var(--manage-line)] [@media(max-width:700px)]:[&_span_b]:[font-size:17px]"
+const ordersStyleHospitalityOrderViewTabs = "[display:flex] [gap:4px] [border-top:1px_solid_var(--manage-line)] [border-bottom:1px_solid_var(--manage-line)] [padding:9px_26px] [background:#fbfcfe] [&_button]:[display:inline-flex] [&_button]:[align-items:center] [&_button]:[gap:8px] [&_button]:[border:0] [&_button]:[border-radius:8px] [&_button]:[background:transparent] [&_button]:[padding:10px_13px] [&_button]:[color:var(--manage-muted)] [&_button]:[font:750_13px_inherit] [&_button]:[cursor:pointer] [&_button:hover]:[background:#edf4ff] [&_button:hover]:[color:#1764e6] [&_button.is-active]:[background:#e8f1ff] [&_button.is-active]:[color:#145bc9] [&_span]:[display:grid] [&_span]:[min-width:28px] [&_span]:[place-items:center] [&_span]:[border-radius:99px] [&_span]:[background:#e8eef5] [&_span]:[padding:2px_5px] [&_span]:[color:#52657d] [&_span]:[font-size:10px] [.manage-app--hospitality-theme-dark_&]:[border-color:rgba(148,163,184,.18)] [.manage-app--hospitality-theme-dark_&]:[background:#192436] [.manage-app--hospitality-theme-dark_&_button]:[color:#cbd5e1] [.manage-app--hospitality-theme-dark_&_button:hover]:[background:#21395e] [.manage-app--hospitality-theme-dark_&_button:hover]:[color:#bfdbfe] [.manage-app--hospitality-theme-dark_&_button.is-active]:[background:#163966] [.manage-app--hospitality-theme-dark_&_button.is-active]:[color:#bfdbfe] [.manage-app--hospitality-theme-dark_&_span]:[background:#2a3b52] [.manage-app--hospitality-theme-dark_&_span]:[color:#dbeafe] [@media(max-width:700px)]:[padding:8px_18px] [@media(max-width:700px)]:[overflow:auto] [@media(max-width:700px)]:[&_button]:[flex:1] [@media(max-width:700px)]:[&_button]:[justify-content:center] [@media(max-width:700px)]:[&_button]:[white-space:nowrap]"
+const ordersStyleHospitalityOrderQueueTabs = "[display:flex] [gap:8px] [padding:16px_26px_4px] [&_button]:[display:inline-flex] [&_button]:[align-items:center] [&_button]:[gap:8px] [&_button]:[border:1px_solid_var(--manage-line)] [&_button]:[border-radius:9px] [&_button]:[background:transparent] [&_button]:[padding:10px_13px] [&_button]:[color:var(--manage-muted)] [&_button]:[font:700_12px_inherit] [&_button]:[cursor:pointer] [&_button.is-active]:[border-color:#1764e6] [&_button.is-active]:[background:#eaf2ff] [&_button.is-active]:[color:#145bc9] [&_button_span]:[display:grid] [&_button_span]:[min-width:19px] [&_button_span]:[height:19px] [&_button_span]:[place-items:center] [&_button_span]:[border-radius:99px] [&_button_span]:[background:#eef2f7] [&_button_span]:[color:#506278] [&_button_span]:[font-size:10px] [&_button.is-active_span]:[background:#1764e6] [&_button.is-active_span]:[color:#fff] [.manage-app--hospitality-theme-dark_&_button]:[border-color:#475a76] [.manage-app--hospitality-theme-dark_&_button]:[color:#cbd5e1] [.manage-app--hospitality-theme-dark_&_button.is-active]:[border-color:#3b82f6] [.manage-app--hospitality-theme-dark_&_button.is-active]:[background:#14294c] [.manage-app--hospitality-theme-dark_&_button.is-active]:[color:#93c5fd] [.manage-app--hospitality-theme-dark_&_button_span]:[background:#26354a] [.manage-app--hospitality-theme-dark_&_button_span]:[color:#cbd5e1] [.manage-app--hospitality-theme-dark_&_button.is-active_span]:[background:#2563eb] [.manage-app--hospitality-theme-dark_&_button.is-active_span]:[color:#fff] [@media(max-width:700px)]:[padding-inline:18px] [@media(max-width:700px)]:[&_button]:[flex:1] [@media(max-width:700px)]:[&_button]:[justify-content:center] [@media(max-width:700px)]:[&_button]:[white-space:nowrap] [@media(max-width:700px)]:[&_button]:[padding-inline:9px] [padding-top:18px]"
+const ordersStyleHospitalityWaiterCalls = "[margin:8px_26px_6px] [border:1px_solid_#b9d8ff] [border-radius:11px] [background:#f5faff] [&>header]:[display:flex] [&>header]:[align-items:center] [&>header]:[justify-content:space-between] [&>header]:[gap:12px] [&>header]:[padding:11px_14px] [&_article]:[display:flex] [&_article]:[align-items:center] [&_article]:[justify-content:space-between] [&_article]:[gap:12px] [&_article]:[padding:11px_14px] [&>header]:[border-bottom:1px_solid_#d5e6fb] [&>header]:[color:#17466d] [&>header]:[font-size:13px] [&>header_span]:[border-radius:99px] [&>header_span]:[background:#dceeff] [&>header_span]:[padding:3px_7px] [&>header_span]:[color:#1764e6] [&>header_span]:[font-size:10px] [&>header_span]:[font-weight:800] [&_article+article]:[border-top:1px_solid_#dbeafa] [&_article>div]:[display:grid] [&_article>div]:[gap:3px] [&_b]:[color:var(--manage-ink)] [&_b]:[font-size:13px] [&_small]:[color:var(--manage-muted)] [&_small]:[font-size:11px] [.manage-app--hospitality-theme-dark_&]:[border-color:#315986] [.manage-app--hospitality-theme-dark_&]:[background:#112843] [.manage-app--hospitality-theme-dark_&>header]:[border-color:#274867] [.manage-app--hospitality-theme-dark_&_article+article]:[border-color:#274867] [.manage-app--hospitality-theme-dark_&>header]:[color:#b9d8ff] [.manage-app--hospitality-theme-dark_&>header_span]:[background:#173b67] [.manage-app--hospitality-theme-dark_&>header_span]:[color:#a9d4ff] [@media(max-width:700px)]:[margin-inline:18px]"
+const ordersStyleHospitalityOrderList = "[display:grid] [&_strong]:[display:block] [&_small]:[display:block] [&_small]:[color:var(--manage-muted)] [&_small]:[font-size:12px] [padding:0_26px_8px] [&_article]:[display:grid] [&_article]:[grid-template-columns:minmax(0,1fr)_auto_minmax(260px,auto)] [&_article]:[gap:16px] [&_article]:[align-items:center] [&_article]:[border-bottom:1px_solid_var(--manage-line)] [&_article]:[padding:14px_14px_14px_16px] [&_b]:[color:#168454] [&_b]:[font-size:14px] [@media(max-width:700px)]:[padding-inline:18px] [@media(max-width:700px)]:[&_article]:[grid-template-columns:1fr_auto] [@media(max-width:700px)]:[&_.form-control]:[grid-column:1/-1] [&_.hospitality-order-lock]:[min-height:36px] [&_.hospitality-order-lock]:[padding-inline:12px] [&_.hospitality-order-lock]:[border-color:#1764e6] [&_.hospitality-order-lock]:[background:#1764e6] [&_.hospitality-order-lock]:[color:#fff] [&_.hospitality-order-lock]:[font-size:12px] [@media(max-width:900px)]:[&_article]:[grid-template-columns:1fr_auto] [@media(max-width:900px)]:[&_.form-control]:[grid-column:1/-1] [&_article]:[position:relative] [&_article]:[border:1px_solid_var(--manage-line)] [&_article]:[border-left:4px_solid_#c6d4e5] [&_article]:[border-radius:10px] [&_article]:[margin:0_0_9px] [&_article.is-new]:[border-left-color:#d99416] [&_article.is-accepted]:[border-left-color:#367ae5] [&_article.is-preparing]:[border-left-color:#367ae5] [&_article.is-ready]:[border-left-color:#169267] [.manage-app--hospitality-theme-dark_&_article]:[border-color:#3a4b65] [.manage-app--hospitality-theme-dark_&_article]:[background:#1c2839] [@media(max-width:700px)]:[&_article]:[padding:13px] [@media(max-width:700px)]:[&_article]:[margin-bottom:8px]"
+const ordersStyleHospitalityOrderQueueList = "[padding-top:4px]"
+const ordersStyleHospitalityOrderCopy = "[display:grid] [gap:4px]"
+const ordersStyleHospitalityOrderStatus = "[width:max-content] [border-radius:99px] [padding:4px_8px] [background:#eef2f6] [color:#53657b] [font-size:10px] [font-weight:800] [text-transform:uppercase] [letter-spacing:.04em] [&.is-new]:[background:#fff4d8] [&.is-new]:[color:#946b13] [&.is-accepted]:[background:#dff7eb] [&.is-accepted]:[color:#13734b] [&.is-preparing]:[background:#e5f0ff] [&.is-preparing]:[color:#1764e6] [&.is-ready]:[background:#e8f6ff] [&.is-ready]:[color:#087da8] [&.is-expired]:[background:#fee8ec] [&.is-expired]:[color:#b3263f] [&.is-cancelled]:[background:#fee8ec] [&.is-cancelled]:[color:#b3263f] [.manage-app--hospitality-theme-dark_&.is-new]:[background:#483a19] [.manage-app--hospitality-theme-dark_&.is-new]:[color:#f7d579] [.manage-app--hospitality-theme-dark_&.is-accepted]:[background:#0b4036] [.manage-app--hospitality-theme-dark_&.is-accepted]:[color:#62dfaa]"
+const ordersStyleHospitalityOrderAge = "[display:flex]! [align-items:center] [gap:4px] [color:#7b8ca0]!"
+const ordersStyleHospitalityOrderTotal = "[display:grid] [gap:3px] [text-align:right] [&_b]:[white-space:nowrap] [&_small]:[color:var(--manage-muted)] [&_small]:[font-size:10px] [&_small]:[font-weight:700]"
+const ordersStyleHospitalityOrderVerify = "[display:grid] [grid-template-columns:92px_auto_auto_auto] [gap:7px] [align-items:end] [&_label]:[display:grid] [&_label]:[gap:4px] [&_label]:[color:var(--manage-muted)] [&_label]:[font-size:10px] [&_label]:[font-weight:750] [&_input]:[width:100%] [&_input]:[min-height:36px] [&_input]:[border:1px_solid_var(--manage-line)] [&_input]:[border-radius:7px] [&_input]:[padding:0_9px] [&_input]:[background:var(--manage-surface)] [&_input]:[color:var(--manage-ink)] [&_input]:[font:inherit] [&_input]:[font-size:13px] [&_input]:[font-weight:800] [&_input]:[letter-spacing:.08em] [&_.manage-button]:[min-height:36px] [&_.manage-button]:[padding-inline:10px] [&_.manage-button]:[font-size:11px] [.manage-app--hospitality-theme-dark_&_input]:[border-color:#475a76] [.manage-app--hospitality-theme-dark_&_input]:[background:#101827] [.manage-app--hospitality-theme-dark_&_input]:[color:#f8fafc] [@media(max-width:900px)]:[grid-column:1/-1] [@media(max-width:900px)]:[justify-content:start] [@media(max-width:560px)]:[grid-template-columns:1fr_1fr] [@media(max-width:560px)]:[&_label]:[grid-column:1/-1] [@media(max-width:560px)]:[&_label]:[width:100%] [@media(max-width:560px)]:[&_.manage-button]:[width:100%]"
+const ordersStyleHospitalityOrderActiveActions = "[display:flex] [align-items:center] [justify-content:flex-end] [gap:8px] [&_.form-control]:[min-width:130px] [@media(max-width:700px)]:[grid-column:1/-1] [@media(max-width:700px)]:[justify-content:space-between] [@media(max-width:700px)]:[&_.form-control]:[flex:1]"
+const ordersStyleHospitalityOrdersEmpty = "[display:grid] [min-height:230px] [place-items:center] [align-content:center] [gap:10px] [padding:24px] [color:var(--manage-muted)] [text-align:center] [&>svg]:[color:#53aef4] [&>svg]:[filter:drop-shadow(0_4px_8px_#3097ed33)] [&_strong]:[color:var(--manage-ink)] [&_strong]:[font-size:20px] [&_p]:[margin:0] [&_p]:[font-size:14px] [&_span]:[display:flex] [&_span]:[align-items:center] [&_span]:[gap:9px] [&_span]:[margin-top:8px] [&_span]:[border:1px_solid_var(--manage-line)] [&_span]:[border-radius:10px] [&_span]:[padding:11px_17px] [&_span]:[color:var(--manage-ink)] [&_span]:[font-size:14px] [&_span]:[font-weight:750] [&.is-queue]:[min-height:220px] [&.is-queue]:[border-top:0] [.manage-app--hospitality-theme-dark_&_span]:[background:#172235] [.manage-app--hospitality-theme-dark_&_span]:[color:#e2e8f0]"
+const ordersStyleHospitalityOrderTableWorkspace = "[&>header]:[padding-bottom:12px] [&_form]:[border-top:1px_solid_var(--manage-line)] [&_form]:[background:#fbfcfe] [.manage-app--hospitality-theme-dark_&_form]:[border-color:#3a4b65] [.manage-app--hospitality-theme-dark_&_form]:[background:#192436] [@media(max-width:700px)]:[&_form]:[padding-inline:18px]"
+const ordersStyleHospitalityTableHelp = "[padding:10px_26px_16px]! [color:var(--manage-muted)]! [font-size:12px]! [.manage-app--hospitality-theme-dark_&]:[color:#aebcd0]!"
+const ordersStyleHospitalityOrderTables = "[display:grid]"
+const ordersStyleHospitalityOrderEditBackdrop = "[position:fixed] [inset:0] [z-index:60] [display:grid] [place-items:center] [padding:20px] [background:#0f172a80]"
+const ordersStyleHospitalityOrderEdit = "[width:min(650px,100%)] [overflow:hidden] [border:1px_solid_var(--manage-line)] [border-radius:14px] [background:var(--manage-surface)] [box-shadow:0_20px_50px_#09122066] [&_header]:[display:flex] [&_header]:[align-items:flex-start] [&_header]:[justify-content:space-between] [&_header]:[border-bottom:1px_solid_var(--manage-line)] [&_header]:[padding:20px] [&_header_small]:[color:#6782a1] [&_header_small]:[font-size:10px] [&_header_small]:[font-weight:800] [&_header_small]:[letter-spacing:.08em] [&_h2]:[margin:5px_0_3px] [&_h2]:[color:var(--manage-ink)] [&_h2]:[font-size:19px] [&_p]:[margin:0] [&_p]:[color:var(--manage-muted)] [&_p]:[font-size:12px] [&_header_button]:[border:0] [&_header_button]:[background:transparent] [&_header_button]:[color:var(--manage-muted)] [&_header_button]:[font-size:24px] [&_header_button]:[cursor:pointer] [&>div]:[display:grid] [&>div]:[gap:10px] [&>div]:[padding:18px_20px] [&_label]:[display:flex] [&_label]:[align-items:center] [&_label]:[justify-content:space-between] [&_label]:[gap:18px] [&_label]:[color:var(--manage-ink)] [&_label]:[font-size:13px] [&_label]:[font-weight:700] [&_input]:[width:64px] [&_input]:[min-height:38px] [&_input]:[border:1px_solid_var(--manage-line)] [&_input]:[border-radius:7px] [&_input]:[padding:0_8px] [&_input]:[background:var(--manage-surface)] [&_input]:[color:var(--manage-ink)] [&_input]:[font:inherit] [&_footer]:[display:flex] [&_footer]:[justify-content:flex-end] [&_footer]:[gap:9px] [&_footer]:[border-top:1px_solid_var(--manage-line)] [&_footer]:[padding:14px_20px] [.manage-app--hospitality-theme-dark_&_input]:[border-color:#475a76] [.manage-app--hospitality-theme-dark_&_input]:[background:#101827] [.manage-app--hospitality-theme-dark_&_input]:[color:#f8fafc] [.manage-app--hospitality-theme-dark_&]:[border-color:#3a4b65] [.manage-app--hospitality-theme-dark_&]:[background:#1f2937] [.manage-app--hospitality-theme-dark_&_:is(header,footer)]:[border-color:rgba(148,163,184,.18)] [.manage-app--hospitality-theme-dark_&_h2]:[color:#f8fafc] [.manage-app--hospitality-theme-dark_&_label]:[color:#f8fafc] [@media(max-width:700px)]:[max-height:calc(100vh_-_30px)] [@media(max-width:700px)]:[overflow:auto] [&.hospitality-order-edit--expanded]:[width:min(650px,100%)] [&>div.hospitality-order-edit-items]:[display:grid]! [&>div.hospitality-order-edit-items]:[gap:10px]!"
+const ordersStyleHospitalityOrderEditItems = "[display:grid]! [gap:10px]!"
+const ordersStyleHospitalityOrderEditRow = "[display:grid] [grid-template-columns:minmax(0,1.15fr)_64px_minmax(130px,.9fr)_36px] [gap:8px] [align-items:center] [&_select]:[width:100%] [&_select]:[min-height:38px] [&_select]:[border:1px_solid_var(--manage-line)] [&_select]:[border-radius:7px] [&_select]:[padding:0_9px] [&_select]:[background:var(--manage-surface)] [&_select]:[color:var(--manage-ink)] [&_select]:[font:inherit] [&_select]:[font-size:12px] [&_input]:[width:100%] [&_input]:[min-height:38px] [&_input]:[border:1px_solid_var(--manage-line)] [&_input]:[border-radius:7px] [&_input]:[padding:0_9px] [&_input]:[background:var(--manage-surface)] [&_input]:[color:var(--manage-ink)] [&_input]:[font:inherit] [&_input]:[font-size:12px] [&_.hospitality-order-icon]:[width:36px] [.manage-app--hospitality-theme-dark_&_:is(select,input)]:[border-color:#475a76] [.manage-app--hospitality-theme-dark_&_:is(select,input)]:[background:#101827] [.manage-app--hospitality-theme-dark_&_:is(select,input)]:[color:#f8fafc] [@media(max-width:700px)]:[grid-template-columns:minmax(0,1fr)_58px_36px] [@media(max-width:700px)]:[&_input[aria-label^=Request]]:[grid-column:1/-1] [@media(max-width:700px)]:[&_input[aria-label^=Request]]:[grid-row:2] [@media(max-width:700px)]:[&_.hospitality-order-icon]:[grid-column:3] [@media(max-width:700px)]:[&_.hospitality-order-icon]:[grid-row:1]"
+const ordersStyleHospitalityOrderAddItem = "[&:focus-visible]:[outline:3px_solid_#8fc3ff] [&:focus-visible]:[outline-offset:2px] [display:inline-flex] [width:max-content] [align-items:center] [gap:6px] [border:0] [background:transparent] [padding:5px_0] [color:#1764e6] [font:700_12px_inherit] [cursor:pointer] [&:disabled]:[opacity:.5] [&:disabled]:[cursor:not-allowed]"
+const ordersStyleHospitalityOrderRequest = "[&_textarea]:[width:100%] [&_textarea]:[min-height:68px] [&_textarea]:[border:1px_solid_var(--manage-line)] [&_textarea]:[border-radius:7px] [&_textarea]:[padding:9px] [&_textarea]:[background:var(--manage-surface)] [&_textarea]:[color:var(--manage-ink)] [&_textarea]:[font:inherit] [&_textarea]:[font-size:12px] [display:grid]! [gap:6px] [color:var(--manage-ink)]! [font-size:12px]! [&_textarea]:[resize:vertical] [.manage-app--hospitality-theme-dark_&_textarea]:[border-color:#475a76] [.manage-app--hospitality-theme-dark_&_textarea]:[background:#101827] [.manage-app--hospitality-theme-dark_&_textarea]:[color:#f8fafc]"
+const ordersStyleHospitalityTakeOrder = "[display:flex] [flex-direction:column] [max-height:min(760px,_calc(100dvh_-_32px))] [border-radius:18px] [&_header]:[align-items:center] [&_header]:[padding:20px_24px] [&_header_h2]:[margin:0] [&_header_h2]:[font-size:20px] [&_>_div.hospitality-order-edit-items]:[overflow-y:auto] [&_>_div.hospitality-order-edit-items]:[padding:22px_24px] [&_>_div.hospitality-order-edit-items]:[gap:16px]! [&_.hospitality-order-take-details]:[gap:16px] [&_:is(.hospitality-order-take-details_label,_.hospitality-order-request)]:[justify-content:stretch] [&_.hospitality-order-edit-row]:[padding:12px] [&_.hospitality-order-edit-row]:[border:1px_solid_var(--manage-line)] [&_.hospitality-order-edit-row]:[border-radius:10px] [&_.hospitality-order-add-item]:[padding:8px_0] [&_.hospitality-order-add-item]:[font-size:13px] [&_.hospitality-order-request_small]:[color:var(--manage-muted)] [&_.hospitality-order-request_small]:[font-weight:400] [&_.hospitality-order-take-total]:[justify-self:stretch] [&_.hospitality-order-take-total]:[padding-top:16px] [&_.hospitality-order-take-total]:[border-top:1px_solid_var(--manage-line)] [&_.hospitality-order-take-total]:[text-align:right] [&_.hospitality-order-take-total]:[font-size:16px] [&_footer]:[padding:16px_24px] [@media_(max-width:_700px)]:[max-height:calc(100dvh_-_24px)] [@media_(max-width:_700px)]:[&_>_div.hospitality-order-edit-items]:[padding:18px] [@media_(max-width:_700px)]:[&_.hospitality-order-take-details]:[grid-template-columns:1fr_1fr] [@media_(max-width:_700px)]:[&_.hospitality-order-take-total]:[text-align:right]"
+const ordersStyleHospitalityOrderTakeDetails = "[display:grid] [grid-template-columns:1fr_1fr] [gap:10px] [&_label]:[display:grid]! [&_label]:[gap:6px]! [&_label]:[align-items:initial]! [&_select]:[width:100%] [&_select]:[min-height:38px] [&_select]:[border:1px_solid_var(--manage-line)] [&_select]:[border-radius:7px] [&_select]:[padding:0_9px] [&_select]:[background:var(--manage-surface)] [&_select]:[color:var(--manage-ink)] [&_select]:[font:inherit] [&_select]:[font-size:12px] [&_input]:[width:100%] [&_input]:[min-height:38px] [&_input]:[border:1px_solid_var(--manage-line)] [&_input]:[border-radius:7px] [&_input]:[padding:0_9px] [&_input]:[background:var(--manage-surface)] [&_input]:[color:var(--manage-ink)] [&_input]:[font:inherit] [&_input]:[font-size:12px] [&_small]:[color:var(--manage-muted)] [&_small]:[font-weight:400] [.manage-app--hospitality-theme-dark_&_:is(select,input)]:[border-color:#475a76] [.manage-app--hospitality-theme-dark_&_:is(select,input)]:[background:#101827] [.manage-app--hospitality-theme-dark_&_:is(select,input)]:[color:#f8fafc] [@media(max-width:700px)]:[grid-template-columns:1fr]"
+const ordersStyleHospitalityOrderTakeTotal = "[justify-self:end] [color:var(--manage-ink)] [font-size:14px] [@media(max-width:700px)]:[justify-self:start]"
+const ordersStyleHospitalityOrderDialog = "[width:min(430px,100%)] [overflow:hidden] [border:1px_solid_var(--manage-line)] [border-radius:14px] [background:var(--manage-surface)] [box-shadow:0_20px_50px_#09122066] [&_header]:[display:flex] [&_header]:[align-items:flex-start] [&_header]:[justify-content:space-between] [&_header]:[gap:14px] [&_header]:[border-bottom:1px_solid_var(--manage-line)] [&_header]:[padding:20px] [&_header_small]:[color:#6782a1] [&_header_small]:[font-size:10px] [&_header_small]:[font-weight:800] [&_header_small]:[letter-spacing:.08em] [&_h2]:[margin:5px_0_3px] [&_h2]:[color:var(--manage-ink)] [&_h2]:[font-size:19px] [&_p]:[margin:0] [&_p]:[color:var(--manage-muted)] [&_p]:[font-size:12px] [&_p]:[line-height:1.45] [&_header>button]:[border:0] [&_header>button]:[background:transparent] [&_header>button]:[color:var(--manage-muted)] [&_header>button]:[font-size:24px] [&_header>button]:[cursor:pointer] [&>label]:[display:grid] [&>label]:[gap:7px] [&>label]:[padding:18px_20px] [&>label]:[color:var(--manage-ink)] [&>label]:[font-size:12px] [&>label]:[font-weight:750] [&_textarea]:[width:100%] [&_textarea]:[min-height:86px] [&_textarea]:[border:1px_solid_var(--manage-line)] [&_textarea]:[border-radius:8px] [&_textarea]:[padding:9px] [&_textarea]:[background:var(--manage-surface)] [&_textarea]:[color:var(--manage-ink)] [&_textarea]:[font:inherit] [&_textarea]:[font-size:13px] [&_select]:[width:100%] [&_select]:[min-height:42px] [&_select]:[border:1px_solid_var(--manage-line)] [&_select]:[border-radius:8px] [&_select]:[padding:9px] [&_select]:[background:var(--manage-surface)] [&_select]:[color:var(--manage-ink)] [&_select]:[font:inherit] [&_select]:[font-size:13px] [&_textarea]:[resize:vertical] [&_footer]:[display:flex] [&_footer]:[justify-content:flex-end] [&_footer]:[gap:9px] [&_footer]:[border-top:1px_solid_var(--manage-line)] [&_footer]:[padding:14px_20px] [.manage-app--hospitality-theme-dark_&]:[border-color:#3a4b65] [.manage-app--hospitality-theme-dark_&]:[background:#1f2937] [.manage-app--hospitality-theme-dark_&_:is(header,footer)]:[border-color:rgba(148,163,184,.18)] [.manage-app--hospitality-theme-dark_&_:is(h2,label)]:[color:#f8fafc] [.manage-app--hospitality-theme-dark_&_:is(textarea,select)]:[border-color:#475a76] [.manage-app--hospitality-theme-dark_&_:is(textarea,select)]:[background:#101827] [.manage-app--hospitality-theme-dark_&_:is(textarea,select)]:[color:#f8fafc] [@media(max-width:700px)]:[&_footer]:[flex-direction:column-reverse] [@media(max-width:700px)]:[&_footer_.manage-button]:[width:100%]"
 
 const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
 
@@ -90,7 +124,7 @@ function TableQr({ table, orders, onOpenSession, onReleaseSession, canManageQr }
     );
   }, [table.qrUrl]);
   return (
-    <article className="hospitality-order-table">
+    <article className={`hospitality-order-table ${ordersStyleHospitalityOrderTable}`}>
       <div>
         {image ? (
           <img src={image} alt={`QR code for ${table.name}`} />
@@ -100,15 +134,15 @@ function TableQr({ table, orders, onOpenSession, onReleaseSession, canManageQr }
       </div>
       <section>
         <strong>{table.name}</strong>
-        <span className={`hospitality-table-state is-${tableState.tone}`}>{tableState.label}</span>
+        <span className={`hospitality-table-state is-${tableState.tone} ${ordersStyleHospitalityTableState}`}>{tableState.label}</span>
         <small>{table.session ? `${tableState.detail} · code ${table.session.accessCode}` : tableState.detail}</small>
-        <div className="hospitality-table-actions">
+        <div className={`hospitality-table-actions ${ordersStyleHospitalityTableActions}`}>
           {table.session ? (
-            <button className={`manage-button is-danger ${workspaceStyleManageButton}`} type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
+            <button className={`manage-button is-danger ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
           ) : (
-            <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" onClick={() => onOpenSession(table)}>Open table</button>
+            <button className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onOpenSession(table)}>Open table</button>
           )}
-          {canManageQr ? <a className={`manage-button ${workspaceStyleManageButton}`} href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`}>Download QR</a> : null}
+          {canManageQr ? <a className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`} href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`}>Download QR</a> : null}
         </div>
       </section>
     </article>
@@ -404,7 +438,7 @@ export function HospitalityOrders({
     if (queue === "kitchen" && order.status === "accepted")
       return (
         <button
-          className="hospitality-order-icon is-approve"
+          className={`hospitality-order-icon is-approve ${ordersStyleHospitalityOrderIcon}`}
           type="button"
           title="Start preparing"
           aria-label="Start preparing"
@@ -421,7 +455,7 @@ export function HospitalityOrders({
     if (queue === "kitchen" && order.status === "preparing")
       return (
         <button
-          className="hospitality-order-icon is-approve"
+          className={`hospitality-order-icon is-approve ${ordersStyleHospitalityOrderIcon}`}
           type="button"
           title="Mark ready"
           aria-label="Mark ready"
@@ -438,7 +472,7 @@ export function HospitalityOrders({
     if (queue === "waiter" && order.status === "ready")
       return (
         <button
-          className="hospitality-order-icon is-approve"
+          className={`hospitality-order-icon is-approve ${ordersStyleHospitalityOrderIcon}`}
           type="button"
           title="Mark served"
           aria-label="Mark served"
@@ -456,16 +490,16 @@ export function HospitalityOrders({
   }
 
   return (
-    <div className="hospitality-orders-page">
+    <div className={`hospitality-orders-page ${ordersStyleHospitalityOrdersPage}`}>
       {error ? (
         <div className="manage-alert" role="alert">
           <span>{error}</span>
-          <button type="button" className={`manage-button ${workspaceStyleManageButton}`} onClick={() => void load()}>Try again</button>
+          <button type="button" className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`} onClick={() => void load()}>Try again</button>
         </div>
       ) : null}
       {notice ? <div className="manage-alert is-success">{notice}</div> : null}
 
-      <section className="hospitality-order-card hospitality-order-workspace">
+      <section aria-busy={loading} className={`hospitality-order-card hospitality-order-workspace ${ordersStyleHospitalityOrderCard} ${ordersStyleHospitalityOrderWorkspace}`}>
         <header>
           <div>
             <h2>{isKitchen ? "Kitchen orders" : "Orders"}</h2>
@@ -479,7 +513,7 @@ export function HospitalityOrders({
           </div>
           {(role === "owner" || role === "manager") && kitchenUrl ? (
             <a
-              className={`manage-button ${workspaceStyleManageButton}`}
+              className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
               href={kitchenUrl}
               target="_blank"
               rel="noreferrer"
@@ -487,15 +521,15 @@ export function HospitalityOrders({
               <ChefHat size={16} /> Open kitchen display
             </a>
           ) : null}
-          {!isKitchen ? <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" onClick={openTakeOrder} disabled={!tables.length || !menuItems.length}><Plus size={16} /> Take order</button> : null}
+          {!isKitchen ? <button className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={openTakeOrder} disabled={!tables.length || !menuItems.length}><Plus size={16} /> Take order</button> : null}
           {browserAlerts !== 'granted' && browserAlerts !== 'unsupported' ? (
-            <button className={`manage-button ${workspaceStyleManageButton}`} type="button" onClick={() => void enableBrowserAlerts()}>
+            <button className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => void enableBrowserAlerts()}>
               <BellRing size={16} /> Enable order alerts
             </button>
           ) : null}
         </header>
         <div
-          className="hospitality-order-metrics"
+          className={`hospitality-order-metrics ${ordersStyleHospitalityOrderMetrics}`}
           aria-label="Live order counts"
         >
           <span className="is-attention">
@@ -516,7 +550,7 @@ export function HospitalityOrders({
           </span>
         </div>
         {!isKitchen ? (
-          <nav className="hospitality-order-view-tabs" aria-label="Order sections">
+          <nav className={`hospitality-order-view-tabs ${ordersStyleHospitalityOrderViewTabs}`} aria-label="Order sections">
             <button type="button" className={workspaceView === "orders" ? "is-active" : ""} onClick={() => setWorkspaceView("orders")}>
               <ClipboardCheck size={17} /> Live orders
             </button>
@@ -525,11 +559,10 @@ export function HospitalityOrders({
             </button>
           </nav>
         ) : null}
-        {loading && !orders.length ? <div className="manage-state" role="status">Loading live orders…</div> : null}
         {workspaceView === "orders" || isKitchen ? <>
         {role === "owner" || role === "manager" ? (
           <nav
-            className="hospitality-order-queue-tabs"
+            className={`hospitality-order-queue-tabs ${ordersStyleHospitalityOrderQueueTabs}`}
             aria-label="Order workspace"
           >
             <button
@@ -552,7 +585,7 @@ export function HospitalityOrders({
         ) : null}
         {queue === "waiter" && waiterCalls.length && !isKitchen ? (
           <section
-            className="hospitality-waiter-calls"
+            className={`hospitality-waiter-calls ${ordersStyleHospitalityWaiterCalls}`}
             aria-label="Waiter requests"
           >
             <header>
@@ -569,7 +602,7 @@ export function HospitalityOrders({
                   </small>
                 </div>
                 <button
-                  className="hospitality-order-icon is-approve"
+                  className={`hospitality-order-icon is-approve ${ordersStyleHospitalityOrderIcon}`}
                   type="button"
                   title="Acknowledge waiter request"
                   aria-label={`Acknowledge waiter request from ${call.table}`}
@@ -581,11 +614,11 @@ export function HospitalityOrders({
             ))}
           </section>
         ) : null}
-        <div className="hospitality-order-list hospitality-order-queue-list">
+        <div className={`hospitality-order-list hospitality-order-queue-list ${ordersStyleHospitalityOrderList} ${ordersStyleHospitalityOrderQueueList}`}>
           {queueOrders.map((order) => (
             <article key={order.id} className={`is-${order.status}`}>
-              <div className="hospitality-order-copy">
-                <span className={`hospitality-order-status is-${order.status}`}>
+              <div className={`hospitality-order-copy ${ordersStyleHospitalityOrderCopy}`}>
+                <span className={`hospitality-order-status is-${order.status} ${ordersStyleHospitalityOrderStatus}`}>
                   {statusLabel[order.status]}
                 </span>
                 <strong>
@@ -597,17 +630,17 @@ export function HospitalityOrders({
                     .join(", ")}
                 </small>
                 {order.note ? <small>Request: {order.note}</small> : null}
-                <small className="hospitality-order-age">
+                <small className={`hospitality-order-age ${ordersStyleHospitalityOrderAge}`}>
                   <Clock3 size={12} /> {orderAge(order.createdAt)}
                 </small>
               </div>
               {!isKitchen ? (
-                <div className="hospitality-order-total">
+                <div className={`hospitality-order-total ${ordersStyleHospitalityOrderTotal}`}>
                   <b>Rs. {order.finalTotal}</b>
                 </div>
               ) : null}
               {order.status === "new" && !isKitchen ? (
-                <div className="hospitality-order-verify">
+                <div className={`hospitality-order-verify ${ordersStyleHospitalityOrderVerify}`}>
                   <label>
                     Customer code
                     <input
@@ -624,7 +657,7 @@ export function HospitalityOrders({
                     />
                   </label>
                   <button
-                    className="hospitality-order-icon is-approve"
+                    className={`hospitality-order-icon is-approve ${ordersStyleHospitalityOrderIcon}`}
                     type="button"
                     title="Approve order"
                     aria-label="Approve order"
@@ -633,7 +666,7 @@ export function HospitalityOrders({
                     <Check size={17} />
                   </button>
                   <button
-                    className="hospitality-order-icon"
+                    className={`hospitality-order-icon ${ordersStyleHospitalityOrderIcon}`}
                     type="button"
                     title="Edit order"
                     aria-label="Edit order"
@@ -644,7 +677,7 @@ export function HospitalityOrders({
                   {["owner", "manager"].includes(role) ? (
                     <>
                       <button
-                        className="hospitality-order-icon"
+                        className={`hospitality-order-icon ${ordersStyleHospitalityOrderIcon}`}
                         type="button"
                         title="Merge duplicate order"
                         aria-label="Merge duplicate order"
@@ -653,7 +686,7 @@ export function HospitalityOrders({
                         <GitMerge size={16} />
                       </button>
                       <button
-                        className="hospitality-order-icon is-reject"
+                        className={`hospitality-order-icon is-reject ${ordersStyleHospitalityOrderIcon}`}
                         type="button"
                         title="Reject order"
                         aria-label="Reject order"
@@ -665,11 +698,11 @@ export function HospitalityOrders({
                   ) : null}
                 </div>
               ) : (
-                <div className="hospitality-order-active-actions">
+                <div className={`hospitality-order-active-actions ${ordersStyleHospitalityOrderActiveActions}`}>
                   {["accepted", "preparing"].includes(order.status) &&
                   !isKitchen ? (
                     <button
-                      className="hospitality-order-icon"
+                      className={`hospitality-order-icon ${ordersStyleHospitalityOrderIcon}`}
                       type="button"
                       title="Edit order"
                       aria-label="Edit order"
@@ -681,7 +714,7 @@ export function HospitalityOrders({
                   {order.status === "accepted" &&
                   ["owner", "manager"].includes(role) ? (
                     <button
-                      className="hospitality-order-icon"
+                      className={`hospitality-order-icon ${ordersStyleHospitalityOrderIcon}`}
                       type="button"
                       title="Merge duplicate order"
                       aria-label="Merge duplicate order"
@@ -693,7 +726,7 @@ export function HospitalityOrders({
                   {["accepted", "preparing", "ready"].includes(order.status) &&
                   ["owner", "manager"].includes(role) ? (
                     <button
-                      className="hospitality-order-icon is-reject"
+                      className={`hospitality-order-icon is-reject ${ordersStyleHospitalityOrderIcon}`}
                       type="button"
                       title="Cancel order"
                       aria-label="Cancel order"
@@ -708,7 +741,7 @@ export function HospitalityOrders({
             </article>
           ))}
           {!queueOrders.length ? (
-            <div className="hospitality-orders-empty is-queue">
+            <div className={`hospitality-orders-empty is-queue ${ordersStyleHospitalityOrdersEmpty}`}>
               {queue === "waiter" ? (
                 <UserRound size={48} />
               ) : (
@@ -731,7 +764,7 @@ export function HospitalityOrders({
       </section>
 
       {!isKitchen && workspaceView === "tables" ? (
-        <section className="hospitality-order-card hospitality-order-table-workspace">
+        <section className={`hospitality-order-card hospitality-order-table-workspace ${ordersStyleHospitalityOrderCard} ${ordersStyleHospitalityOrderTableWorkspace}`}>
           <header>
             <div>
               <h2>Tables</h2>
@@ -744,14 +777,14 @@ export function HospitalityOrders({
               <Field label="Table name">
                 <TextInput required value={tableName} onChange={(event) => setTableName(event.target.value)} placeholder="e.g. Table 1, Patio 2, Counter" />
               </Field>
-              <button className={`manage-button is-primary ${workspaceStyleManageButton}`}><Plus size={18} /> Add table</button>
-            </form> : <p className="hospitality-table-help">Open a table before handing the current six-digit code to a guest.</p>}
-          <div className="hospitality-order-tables">
+              <button className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`}><Plus size={18} /> Add table</button>
+            </form> : <p className={`hospitality-table-help ${ordersStyleHospitalityTableHelp}`}>Open a table before handing the current six-digit code to a guest.</p>}
+          <div className={`hospitality-order-tables ${ordersStyleHospitalityOrderTables}`}>
             {tables.map((table) => (
               <TableQr key={table.id} table={table} orders={orders} onOpenSession={openTableSession} onReleaseSession={releaseTableSession} canManageQr={role === "owner" || role === "manager"} />
             ))}
             {!tables.length ? (
-              <div className="hospitality-orders-empty">
+              <div className={`hospitality-orders-empty ${ordersStyleHospitalityOrdersEmpty}`}>
                 <QrCode size={43} />
                 <strong>No table QR codes yet</strong>
                 <p>Create a code above to start taking table orders.</p>
@@ -762,9 +795,9 @@ export function HospitalityOrders({
       ) : null}
 
       {editing ? (
-        <div className="hospitality-order-edit-backdrop" role="presentation">
+        <div className={`hospitality-order-edit-backdrop ${ordersStyleHospitalityOrderEditBackdrop}`} role="presentation">
           <section
-            className="hospitality-order-edit hospitality-order-edit--expanded"
+            className={`hospitality-order-edit hospitality-order-edit--expanded ${ordersStyleHospitalityOrderEdit}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="edit-order-title"
@@ -785,10 +818,10 @@ export function HospitalityOrders({
                 <X size={20} />
               </button>
             </header>
-            <div className="hospitality-order-edit-items">
+            <div className={`hospitality-order-edit-items ${ordersStyleHospitalityOrderEditItems}`}>
               {editing.items.map((item, index) => (
                 <div
-                  className="hospitality-order-edit-row"
+                  className={`hospitality-order-edit-row ${ordersStyleHospitalityOrderEditRow}`}
                   key={item.id || `new-${index}`}
                 >
                   <select
@@ -878,7 +911,7 @@ export function HospitalityOrders({
                     }
                   />
                   <button
-                    className="hospitality-order-icon is-reject"
+                    className={`hospitality-order-icon is-reject ${ordersStyleHospitalityOrderIcon}`}
                     type="button"
                     title="Remove item"
                     aria-label={`Remove ${item.name}`}
@@ -901,14 +934,14 @@ export function HospitalityOrders({
                 </div>
               ))}
               <button
-                className="hospitality-order-add-item"
+                className={`hospitality-order-add-item ${ordersStyleHospitalityOrderAddItem}`}
                 type="button"
                 onClick={addMenuItem}
                 disabled={!menuItems.length}
               >
                 <Plus size={16} /> Add menu item
               </button>
-              <label className="hospitality-order-request">
+              <label className={`hospitality-order-request ${ordersStyleHospitalityOrderRequest}`}>
                 <span>Special request</span>
                 <textarea
                   value={editing.note}
@@ -926,14 +959,14 @@ export function HospitalityOrders({
             </div>
             <footer>
               <button
-                className={`manage-button ${workspaceStyleManageButton}`}
+                className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 onClick={() => setEditing(null)}
               >
                 Cancel
               </button>
               <button
-                className={`manage-button is-primary ${workspaceStyleManageButton}`}
+                className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 onClick={() => void saveEdit()}
               >
@@ -943,11 +976,11 @@ export function HospitalityOrders({
           </section>
         </div>
       ) : null}
-      {takingOrder ? <div className="hospitality-order-edit-backdrop" role="presentation"><section className="hospitality-order-edit hospitality-order-edit--expanded hospitality-take-order" role="dialog" aria-modal="true" aria-labelledby="take-order-title"><header><div><h2 id="take-order-title">Take order</h2></div><button type="button" onClick={() => setTakingOrder(false)} aria-label="Close"><X size={20} /></button></header><div className="hospitality-order-edit-items"><div className="hospitality-order-take-details"><label>Table<select value={takenTableId} onChange={(event) => setTakenTableId(event.target.value)}>{tables.map((table) => <option key={table.id} value={table.id}>{table.name}</option>)}</select></label><label>Customer name <small>(optional)</small><input value={takenCustomerName} maxLength={120} onChange={(event) => setTakenCustomerName(event.target.value)} placeholder="Customer name" /></label></div>{takenItems.map((item, index) => <div className="hospitality-order-edit-row" key={`${item.menuItemId}-${index}`}><select value={item.menuItemId} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, menuItemId: Number(event.target.value) } : row))}>{menuItems.map((menuItem) => <option key={menuItem.id} value={menuItem.id}>{menuItem.name} · Rs. {menuItem.price}</option>)}</select><input type="number" min="1" max="50" value={item.quantity} aria-label={`Quantity for item ${index + 1}`} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, quantity: Math.max(1, Number(event.target.value) || 1) } : row))} /><input value={item.note} aria-label={`Request for item ${index + 1}`} placeholder="Item request" maxLength={300} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, note: event.target.value } : row))} /><button className="hospitality-order-icon is-reject" type="button" aria-label="Remove item" disabled={takenItems.length === 1} onClick={() => setTakenItems((items) => items.filter((_, rowIndex) => rowIndex !== index))}><Trash2 size={15} /></button></div>)}<button className="hospitality-order-add-item" type="button" onClick={addTakenItem} disabled={!menuItems.length}><Plus size={16} /> Add item</button><label className="hospitality-order-request"><span>Order request <small>(optional)</small></span><textarea value={takenNote} placeholder="Add a request" maxLength={1000} onChange={(event) => setTakenNote(event.target.value)} /></label><strong className="hospitality-order-take-total">Total: Rs. {takenTotal.toFixed(2)}</strong></div><footer><button className={`manage-button ${workspaceStyleManageButton}`} type="button" onClick={() => setTakingOrder(false)}>Cancel</button><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" disabled={!takenTableId || !takenItems.length} onClick={() => void submitTakenOrder()}><Check size={16} /> Send to kitchen</button></footer></section></div> : null}
+      {takingOrder ? <div className={`hospitality-order-edit-backdrop ${ordersStyleHospitalityOrderEditBackdrop}`} role="presentation"><section className={`hospitality-order-edit hospitality-order-edit--expanded hospitality-take-order ${ordersStyleHospitalityOrderEdit} ${ordersStyleHospitalityTakeOrder}`} role="dialog" aria-modal="true" aria-labelledby="take-order-title"><header><div><h2 id="take-order-title">Take order</h2></div><button type="button" onClick={() => setTakingOrder(false)} aria-label="Close"><X size={20} /></button></header><div className={`hospitality-order-edit-items ${ordersStyleHospitalityOrderEditItems}`}><div className={`hospitality-order-take-details ${ordersStyleHospitalityOrderTakeDetails}`}><Field label="Table"><SelectInput value={takenTableId} onChange={(event) => setTakenTableId(event.target.value)}>{tables.map((table) => <option key={table.id} value={table.id}>{table.name}</option>)}</SelectInput></Field><Field label="Customer name (optional)"><TextInput value={takenCustomerName} maxLength={120} onChange={(event) => setTakenCustomerName(event.target.value)} placeholder="Customer name" /></Field></div>{takenItems.map((item, index) => <div className={`hospitality-order-edit-row ${ordersStyleHospitalityOrderEditRow}`} key={`${item.menuItemId}-${index}`}><SelectInput aria-label={`Menu item ${index + 1}`} value={item.menuItemId} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, menuItemId: Number(event.target.value) } : row))}>{menuItems.map((menuItem) => <option key={menuItem.id} value={menuItem.id}>{menuItem.name} · Rs. {menuItem.price}</option>)}</SelectInput><TextInput type="number" min="1" max="50" value={item.quantity} aria-label={`Quantity for item ${index + 1}`} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, quantity: Math.max(1, Number(event.target.value) || 1) } : row))} /><TextInput value={item.note} aria-label={`Request for item ${index + 1}`} placeholder="Item request" maxLength={300} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, note: event.target.value } : row))} /><button className={`hospitality-order-icon is-reject ${ordersStyleHospitalityOrderIcon}`} type="button" aria-label="Remove item" disabled={takenItems.length === 1} onClick={() => setTakenItems((items) => items.filter((_, rowIndex) => rowIndex !== index))}><Trash2 size={15} /></button></div>)}<button className={`hospitality-order-add-item ${ordersStyleHospitalityOrderAddItem}`} type="button" onClick={addTakenItem} disabled={!menuItems.length}><Plus size={16} /> Add item</button><label className={`hospitality-order-request ${ordersStyleHospitalityOrderRequest}`}><span>Order request <small>(optional)</small></span><TextArea value={takenNote} placeholder="Add a request" maxLength={1000} onChange={(event) => setTakenNote(event.target.value)} /></label><strong className={`hospitality-order-take-total ${ordersStyleHospitalityOrderTakeTotal}`}>Total: Rs. {takenTotal.toFixed(2)}</strong></div><footer><button className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => setTakingOrder(false)}>Cancel</button><button className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" disabled={!takenTableId || !takenItems.length} onClick={() => void submitTakenOrder()}><Check size={16} /> Send to kitchen</button></footer></section></div> : null}
       {cancelling ? (
-        <div className="hospitality-order-edit-backdrop" role="presentation">
+        <div className={`hospitality-order-edit-backdrop ${ordersStyleHospitalityOrderEditBackdrop}`} role="presentation">
           <section
-            className="hospitality-order-dialog"
+            className={`hospitality-order-dialog ${ordersStyleHospitalityOrderDialog}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="cancel-order-title"
@@ -981,14 +1014,14 @@ export function HospitalityOrders({
             </label>
             <footer>
               <button
-                className={`manage-button ${workspaceStyleManageButton}`}
+                className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 onClick={() => setCancelling(null)}
               >
                 Keep order
               </button>
               <button
-                className={`manage-button is-danger ${workspaceStyleManageButton}`}
+                className={`manage-button is-danger ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 disabled={cancellationReason.trim().length < 3}
                 onClick={() => void cancelOrder()}
@@ -1000,9 +1033,9 @@ export function HospitalityOrders({
         </div>
       ) : null}
       {mergeTarget ? (
-        <div className="hospitality-order-edit-backdrop" role="presentation">
+        <div className={`hospitality-order-edit-backdrop ${ordersStyleHospitalityOrderEditBackdrop}`} role="presentation">
           <section
-            className="hospitality-order-dialog"
+            className={`hospitality-order-dialog ${ordersStyleHospitalityOrderDialog}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="merge-order-title"
@@ -1047,14 +1080,14 @@ export function HospitalityOrders({
             </label>
             <footer>
               <button
-                className={`manage-button ${workspaceStyleManageButton}`}
+                className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 onClick={() => setMergeTarget(null)}
               >
                 Cancel
               </button>
               <button
-                className={`manage-button is-primary ${workspaceStyleManageButton}`}
+                className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 disabled={!mergeSourceId}
                 onClick={() => void mergeOrders()}

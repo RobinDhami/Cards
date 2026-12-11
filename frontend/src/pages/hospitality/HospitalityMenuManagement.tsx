@@ -266,7 +266,7 @@ export function HospitalityMenuManagement({ organizationId, publicIdentifier }: 
     } catch (reason) { setError(displayError(reason)) }
   }
 
-  if (loading && !items.length) return <div className="manage-state">Loading menu…</div>
+  if (loading && !items.length) return null
   return (
     <section className={`menu-management min-w-0${draft ? ' is-editing' : ''} ${menuStyleMenuManagement}`}>
       <header className="mb-4 flex flex-wrap items-center justify-between gap-3">

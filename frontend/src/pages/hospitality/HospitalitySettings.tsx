@@ -125,7 +125,7 @@ export function HospitalitySettingsPage() {
     if (saved) { setInviteEmail(""); setInviteUsername(""); setInvitePassword(""); setInviteRole("none"); setEmployeeSearch(""); setSelectedEmployeeId(""); setAddMemberOpen(false); }
   }
 
-  if (!payload) return <div className="manage-state">{error || "Loading settings…"}</div>;
+  if (!payload) return error ? <div className="manage-state" role="alert">{error}</div> : null;
   const { shell, settings } = payload;
   const school = shell.currentSchool;
   const employeeOptions = (payload.employees || []).filter((employee) => `${employee.name} ${employee.position} ${employee.email}`.toLowerCase().includes(employeeSearch.trim().toLowerCase()));

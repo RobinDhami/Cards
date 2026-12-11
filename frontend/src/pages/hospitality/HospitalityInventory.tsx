@@ -72,7 +72,7 @@ export function HospitalityInventory({ organizationId }: { organizationId: numbe
       setRecipeItem(null); setNotice(`Recipe saved for ${recipeItem.name}.`); await load()
     } catch (reason) { setError(displayError(reason)) }
   }
-  if (loading) return <div className="manage-state" role="status">Loading inventory…</div>
+  if (loading) return null
   return <main className="hospitality-inventory">
     {error ? <div className="manage-alert" role="alert"><span>{error}</span><button type="button" className={`manage-button ${workspaceStyleManageButton}`} onClick={() => void load()}>Try again</button></div> : null}{notice ? <div className="manage-notice" role="status">{notice}</div> : null}
     <header className="inventory-header"><div><h2>Inventory</h2></div><button className={`manage-button is-primary ${workspaceStyleManageButton}`} onClick={() => setDraft(blank())}><Plus size={16} /> Add item</button></header>

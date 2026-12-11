@@ -165,7 +165,14 @@ export function ManageShell({
         <a className="manage-account-switch" href="/workspaces/" title="Switch workspace" aria-label="Switch workspace">
           <PanelsTopLeft size={16} />
         </a>
-        <button type="button" onClick={signOut} title="Sign out" aria-label="Sign out" disabled={isSigningOut}>
+        <button
+          type="button"
+          className={hospitality ? 'border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! hover:bg-(--manage-selected)!' : undefined}
+          onClick={signOut}
+          title="Sign out"
+          aria-label="Sign out"
+          disabled={isSigningOut}
+        >
           <LogOut size={16} />
         </button>
       </div>
