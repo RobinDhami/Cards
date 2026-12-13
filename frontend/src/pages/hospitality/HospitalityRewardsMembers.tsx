@@ -11,7 +11,6 @@ import X from "lucide-react/dist/esm/icons/x.js";
 import { apiFetch, displayError, jsonBody } from "../../lib/api";
 import { notify } from "../../lib/notices";
 
-const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
 const rewardsMembersRoot = "grid max-w-[960px] gap-[22px] text-(--manage-ink) min-[601px]:max-w-none max-[600px]:gap-[26px] max-[600px]:pb-[86px] [&.is-scan-only_.rewards-members__actions-heading]:hidden [&.is-scan-only_.rewards-member__actions]:hidden [&.is-scan-only_.rewards-member__menu]:hidden [&.is-scan-only_.rewards-whatsapp]:hidden"
 const rewardsMembersToolbar = "grid grid-cols-[minmax(0,1fr)_170px_auto] items-stretch gap-[10px] max-[600px]:grid-cols-[minmax(0,1fr)_144px]"
 const rewardsMembersSearch = "relative flex min-w-0 items-center gap-[9px] rounded-[10px] border border-(--manage-line) bg-(--manage-surface) px-3 text-(--manage-muted) max-[600px]:min-h-[46px]"
@@ -499,7 +498,7 @@ export function HospitalityRewardsMembers({
         </select>
         <button
           type="button"
-          className={`manage-button is-primary ${rewardsMembersScan} ${workspaceStyleManageButton}`}
+          className={`manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${rewardsMembersScan}`}
           onClick={() => {
             setScannerMessage("");
             setManualCode("");
@@ -510,9 +509,9 @@ export function HospitalityRewardsMembers({
           <span>Scan member QR</span>
         </button>
       </form>
-      {message ? <div className="manage-alert">{message}</div> : null}
+      {message ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{message}</div> : null}
       {!program?.isActive ? (
-        <div className="manage-alert justify-between [&_a]:whitespace-nowrap [&_a]:font-bold [&_a]:text-success">
+        <div className="manage-alert justify-between [&_a]:whitespace-nowrap [&_a]:font-bold [&_a]:text-success flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">
           Rewards are paused, so staff cannot add or redeem balance.{" "}
           <a href="?tab=loyalty">Open Rewards program</a> and turn it on first.
         </div>
@@ -669,14 +668,14 @@ export function HospitalityRewardsMembers({
             <footer className="mt-1 flex justify-end gap-2">
               <button
                 type="button"
-                className={`manage-button ${workspaceStyleManageButton}`}
+                className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                 onClick={() => setEditing(null)}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className={`manage-button is-primary ${workspaceStyleManageButton}`}
+                className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                 onClick={() => void saveMember()}
               >
                 Save member
@@ -745,7 +744,7 @@ export function HospitalityRewardsMembers({
                 />
               </label>
               <button
-                className={`manage-button ${workspaceStyleManageButton}`}
+                className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                 type="submit"
                 disabled={!manualCode.trim()}
               >
@@ -845,7 +844,7 @@ export function HospitalityRewardsMembers({
                 />
               </label>
               <button
-                className={`manage-button is-primary ${workspaceStyleManageButton}`}
+                className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                 disabled={
                   !program?.isActive ||
                   ((programType(program) !== "stamps" ||
@@ -895,7 +894,7 @@ export function HospitalityRewardsMembers({
                 </label>
               )}
               <button
-                className={`manage-button ${workspaceStyleManageButton}`}
+                className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                 disabled={
                   !program?.isActive ||
                   (programType(program) === "rewards" &&
