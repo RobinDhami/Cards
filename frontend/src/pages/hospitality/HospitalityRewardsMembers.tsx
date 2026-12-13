@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import ArrowDownLeft from "lucide-react/dist/esm/icons/arrow-down-left.js";
 import ArrowUpRight from "lucide-react/dist/esm/icons/arrow-up-right.js";
 import QrCode from "lucide-react/dist/esm/icons/qr-code.js";
-import Search from "lucide-react/dist/esm/icons/search.js";
 import MessageCircle from "lucide-react/dist/esm/icons/message-circle.js";
 import EllipsisVertical from "lucide-react/dist/esm/icons/ellipsis-vertical.js";
 import Pencil from "lucide-react/dist/esm/icons/pencil.js";
@@ -10,28 +9,30 @@ import Trash2 from "lucide-react/dist/esm/icons/trash-2.js";
 import X from "lucide-react/dist/esm/icons/x.js";
 import { apiFetch, displayError, jsonBody } from "../../lib/api";
 import { notify } from "../../lib/notices";
+import { FilterSelect, SearchInput } from "../../components/manage/SearchFilters";
+import { Button, ButtonLink } from "../../design-system/Button";
+import { Heading } from "../../design-system/Heading";
+import { Text } from "../../design-system/Text";
 
 const rewardsMembersRoot = "grid max-w-[960px] gap-[22px] text-(--manage-ink) min-[601px]:max-w-none max-[600px]:gap-[26px] max-[600px]:pb-[86px] [&.is-scan-only_.rewards-members__actions-heading]:hidden [&.is-scan-only_.rewards-member__actions]:hidden [&.is-scan-only_.rewards-member__menu]:hidden [&.is-scan-only_.rewards-whatsapp]:hidden"
 const rewardsMembersToolbar = "grid grid-cols-[minmax(0,1fr)_170px_auto] items-stretch gap-[10px] max-[600px]:grid-cols-[minmax(0,1fr)_144px]"
-const rewardsMembersSearch = "relative flex min-w-0 items-center gap-[9px] rounded-[10px] border border-(--manage-line) bg-(--manage-surface) px-3 text-(--manage-muted) max-[600px]:min-h-[46px]"
-const rewardsMembersSelect = "min-w-0 rounded-[10px] border border-(--manage-line) bg-(--manage-surface) px-3 py-0 text-(--manage-ink) max-[600px]:min-h-[46px]"
 const rewardsMembersScan = "whitespace-nowrap max-[600px]:fixed max-[600px]:right-5 max-[600px]:bottom-[max(18px,env(safe-area-inset-bottom))] max-[600px]:left-5 max-[600px]:z-[25] max-[600px]:flex max-[600px]:w-auto max-[600px]:min-h-[54px] max-[600px]:justify-center max-[600px]:rounded-md max-[600px]:shadow-lg"
 const rewardsMembersList = "border-0 bg-transparent"
 const rewardsMembersTableHead = "grid grid-cols-[minmax(0,1fr)_120px_32px] items-center gap-x-[14px] pb-[11px] text-(--manage-muted) min-[601px]:grid-cols-[minmax(0,1fr)_120px_128px] max-[600px]:grid-cols-[minmax(0,1fr)_88px_28px] max-[600px]:gap-x-[9px]"
 const rewardsMemberRow = "relative grid min-h-[68px] grid-cols-[minmax(0,1fr)_120px_32px] items-center gap-x-[14px] border-t border-(--manage-line) min-[601px]:grid-cols-[minmax(0,1fr)_120px_128px] max-[600px]:min-h-[72px] max-[600px]:grid-cols-[minmax(0,1fr)_88px_28px] max-[600px]:gap-x-[9px]"
 const rewardsMemberOpen = "col-span-2 grid grid-cols-[44px_minmax(0,1fr)_120px] items-center gap-[12px] border-0 bg-transparent py-[11px] text-left text-inherit cursor-pointer max-[600px]:grid-cols-[42px_minmax(0,1fr)_88px] max-[600px]:gap-[10px]"
-const rewardsMemberAvatar = "grid size-[44px] place-items-center rounded-full bg-[#e6ebf2] text-sm font-semibold text-[#344054] max-[600px]:size-[42px]"
+const rewardsMemberAvatar = "grid size-[44px] place-items-center rounded-full bg-(--manage-page) type-label! text-(--manage-ink) max-[600px]:size-[42px]"
 const rewardsMemberIdentity = "grid min-w-0 gap-[2px]"
 const rewardsMemberActions = "hidden min-[601px]:flex min-[601px]:justify-center min-[601px]:gap-[7px]"
-const rewardsMemberAction = "grid size-8 place-items-center rounded-[7px] border border-(--manage-line) bg-(--manage-surface) text-[#38516f] cursor-pointer hover:border-[#99b5d9] hover:bg-primary-soft hover:text-primary"
+const rewardsMemberAction = "grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:bg-primary-soft hover:text-primary"
 const rewardsMemberMenu = "relative min-[601px]:hidden"
-const rewardsMemberDialog = "fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-[rgba(17,24,39,.46)] p-[18px] max-[600px]:items-end max-[600px]:p-0"
+const rewardsMemberDialog = "fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-black/50 p-[18px] max-[600px]:items-end max-[600px]:p-0"
 const rewardsMemberPanel = "relative w-full max-w-[620px] max-h-[calc(100dvh-36px)] overflow-auto rounded-xl bg-(--manage-surface) p-6 shadow-lg max-[600px]:max-h-[88dvh] max-[600px]:rounded-t-xl max-[600px]:rounded-b-none max-[600px]:px-4"
 const rewardsDialogClose = "absolute top-3 right-3 grid size-[34px] place-items-center rounded-full border-0 bg-(--manage-page) text-(--manage-muted) cursor-pointer"
 const rewardsSummary = "mt-[14px] grid grid-cols-3 gap-2 max-[600px]:grid-cols-2"
 const rewardsSummaryItem = "grid gap-1 rounded-[9px] border border-(--manage-line) bg-(--manage-page) p-[10px]"
 const rewardsTransaction = "mt-5 grid grid-cols-[1fr_1fr_auto] items-end gap-[10px] rounded-xl bg-success-soft p-[14px] max-[700px]:grid-cols-1"
-const rewardsTransactionRedeem = "mt-[9px] grid grid-cols-[1fr_auto] items-end gap-[10px] rounded-xl bg-[#fff9ec] p-[14px] max-[700px]:grid-cols-1"
+const rewardsTransactionRedeem = "mt-[9px] grid grid-cols-[1fr_auto] items-end gap-[10px] rounded-xl bg-warning-soft p-[14px] max-[700px]:grid-cols-1"
 const rewardsScanner = "fixed inset-0 z-[110] grid place-items-end"
 const rewardsScannerSheet = "relative w-full max-w-[520px] rounded-t-xl bg-(--manage-surface) p-5 shadow-lg max-[600px]:px-4"
 
@@ -465,40 +466,20 @@ export function HospitalityRewardsMembers({
           void load(query, segment);
         }}
       >
-        <label className={rewardsMembersSearch}>
-          <Search size={16} />
-          <input
-            className="w-full min-w-0 border-0 bg-transparent outline-0 text-(--manage-ink) max-[600px]:min-h-[46px]"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search members…"
-          />
-          <button
-            type="submit"
-            className="hidden"
-            aria-label="Search members"
-            title="Search members"
-          >
-            <Search size={16} />
-          </button>
-        </label>
-        <select
-          className={rewardsMembersSelect}
-          aria-label="Filter members"
+        <SearchInput value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search members…" label="Search members" className="max-[600px]:min-h-[46px]" />
+        <FilterSelect
+          label="Filter members"
           value={segment}
-          onChange={(event) => {
-            const value = event.target.value;
+          options={[["all", "All members"], ["needs_visit", "No visit in 30 days"], ["not_redeemed", "No rewards redeemed"]] as const}
+          onChange={(value) => {
             setSegment(value);
             void load(query, value);
           }}
-        >
-          <option value="all">All members</option>
-          <option value="needs_visit">No visit in 30 days</option>
-          <option value="not_redeemed">No rewards redeemed</option>
-        </select>
-        <button
+        />
+        <Button
+          variant="primary"
           type="button"
-          className={`manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${rewardsMembersScan}`}
+          className={rewardsMembersScan}
           onClick={() => {
             setScannerMessage("");
             setManualCode("");
@@ -507,22 +488,22 @@ export function HospitalityRewardsMembers({
         >
           <QrCode size={18} />
           <span>Scan member QR</span>
-        </button>
+        </Button>
       </form>
-      {message ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{message}</div> : null}
+      {message ? <div className="flex items-center justify-between gap-3 rounded-md border border-danger-soft bg-danger-soft p-3 type-supporting! text-danger" role="alert">{message}</div> : null}
       {!program?.isActive ? (
-        <div className="manage-alert justify-between [&_a]:whitespace-nowrap [&_a]:font-bold [&_a]:text-success flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">
+        <div className="flex items-center justify-between gap-3 rounded-md border border-warning-soft bg-warning-soft p-3 type-supporting! text-warning [&_a]:whitespace-nowrap [&_a]:type-label [&_a]:text-primary">
           Rewards are paused, so staff cannot add or redeem balance.{" "}
           <a href="?tab=loyalty">Open Rewards program</a> and turn it on first.
         </div>
       ) : null}
       <div className={rewardsMembersList}>
         <div className={rewardsMembersTableHead}>
-          <strong className="col-[1] text-base font-semibold">
+          <strong className="col-[1] type-table-heading!">
             Members <span>· {members.length}</span>
           </strong>
-          <span className="col-[2] text-right text-sm font-semibold min-[601px]:col-[3] min-[601px]:text-center">{programColumn(program)}</span>
-          <span className="rewards-members__actions-heading hidden min-[601px]:col-[3] min-[601px]:block min-[601px]:text-center min-[601px]:text-sm min-[601px]:font-semibold">Actions</span>
+          <span className="col-[2] type-table-heading! min-[601px]:col-[3] min-[601px]:text-center">{programColumn(program)}</span>
+          <span className="rewards-members__actions-heading hidden min-[601px]:col-[3] min-[601px]:block min-[601px]:text-center type-table-heading!">Actions</span>
         </div>
         {loading ? (
           null
@@ -537,10 +518,10 @@ export function HospitalityRewardsMembers({
                   {(member.name || "L").charAt(0).toUpperCase()}
                 </span>
                 <span className={rewardsMemberIdentity}>
-                  <strong className="truncate text-sm font-semibold text-(--manage-ink)">{member.name || "Loyalty customer"}</strong>
-                  <small className="truncate text-xs text-(--manage-muted)">ID: {shortMemberId(member.memberId)}</small>
+                  <strong className="truncate type-supporting! text-(--manage-ink)">{member.name || "Loyalty customer"}</strong>
+                  <small className="truncate type-caption! text-(--manage-muted)">ID: {shortMemberId(member.memberId)}</small>
                 </span>
-                <b className="text-right text-sm font-medium tabular-nums text-(--manage-ink)">{memberValue(member, program)}</b>
+                <b className="text-right type-supporting! tabular-nums text-(--manage-ink)">{memberValue(member, program)}</b>
               </button>
               <div className={`${rewardsMemberActions} rewards-member__actions`}>
                 <a
@@ -589,7 +570,7 @@ export function HospitalityRewardsMembers({
                 {actionMemberId === member.memberId ? (
                   <div className="absolute right-0 z-[35] grid w-[158px] gap-[2px] rounded-md border border-(--manage-line) bg-(--manage-surface) p-[5px] shadow-lg">
                     <a
-                      className="flex min-h-[34px] items-center gap-2 rounded-md px-[9px] py-[7px] text-xs font-medium text-success no-underline hover:bg-(--manage-page)"
+                      className="flex min-h-[34px] items-center gap-2 rounded-md px-[9px] py-[7px] type-label! text-success no-underline hover:bg-(--manage-page)"
                       href={`https://wa.me/${member.phone.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappReminder(member, program))}`}
                       target="_blank"
                       rel="noreferrer"
@@ -599,7 +580,7 @@ export function HospitalityRewardsMembers({
                     </a>
                     <button
                       type="button"
-                      className="flex min-h-[34px] items-center gap-2 rounded-md border-0 bg-transparent px-[9px] py-[7px] text-xs font-medium text-(--manage-ink) cursor-pointer hover:bg-(--manage-page)"
+                      className="flex min-h-[34px] items-center gap-2 rounded-md border-0 bg-transparent px-[9px] py-[7px] type-label! text-(--manage-ink) cursor-pointer hover:bg-(--manage-page)"
                       onClick={() => {
                         setActionMemberId(null);
                         editMember(member);
@@ -610,7 +591,7 @@ export function HospitalityRewardsMembers({
                     </button>
                     <button
                       type="button"
-                      className="flex min-h-[34px] items-center gap-2 rounded-md border-0 bg-transparent px-[9px] py-[7px] text-xs font-medium text-danger cursor-pointer hover:bg-danger-soft"
+                      className="flex min-h-[34px] items-center gap-2 rounded-md border-0 bg-transparent px-[9px] py-[7px] type-label! text-danger cursor-pointer hover:bg-danger-soft"
                       onClick={() => {
                         setActionMemberId(null);
                         void deleteMember(member);
@@ -625,7 +606,7 @@ export function HospitalityRewardsMembers({
             </article>
           ))
         ) : (
-          <p className="my-[18px] text-sm text-(--manage-muted)">No loyalty members found for this filter.</p>
+          <Text as="p" variant="supporting" className="my-[18px] text-(--manage-muted)">No loyalty members found for this filter.</Text>
         )}
       </div>
       {editing ? (
@@ -643,9 +624,9 @@ export function HospitalityRewardsMembers({
             >
               <X size={20} />
             </button>
-            <h2 className="m-0 type-card-title! text-(--manage-ink)">Edit member</h2>
-            <p className="m-0 text-xs text-(--manage-muted)">Update the customer’s name or mobile number.</p>
-            <label className="grid gap-[6px] text-xs font-bold text-(--manage-ink)">
+            <Heading as="h2" variant="card-title" className="m-0 text-(--manage-ink)">Edit member</Heading>
+            <Text as="p" variant="supporting" className="m-0 text-(--manage-muted)">Update the customer’s name or mobile number.</Text>
+            <label className="grid gap-[6px] type-label! text-(--manage-ink)">
               Name
               <input
                 className="min-h-[40px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[10px] text-(--manage-ink)"
@@ -654,7 +635,7 @@ export function HospitalityRewardsMembers({
                 autoComplete="name"
               />
             </label>
-            <label className="grid gap-[6px] text-xs font-bold text-(--manage-ink)">
+            <label className="grid gap-[6px] type-label! text-(--manage-ink)">
               Mobile number
               <input
                 className="min-h-[40px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[10px] text-(--manage-ink)"
@@ -666,20 +647,22 @@ export function HospitalityRewardsMembers({
               />
             </label>
             <footer className="mt-1 flex justify-end gap-2">
-              <button
+              <Button
+                variant="secondary"
                 type="button"
-                className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+                className="min-h-8 px-3 py-1.5"
                 onClick={() => setEditing(null)}
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="primary"
                 type="button"
-                className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+                className="min-h-8 px-3 py-1.5"
                 onClick={() => void saveMember()}
               >
                 Save member
-              </button>
+              </Button>
             </footer>
           </div>
         </div>
@@ -700,11 +683,11 @@ export function HospitalityRewardsMembers({
           <section className={rewardsScannerSheet}>
             <header className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="m-0 text-[17px] text-(--manage-ink)">Scan member QR</h2>
-                <p className="mt-1 mb-0 text-xs leading-[1.45] text-(--manage-muted)">
+              <Heading as="h2" variant="card-title" className="m-0 text-(--manage-ink)">Scan member QR</Heading>
+                <Text as="p" variant="supporting" className="mt-1 mb-0 text-(--manage-muted)">
                   Use this phone’s rear camera to scan the customer’s loyalty
                   card.
-                </p>
+                </Text>
               </div>
               <button
                 className="grid size-[34px] place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink)"
@@ -715,15 +698,15 @@ export function HospitalityRewardsMembers({
                 <X size={19} />
               </button>
             </header>
-            <div className="relative grid min-h-[250px] place-items-center overflow-hidden rounded-xl bg-[#0f172a] text-white my-4 max-[600px]:min-h-[300px]">
+            <div className="relative grid min-h-[250px] place-items-center overflow-hidden rounded-xl bg-slate-950 text-white my-4 max-[600px]:min-h-[300px]">
               <video className="absolute size-full object-cover" ref={videoRef} muted playsInline />
-              <span className="relative z-[1] flex items-center gap-[7px] rounded-md border border-white/55 bg-[rgba(15,23,42,.58)] px-[9px] py-[7px] text-xs">
+              <span className="relative z-[1] flex items-center gap-[7px] rounded-md border border-white/55 bg-[rgba(15,23,42,.58)] px-[9px] py-[7px] type-caption!">
                 <QrCode size={22} />
                 Align the QR code inside the frame
               </span>
             </div>
             {scannerMessage ? (
-              <p className="mb-[10px] mt-0 text-xs text-[#9a5a0b]" role="status">
+              <p className="mb-[10px] mt-0 type-supporting! text-warning" role="status">
                 {scannerMessage}
               </p>
             ) : null}
@@ -734,7 +717,7 @@ export function HospitalityRewardsMembers({
                 void openMember(manualCode);
               }}
             >
-              <label className="grid gap-[5px] text-xs font-bold text-(--manage-ink)">
+              <label className="grid gap-[5px] type-label! text-(--manage-ink)">
                 Or enter member code
                 <input
                   className="min-h-[38px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[10px] text-(--manage-ink)"
@@ -743,13 +726,14 @@ export function HospitalityRewardsMembers({
                   placeholder="T2C-LOYALTY:…"
                 />
               </label>
-              <button
-                className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+              <Button
+                variant="secondary"
+                className="min-h-8 px-3 py-1.5"
                 type="submit"
                 disabled={!manualCode.trim()}
               >
                 Open member
-              </button>
+              </Button>
             </form>
           </section>
         </div>
@@ -765,17 +749,17 @@ export function HospitalityRewardsMembers({
               <X size={20} />
             </button>
             <header>
-              <small className="text-[10px] font-bold tracking-[0.08em] text-(--manage-muted)">LOYALTY MEMBER</small>
-              <h2 className="m-0 text-xl text-(--manage-ink)">{selected.name || "Loyalty customer"}</h2>
-              <p className="mt-1 mb-0 text-sm text-(--manage-muted)">{selected.phone}</p>
+              <small className="type-overline! text-(--manage-muted)">LOYALTY MEMBER</small>
+              <Heading as="h2" variant="section-title" className="m-0 text-(--manage-ink)">{selected.name || "Loyalty customer"}</Heading>
+              <Text as="p" variant="supporting" className="mt-1 mb-0 text-(--manage-muted)">{selected.phone}</Text>
               <div className={rewardsSummary}>
                 <span className={rewardsSummaryItem}>
-                  <small className="text-[10px] font-bold tracking-[0.04em] text-(--manage-muted) uppercase">{programColumn(program)}</small>
-                  <strong className="text-sm tabular-nums text-(--manage-ink)">{memberValue(selected, program)}</strong>
+                  <small className="type-overline! text-(--manage-muted)">{programColumn(program)}</small>
+                  <strong className="type-supporting! tabular-nums text-(--manage-ink)">{memberValue(selected, program)}</strong>
                 </span>
                 <span className={rewardsSummaryItem}>
-                  <small className="text-[10px] font-bold tracking-[0.04em] text-(--manage-muted) uppercase">Reward status</small>
-                  <strong className="text-sm tabular-nums text-(--manage-ink)">
+                  <small className="type-overline! text-(--manage-muted)">Reward status</small>
+                  <strong className="type-supporting! tabular-nums text-(--manage-ink)">
                     {programType(program) === "stamps"
                       ? selected.stampCount >= (program?.stampGoal || 0)
                         ? "Ready to redeem"
@@ -790,31 +774,32 @@ export function HospitalityRewardsMembers({
                 </span>
                 {selected.expiresAt && programType(program) !== "stamps" ? (
                   <span className={`${rewardsSummaryItem} max-[600px]:col-span-2`}>
-                    <small className="text-[10px] font-bold tracking-[0.04em] text-(--manage-muted) uppercase">Expires</small>
-                    <strong className="text-sm tabular-nums text-(--manage-ink)">
+                    <small className="type-overline! text-(--manage-muted)">Expires</small>
+                    <strong className="type-supporting! tabular-nums text-(--manage-ink)">
                       {new Date(selected.expiresAt).toLocaleDateString()}
                     </strong>
                   </span>
                 ) : null}
               </div>
-              <a
-                className="rewards-whatsapp mt-3 inline-flex w-fit items-center gap-[7px] rounded-md bg-success px-[11px] py-[9px] text-xs font-bold text-white no-underline hover:opacity-90"
+              <ButtonLink
+                variant="primary"
+                className="rewards-whatsapp mt-3 w-fit"
                 href={`https://wa.me/${selected.phone.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappReminder(selected, program))}`}
                 target="_blank"
                 rel="noreferrer"
               >
                 <MessageCircle size={16} />
                 Send WhatsApp reminder
-              </a>
+              </ButtonLink>
             </header>
             {!program?.isActive ? (
-              <p className="mt-[15px] mb-[-7px] rounded-md bg-[#fff7e8] px-3 py-[10px] text-xs leading-[1.4] text-[#815414]">
+              <p className="mt-[15px] mb-[-7px] rounded-md bg-warning-soft px-3 py-[10px] type-supporting! text-warning">
                 This loyalty program is paused. An owner must activate it before
                 staff can update this member.
               </p>
             ) : null}
             <div className={rewardsTransaction}>
-              <label className="grid gap-[5px] text-xs font-bold text-(--manage-ink)">
+              <label className="grid gap-[5px] type-label! text-(--manage-ink)">
                 {programType(program) === "stamps"
                   ? "Qualifying bill amount"
                   : "Final bill amount"}{" "}
@@ -834,7 +819,7 @@ export function HospitalityRewardsMembers({
                   placeholder="0.00"
                 />
               </label>
-              <label className="grid gap-[5px] text-xs font-bold text-(--manage-ink)">
+              <label className="grid gap-[5px] type-label! text-(--manage-ink)">
                 Receipt reference <em>recommended</em>
                 <input
                   className="min-h-[37px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[9px] text-(--manage-ink)"
@@ -843,8 +828,9 @@ export function HospitalityRewardsMembers({
                   placeholder="Receipt no."
                 />
               </label>
-              <button
-                className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+              <Button
+                variant="primary"
+                className="min-h-8 px-3 py-1.5"
                 disabled={
                   !program?.isActive ||
                   ((programType(program) !== "stamps" ||
@@ -861,11 +847,11 @@ export function HospitalityRewardsMembers({
                     : programType(program) === "points"
                       ? "Add points"
                       : "Add rewards"}
-              </button>
+              </Button>
             </div>
             <div className={rewardsTransactionRedeem}>
               {programType(program) === "rewards" ? (
-                <label className="grid gap-[5px] text-xs font-bold text-(--manage-ink)">
+                <label className="grid gap-[5px] type-label! text-(--manage-ink)">
                   Redeem rewards amount
                   <input
                     className="min-h-[37px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[9px] text-(--manage-ink)"
@@ -878,7 +864,7 @@ export function HospitalityRewardsMembers({
                   />
                 </label>
               ) : (
-                <label className="grid gap-[5px] text-xs font-bold text-(--manage-ink)">
+                <label className="grid gap-[5px] type-label! text-(--manage-ink)">
                   {programType(program) === "stamps"
                     ? "Reward available after"
                     : "Points required"}
@@ -893,8 +879,9 @@ export function HospitalityRewardsMembers({
                   />
                 </label>
               )}
-              <button
-                className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+              <Button
+                variant="secondary"
+                className="min-h-8 px-3 py-1.5"
                 disabled={
                   !program?.isActive ||
                   (programType(program) === "rewards" &&
@@ -907,14 +894,14 @@ export function HospitalityRewardsMembers({
                 programType(program) === "points"
                   ? `Redeem ${programRewardName(program)}`
                   : "Redeem rewards"}
-              </button>
+              </Button>
             </div>
             <section className="mt-[22px]">
-              <h3 className="mt-0 mb-2 text-[15px]">Activity</h3>
+              <Heading as="h3" variant="card-title" className="mt-0 mb-2">Activity</Heading>
               {ledger.length ? (
                 ledger.map((row) => (
                   <div className="grid grid-cols-[80px_1fr] gap-x-[10px] gap-y-[3px] border-t border-(--manage-line) py-[10px]" key={row.id}>
-                    <span className={`text-xs capitalize text-(--manage-muted) ${row.type}`}>
+                    <span className={`type-caption! capitalize text-(--manage-muted) ${row.type}`}>
                       {row.type === "earn"
                         ? "Added"
                         : row.type === "redeem"
@@ -929,7 +916,7 @@ export function HospitalityRewardsMembers({
                         ? money(row.amount.replace("-", ""))
                         : Number(row.amount.replace("-", "")).toLocaleString()}
                     </strong>
-                    <small className="col-span-2 text-[11px] text-(--manage-muted)">
+                    <small className="col-span-2 type-caption! text-(--manage-muted)">
                       {new Date(row.createdAt).toLocaleString()} ·{" "}
                       {row.createdBy}
                       {row.receiptReference
@@ -939,7 +926,7 @@ export function HospitalityRewardsMembers({
                   </div>
                 ))
               ) : (
-                <p className="text-sm text-(--manage-muted)">No loyalty activity yet.</p>
+                <Text as="p" variant="supporting" className="text-(--manage-muted)">No loyalty activity yet.</Text>
               )}
             </section>
           </div>

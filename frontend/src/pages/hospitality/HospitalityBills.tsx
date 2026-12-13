@@ -5,9 +5,12 @@ import CreditCard from "lucide-react/dist/esm/icons/credit-card.js";
 import FileText from "lucide-react/dist/esm/icons/file-text.js";
 import Gift from "lucide-react/dist/esm/icons/gift.js";
 import ReceiptText from "lucide-react/dist/esm/icons/receipt-text.js";
-import Search from "lucide-react/dist/esm/icons/search.js";
 import X from "lucide-react/dist/esm/icons/x.js";
 import { apiFetch, displayError, jsonBody } from "../../lib/api";
+import { SearchInput } from "../../components/manage/SearchFilters";
+import { Button } from "../../design-system/Button";
+import { Heading } from "../../design-system/Heading";
+import { Text } from "../../design-system/Text";
 
 const billsPage = "grid max-w-[1160px] gap-5";
 const billsSummary = "grid grid-cols-2 overflow-hidden border border-(--manage-line) rounded-xl bg-(--manage-surface) min-[901px]:grid-cols-4";
@@ -15,14 +18,13 @@ const billsSummaryItem = "flex min-h-[74px] items-center gap-3 border-b border-(
 const billsCard = "overflow-hidden rounded-xl border border-(--manage-line) bg-(--manage-surface)";
 const billsToolbar = "flex items-stretch justify-between gap-4 px-6 py-3 pb-[18px] max-[620px]:flex-col max-[620px]:gap-[10px] max-[620px]:px-[14px] max-[620px]:py-[10px]";
 const billsTabs = "flex gap-[5px] max-[620px]:order-2 max-[620px]:grid max-[620px]:grid-cols-3 max-[620px]:overflow-hidden max-[620px]:rounded-md max-[620px]:border max-[620px]:border-(--manage-line)";
-const billsTab = "min-h-[37px] rounded-md border border-transparent px-3 text-xs font-bold text-(--manage-muted) cursor-pointer max-[620px]:min-h-[40px] max-[620px]:rounded-none max-[620px]:border-0 max-[620px]:border-r max-[620px]:border-(--manage-line) max-[620px]:last:border-r-0 [&.is-active]:border-primary [&.is-active]:bg-primary-soft [&.is-active]:text-primary";
-const billsSearch = "flex w-[260px] min-h-[39px] items-center gap-2 rounded-md border border-(--manage-line) px-[11px] text-(--manage-muted) max-[620px]:order-1 max-[620px]:w-full";
+const billsTab = "min-h-[37px] rounded-md border border-transparent px-3 type-label! text-(--manage-muted) cursor-pointer max-[620px]:min-h-[40px] max-[620px]:rounded-none max-[620px]:border-0 max-[620px]:border-r max-[620px]:border-(--manage-line) max-[620px]:last:border-r-0 [&.is-active]:border-primary [&.is-active]:bg-primary-soft [&.is-active]:text-primary";
 const billsTable = "grid border-t border-(--manage-line) max-[620px]:overflow-visible max-[620px]:border-t-0";
 const billsGrid = "grid grid-cols-[minmax(210px,1.5fr)_minmax(110px,.8fr)_70px_120px_120px_58px] items-center gap-[14px] px-6 py-[13px] max-[900px]:min-w-[820px]";
-const billsRow = "grid min-h-[68px] grid-cols-[minmax(210px,1.5fr)_minmax(110px,.8fr)_70px_120px_120px_58px] items-center gap-[14px] border-0 border-t border-(--manage-line) bg-transparent px-6 text-left text-xs text-(--manage-ink) cursor-pointer hover:bg-surface-subtle max-[900px]:min-w-[820px] max-[620px]:min-w-0 max-[620px]:min-h-0 max-[620px]:grid-cols-[minmax(0,1fr)_auto] max-[620px]:gap-x-3 max-[620px]:gap-y-1 max-[620px]:px-[14px]";
-const billsStatus = "inline-flex w-max rounded-full px-[9px] py-[5px] text-[10px] font-extrabold [&.is-open]:bg-[#fff2cf] [&.is-open]:text-[#8f6711] [&.is-paid]:bg-success-soft [&.is-paid]:text-success [&.is-complimentary]:bg-success-soft [&.is-complimentary]:text-success [&.is-voided]:bg-danger-soft [&.is-voided]:text-danger [&.is-refunded]:bg-danger-soft [&.is-refunded]:text-danger";
+const billsRow = "grid min-h-[68px] grid-cols-[minmax(210px,1.5fr)_minmax(110px,.8fr)_70px_120px_120px_58px] items-center gap-[14px] border-0 border-t border-(--manage-line) bg-transparent px-6 type-supporting! text-left text-(--manage-ink) cursor-pointer hover:bg-surface-subtle max-[900px]:min-w-[820px] max-[620px]:min-w-0 max-[620px]:min-h-0 max-[620px]:grid-cols-[minmax(0,1fr)_auto] max-[620px]:gap-x-3 max-[620px]:gap-y-1 max-[620px]:px-[14px]";
+const billsStatus = "inline-flex w-max rounded-full bg-warning-soft px-[9px] py-[5px] type-caption! text-warning [&.is-paid]:bg-success-soft [&.is-paid]:text-success [&.is-complimentary]:bg-success-soft [&.is-complimentary]:text-success [&.is-voided]:bg-danger-soft [&.is-voided]:text-danger [&.is-refunded]:bg-danger-soft [&.is-refunded]:text-danger";
 const billsEmpty = "grid min-h-[230px] place-items-center content-center gap-2 p-7 text-center text-(--manage-muted)";
-const billsBackdrop = "fixed inset-0 z-[70] grid justify-items-end bg-[rgba(7,17,30,.60)]";
+const billsBackdrop = "fixed inset-0 z-[70] grid justify-items-end bg-black/60";
 const billsDrawer = "grid h-dvh w-[560px] min-h-0 grid-rows-[auto_1fr_auto] border-l border-(--manage-line) bg-(--manage-surface) shadow-lg max-[620px]:w-full";
 const billsDrawerBody = "grid min-h-0 content-start gap-5 overflow-y-auto overscroll-contain px-6 py-5 max-[620px]:px-[17px]";
 const billsDrawerHeader = "flex items-start justify-between gap-4 border-b border-(--manage-line) px-6 py-[21px] max-[620px]:px-[17px]";
@@ -336,12 +338,12 @@ export function HospitalityBills({
   return (
     <div className={billsPage}>
       {error ? (
-        <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs" role="alert">
+        <div className="flex items-center justify-between gap-3 rounded-md border border-danger-soft bg-danger-soft p-3 type-supporting! text-danger" role="alert">
           {error}
         </div>
       ) : null}
       {notice ? (
-        <div className="manage-alert is-success flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs" role="status">
+        <div className="flex items-center justify-between gap-3 rounded-md border border-success-soft bg-success-soft p-3 type-supporting! text-success" role="status">
           {notice}
         </div>
       ) : null}
@@ -391,8 +393,8 @@ export function HospitalityBills({
       <section className={billsCard}>
         <header className="px-6 pt-5 pb-3 max-[620px]:px-[14px]">
           <div>
-            <h2 className="m-0 type-card-title! text-(--manage-ink)">Bills</h2>
-            <p className="mt-1 mb-0 text-xs text-(--manage-muted)">Settle a whole table session and keep its receipt history.</p>
+            <Heading as="h2" variant="card-title" className="m-0 text-(--manage-ink)">Bills</Heading>
+            <Text as="p" variant="supporting" className="mt-1 mb-0 text-(--manage-muted)">Settle a whole table session and keep its receipt history.</Text>
           </div>
         </header>
         <div className={billsToolbar}>
@@ -416,23 +418,14 @@ export function HospitalityBills({
               Voided & refunded
             </button>
           </nav>
-          <label className={billsSearch}>
-            <Search size={16} />
-            <input
-              className="w-full border-0 bg-transparent outline-0 text-xs text-(--manage-ink)"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search bill or table"
-              aria-label="Search bills"
-            />
-          </label>
+          <SearchInput value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search bill or table" label="Search bills" containerClassName="w-full sm:w-64 max-[620px]:order-1" />
         </div>
         <div
           className={billsTable}
           role="table"
           aria-label={`${scope} bills`}
         >
-          <div className={`${billsGrid} max-[620px]:hidden text-[10px] font-extrabold tracking-[0.06em] text-(--manage-muted) uppercase`} role="row">
+          <div className={`${billsGrid} max-[620px]:hidden type-table-heading! text-(--manage-muted)`} role="row">
             <span>Bill</span>
             <span>Table</span>
             <span>Orders</span>
@@ -497,13 +490,13 @@ export function HospitalityBills({
           >
             <header className={billsDrawerHeader}>
               <div>
-                <small className="text-[10px] font-extrabold tracking-[0.08em] text-(--manage-muted)">{selected.table.toUpperCase()}</small>
-                <h2 className="mt-1 mb-0.5 type-card-title! text-(--manage-ink)" id="bill-drawer-title">{selected.number}</h2>
-                <p className="m-0 text-xs text-(--manage-muted)">
+                <small className="type-overline! text-(--manage-muted)">{selected.table.toUpperCase()}</small>
+                <Heading as="h2" variant="card-title" className="mt-1 mb-0.5 text-(--manage-ink)" id="bill-drawer-title">{selected.number}</Heading>
+                <Text as="p" variant="supporting" className="m-0 text-(--manage-muted)">
                   {selected.orders.length} order
                   {selected.orders.length === 1 ? "" : "s"} in this table
                   session
-                </p>
+                </Text>
               </div>
               <button
                 type="button"
@@ -516,10 +509,10 @@ export function HospitalityBills({
             </header>
             <div className={billsDrawerBody}>
               <section className="grid gap-[10px]">
-                <h3 className="m-0 mb-[10px] text-sm text-(--manage-ink)">Order details</h3>
+                <Heading as="h3" variant="card-title" className="m-0 mb-[10px] text-(--manage-ink)">Order details</Heading>
                 {selected.orders.map((order) => (
                   <article className="overflow-hidden rounded-md border border-(--manage-line)" key={order.id}>
-                    <header className="flex items-start justify-between gap-3 px-3 py-[10px] bg-surface-subtle text-(--manage-ink) text-[11px]">
+                    <header className="flex items-start justify-between gap-3 px-3 py-[10px] bg-surface-subtle text-(--manage-ink) type-caption!">
                       <strong>Order #{order.number}</strong>
                       <small>
                         {new Date(order.createdAt).toLocaleTimeString([], {
@@ -529,7 +522,7 @@ export function HospitalityBills({
                       </small>
                     </header>
                     {order.items.map((item) => (
-                      <div className="flex items-start justify-between gap-3 border-t border-(--manage-line) px-3 py-[10px] text-xs text-(--manage-ink)" key={item.id}>
+                      <div className="flex items-start justify-between gap-3 border-t border-(--manage-line) px-3 py-[10px] type-supporting! text-(--manage-ink)" key={item.id}>
                         <span>
                           {item.quantity}× {item.name}
                           {item.note ? <small>{item.note}</small> : null}
@@ -543,13 +536,13 @@ export function HospitalityBills({
                 ))}
               </section>
               <section className="grid gap-[9px] border-y border-(--manage-line) py-[17px]">
-                <div className="flex items-center justify-between gap-4 text-xs text-(--manage-muted)">
+                <div className="flex items-center justify-between gap-4 type-supporting! text-(--manage-muted)">
                   <span>Subtotal</span>
                   <strong>Rs. {money(selected.subtotal)}</strong>
                 </div>
                 {selected.status === "open" && canManageBills ? (
                   <>
-                    <label className="flex items-center justify-between gap-4 text-xs text-(--manage-muted)">
+                    <label className="flex items-center justify-between gap-4 type-supporting! text-(--manage-muted)">
                       <span>Service charge</span>
                       <input
                         className="w-[120px] min-h-[37px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[9px] text-right text-(--manage-ink)"
@@ -562,7 +555,7 @@ export function HospitalityBills({
                         }
                       />
                     </label>
-                    <label className="flex items-center justify-between gap-4 text-xs text-(--manage-muted)">
+                    <label className="flex items-center justify-between gap-4 type-supporting! text-(--manage-muted)">
                       <span>Discount</span>
                       <input
                         className="w-[120px] min-h-[37px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[9px] text-right text-(--manage-ink)"
@@ -576,11 +569,11 @@ export function HospitalityBills({
                   </>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between gap-4 text-xs text-(--manage-muted)">
+                    <div className="flex items-center justify-between gap-4 type-supporting! text-(--manage-muted)">
                       <span>Service charge</span>
                       <strong>Rs. {money(selected.serviceChargeAmount)}</strong>
                     </div>
-                    <div className="flex items-center justify-between gap-4 text-xs text-(--manage-muted)">
+                    <div className="flex items-center justify-between gap-4 type-supporting! text-(--manage-muted)">
                       <span>Discount</span>
                       <strong>− Rs. {money(selected.discountAmount)}</strong>
                     </div>
@@ -602,31 +595,31 @@ export function HospitalityBills({
               </section>
               {selected.status === "open" ? (
                 <section className="grid gap-3">
-                  <h3 className="m-0 mb-[10px] text-sm text-(--manage-ink)">Collect payment</h3>
+                  <Heading as="h3" variant="card-title" className="m-0 mb-[10px] text-(--manage-ink)">Collect payment</Heading>
                   <div className="grid grid-cols-3 gap-2 max-[620px]:grid-cols-1">
                     <button
-                      className={`flex min-h-[44px] items-center justify-center gap-[6px] rounded-md border border-(--manage-line) text-[11px] font-bold text-(--manage-muted) cursor-pointer ${method === "cash" ? "is-active border-primary bg-primary-soft text-primary" : "bg-transparent"}`}
+                      className={`flex min-h-[44px] items-center justify-center gap-[6px] rounded-md border border-(--manage-line) type-label! text-(--manage-muted) cursor-pointer ${method === "cash" ? "is-active border-primary bg-primary-soft text-primary" : "bg-transparent"}`}
                       onClick={() => setMethod("cash")}
                     >
                       <Banknote size={17} />
                       Cash
                     </button>
                     <button
-                      className={`flex min-h-[44px] items-center justify-center gap-[6px] rounded-md border border-(--manage-line) text-[11px] font-bold text-(--manage-muted) cursor-pointer ${method === "online" ? "is-active border-primary bg-primary-soft text-primary" : "bg-transparent"}`}
+                      className={`flex min-h-[44px] items-center justify-center gap-[6px] rounded-md border border-(--manage-line) type-label! text-(--manage-muted) cursor-pointer ${method === "online" ? "is-active border-primary bg-primary-soft text-primary" : "bg-transparent"}`}
                       onClick={() => setMethod("online")}
                     >
                       <CreditCard size={17} />
                       Online
                     </button>
                     {canManageBills ? <button
-                      className={`flex min-h-[44px] items-center justify-center gap-[6px] rounded-md border border-(--manage-line) text-[11px] font-bold text-(--manage-muted) cursor-pointer ${method === "complimentary" ? "is-active border-primary bg-primary-soft text-primary" : "bg-transparent"}`}
+                      className={`flex min-h-[44px] items-center justify-center gap-[6px] rounded-md border border-(--manage-line) type-label! text-(--manage-muted) cursor-pointer ${method === "complimentary" ? "is-active border-primary bg-primary-soft text-primary" : "bg-transparent"}`}
                       onClick={() => setMethod("complimentary")}
                     >
                       <CheckCircle2 size={17} />
                       Complimentary
                     </button> : null}
                   </div>
-                  <label className="grid gap-[6px] text-[11px] font-bold text-(--manage-ink)">
+                  <label className="grid gap-[6px] type-label! text-(--manage-ink)">
                     Payment reference <small>optional</small>
                     <input
                       className={billsField}
@@ -635,7 +628,7 @@ export function HospitalityBills({
                       placeholder="Transaction or note reference"
                     />
                   </label>
-                  {canManageBills ? <label className="grid gap-[6px] text-[11px] font-bold text-(--manage-ink)">
+                  {canManageBills ? <label className="grid gap-[6px] type-label! text-(--manage-ink)">
                     Change reason <small>recommended for discounts</small>
                     <input
                       className={billsField}
@@ -664,7 +657,7 @@ export function HospitalityBills({
                   </section>
                   {canManageBills && (selected.status === "paid" ||
                   selected.status === "complimentary") ? (
-                    <label className="grid gap-[7px] text-sm font-bold text-(--manage-ink)">
+                    <label className="grid gap-[7px] type-label! text-(--manage-ink)">
                       Refund reason <small>required</small>
                       <input
                         className={billsField}
@@ -676,7 +669,7 @@ export function HospitalityBills({
                   ) : null}
                   {canManageBills && selected.status === "paid" && loyalty.isActive ? (
                     <section className="grid gap-[9px] border-t border-(--manage-line) pt-4">
-                      <h3 className="m-0 text-sm text-(--manage-ink)">Loyalty</h3>
+                  <Heading as="h3" variant="card-title" className="m-0 text-(--manage-ink)">Loyalty</Heading>
                       {selected.loyaltyRewarded ? (
                         <p>
                           <CheckCircle2 size={16} /> Loyalty credit has already
@@ -692,8 +685,8 @@ export function HospitalityBills({
                             }
                             placeholder="Scan or enter member code"
                           />
-                          <button
-                            className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+                          <Button
+                            variant="secondary"
                             type="button"
                             disabled={saving || !memberCode.trim()}
                             onClick={() =>
@@ -708,7 +701,7 @@ export function HospitalityBills({
                               : loyalty.programType === "points"
                                 ? "points"
                                 : "reward"}
-                          </button>
+                          </Button>
                         </div>
                       )}
                     </section>
@@ -716,28 +709,29 @@ export function HospitalityBills({
                 </>
               )}
             </div>
-            <footer className="flex items-center gap-[9px] border-t border-(--manage-line) px-6 py-[14px] max-[620px]:grid max-[620px]:grid-cols-2 max-[620px]:px-[17px] [&_.manage-button]:max-[620px]:w-full [&>span]:flex-1 [&>span]:max-[620px]:hidden">
+            <footer className="flex items-center gap-[9px] border-t border-(--manage-line) px-6 py-[14px] max-[620px]:grid max-[620px]:grid-cols-2 max-[620px]:px-[17px] [&_.t2c-button]:max-[620px]:w-full [&>span]:flex-1 [&>span]:max-[620px]:hidden">
               {selected.status === "open" ? (
                 <>
-                  {canManageBills ? <button
-                    className="manage-button is-danger inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+                  {canManageBills ? <Button
+                    variant="secondary"
+                    className="text-danger"
                     type="button"
                     disabled={saving || reason.trim().length < 3}
                     onClick={() => void mutate("void", { reason })}
                   >
                     Void bill
-                  </button> : null}
+                  </Button> : null}
                   <span />
-                  {canManageBills ? <button
-                    className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+                  {canManageBills ? <Button
+                    variant="secondary"
                     type="button"
                     disabled={saving}
                     onClick={() => void saveCharges()}
                   >
                     Save charges
-                  </button> : null}
-                  <button
-                    className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+                  </Button> : null}
+                  <Button
+                    variant="primary"
                     type="button"
                     disabled={saving}
                     onClick={() => void settle()}
@@ -745,12 +739,13 @@ export function HospitalityBills({
                     {saving
                       ? "Saving…"
                       : `Collect ${method === "complimentary" ? "as complimentary" : "payment"}`}
-                  </button>
+                  </Button>
                 </>
               ) : (
                 <>
-                  {canManageBills ? <button
-                    className="manage-button is-danger inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+                  {canManageBills ? <Button
+                    variant="secondary"
+                    className="text-danger"
                     type="button"
                     disabled={
                       saving ||
@@ -761,17 +756,17 @@ export function HospitalityBills({
                     onClick={() => void mutate("refund", { reason })}
                   >
                     Refund
-                  </button> : null}
+                  </Button> : null}
                   <span />
-                  <button
-                    className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
+                  <Button
+                    variant="secondary"
                     type="button"
                     disabled={!selected.receipt}
                     onClick={() => printReceipt(selected)}
                   >
                     <ReceiptText size={16} />
                     Print / save PDF
-                  </button>
+                  </Button>
                 </>
               )}
             </footer>

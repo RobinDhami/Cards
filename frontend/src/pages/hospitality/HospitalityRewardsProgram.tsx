@@ -3,6 +3,9 @@ import Gift from 'lucide-react/dist/esm/icons/gift.js'
 import Save from 'lucide-react/dist/esm/icons/save.js'
 import ShieldCheck from 'lucide-react/dist/esm/icons/shield-check.js'
 import { Field, SelectInput, TextInput } from '../../components/manage/FormControls'
+import { Button } from '../../design-system/Button'
+import { Heading } from '../../design-system/Heading'
+import { Text } from '../../design-system/Text'
 import { ApiError, apiFetch, displayError, jsonBody } from '../../lib/api'
 import { notify } from '../../lib/notices'
 
@@ -11,8 +14,8 @@ const rewardsProgramIcon = "grid size-[42px] shrink-0 place-items-center rounded
 const rewardsProgramLayout = "grid items-start gap-[18px] min-[851px]:grid-cols-[minmax(0,1fr)_300px]"
 const rewardsProgramForm = "p-4 sm:p-5"
 const rewardsProgramFormHeader = "mb-5 flex flex-col justify-between gap-4 sm:flex-row"
-const rewardsProgramToggle = "inline-flex shrink-0 items-center gap-2 self-start whitespace-nowrap text-sm font-bold text-success"
-const rewardsProgramFooter = "mt-5 flex flex-col items-start justify-between gap-4 border-t border-(--manage-line) pt-4 text-xs text-(--manage-muted) sm:flex-row sm:items-center"
+const rewardsProgramToggle = "inline-flex shrink-0 items-center gap-2 self-start whitespace-nowrap type-label! text-success"
+const rewardsProgramFooter = "mt-5 flex flex-col items-start justify-between gap-4 border-t border-(--manage-line) pt-4 type-caption! text-(--manage-muted) sm:flex-row sm:items-center"
 const rewardsProgramPreview = "bg-[linear-gradient(145deg,var(--manage-surface),var(--manage-surface-subtle))] p-5"
 
 type ProgramType = 'rewards' | 'points' | 'stamps'
@@ -84,16 +87,16 @@ export function HospitalityRewardsProgram({ organizationId }: { organizationId: 
       <div className={`${rewardsProgramIntro} manage-card`}>
         <span className={rewardsProgramIcon}><Gift size={22} /></span>
         <div>
-          <h2 className="m-0 type-card-title! text-(--manage-ink)">Loyalty program</h2>
-          <p className="mt-1 mb-0 text-xs leading-[1.45] text-(--manage-muted)">Choose one simple earning system for customers and staff. You will be warned before a system change can reset any existing balance.</p>
+              <Heading as="h2" variant="card-title" className="m-0 text-(--manage-ink)">Loyalty program</Heading>
+              <Text as="p" variant="supporting" className="mt-1 mb-0 text-(--manage-muted)">Choose one simple earning system for customers and staff. You will be warned before a system change can reset any existing balance.</Text>
         </div>
       </div>
       <div className={rewardsProgramLayout}>
         <form className={`${rewardsProgramForm} manage-card`} onSubmit={(event) => { event.preventDefault(); void save() }}>
           <header className={rewardsProgramFormHeader}>
             <div>
-              <h2 className="m-0 type-card-title! text-(--manage-ink)">{copy.title}</h2>
-              <p className="mt-1 mb-0 text-xs leading-[1.45] text-(--manage-muted)">{copy.hint}</p>
+              <Heading as="h2" variant="card-title" className="m-0 text-(--manage-ink)">{copy.title}</Heading>
+              <Text as="p" variant="supporting" className="mt-1 mb-0 text-(--manage-muted)">{copy.hint}</Text>
             </div>
             <label className={rewardsProgramToggle}>
               <input className="size-[18px] accent-success" type="checkbox" checked={draft.isActive} onChange={(event) => setDraft({ ...draft, isActive: event.target.checked })} />
@@ -133,24 +136,24 @@ export function HospitalityRewardsProgram({ organizationId }: { organizationId: 
           </div>
           <footer className={rewardsProgramFooter}>
             <div>{message ? <span className={status === 'error' ? 'text-danger' : ''} role={status === 'error' ? 'alert' : 'status'}>{message}</span> : null}</div>
-            <button className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" disabled={!changed || status === 'saving'}>
+            <Button variant="primary" disabled={!changed || status === 'saving'}>
               <Save size={14} />
               {status === 'saving' ? 'Saving…' : 'Save program'}
-            </button>
+            </Button>
           </footer>
         </form>
         <aside className={`${rewardsProgramPreview} manage-card`}>
           <span className={`${rewardsProgramIcon} mb-[18px]`}><ShieldCheck size={20} /></span>
-          <small className="block text-[10px] font-extrabold tracking-[0.1em] text-(--manage-muted)">CUSTOMER EXAMPLE</small>
-          <h3 className="mt-2 mb-1 type-card-title! text-(--manage-ink)">{draft.programType === 'stamps' ? draft.stampRewardLabel : draft.rewardLabel}</h3>
-          <strong className="text-[30px] text-success">{draft.programType === 'stamps' ? `${draft.stampGoal} stamps` : draft.programType === 'points' ? `${draft.pointsToReward} points` : 'Rs. 60.00'}</strong>
-          <p className="mt-0 mb-0 text-xs leading-[1.45] text-(--manage-muted)">
+          <Text as="small" variant="overline" className="block text-(--manage-muted)">CUSTOMER EXAMPLE</Text>
+          <Heading as="h3" variant="card-title" className="mt-2 mb-1 text-(--manage-ink)">{draft.programType === 'stamps' ? draft.stampRewardLabel : draft.rewardLabel}</Heading>
+          <Text as="p" variant="body-lg" className="text-success">{draft.programType === 'stamps' ? `${draft.stampGoal} stamps` : draft.programType === 'points' ? `${draft.pointsToReward} points` : 'Rs. 60.00'}</Text>
+          <Text as="p" variant="supporting" className="mt-0 mb-0 text-(--manage-muted)">
             {draft.programType === 'stamps'
               ? `Collect ${draft.stampGoal} stamps to earn ${draft.stampRewardLabel || 'a reward'}`
               : draft.programType === 'points'
                 ? `Earn ${draft.pointsPerCurrency || '0'} points for every rupee spent`
                 : `On a Rs. 1,200 eligible bill, the customer earns Rs. ${((Number(draft.rewardRatePercent || 0) / 100) * 1200).toFixed(2)}.`}
-          </p>
+          </Text>
         </aside>
       </div>
     </section>

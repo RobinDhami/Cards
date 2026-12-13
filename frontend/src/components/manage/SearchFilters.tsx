@@ -11,11 +11,12 @@ export function SearchFilters({ children }: { children: ReactNode }) {
 
 type SearchInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'aria-label'> & {
   label: string
+  containerClassName?: string
 }
 
-export function SearchInput({ label, className = '', ...props }: SearchInputProps) {
+export function SearchInput({ label, className = '', containerClassName = '', ...props }: SearchInputProps) {
   return (
-    <div className="relative min-w-0 sm:w-80 sm:max-w-full">
+    <div className={`relative min-w-0 sm:w-80 sm:max-w-full ${containerClassName}`}>
       <Search size={17} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-(--manage-muted)" />
       <input {...props} type="search" aria-label={label} className={`${control} w-full pl-10 ${className}`} />
     </div>
