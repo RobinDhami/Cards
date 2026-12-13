@@ -36,7 +36,7 @@
   align-items: center;
   gap: 7px;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -180,7 +180,7 @@
 .student-edit-avatar-row p {
   margin: 3px 0 0;
   color: #64748b;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .student-edit-section {
@@ -245,7 +245,7 @@
 .student-edit-upload-label {
   display: block;
   color: #1a2d5a;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.01em;
 }
@@ -498,7 +498,7 @@ textarea.student-edit-input {
   background: #0f1d3d;
   box-shadow: 0 18px 40px rgba(15, 29, 61, 0.22);
   color: #ffffff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   opacity: 0;
   padding: 12px 15px;
@@ -560,7 +560,7 @@ textarea.student-edit-input {
 .student-owner-tools h2,
 .student-password-panel h2 {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .student-owner-summary p,

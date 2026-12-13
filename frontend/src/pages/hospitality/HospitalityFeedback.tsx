@@ -174,7 +174,7 @@ export function HospitalityFeedback({ organizationId, googleReviewUrl }: { organ
             <span className={`feedback-row-copy ${feedbackStyleFeedbackRowCopy}`}><span className="type-supporting">{entry.contact_name || 'Anonymous customer'}</span><Stars rating={entry.rating} /><span>{entry.comment || 'Rating only; no message provided.'}</span></span>
             <span className={`feedback-row-meta [&>time]:text-(--manage-muted)! ${feedbackStyleFeedbackRowMeta}`}><time className="type-caption" dateTime={entry.created_at}>{feedbackDate(entry.created_at)}</time><em className={`type-caption is-${entry.status}`}>{statusLabels[entry.status]}</em></span>
           </button>) : <div className={`feedback-empty ${feedbackStyleFeedbackEmpty}`}>
-            <MessageSquare size={28} /><h2 className="type-supporting">{summary.count ? 'No feedback matches these filters' : 'No feedback yet'}</h2>
+            <MessageSquare size={28} /><h2 className="type-supporting font-medium!">{summary.count ? 'No feedback matches these filters' : 'No feedback yet'}</h2>
           </div>}
         </div>
       </section>
@@ -192,12 +192,12 @@ export function HospitalityFeedback({ organizationId, googleReviewUrl }: { organ
             <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" disabled={saving || note === selected.internal_note} onClick={() => void updateFeedback({ internal_note: note })}>{saving ? 'Saving…' : 'Save note'}</button>
             {notice ? <p className={`feedback-notice ${feedbackStyleFeedbackNotice}`} role="status">{notice}</p> : null}
           </div>
-          </> : <div className={`feedback-empty ${feedbackStyleFeedbackEmpty}`}><LockKeyhole size={28} /><h2 className="type-supporting">Select feedback</h2></div>}
+          </> : <div className={`feedback-empty ${feedbackStyleFeedbackEmpty}`}><LockKeyhole size={28} /><h2 className="type-supporting font-medium!">Select feedback</h2></div>}
         </aside>
         <aside className={`feedback-google-separate border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! ${feedbackStyleFeedbackGoogleSeparate}`}>
-          <h2 className="type-card-title">Google reviews</h2>
+          <h2 className="type-card-title font-medium!">Google reviews</h2>
           {googleReviewUrl
-            ? <a className={`manage-button ${workspaceStyleManageButton}`} href={googleReviewUrl} target="_blank" rel="noreferrer">Open Google review page</a>
+            ? <a className={`manage-button font-normal! ${workspaceStyleManageButton}`} href={googleReviewUrl} target="_blank" rel="noreferrer">Open Google review page</a>
             : <a className={`manage-button ${workspaceStyleManageButton}`} href={organizationWorkspaceHref(organizationId, 'profile')}>Add Google review link</a>}
         </aside>
       </div>

@@ -300,7 +300,7 @@
   gap: 6px;
   margin: 6px 0 0;
   color: #6f7c9f;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.25;
 }
 
@@ -592,7 +592,7 @@
   border-radius: 12px;
   background: var(--profile-soft);
   color: var(--profile-accent);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 750;
   text-decoration: none;
 }
@@ -616,7 +616,7 @@
   padding: 18px 18px 18px 49px;
   color: #263b64;
   font-family: "Libre Baskerville", Georgia, serif;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -739,7 +739,7 @@
 .profile-highlight strong {
   display: block;
   color: #10254f;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -1270,7 +1270,7 @@
 .profile-details-trigger strong {
   display: block;
   color: #0b1f45;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 850;
 }
 
@@ -1556,7 +1556,7 @@
   padding: 0 13px;
   color: #10254f;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   outline: none;
 }
 

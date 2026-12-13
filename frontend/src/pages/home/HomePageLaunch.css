@@ -181,7 +181,7 @@
   gap: 22px;
   margin-top: 37px;
   color: #38506c;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .launch-benefits span {
@@ -262,7 +262,7 @@
   display: block;
   margin: 18px 0 5px;
   color: var(--blue);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
 }
 .launch-steps h3 {
@@ -469,7 +469,7 @@
 .launch-product p {
   margin: 0 10px 15px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 .launch-product span {
   display: flex;
@@ -477,7 +477,7 @@
   gap: 7px;
   margin: 0 10px;
   color: var(--blue);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 .launch-product span svg {
@@ -521,7 +521,7 @@
   display: block;
   margin-bottom: 9px;
   color: #e0e8f7;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 .launch-materials,
@@ -641,7 +641,7 @@
   border-radius: 8px;
   color: #314d73;
   background: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 .launch-contact-options button[aria-pressed='true'] {
@@ -691,7 +691,7 @@
   border-radius: 7px;
   color: var(--ink);
   background: #f8fafc;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   resize: vertical;
 }
@@ -722,7 +722,7 @@
 .launch-form-actions > * {
   flex: 1;
   min-width: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 .launch-form-actions button {
   border: 0;
@@ -744,7 +744,7 @@
 }
 .launch-form-message {
   margin: 13px 0 0;
-  font-size: 13px;
+  font-size: 12px;
 }
 .launch-form-message.is-success {
   color: #167551;
@@ -866,20 +866,20 @@
 .launch-footer-main p {
   margin: 13px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 .launch-footer nav {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .launch-footer-email {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .launch-footer-email svg {
@@ -1285,7 +1285,7 @@
   max-width: 400px;
   margin: 7px 0 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.5;
 }
 .launch-footer-main h3 {
@@ -1352,7 +1352,7 @@
   border: 1px solid var(--blue);
   border-radius: 7px;
   color: var(--blue) !important;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 .launch-footer-contact-button svg {
@@ -1392,7 +1392,7 @@
   padding: 19px 0 24px;
   border-top: 1px solid #d7dfe8;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 .launch-footer-bottom > span:last-child {
   display: inline-flex;
@@ -1420,7 +1420,7 @@
   }
   .launch-footer-brand p {
     max-width: 350px;
-    font-size: 13px;
+    font-size: 12px;
   }
   .launch-footer-main h3 {
     font-size: 15px;
@@ -1486,7 +1486,7 @@
   }
   .launch-footer-fit a,
   .launch-footer-contact > a:not(.launch-footer-contact-button) {
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 @media (max-width: 700px) {
@@ -1533,7 +1533,7 @@
 }
 .launch .launch-footer-main h3 {
   margin-bottom: 10px;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0;
 }
 .launch .launch-footer .launch-footer-fit,
@@ -1587,13 +1587,13 @@
   }
   .launch .launch-footer-brand > strong {
     margin-top: 12px;
-    font-size: 13px;
+    font-size: 14px;
   }
   .launch .launch-footer-brand p {
     font-size: 12px;
   }
   .launch .launch-footer-main h3 {
-    font-size: 13px;
+    font-size: 14px;
   }
   .launch .launch-footer-fit a {
     font-size: 12px;
@@ -1757,7 +1757,7 @@
   border-radius: 999px;
   color: #476080;
   background: transparent;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   transition:
     color 0.25s ease,
@@ -2242,7 +2242,7 @@
     height: 33px;
   }
   .launch-live-phone__identity h3 {
-    font-size: 13px;
+    font-size: 14px;
   }
   .launch-live-phone__actions,
   .launch-live-phone__shortcuts {
@@ -2461,7 +2461,7 @@
   max-width: 360px;
   margin: 0;
   color: #5a6d86;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -2482,7 +2482,7 @@
   }
   .launch-how .launch-how-head > p {
     max-width: 360px;
-    font-size: 14px;
+    font-size: 12px;
     line-height: 1.55;
   }
   .launch-how .launch-steps {
@@ -2782,7 +2782,7 @@
 }
 .launch-how .launch-steps p {
   max-width: 330px;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -2814,7 +2814,7 @@
   .launch-how .launch-how-head > p {
     max-width: 350px;
     margin-top: 11px;
-    font-size: 13px;
+    font-size: 12px;
   }
   .launch-how .launch-steps {
     width: calc(100% + 18px);
@@ -2878,7 +2878,7 @@
     font-size: 25px;
   }
   .launch-how .launch-steps p {
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 
@@ -2994,13 +2994,13 @@
   max-width: 280px;
   margin-top: 7px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.55;
 }
 .launch .launch-footer-main h3 {
   margin: 2px 0 16px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -3086,7 +3086,7 @@
   border-radius: 0;
   color: var(--muted);
   background: transparent;
-  font-size: 13px;
+  font-size: 12px;
 }
 .launch .launch-footer-bottom > span:last-child {
   gap: 0;
@@ -3229,7 +3229,7 @@
 .launch .launch-footer-brand p {
   max-width: 315px;
   margin-top: 10px;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.55;
 }
 .launch .launch-footer-main h3 {
@@ -3264,7 +3264,7 @@
   min-height: 78px;
   border-top-color: #b9cce6;
   color: #415675;
-  font-size: 14px;
+  font-size: 12px;
 }
 @media (max-width: 850px) {
   .launch .launch-footer-main {

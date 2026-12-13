@@ -216,7 +216,7 @@
   border-radius: 50%;
   background: #e8effc;
   color: #173f8f;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -364,7 +364,7 @@
 }
 
 .connections-empty svg { color: #1734dd; }
-.connections-empty strong { color: #465773; font-size: 13px; }
+.connections-empty strong { color: #465773; font-size: 14px; }
 .connections-empty span { font-size: 10.5px; }
 
 .connections-view-all {
@@ -442,7 +442,7 @@
   }
 
   .connections-person-copy strong {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .connections-person-copy > span {

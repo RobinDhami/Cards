@@ -20,7 +20,7 @@
   color: var(--editor-black);
   background: #ffffff;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0;
 }
 
@@ -467,7 +467,7 @@
 
 .t2c-panel-heading > strong {
   overflow: hidden;
-  font-size: 13px;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -2729,7 +2729,7 @@
 
   .t2c-editor-title input {
     width: 100%;
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .t2c-save-state {

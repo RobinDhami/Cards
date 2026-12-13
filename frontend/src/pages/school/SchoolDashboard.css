@@ -14,7 +14,7 @@
 .school-print-options h2,
 .school-report-grid h2 {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .school-create-panel > div:first-child p,
@@ -427,7 +427,7 @@
 
 .school-activity-summary strong {
   color: #0f172a;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .school-activity-summary small {

@@ -2,7 +2,7 @@
 .hospitality-settings { display: grid; min-width: 0; gap: 1.4rem; }
 .hospitality-settings-tabs { display: flex; gap: 1.4rem; overflow-x: auto; border-bottom: 1px solid #dbe4f0; scrollbar-width: none; }
 .hospitality-settings-tabs::-webkit-scrollbar { display: none; }
-.hospitality-settings-tabs button { appearance: none; min-height: 48px; border: 0; border-bottom: 3px solid transparent; background: transparent; padding: .75rem .4rem; color: #52647e; cursor: pointer; font: inherit; font-size: 13px; font-weight: 650; white-space: nowrap; }
+.hospitality-settings-tabs button { appearance: none; min-height: 48px; border: 0; border-bottom: 3px solid transparent; background: transparent; padding: .75rem .4rem; color: #52647e; cursor: pointer; font: inherit; font-size: 14px; font-weight: 650; white-space: nowrap; }
 .hospitality-settings-tabs button.is-active { border-color: #3b82f6; color: #2563eb; }
 .hospitality-settings-card { padding: 1.8rem; }
 .hospitality-settings-heading, .hospitality-section-title { display: flex; align-items: flex-start; gap: .75rem; margin-bottom: 1.6rem; }
@@ -17,7 +17,7 @@
 .hospitality-team-access { width: 100%; max-width: none; }
 .hospitality-invite { display: grid; grid-template-columns: minmax(15rem, 1.8fr) minmax(10rem, .9fr) auto auto; align-items: end; gap: 1rem; }
 .hospitality-invite label, .hospitality-advanced-form label { display: grid; gap: .45rem; color: #1c3158; font-size: 12px; font-weight: 650; }
-.hospitality-invite input, .hospitality-invite select, .hospitality-advanced-form input, .hospitality-team-table select { min-height: 44px; border: 1px solid #cbd8ea; border-radius: 7px; background: #fff; padding: .55rem .8rem; color: #12264d; font: inherit; font-size: 13px; }
+.hospitality-invite input, .hospitality-invite select, .hospitality-advanced-form input, .hospitality-team-table select { min-height: 44px; border: 1px solid #cbd8ea; border-radius: 7px; background: #fff; padding: .55rem .8rem; color: #12264d; font: inherit; font-size: 14px; }
 .hospitality-invite input::placeholder { color: #8291aa; }
 .hospitality-role-link { display: inline-flex; min-height: 44px; align-items: center; align-self: end; gap: .45rem; border: 0; background: transparent; padding: 0; color: #3b82f6; cursor: pointer; font: inherit; font-size: 12px; text-decoration: underline; white-space: nowrap; }
 .hospitality-invite-button { min-width: 118px; min-height: 44px; border-radius: 7px; }

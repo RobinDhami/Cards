@@ -60,7 +60,7 @@
 .hospitality-bills-card p {
   margin: 5px 0 0;
   color: var(--manage-muted);
-  font-size: 13px;
+  font-size: 12px;
 }
 .hospitality-bills-toolbar {
   display: flex;
@@ -273,7 +273,7 @@
 .hospitality-bill-drawer-body h3 {
   margin: 0 0 10px;
   color: var(--manage-ink);
-  font-size: 13px;
+  font-size: 14px;
 }
 .hospitality-bill-orders {
   display: grid;
@@ -418,7 +418,7 @@
 .hospitality-bill-refund-reason {
   color: var(--manage-ink);
   display: grid;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   gap: 7px;
 }

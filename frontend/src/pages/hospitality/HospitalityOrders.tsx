@@ -513,7 +513,7 @@ export function HospitalityOrders({
           </div>
           {(role === "owner" || role === "manager") && kitchenUrl ? (
             <a
-              className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
+              className={`manage-button font-normal! ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
               href={kitchenUrl}
               target="_blank"
               rel="noreferrer"
@@ -621,7 +621,7 @@ export function HospitalityOrders({
                 <span className={`hospitality-order-status is-${order.status} ${ordersStyleHospitalityOrderStatus}`}>
                   {statusLabel[order.status]}
                 </span>
-                <strong>
+                <strong className="type-supporting">
                   #{order.number} · {order.table}
                 </strong>
                 <small>
