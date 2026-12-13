@@ -53,9 +53,10 @@
 }
 
 .form-label {
-  color: #334155;
-  font-size: var(--t2c-text-xs);
-  font-weight: var(--t2c-font-weight-bold);
+  color: var(--manage-ink);
+  font-size: var(--t2c-text-sm);
+  font-weight: var(--t2c-font-weight-regular);
+  line-height: var(--t2c-leading-snug);
 }
 
 .form-field small,
@@ -67,14 +68,14 @@
 
 .form-control {
   width: 100%;
-  min-height: 32px;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  background: #fff;
-  padding: 6px 8px;
-  color: #0f172a;
+  min-height: 42px;
+  border: 1px solid var(--manage-line);
+  border-radius: var(--t2c-radius-sm);
+  background: var(--manage-surface);
+  padding: 8px 10px;
+  color: var(--manage-ink);
   font: inherit;
-  font-size: var(--t2c-text-sm);
+  font-size: var(--t2c-text-md);
   letter-spacing: var(--t2c-tracking-normal);
   outline: none;
 }
@@ -90,7 +91,7 @@ textarea.form-control {
 }
 
 .form-error {
-  color: #be123c !important;
+  color: var(--t2c-theme-danger) !important;
 }
 
 .form-toggle-row {
@@ -103,9 +104,9 @@ textarea.form-control {
   border: 1px solid var(--manage-line);
   border-radius: 7px;
   padding: 8px 10px;
-  color: #334155;
-  font-size: var(--t2c-text-xs);
-  font-weight: var(--t2c-font-weight-semibold);
+  color: var(--manage-ink);
+  font-size: var(--t2c-text-sm);
+  font-weight: var(--t2c-font-weight-regular);
 }
 
 .form-toggle-row input {
@@ -148,8 +149,8 @@ textarea.form-control {
   min-height: 58px;
   align-items: center;
   gap: 10px;
-  border: 1px dashed #cbd5e1;
-  border-radius: 7px;
+  border: 1px dashed var(--manage-line);
+  border-radius: var(--t2c-radius-sm);
   padding: 10px;
   color: var(--manage-accent);
   cursor: pointer;
@@ -166,8 +167,9 @@ textarea.form-control {
 }
 
 .form-file strong {
-  color: #334155;
-  font-size: var(--t2c-text-xs);
+  color: var(--manage-ink);
+  font-size: var(--t2c-text-sm);
+  font-weight: var(--t2c-font-weight-regular);
 }
 
 .form-file input {
