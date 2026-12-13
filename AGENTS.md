@@ -18,16 +18,17 @@ unrequested features. Reuse existing patterns and dependencies where possible.
   even when it is the same as `origin/main`; do not create a branch solely for
   those changes. Never commit or push directly to `main` unless the user
   explicitly requests it.
-- Before handoff, complete the applicable verification below, commit the
-  scoped change, and push the branch to `origin` only after those checks have
-  completed successfully.
+- Commit the scoped change before handoff. When pushing to a remote, run the
+  applicable verification below and push only after those checks pass.
 - Report the branch name, commit, verification results, and any checks that
   could not run. Do not open or merge a pull request unless explicitly asked.
 
-## Required verification
+## Required verification before a remote push
 
-Run checks for the areas changed before pushing. If a required command is
-genuinely unavailable, report the reason.
+Run typechecks, builds, frontend tests, backend tests, and Django checks only
+when preparing to push to a remote. Local edits, local commits, and local
+handoffs do not require these checks. Verify only the areas included in the
+push. If a required command is genuinely unavailable, report the reason.
 
 1. Frontend changes: `pnpm --dir frontend build`. Run
    `pnpm --dir frontend test` when the project defines that script.
