@@ -10,9 +10,31 @@ import Trash2 from "lucide-react/dist/esm/icons/trash-2.js";
 import X from "lucide-react/dist/esm/icons/x.js";
 import { apiFetch, displayError, jsonBody } from "../../lib/api";
 import { notify } from "../../lib/notices";
-import "./HospitalityRewardsMembers.css";
 
 const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
+const rewardsMembersRoot = "grid max-w-[960px] gap-[22px] text-(--manage-ink) min-[601px]:max-w-none max-[600px]:gap-[26px] max-[600px]:pb-[86px] [&.is-scan-only_.rewards-members__actions-heading]:hidden [&.is-scan-only_.rewards-member__actions]:hidden [&.is-scan-only_.rewards-member__menu]:hidden [&.is-scan-only_.rewards-whatsapp]:hidden"
+const rewardsMembersToolbar = "grid grid-cols-[minmax(0,1fr)_170px_auto] items-stretch gap-[10px] max-[600px]:grid-cols-[minmax(0,1fr)_144px]"
+const rewardsMembersSearch = "relative flex min-w-0 items-center gap-[9px] rounded-[10px] border border-(--manage-line) bg-(--manage-surface) px-3 text-(--manage-muted) max-[600px]:min-h-[46px]"
+const rewardsMembersSelect = "min-w-0 rounded-[10px] border border-(--manage-line) bg-(--manage-surface) px-3 py-0 text-(--manage-ink) max-[600px]:min-h-[46px]"
+const rewardsMembersScan = "whitespace-nowrap max-[600px]:fixed max-[600px]:right-5 max-[600px]:bottom-[max(18px,env(safe-area-inset-bottom))] max-[600px]:left-5 max-[600px]:z-[25] max-[600px]:flex max-[600px]:w-auto max-[600px]:min-h-[54px] max-[600px]:justify-center max-[600px]:rounded-md max-[600px]:shadow-lg"
+const rewardsMembersList = "border-0 bg-transparent"
+const rewardsMembersTableHead = "grid grid-cols-[minmax(0,1fr)_120px_32px] items-center gap-x-[14px] pb-[11px] text-(--manage-muted) min-[601px]:grid-cols-[minmax(0,1fr)_120px_128px] max-[600px]:grid-cols-[minmax(0,1fr)_88px_28px] max-[600px]:gap-x-[9px]"
+const rewardsMemberRow = "relative grid min-h-[68px] grid-cols-[minmax(0,1fr)_120px_32px] items-center gap-x-[14px] border-t border-(--manage-line) min-[601px]:grid-cols-[minmax(0,1fr)_120px_128px] max-[600px]:min-h-[72px] max-[600px]:grid-cols-[minmax(0,1fr)_88px_28px] max-[600px]:gap-x-[9px]"
+const rewardsMemberOpen = "col-span-2 grid grid-cols-[44px_minmax(0,1fr)_120px] items-center gap-[12px] border-0 bg-transparent py-[11px] text-left text-inherit cursor-pointer max-[600px]:grid-cols-[42px_minmax(0,1fr)_88px] max-[600px]:gap-[10px]"
+const rewardsMemberAvatar = "grid size-[44px] place-items-center rounded-full bg-[#e6ebf2] text-sm font-semibold text-[#344054] max-[600px]:size-[42px]"
+const rewardsMemberIdentity = "grid min-w-0 gap-[2px]"
+const rewardsMemberActions = "hidden min-[601px]:flex min-[601px]:justify-center min-[601px]:gap-[7px]"
+const rewardsMemberAction = "grid size-8 place-items-center rounded-[7px] border border-(--manage-line) bg-(--manage-surface) text-[#38516f] cursor-pointer hover:border-[#99b5d9] hover:bg-primary-soft hover:text-primary"
+const rewardsMemberMenu = "relative min-[601px]:hidden"
+const rewardsMemberDialog = "fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-[rgba(17,24,39,.46)] p-[18px] max-[600px]:items-end max-[600px]:p-0"
+const rewardsMemberPanel = "relative w-full max-w-[620px] max-h-[calc(100dvh-36px)] overflow-auto rounded-xl bg-(--manage-surface) p-6 shadow-lg max-[600px]:max-h-[88dvh] max-[600px]:rounded-t-xl max-[600px]:rounded-b-none max-[600px]:px-4"
+const rewardsDialogClose = "absolute top-3 right-3 grid size-[34px] place-items-center rounded-full border-0 bg-(--manage-page) text-(--manage-muted) cursor-pointer"
+const rewardsSummary = "mt-[14px] grid grid-cols-3 gap-2 max-[600px]:grid-cols-2"
+const rewardsSummaryItem = "grid gap-1 rounded-[9px] border border-(--manage-line) bg-(--manage-page) p-[10px]"
+const rewardsTransaction = "mt-5 grid grid-cols-[1fr_1fr_auto] items-end gap-[10px] rounded-xl bg-success-soft p-[14px] max-[700px]:grid-cols-1"
+const rewardsTransactionRedeem = "mt-[9px] grid grid-cols-[1fr_auto] items-end gap-[10px] rounded-xl bg-[#fff9ec] p-[14px] max-[700px]:grid-cols-1"
+const rewardsScanner = "fixed inset-0 z-[110] grid place-items-end"
+const rewardsScannerSheet = "relative w-full max-w-[520px] rounded-t-xl bg-(--manage-surface) p-5 shadow-lg max-[600px]:px-4"
 
 type ProgramType = "rewards" | "points" | "stamps";
 type Member = {
@@ -435,25 +457,26 @@ export function HospitalityRewardsMembers({
   };
   return (
     <section
-      className={`rewards-members ${role === "owner" ? "can-manage-members" : "is-scan-only"}`}
+      className={`${rewardsMembersRoot} ${role === "owner" ? "can-manage-members" : "is-scan-only"}`}
     >
       <form
-        className="rewards-members__toolbar"
+        className={rewardsMembersToolbar}
         onSubmit={(event) => {
           event.preventDefault();
           void load(query, segment);
         }}
       >
-        <label>
+        <label className={rewardsMembersSearch}>
           <Search size={16} />
           <input
+            className="w-full min-w-0 border-0 bg-transparent outline-0 text-(--manage-ink) max-[600px]:min-h-[46px]"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search members…"
           />
           <button
             type="submit"
-            className="rewards-members__search"
+            className="hidden"
             aria-label="Search members"
             title="Search members"
           >
@@ -461,6 +484,7 @@ export function HospitalityRewardsMembers({
           </button>
         </label>
         <select
+          className={rewardsMembersSelect}
           aria-label="Filter members"
           value={segment}
           onChange={(event) => {
@@ -475,7 +499,7 @@ export function HospitalityRewardsMembers({
         </select>
         <button
           type="button"
-          className={`manage-button is-primary rewards-members__scan ${workspaceStyleManageButton}`}
+          className={`manage-button is-primary ${rewardsMembersScan} ${workspaceStyleManageButton}`}
           onClick={() => {
             setScannerMessage("");
             setManualCode("");
@@ -488,39 +512,40 @@ export function HospitalityRewardsMembers({
       </form>
       {message ? <div className="manage-alert">{message}</div> : null}
       {!program?.isActive ? (
-        <div className="manage-alert rewards-members__paused">
+        <div className="manage-alert justify-between [&_a]:whitespace-nowrap [&_a]:font-bold [&_a]:text-success">
           Rewards are paused, so staff cannot add or redeem balance.{" "}
           <a href="?tab=loyalty">Open Rewards program</a> and turn it on first.
         </div>
       ) : null}
-      <div className="rewards-members__list">
-        <div className="rewards-members__table-head">
-          <strong>
+      <div className={rewardsMembersList}>
+        <div className={rewardsMembersTableHead}>
+          <strong className="col-[1] text-base font-semibold">
             Members <span>· {members.length}</span>
           </strong>
-          <span>{programColumn(program)}</span>
-          <span className="rewards-members__actions-heading">Actions</span>
+          <span className="col-[2] text-right text-sm font-semibold min-[601px]:col-[3] min-[601px]:text-center">{programColumn(program)}</span>
+          <span className="rewards-members__actions-heading hidden min-[601px]:col-[3] min-[601px]:block min-[601px]:text-center min-[601px]:text-sm min-[601px]:font-semibold">Actions</span>
         </div>
         {loading ? (
           null
         ) : members.length ? (
           members.map((member) => (
-            <article key={member.memberId} className="rewards-member">
+            <article key={member.memberId} className={rewardsMemberRow}>
               <button
-                className="rewards-member__open"
+                className={rewardsMemberOpen}
                 onClick={() => void open(member)}
               >
-                <span className="rewards-member__avatar" aria-hidden="true">
+                <span className={rewardsMemberAvatar} aria-hidden="true">
                   {(member.name || "L").charAt(0).toUpperCase()}
                 </span>
-                <span className="rewards-member__identity">
-                  <strong>{member.name || "Loyalty customer"}</strong>
-                  <small>ID: {shortMemberId(member.memberId)}</small>
+                <span className={rewardsMemberIdentity}>
+                  <strong className="truncate text-sm font-semibold text-(--manage-ink)">{member.name || "Loyalty customer"}</strong>
+                  <small className="truncate text-xs text-(--manage-muted)">ID: {shortMemberId(member.memberId)}</small>
                 </span>
-                <b>{memberValue(member, program)}</b>
+                <b className="text-right text-sm font-medium tabular-nums text-(--manage-ink)">{memberValue(member, program)}</b>
               </button>
-              <div className="rewards-member__actions">
+              <div className={`${rewardsMemberActions} rewards-member__actions`}>
                 <a
+                  className={rewardsMemberAction}
                   href={`https://wa.me/${member.phone.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappReminder(member, program))}`}
                   target="_blank"
                   rel="noreferrer"
@@ -531,6 +556,7 @@ export function HospitalityRewardsMembers({
                 </a>
                 <button
                   type="button"
+                  className={rewardsMemberAction}
                   onClick={() => editMember(member)}
                   aria-label={`Edit ${member.name || member.phone}`}
                   title="Edit member"
@@ -539,7 +565,7 @@ export function HospitalityRewardsMembers({
                 </button>
                 <button
                   type="button"
-                  className="is-danger"
+                  className={`${rewardsMemberAction} text-danger hover:border-danger hover:bg-danger-soft hover:text-danger`}
                   onClick={() => void deleteMember(member)}
                   aria-label={`Archive ${member.name || member.phone}`}
                   title="Archive member"
@@ -547,10 +573,10 @@ export function HospitalityRewardsMembers({
                   <Trash2 size={15} />
                 </button>
               </div>
-              <div className="rewards-member__menu">
+              <div className={`${rewardsMemberMenu} rewards-member__menu`}>
                 <button
                   type="button"
-                  className="rewards-member__more"
+                  className="grid size-[34px] place-items-center rounded-md border-0 bg-transparent text-(--manage-muted) cursor-pointer hover:bg-primary-soft hover:text-primary min-[601px]:hidden"
                   aria-label={`Actions for ${member.name || member.phone}`}
                   aria-expanded={actionMemberId === member.memberId}
                   onClick={() =>
@@ -562,8 +588,9 @@ export function HospitalityRewardsMembers({
                   <EllipsisVertical size={19} />
                 </button>
                 {actionMemberId === member.memberId ? (
-                  <div className="rewards-member__popover">
+                  <div className="absolute right-0 z-[35] grid w-[158px] gap-[2px] rounded-md border border-(--manage-line) bg-(--manage-surface) p-[5px] shadow-lg">
                     <a
+                      className="flex min-h-[34px] items-center gap-2 rounded-md px-[9px] py-[7px] text-xs font-medium text-success no-underline hover:bg-(--manage-page)"
                       href={`https://wa.me/${member.phone.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappReminder(member, program))}`}
                       target="_blank"
                       rel="noreferrer"
@@ -573,6 +600,7 @@ export function HospitalityRewardsMembers({
                     </a>
                     <button
                       type="button"
+                      className="flex min-h-[34px] items-center gap-2 rounded-md border-0 bg-transparent px-[9px] py-[7px] text-xs font-medium text-(--manage-ink) cursor-pointer hover:bg-(--manage-page)"
                       onClick={() => {
                         setActionMemberId(null);
                         editMember(member);
@@ -583,7 +611,7 @@ export function HospitalityRewardsMembers({
                     </button>
                     <button
                       type="button"
-                      className="is-danger"
+                      className="flex min-h-[34px] items-center gap-2 rounded-md border-0 bg-transparent px-[9px] py-[7px] text-xs font-medium text-danger cursor-pointer hover:bg-danger-soft"
                       onClick={() => {
                         setActionMemberId(null);
                         void deleteMember(member);
@@ -598,37 +626,39 @@ export function HospitalityRewardsMembers({
             </article>
           ))
         ) : (
-          <p>No loyalty members found for this filter.</p>
+          <p className="my-[18px] text-sm text-(--manage-muted)">No loyalty members found for this filter.</p>
         )}
       </div>
       {editing ? (
         <div
-          className="rewards-member-dialog"
+          className={rewardsMemberDialog}
           role="dialog"
           aria-modal="true"
           aria-label="Edit loyalty member"
         >
-          <div className="rewards-member-dialog__panel rewards-member-edit">
+          <div className={`${rewardsMemberPanel} grid max-w-[420px] gap-[13px]`}>
             <button
-              className="rewards-member-dialog__close"
+              className={rewardsDialogClose}
               onClick={() => setEditing(null)}
               aria-label="Close"
             >
               <X size={20} />
             </button>
-            <h2>Edit member</h2>
-            <p>Update the customer’s name or mobile number.</p>
-            <label>
+            <h2 className="m-0 type-card-title! text-(--manage-ink)">Edit member</h2>
+            <p className="m-0 text-xs text-(--manage-muted)">Update the customer’s name or mobile number.</p>
+            <label className="grid gap-[6px] text-xs font-bold text-(--manage-ink)">
               Name
               <input
+                className="min-h-[40px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[10px] text-(--manage-ink)"
                 value={editName}
                 onChange={(event) => setEditName(event.target.value)}
                 autoComplete="name"
               />
             </label>
-            <label>
+            <label className="grid gap-[6px] text-xs font-bold text-(--manage-ink)">
               Mobile number
               <input
+                className="min-h-[40px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[10px] text-(--manage-ink)"
                 value={editPhone}
                 onChange={(event) => setEditPhone(event.target.value)}
                 type="tel"
@@ -636,7 +666,7 @@ export function HospitalityRewardsMembers({
                 autoComplete="tel"
               />
             </label>
-            <footer>
+            <footer className="mt-1 flex justify-end gap-2">
               <button
                 type="button"
                 className={`manage-button ${workspaceStyleManageButton}`}
@@ -657,27 +687,28 @@ export function HospitalityRewardsMembers({
       ) : null}
       {scannerOpen ? (
         <div
-          className="rewards-scanner"
+          className={rewardsScanner}
           role="dialog"
           aria-modal="true"
           aria-label="Scan member QR"
         >
           <button
-            className="rewards-scanner__backdrop"
+            className="absolute inset-0 border-0 bg-[rgba(2,6,23,.62)]"
             type="button"
             aria-label="Close scanner"
             onClick={() => setScannerOpen(false)}
           />
-          <section className="rewards-scanner__sheet">
-            <header>
+          <section className={rewardsScannerSheet}>
+            <header className="flex items-start justify-between gap-3">
               <div>
-                <h2>Scan member QR</h2>
-                <p>
+                <h2 className="m-0 text-[17px] text-(--manage-ink)">Scan member QR</h2>
+                <p className="mt-1 mb-0 text-xs leading-[1.45] text-(--manage-muted)">
                   Use this phone’s rear camera to scan the customer’s loyalty
                   card.
                 </p>
               </div>
               <button
+                className="grid size-[34px] place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink)"
                 type="button"
                 aria-label="Close scanner"
                 onClick={() => setScannerOpen(false)}
@@ -685,27 +716,29 @@ export function HospitalityRewardsMembers({
                 <X size={19} />
               </button>
             </header>
-            <div className="rewards-scanner__camera">
-              <video ref={videoRef} muted playsInline />
-              <span>
+            <div className="relative grid min-h-[250px] place-items-center overflow-hidden rounded-xl bg-[#0f172a] text-white my-4 max-[600px]:min-h-[300px]">
+              <video className="absolute size-full object-cover" ref={videoRef} muted playsInline />
+              <span className="relative z-[1] flex items-center gap-[7px] rounded-md border border-white/55 bg-[rgba(15,23,42,.58)] px-[9px] py-[7px] text-xs">
                 <QrCode size={22} />
                 Align the QR code inside the frame
               </span>
             </div>
             {scannerMessage ? (
-              <p className="rewards-scanner__message" role="status">
+              <p className="mb-[10px] mt-0 text-xs text-[#9a5a0b]" role="status">
                 {scannerMessage}
               </p>
             ) : null}
             <form
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2 max-[600px]:grid-cols-1"
               onSubmit={(event) => {
                 event.preventDefault();
                 void openMember(manualCode);
               }}
             >
-              <label>
+              <label className="grid gap-[5px] text-xs font-bold text-(--manage-ink)">
                 Or enter member code
                 <input
+                  className="min-h-[38px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[10px] text-(--manage-ink)"
                   value={manualCode}
                   onChange={(event) => setManualCode(event.target.value)}
                   placeholder="T2C-LOYALTY:…"
@@ -723,27 +756,27 @@ export function HospitalityRewardsMembers({
         </div>
       ) : null}
       {selected ? (
-        <div className="rewards-member-dialog" role="dialog" aria-modal="true">
-          <div className="rewards-member-dialog__panel">
+        <div className={rewardsMemberDialog} role="dialog" aria-modal="true">
+          <div className={rewardsMemberPanel}>
             <button
-              className="rewards-member-dialog__close"
+              className={rewardsDialogClose}
               onClick={() => setSelected(null)}
               aria-label="Close"
             >
               <X size={20} />
             </button>
             <header>
-              <small>LOYALTY MEMBER</small>
-              <h2>{selected.name || "Loyalty customer"}</h2>
-              <p>{selected.phone}</p>
-              <div className="rewards-member-summary">
-                <span>
-                  <small>{programColumn(program)}</small>
-                  <strong>{memberValue(selected, program)}</strong>
+              <small className="text-[10px] font-bold tracking-[0.08em] text-(--manage-muted)">LOYALTY MEMBER</small>
+              <h2 className="m-0 text-xl text-(--manage-ink)">{selected.name || "Loyalty customer"}</h2>
+              <p className="mt-1 mb-0 text-sm text-(--manage-muted)">{selected.phone}</p>
+              <div className={rewardsSummary}>
+                <span className={rewardsSummaryItem}>
+                  <small className="text-[10px] font-bold tracking-[0.04em] text-(--manage-muted) uppercase">{programColumn(program)}</small>
+                  <strong className="text-sm tabular-nums text-(--manage-ink)">{memberValue(selected, program)}</strong>
                 </span>
-                <span>
-                  <small>Reward status</small>
-                  <strong>
+                <span className={rewardsSummaryItem}>
+                  <small className="text-[10px] font-bold tracking-[0.04em] text-(--manage-muted) uppercase">Reward status</small>
+                  <strong className="text-sm tabular-nums text-(--manage-ink)">
                     {programType(program) === "stamps"
                       ? selected.stampCount >= (program?.stampGoal || 0)
                         ? "Ready to redeem"
@@ -757,16 +790,16 @@ export function HospitalityRewardsMembers({
                   </strong>
                 </span>
                 {selected.expiresAt && programType(program) !== "stamps" ? (
-                  <span>
-                    <small>Expires</small>
-                    <strong>
+                  <span className={`${rewardsSummaryItem} max-[600px]:col-span-2`}>
+                    <small className="text-[10px] font-bold tracking-[0.04em] text-(--manage-muted) uppercase">Expires</small>
+                    <strong className="text-sm tabular-nums text-(--manage-ink)">
                       {new Date(selected.expiresAt).toLocaleDateString()}
                     </strong>
                   </span>
                 ) : null}
               </div>
               <a
-                className="rewards-whatsapp"
+                className="rewards-whatsapp mt-3 inline-flex w-fit items-center gap-[7px] rounded-md bg-success px-[11px] py-[9px] text-xs font-bold text-white no-underline hover:opacity-90"
                 href={`https://wa.me/${selected.phone.replace(/\D/g, "")}?text=${encodeURIComponent(whatsappReminder(selected, program))}`}
                 target="_blank"
                 rel="noreferrer"
@@ -776,13 +809,13 @@ export function HospitalityRewardsMembers({
               </a>
             </header>
             {!program?.isActive ? (
-              <p className="rewards-member-dialog__hint">
+              <p className="mt-[15px] mb-[-7px] rounded-md bg-[#fff7e8] px-3 py-[10px] text-xs leading-[1.4] text-[#815414]">
                 This loyalty program is paused. An owner must activate it before
                 staff can update this member.
               </p>
             ) : null}
-            <div className="rewards-transaction">
-              <label>
+            <div className={rewardsTransaction}>
+              <label className="grid gap-[5px] text-xs font-bold text-(--manage-ink)">
                 {programType(program) === "stamps"
                   ? "Qualifying bill amount"
                   : "Final bill amount"}{" "}
@@ -793,6 +826,7 @@ export function HospitalityRewardsMembers({
                     : ""}
                 </em>
                 <input
+                  className="min-h-[37px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[9px] text-(--manage-ink)"
                   type="number"
                   min="0"
                   step="0.01"
@@ -801,9 +835,10 @@ export function HospitalityRewardsMembers({
                   placeholder="0.00"
                 />
               </label>
-              <label>
+              <label className="grid gap-[5px] text-xs font-bold text-(--manage-ink)">
                 Receipt reference <em>recommended</em>
                 <input
+                  className="min-h-[37px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[9px] text-(--manage-ink)"
                   value={receiptReference}
                   onChange={(event) => setReceiptReference(event.target.value)}
                   placeholder="Receipt no."
@@ -829,11 +864,12 @@ export function HospitalityRewardsMembers({
                       : "Add rewards"}
               </button>
             </div>
-            <div className="rewards-transaction rewards-transaction--redeem">
+            <div className={rewardsTransactionRedeem}>
               {programType(program) === "rewards" ? (
-                <label>
+                <label className="grid gap-[5px] text-xs font-bold text-(--manage-ink)">
                   Redeem rewards amount
                   <input
+                    className="min-h-[37px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[9px] text-(--manage-ink)"
                     type="number"
                     min="0"
                     step="0.01"
@@ -843,11 +879,12 @@ export function HospitalityRewardsMembers({
                   />
                 </label>
               ) : (
-                <label>
+                <label className="grid gap-[5px] text-xs font-bold text-(--manage-ink)">
                   {programType(program) === "stamps"
                     ? "Reward available after"
                     : "Points required"}
                   <input
+                    className="min-h-[37px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[9px] text-(--manage-ink)"
                     value={
                       programType(program) === "stamps"
                         ? `${selected.stampGoal || program?.stampGoal || 0} stamps`
@@ -873,12 +910,12 @@ export function HospitalityRewardsMembers({
                   : "Redeem rewards"}
               </button>
             </div>
-            <section className="rewards-ledger">
-              <h3>Activity</h3>
+            <section className="mt-[22px]">
+              <h3 className="mt-0 mb-2 text-[15px]">Activity</h3>
               {ledger.length ? (
                 ledger.map((row) => (
-                  <div key={row.id}>
-                    <span className={row.type}>
+                  <div className="grid grid-cols-[80px_1fr] gap-x-[10px] gap-y-[3px] border-t border-(--manage-line) py-[10px]" key={row.id}>
+                    <span className={`text-xs capitalize text-(--manage-muted) ${row.type}`}>
                       {row.type === "earn"
                         ? "Added"
                         : row.type === "redeem"
@@ -887,13 +924,13 @@ export function HospitalityRewardsMembers({
                             ? "Reversed"
                             : "Expired"}
                     </span>
-                    <strong>
+                    <strong className="text-right text-success">
                       {row.amount.startsWith("-") ? "-" : "+"}
                       {programType(program) === "rewards"
                         ? money(row.amount.replace("-", ""))
                         : Number(row.amount.replace("-", "")).toLocaleString()}
                     </strong>
-                    <small>
+                    <small className="col-span-2 text-[11px] text-(--manage-muted)">
                       {new Date(row.createdAt).toLocaleString()} ·{" "}
                       {row.createdBy}
                       {row.receiptReference
@@ -903,7 +940,7 @@ export function HospitalityRewardsMembers({
                   </div>
                 ))
               ) : (
-                <p>No loyalty activity yet.</p>
+                <p className="text-sm text-(--manage-muted)">No loyalty activity yet.</p>
               )}
             </section>
           </div>

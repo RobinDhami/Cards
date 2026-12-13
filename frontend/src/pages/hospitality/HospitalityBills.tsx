@@ -8,9 +8,25 @@ import ReceiptText from "lucide-react/dist/esm/icons/receipt-text.js";
 import Search from "lucide-react/dist/esm/icons/search.js";
 import X from "lucide-react/dist/esm/icons/x.js";
 import { apiFetch, displayError, jsonBody } from "../../lib/api";
-import "./HospitalityBills.css";
 
-const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
+const billsPage = "grid max-w-[1160px] gap-5";
+const billsSummary = "grid grid-cols-2 overflow-hidden border border-(--manage-line) rounded-xl bg-(--manage-surface) min-[901px]:grid-cols-4";
+const billsSummaryItem = "flex min-h-[74px] items-center gap-3 border-b border-(--manage-line) p-[13px] min-[901px]:min-h-[86px] min-[901px]:border-b-0 min-[901px]:border-r min-[901px]:p-[18px] [&:nth-child(2n)]:border-r-0 [&:nth-last-child(-n+2)]:border-b-0 [&>span]:grid [&>span]:size-[38px] [&>span]:shrink-0 [&>span]:place-items-center [&>span]:rounded-lg [&>span]:bg-primary-soft [&>span]:text-primary max-[900px]:[&>span]:hidden";
+const billsCard = "overflow-hidden rounded-xl border border-(--manage-line) bg-(--manage-surface)";
+const billsToolbar = "flex items-stretch justify-between gap-4 px-6 py-3 pb-[18px] max-[620px]:flex-col max-[620px]:gap-[10px] max-[620px]:px-[14px] max-[620px]:py-[10px]";
+const billsTabs = "flex gap-[5px] max-[620px]:order-2 max-[620px]:grid max-[620px]:grid-cols-3 max-[620px]:overflow-hidden max-[620px]:rounded-md max-[620px]:border max-[620px]:border-(--manage-line)";
+const billsTab = "min-h-[37px] rounded-md border border-transparent px-3 text-xs font-bold text-(--manage-muted) cursor-pointer max-[620px]:min-h-[40px] max-[620px]:rounded-none max-[620px]:border-0 max-[620px]:border-r max-[620px]:border-(--manage-line) max-[620px]:last:border-r-0 [&.is-active]:border-primary [&.is-active]:bg-primary-soft [&.is-active]:text-primary";
+const billsSearch = "flex w-[260px] min-h-[39px] items-center gap-2 rounded-md border border-(--manage-line) px-[11px] text-(--manage-muted) max-[620px]:order-1 max-[620px]:w-full";
+const billsTable = "grid border-t border-(--manage-line) max-[620px]:overflow-visible max-[620px]:border-t-0";
+const billsGrid = "grid grid-cols-[minmax(210px,1.5fr)_minmax(110px,.8fr)_70px_120px_120px_58px] items-center gap-[14px] px-6 py-[13px] max-[900px]:min-w-[820px]";
+const billsRow = "grid min-h-[68px] grid-cols-[minmax(210px,1.5fr)_minmax(110px,.8fr)_70px_120px_120px_58px] items-center gap-[14px] border-0 border-t border-(--manage-line) bg-transparent px-6 text-left text-xs text-(--manage-ink) cursor-pointer hover:bg-surface-subtle max-[900px]:min-w-[820px] max-[620px]:min-w-0 max-[620px]:min-h-0 max-[620px]:grid-cols-[minmax(0,1fr)_auto] max-[620px]:gap-x-3 max-[620px]:gap-y-1 max-[620px]:px-[14px]";
+const billsStatus = "inline-flex w-max rounded-full px-[9px] py-[5px] text-[10px] font-extrabold [&.is-open]:bg-[#fff2cf] [&.is-open]:text-[#8f6711] [&.is-paid]:bg-success-soft [&.is-paid]:text-success [&.is-complimentary]:bg-success-soft [&.is-complimentary]:text-success [&.is-voided]:bg-danger-soft [&.is-voided]:text-danger [&.is-refunded]:bg-danger-soft [&.is-refunded]:text-danger";
+const billsEmpty = "grid min-h-[230px] place-items-center content-center gap-2 p-7 text-center text-(--manage-muted)";
+const billsBackdrop = "fixed inset-0 z-[70] grid justify-items-end bg-[rgba(7,17,30,.60)]";
+const billsDrawer = "grid h-dvh w-[560px] min-h-0 grid-rows-[auto_1fr_auto] border-l border-(--manage-line) bg-(--manage-surface) shadow-lg max-[620px]:w-full";
+const billsDrawerBody = "grid min-h-0 content-start gap-5 overflow-y-auto overscroll-contain px-6 py-5 max-[620px]:px-[17px]";
+const billsDrawerHeader = "flex items-start justify-between gap-4 border-b border-(--manage-line) px-6 py-[21px] max-[620px]:px-[17px]";
+const billsField = "min-h-[40px] w-full rounded-md border border-(--manage-line) bg-(--manage-surface) px-[10px] text-(--manage-ink)";
 
 type BillItem = {
   id: number;
@@ -318,23 +334,23 @@ export function HospitalityBills({
   }
 
   return (
-    <div className="hospitality-bills-page">
+    <div className={billsPage}>
       {error ? (
-        <div className="manage-alert" role="alert">
+        <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs" role="alert">
           {error}
         </div>
       ) : null}
       {notice ? (
-        <div className="manage-alert is-success" role="status">
+        <div className="manage-alert is-success flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs" role="status">
           {notice}
         </div>
       ) : null}
 
       <section
-        className="hospitality-bill-summary"
+        className={billsSummary}
         aria-label="Billing summary"
       >
-        <article>
+        <article className={billsSummaryItem}>
           <span>
             <FileText size={18} />
           </span>
@@ -343,7 +359,7 @@ export function HospitalityBills({
             <strong>{summary.open}</strong>
           </div>
         </article>
-        <article>
+        <article className={billsSummaryItem}>
           <span>
             <ReceiptText size={18} />
           </span>
@@ -352,7 +368,7 @@ export function HospitalityBills({
             <strong>Rs. {money(summary.openTotal)}</strong>
           </div>
         </article>
-        <article>
+        <article className={billsSummaryItem}>
           <span>
             <CheckCircle2 size={18} />
           </span>
@@ -361,7 +377,7 @@ export function HospitalityBills({
             <strong>{summary.paidToday}</strong>
           </div>
         </article>
-        <article>
+        <article className={billsSummaryItem}>
           <span>
             <Banknote size={18} />
           </span>
@@ -372,37 +388,38 @@ export function HospitalityBills({
         </article>
       </section>
 
-      <section className="hospitality-bills-card">
-        <header>
+      <section className={billsCard}>
+        <header className="px-6 pt-5 pb-3 max-[620px]:px-[14px]">
           <div>
-            <h2>Bills</h2>
-            <p>Settle a whole table session and keep its receipt history.</p>
+            <h2 className="m-0 type-card-title! text-(--manage-ink)">Bills</h2>
+            <p className="mt-1 mb-0 text-xs text-(--manage-muted)">Settle a whole table session and keep its receipt history.</p>
           </div>
         </header>
-        <div className="hospitality-bills-toolbar">
-          <nav aria-label="Bill status">
+        <div className={billsToolbar}>
+          <nav className={billsTabs} aria-label="Bill status">
             <button
-              className={scope === "open" ? "is-active" : ""}
+              className={`${billsTab} ${scope === "open" ? "is-active" : ""}`}
               onClick={() => setScope("open")}
             >
               Open
             </button>
             <button
-              className={scope === "paid" ? "is-active" : ""}
+              className={`${billsTab} ${scope === "paid" ? "is-active" : ""}`}
               onClick={() => setScope("paid")}
             >
               Paid
             </button>
             <button
-              className={scope === "closed" ? "is-active" : ""}
+              className={`${billsTab} ${scope === "closed" ? "is-active" : ""}`}
               onClick={() => setScope("closed")}
             >
               Voided & refunded
             </button>
           </nav>
-          <label>
+          <label className={billsSearch}>
             <Search size={16} />
             <input
+              className="w-full border-0 bg-transparent outline-0 text-xs text-(--manage-ink)"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search bill or table"
@@ -411,11 +428,11 @@ export function HospitalityBills({
           </label>
         </div>
         <div
-          className="hospitality-bills-table"
+          className={billsTable}
           role="table"
           aria-label={`${scope} bills`}
         >
-          <div className="hospitality-bills-head" role="row">
+          <div className={`${billsGrid} max-[620px]:hidden text-[10px] font-extrabold tracking-[0.06em] text-(--manage-muted) uppercase`} role="row">
             <span>Bill</span>
             <span>Table</span>
             <span>Orders</span>
@@ -428,6 +445,7 @@ export function HospitalityBills({
               type="button"
               role="row"
               key={bill.id}
+              className={billsRow}
               onClick={() => openBill(bill)}
             >
               <span>
@@ -439,7 +457,7 @@ export function HospitalityBills({
               <span>{bill.table}</span>
               <span>{bill.orders.length}</span>
               <span>
-                <em className={`is-${bill.status}`}>
+                <em className={`${billsStatus} is-${bill.status}`}>
                   {statusLabel[bill.status]}
                 </em>
               </span>
@@ -450,7 +468,7 @@ export function HospitalityBills({
             </button>
           ))}
           {!loading && !visibleBills.length ? (
-            <div className="hospitality-bills-empty">
+            <div className={billsEmpty}>
               <ReceiptText size={42} />
               <strong>
                 {scope === "open"
@@ -470,18 +488,18 @@ export function HospitalityBills({
       </section>
 
       {selected ? (
-        <div className="hospitality-bill-backdrop" role="presentation">
+        <div className={billsBackdrop} role="presentation">
           <section
-            className="hospitality-bill-drawer"
+            className={billsDrawer}
             role="dialog"
             aria-modal="true"
             aria-labelledby="bill-drawer-title"
           >
-            <header>
+            <header className={billsDrawerHeader}>
               <div>
-                <small>{selected.table.toUpperCase()}</small>
-                <h2 id="bill-drawer-title">{selected.number}</h2>
-                <p>
+                <small className="text-[10px] font-extrabold tracking-[0.08em] text-(--manage-muted)">{selected.table.toUpperCase()}</small>
+                <h2 className="mt-1 mb-0.5 type-card-title! text-(--manage-ink)" id="bill-drawer-title">{selected.number}</h2>
+                <p className="m-0 text-xs text-(--manage-muted)">
                   {selected.orders.length} order
                   {selected.orders.length === 1 ? "" : "s"} in this table
                   session
@@ -489,18 +507,19 @@ export function HospitalityBills({
               </div>
               <button
                 type="button"
+                className="border-0 bg-transparent text-(--manage-muted) cursor-pointer"
                 onClick={() => setSelected(null)}
                 aria-label="Close bill"
               >
                 <X size={20} />
               </button>
             </header>
-            <div className="hospitality-bill-drawer-body">
-              <section className="hospitality-bill-orders">
-                <h3>Order details</h3>
+            <div className={billsDrawerBody}>
+              <section className="grid gap-[10px]">
+                <h3 className="m-0 mb-[10px] text-sm text-(--manage-ink)">Order details</h3>
                 {selected.orders.map((order) => (
-                  <article key={order.id}>
-                    <header>
+                  <article className="overflow-hidden rounded-md border border-(--manage-line)" key={order.id}>
+                    <header className="flex items-start justify-between gap-3 px-3 py-[10px] bg-surface-subtle text-(--manage-ink) text-[11px]">
                       <strong>Order #{order.number}</strong>
                       <small>
                         {new Date(order.createdAt).toLocaleTimeString([], {
@@ -510,7 +529,7 @@ export function HospitalityBills({
                       </small>
                     </header>
                     {order.items.map((item) => (
-                      <div key={item.id}>
+                      <div className="flex items-start justify-between gap-3 border-t border-(--manage-line) px-3 py-[10px] text-xs text-(--manage-ink)" key={item.id}>
                         <span>
                           {item.quantity}× {item.name}
                           {item.note ? <small>{item.note}</small> : null}
@@ -523,16 +542,17 @@ export function HospitalityBills({
                   </article>
                 ))}
               </section>
-              <section className="hospitality-bill-totals">
-                <div>
+              <section className="grid gap-[9px] border-y border-(--manage-line) py-[17px]">
+                <div className="flex items-center justify-between gap-4 text-xs text-(--manage-muted)">
                   <span>Subtotal</span>
                   <strong>Rs. {money(selected.subtotal)}</strong>
                 </div>
                 {selected.status === "open" && canManageBills ? (
                   <>
-                    <label>
+                    <label className="flex items-center justify-between gap-4 text-xs text-(--manage-muted)">
                       <span>Service charge</span>
                       <input
+                        className="w-[120px] min-h-[37px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[9px] text-right text-(--manage-ink)"
                         type="number"
                         min="0"
                         step="0.01"
@@ -542,9 +562,10 @@ export function HospitalityBills({
                         }
                       />
                     </label>
-                    <label>
+                    <label className="flex items-center justify-between gap-4 text-xs text-(--manage-muted)">
                       <span>Discount</span>
                       <input
+                        className="w-[120px] min-h-[37px] rounded-md border border-(--manage-line) bg-(--manage-surface) px-[9px] text-right text-(--manage-ink)"
                         type="number"
                         min="0"
                         step="0.01"
@@ -555,17 +576,17 @@ export function HospitalityBills({
                   </>
                 ) : (
                   <>
-                    <div>
+                    <div className="flex items-center justify-between gap-4 text-xs text-(--manage-muted)">
                       <span>Service charge</span>
                       <strong>Rs. {money(selected.serviceChargeAmount)}</strong>
                     </div>
-                    <div>
+                    <div className="flex items-center justify-between gap-4 text-xs text-(--manage-muted)">
                       <span>Discount</span>
                       <strong>− Rs. {money(selected.discountAmount)}</strong>
                     </div>
                   </>
                 )}
-                <div className="is-total">
+                <div className="mt-1 flex items-center justify-between gap-4 border-t border-(--manage-line) pt-[13px] text-xs font-bold text-(--manage-ink)">
                   <span>Final total</span>
                   <strong>
                     Rs.{" "}
@@ -580,42 +601,44 @@ export function HospitalityBills({
                 </div>
               </section>
               {selected.status === "open" ? (
-                <section className="hospitality-bill-payment">
-                  <h3>Collect payment</h3>
-                  <div className="hospitality-payment-methods">
+                <section className="grid gap-3">
+                  <h3 className="m-0 mb-[10px] text-sm text-(--manage-ink)">Collect payment</h3>
+                  <div className="grid grid-cols-3 gap-2 max-[620px]:grid-cols-1">
                     <button
-                      className={method === "cash" ? "is-active" : ""}
+                      className={`flex min-h-[44px] items-center justify-center gap-[6px] rounded-md border border-(--manage-line) text-[11px] font-bold text-(--manage-muted) cursor-pointer ${method === "cash" ? "is-active border-primary bg-primary-soft text-primary" : "bg-transparent"}`}
                       onClick={() => setMethod("cash")}
                     >
                       <Banknote size={17} />
                       Cash
                     </button>
                     <button
-                      className={method === "online" ? "is-active" : ""}
+                      className={`flex min-h-[44px] items-center justify-center gap-[6px] rounded-md border border-(--manage-line) text-[11px] font-bold text-(--manage-muted) cursor-pointer ${method === "online" ? "is-active border-primary bg-primary-soft text-primary" : "bg-transparent"}`}
                       onClick={() => setMethod("online")}
                     >
                       <CreditCard size={17} />
                       Online
                     </button>
                     {canManageBills ? <button
-                      className={method === "complimentary" ? "is-active" : ""}
+                      className={`flex min-h-[44px] items-center justify-center gap-[6px] rounded-md border border-(--manage-line) text-[11px] font-bold text-(--manage-muted) cursor-pointer ${method === "complimentary" ? "is-active border-primary bg-primary-soft text-primary" : "bg-transparent"}`}
                       onClick={() => setMethod("complimentary")}
                     >
                       <CheckCircle2 size={17} />
                       Complimentary
                     </button> : null}
                   </div>
-                  <label>
+                  <label className="grid gap-[6px] text-[11px] font-bold text-(--manage-ink)">
                     Payment reference <small>optional</small>
                     <input
+                      className={billsField}
                       value={reference}
                       onChange={(event) => setReference(event.target.value)}
                       placeholder="Transaction or note reference"
                     />
                   </label>
-                  {canManageBills ? <label>
+                  {canManageBills ? <label className="grid gap-[6px] text-[11px] font-bold text-(--manage-ink)">
                     Change reason <small>recommended for discounts</small>
                     <input
+                      className={billsField}
                       value={reason}
                       onChange={(event) => setReason(event.target.value)}
                       placeholder="Why were charges changed?"
@@ -624,8 +647,8 @@ export function HospitalityBills({
                 </section>
               ) : (
                 <>
-                  <section className="hospitality-bill-payment-summary">
-                    <em className={`is-${selected.status}`}>
+                  <section className="grid justify-items-start gap-[7px]">
+                    <em className={`${billsStatus} is-${selected.status}`}>
                       {statusLabel[selected.status]}
                     </em>
                     {selected.payments.map((payment) => (
@@ -641,9 +664,10 @@ export function HospitalityBills({
                   </section>
                   {canManageBills && (selected.status === "paid" ||
                   selected.status === "complimentary") ? (
-                    <label className="hospitality-bill-refund-reason">
+                    <label className="grid gap-[7px] text-sm font-bold text-(--manage-ink)">
                       Refund reason <small>required</small>
                       <input
+                        className={billsField}
                         value={reason}
                         onChange={(event) => setReason(event.target.value)}
                         placeholder="Why is this bill being refunded?"
@@ -651,16 +675,17 @@ export function HospitalityBills({
                     </label>
                   ) : null}
                   {canManageBills && selected.status === "paid" && loyalty.isActive ? (
-                    <section className="hospitality-bill-loyalty">
-                      <h3>Loyalty</h3>
+                    <section className="grid gap-[9px] border-t border-(--manage-line) pt-4">
+                      <h3 className="m-0 text-sm text-(--manage-ink)">Loyalty</h3>
                       {selected.loyaltyRewarded ? (
                         <p>
                           <CheckCircle2 size={16} /> Loyalty credit has already
                           been added for this bill.
                         </p>
                       ) : (
-                        <div>
+                        <div className="grid grid-cols-[1fr_auto] gap-2 max-[620px]:grid-cols-1">
                           <input
+                            className={billsField}
                             value={memberCode}
                             onChange={(event) =>
                               setMemberCode(event.target.value)
@@ -668,7 +693,7 @@ export function HospitalityBills({
                             placeholder="Scan or enter member code"
                           />
                           <button
-                            className={`manage-button ${workspaceStyleManageButton}`}
+                            className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                             type="button"
                             disabled={saving || !memberCode.trim()}
                             onClick={() =>
@@ -691,11 +716,11 @@ export function HospitalityBills({
                 </>
               )}
             </div>
-            <footer>
+            <footer className="flex items-center gap-[9px] border-t border-(--manage-line) px-6 py-[14px] max-[620px]:grid max-[620px]:grid-cols-2 max-[620px]:px-[17px] [&_.manage-button]:max-[620px]:w-full [&>span]:flex-1 [&>span]:max-[620px]:hidden">
               {selected.status === "open" ? (
                 <>
                   {canManageBills ? <button
-                    className={`manage-button is-danger ${workspaceStyleManageButton}`}
+                    className="manage-button is-danger inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                     type="button"
                     disabled={saving || reason.trim().length < 3}
                     onClick={() => void mutate("void", { reason })}
@@ -704,7 +729,7 @@ export function HospitalityBills({
                   </button> : null}
                   <span />
                   {canManageBills ? <button
-                    className={`manage-button ${workspaceStyleManageButton}`}
+                    className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                     type="button"
                     disabled={saving}
                     onClick={() => void saveCharges()}
@@ -712,7 +737,7 @@ export function HospitalityBills({
                     Save charges
                   </button> : null}
                   <button
-                    className={`manage-button is-primary ${workspaceStyleManageButton}`}
+                    className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                     type="button"
                     disabled={saving}
                     onClick={() => void settle()}
@@ -725,7 +750,7 @@ export function HospitalityBills({
               ) : (
                 <>
                   {canManageBills ? <button
-                    className={`manage-button is-danger ${workspaceStyleManageButton}`}
+                    className="manage-button is-danger inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                     type="button"
                     disabled={
                       saving ||
@@ -739,7 +764,7 @@ export function HospitalityBills({
                   </button> : null}
                   <span />
                   <button
-                    className={`manage-button is-primary ${workspaceStyleManageButton}`}
+                    className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60"
                     type="button"
                     disabled={!selected.receipt}
                     onClick={() => printReceipt(selected)}
