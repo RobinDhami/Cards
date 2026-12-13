@@ -415,14 +415,14 @@ export function ProfessionalProfileList() {
       userRole={workspace.role}
       accent="#0f766e"
       actions={(
-        <a className="manage-button is-primary" href="/dashboard/professional-cards/add/">
+        <a className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href="/dashboard/professional-cards/add/">
           <Plus size={14} />
           New profile
         </a>
       )}
     >
-      {error ? <div className="manage-alert">{error}</div> : null}
-      <section className="professional-list-toolbar manage-card">
+      {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+      <section className="professional-list-toolbar manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
         <label>
           <Search size={15} aria-hidden="true" />
           <input
@@ -434,7 +434,7 @@ export function ProfessionalProfileList() {
         <span>{profiles.length} shown</span>
       </section>
 
-      <section className="professional-table-wrap manage-card">
+      <section className="professional-table-wrap manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
         {loading ? (
           <div className="professional-empty-row">Loading profiles…</div>
         ) : profiles.length === 0 ? (
@@ -678,7 +678,7 @@ export function ProfessionalProfileEditor() {
     }
   }
 
-  if (loading) return <div className="manage-state">Loading profile editor…</div>
+  if (loading) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">Loading profile editor…</div>
 
   const ownerLabel = route.isOwner ? 'My Professional Card' : (profileId ? 'Edit Professional Card' : 'Create Professional Card')
   const lookingFor = new Set(fieldString(fields.looking_for).split(',').filter(Boolean))
@@ -702,7 +702,7 @@ export function ProfessionalProfileEditor() {
       userRole={route.isOwner ? 'Profile owner' : workspace.role}
       accent={fieldString(fields.accent_color) || '#0f766e'}
       actions={publicUrl ? (
-        <a className="manage-button" href={publicUrl} target="_blank" rel="noreferrer">
+        <a className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={publicUrl} target="_blank" rel="noreferrer">
           <Eye size={14} />
           Preview
         </a>
@@ -710,8 +710,8 @@ export function ProfessionalProfileEditor() {
       notificationsHref={route.isOwner ? '/connections/' : undefined}
     >
       <form onSubmit={saveProfile}>
-        {error ? <div className="manage-alert professional-message">{error}</div> : null}
-        {success ? <div className="manage-alert is-success professional-message">{success}</div> : null}
+        {error ? <div className="manage-alert professional-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+        {success ? <div className="manage-alert is-success professional-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{success}</div> : null}
 
         {route.isOwner && profileId ? (
           <section className="professional-owner-analytics" aria-labelledby="owner-analytics-title">
@@ -870,7 +870,7 @@ export function ProfessionalProfileEditor() {
         <FormSection
           title={isOrganizationProfile ? 'What We Offer' : 'Skills and services'}
           description={isOrganizationProfile ? 'Add the organization’s most important programs, products, services, or solutions.' : 'Skills and professional services shown on the Modern profile.'}
-          actions={<button className="manage-button" type="button" onClick={() => setServices((current) => [...current, { title: '', description: '', icon: 'briefcase', link: '', display_order: current.length }])}><Plus size={13} /> Add offering</button>}
+          actions={<button className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="button" onClick={() => setServices((current) => [...current, { title: '', description: '', icon: 'briefcase', link: '', display_order: current.length }])}><Plus size={13} /> Add offering</button>}
         >
           {services.length === 0 ? <EmptyRow>Add the services visitors can request from this profile.</EmptyRow> : (
             <div className="professional-repeat-list">
@@ -904,7 +904,7 @@ export function ProfessionalProfileEditor() {
             <FormSection
               title={isOrganizationProfile ? 'Featured Work (optional)' : 'Highlights'}
               description={isOrganizationProfile ? 'Optional proof such as a collection, program, campaign, facility, or completed project.' : 'Each highlight has its own organization, project link, photo, and description. No logo field is used.'}
-              actions={<button className="manage-button" type="button" onClick={() => setPortfolio((current) => [...current, { title: '', highlight_type: 'project', organization: '', period: '', description: '', link: '', display_order: current.length }])}><Plus size={13} /> Add highlight</button>}
+              actions={<button className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="button" onClick={() => setPortfolio((current) => [...current, { title: '', highlight_type: 'project', organization: '', period: '', description: '', link: '', display_order: current.length }])}><Plus size={13} /> Add highlight</button>}
             >
               {portfolio.length === 0 ? <EmptyRow>Add projects, achievements, or work highlights.</EmptyRow> : (
                 <div className="professional-repeat-list">
@@ -938,7 +938,7 @@ export function ProfessionalProfileEditor() {
             {!isOrganizationProfile ? (
               <FormSection
                 title="Testimonials"
-                actions={<button className="manage-button" type="button" onClick={() => setTestimonials((current) => [...current, { client_name: '', client_role: '', organization: '', review_text: '', rating: 5, display_order: current.length }])}><Plus size={13} /> Add testimonial</button>}
+                actions={<button className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="button" onClick={() => setTestimonials((current) => [...current, { client_name: '', client_role: '', organization: '', review_text: '', rating: 5, display_order: current.length }])}><Plus size={13} /> Add testimonial</button>}
               >
                 {testimonials.length === 0 ? <EmptyRow>Add recommendations when they are available.</EmptyRow> : (
                   <div className="professional-repeat-list">
@@ -964,7 +964,7 @@ export function ProfessionalProfileEditor() {
           <FormSection
             title="Documents"
             description="Keep no more than two documents public."
-            actions={<button className="manage-button" type="button" onClick={() => setDocuments((current) => [...current, { title: '', document_type: 'other', is_public: true, display_order: current.length }])}><Plus size={13} /> Add document</button>}
+            actions={<button className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="button" onClick={() => setDocuments((current) => [...current, { title: '', document_type: 'other', is_public: true, display_order: current.length }])}><Plus size={13} /> Add document</button>}
           >
             {documents.length === 0 ? <EmptyRow>Add a CV, brochure, certificate, or portfolio document.</EmptyRow> : (
               <div className="professional-repeat-list">
@@ -1004,8 +1004,8 @@ export function ProfessionalProfileEditor() {
         ) : null}
 
         <div className="form-actions">
-          <a className="manage-button" href={route.isOwner ? publicUrl || `/p/${route.slug}/` : '/dashboard/professional-cards/'}>Cancel</a>
-          <button className="manage-button is-primary" type="submit" disabled={saving}>
+          <a className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={route.isOwner ? publicUrl || `/p/${route.slug}/` : '/dashboard/professional-cards/'}>Cancel</a>
+          <button className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="submit" disabled={saving}>
             <Save size={14} />
             {saving ? 'Saving…' : 'Save profile'}
           </button>
@@ -1051,14 +1051,14 @@ export function ProfessionalProfileDelete() {
       userRole={workspace.role}
       accent="#0f766e"
     >
-      <section className="professional-delete-card manage-card">
+      <section className="professional-delete-card manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
         <Trash2 size={24} />
         <h2>{profile?.fullName || 'Professional profile'}</h2>
         <p>This removes the public profile and its services, highlights, testimonials, and documents.</p>
-        {error ? <div className="manage-alert">{error}</div> : null}
+        {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
         <div>
-          <a className="manage-button" href={profile ? `/p/${profile.slug}/edit/` : '/dashboard/professional-cards/'}>Cancel</a>
-          <button className="manage-button is-danger" type="button" onClick={remove} disabled={deleting}>
+          <a className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={profile ? `/p/${profile.slug}/edit/` : '/dashboard/professional-cards/'}>Cancel</a>
+          <button className="manage-button is-danger inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="button" onClick={remove} disabled={deleting}>
             {deleting ? 'Deleting…' : 'Delete permanently'}
           </button>
         </div>
@@ -1119,7 +1119,7 @@ export function ProfessionalEditLogin() {
         </a>
         <h1>Edit profile</h1>
         <p>Log in with the account that manages {profileName} to update this networking card.</p>
-        {error ? <div className="manage-alert">{error}</div> : null}
+        {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
         <label>
           <span>Username</span>
           <input

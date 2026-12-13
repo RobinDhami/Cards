@@ -36,7 +36,7 @@ export function PlatformTickets() {
     } catch (reason) { setError(displayError(reason)) }
   }
 
-  if (!data) return <div className="manage-state">{error || 'Loading tickets…'}</div>
+  if (!data) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error || 'Loading tickets…'}</div>
 
   return (
     <ManageShell brand="Tap2Connect" logo={brandLogo} nav={platformNavigation(data.platformAccess.allowedModules)} title="Tickets" userName={data.user.displayName} userRole={data.user.roleLabel}>
@@ -48,7 +48,7 @@ export function PlatformTickets() {
           </div>
           <span>{tickets.length} {tickets.length === 1 ? 'ticket' : 'tickets'}</span>
         </div>
-        <section className="manage-card platform-ticket-list" aria-label="Support tickets">
+        <section className="manage-card platform-ticket-list [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" aria-label="Support tickets">
           <div className="platform-ticket-head"><span>Ticket</span><span>Organization</span><span>Category</span><span>Priority</span><span>Status</span><span>Updated</span></div>
           {tickets.map((ticket) => (
             <article key={ticket.id} className="platform-ticket-row">

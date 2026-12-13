@@ -73,7 +73,7 @@ function LoginForm({ surface }: { surface: LoginSurface }) {
             : 'Login to manage your Tap2Connect profiles, cards, and workspace.'}
         </p>
 
-        {error ? <div className="manage-alert">{error}</div> : null}
+        {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
 
         <form className="auth-form" onSubmit={submit}>
           <div className="auth-field">
@@ -178,7 +178,7 @@ export function WorkspaceChooser() {
       <section className="auth-card workspace-chooser" aria-labelledby="workspace-title">
         <h1 id="workspace-title">Choose workspace</h1>
         <p className="auth-copy">Select the workspace you want to open.</p>
-        {error ? <div className="manage-alert">{error}</div> : null}
+        {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
         {choices.length ? (
           <div className="workspace-choice-list">
             {choices.map((choice) => (
@@ -189,7 +189,7 @@ export function WorkspaceChooser() {
               </button>
             ))}
           </div>
-        ) : <div className="manage-alert">This account has no available workspaces.</div>}
+        ) : <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">This account has no available workspaces.</div>}
       </section>
     </main>
   )

@@ -36,7 +36,7 @@ export function HospitalityActivityNotifications({ organizationId }: { organizat
   }
 
   return <div className="hospitality-notification-control">
-    <button className="manage-icon-button" type="button" title="Recent activity" aria-label="Recent activity" aria-expanded={open} onClick={() => void toggle()}><Bell size={17} /></button>
+    <button className="manage-icon-button inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" type="button" title="Recent activity" aria-label="Recent activity" aria-expanded={open} onClick={() => void toggle()}><Bell size={17} /></button>
     {open ? <section className="hospitality-notification-popover" role="dialog" aria-label="Recent activity notifications">
       <header><strong>Recent activity</strong></header>
       <div className="hospitality-notification-list">

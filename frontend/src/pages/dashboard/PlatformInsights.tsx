@@ -81,7 +81,7 @@ function PlatformShell({ context, title, subtitle, children }: {
 }
 
 function LoadingState({ error, label }: { error: string; label: string }) {
-  return <div className="manage-state">{error || `Loading ${label}…`}</div>
+  return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error || `Loading ${label}…`}</div>
 }
 
 export function PlatformActivity() {
@@ -106,7 +106,7 @@ export function PlatformActivity() {
   return (
     <PlatformShell context={data} title="Activity" subtitle="Recent reliable changes across the platform">
       <div className="platform-insights-page">
-        <section className="manage-card platform-activity-card">
+        <section className="manage-card platform-activity-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <header className="platform-section-heading">
             <div><h2>Recent platform activity</h2><p>Created, published, and assigned records ordered by timestamp</p></div>
             <span aria-live="polite">{visibleActivity.length} {visibleActivity.length === 1 ? 'event' : 'events'}</span>
@@ -140,7 +140,7 @@ export function PlatformActivity() {
 
 function ReportMetric({ icon: MetricIcon, label, value }: { icon: Icon; label: string; value: number }) {
   return (
-    <article className="manage-card platform-report-metric">
+    <article className="manage-card platform-report-metric [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
       <span><MetricIcon size={18} aria-hidden="true" /></span>
       <div><small>{label}</small><strong>{numberFormatter.format(value)}</strong></div>
     </article>
@@ -174,7 +174,7 @@ export function PlatformReports() {
         </section>
 
         <section className="platform-report-grid">
-          <article className="manage-card platform-growth-report">
+          <article className="manage-card platform-growth-report [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
             <header className="platform-section-heading"><div><h2>Platform additions</h2><p>Organizations and members added over the last six months</p></div></header>
             <div className="platform-report-legend"><span className="is-members">Members</span><span className="is-organizations">Organizations</span></div>
             <div className="platform-growth-bars">
@@ -190,7 +190,7 @@ export function PlatformReports() {
             </div>
           </article>
 
-          <article className="manage-card platform-composition-report">
+          <article className="manage-card platform-composition-report [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
             <header className="platform-section-heading"><div><h2>Member composition</h2><p>Current organization-member distribution</p></div><span>{numberFormatter.format(totalMembers)} total</span></header>
             <div className="platform-composition-bars">
               {data.memberComposition.map((item) => {
@@ -205,7 +205,7 @@ export function PlatformReports() {
             </div>
           </article>
 
-          <article className="manage-card platform-ranking-report">
+          <article className="manage-card platform-ranking-report [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
             <header className="platform-section-heading"><div><h2>Top organizations</h2><p>Ranked by current organization member count</p></div></header>
             {data.organizationsByMemberCount.length > 0 ? (
               <div className="platform-report-ranking">

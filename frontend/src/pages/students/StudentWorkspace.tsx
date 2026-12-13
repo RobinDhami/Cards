@@ -138,7 +138,7 @@ function Metric({
   icon: ReactNode
 }) {
   return (
-    <article className="student-owner-metric manage-card">
+    <article className="student-owner-metric manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
       <span>{icon}</span>
       <div><small>{label}</small><strong>{value}</strong></div>
     </article>
@@ -179,7 +179,7 @@ export function StudentOwnerDashboard() {
     }
   }
 
-  if (!dashboard) return <div className="manage-state">{error || 'Loading profile dashboard…'}</div>
+  if (!dashboard) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error || 'Loading profile dashboard…'}</div>
   const passwordChangeRequired = dashboard.stats.passwordChangeRequired
 
   return (
@@ -193,12 +193,12 @@ export function StudentOwnerDashboard() {
       userName={String(dashboard.profile.fields.name)}
       userRole="Profile owner"
       accent="#3154d7"
-      actions={<a className="manage-button" href={dashboard.profile.publicUrl} target="_blank" rel="noreferrer"><Eye size={14} />View card</a>}
+      actions={<a className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={dashboard.profile.publicUrl} target="_blank" rel="noreferrer"><Eye size={14} />View card</a>}
     >
-      {error ? <div className="manage-alert student-owner-message">{error}</div> : null}
-      {message ? <div className="manage-alert is-success student-owner-message">{message}</div> : null}
-      {passwordChangeRequired ? <div className="manage-alert student-owner-message">Set a new password before using your profile workspace.</div> : null}
-      <section className="student-owner-summary manage-card">
+      {error ? <div className="manage-alert student-owner-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+      {message ? <div className="manage-alert is-success student-owner-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{message}</div> : null}
+      {passwordChangeRequired ? <div className="manage-alert student-owner-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">Set a new password before using your profile workspace.</div> : null}
+      <section className="student-owner-summary manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
         <div>
           <span>{dashboard.profile.profilePhoto ? <img src={dashboard.profile.profilePhoto} alt="" /> : <UserRound size={23} />}</span>
           <div>
@@ -221,7 +221,7 @@ export function StudentOwnerDashboard() {
       </section>
 
       <section className="student-owner-grid">
-        <article className="manage-card student-owner-chart">
+        <article className="manage-card student-owner-chart [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <div><h2>Last 7 days</h2><p>Views, contact actions, and downloads</p></div>
           <div className="student-bars">
             {dashboard.daily.map((day) => {
@@ -236,7 +236,7 @@ export function StudentOwnerDashboard() {
             })}
           </div>
         </article>
-        <article className="manage-card student-owner-activity">
+        <article className="manage-card student-owner-activity [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <div><h2>Recent activity</h2><p>Latest events on your card</p></div>
           {dashboard.recent.length === 0 ? <p className="student-no-activity">Activity appears after the card is opened.</p> : dashboard.recent.map((item) => (
             <div key={item.id}>
@@ -248,19 +248,19 @@ export function StudentOwnerDashboard() {
         </article>
       </section>
 
-      <section className="student-owner-tools manage-card">
+      <section className="student-owner-tools manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
         <div>
           <h2>Profile tools</h2>
           <p>Keep your identity current and secure.</p>
         </div>
-        {!passwordChangeRequired ? <a className="manage-button is-primary" href={`/student/edit/${studentId}`}><Edit3 size={14} />Edit profile</a> : null}
-        <button className="manage-button" type="button" onClick={() => setPasswordOpen((current) => !current)}><ShieldCheck size={14} />{passwordChangeRequired ? 'Set password' : 'Change password'}</button>
-        {!passwordChangeRequired ? <a className="manage-button" href={dashboard.profile.publicUrl}><QrCode size={14} />Open card</a> : null}
+        {!passwordChangeRequired ? <a className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={`/student/edit/${studentId}`}><Edit3 size={14} />Edit profile</a> : null}
+        <button className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="button" onClick={() => setPasswordOpen((current) => !current)}><ShieldCheck size={14} />{passwordChangeRequired ? 'Set password' : 'Change password'}</button>
+        {!passwordChangeRequired ? <a className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={dashboard.profile.publicUrl}><QrCode size={14} />Open card</a> : null}
       </section>
 
       {(passwordOpen || passwordChangeRequired) ? (
         <form
-          className="student-password-panel manage-card"
+          className="student-password-panel manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)"
           onSubmit={(event) => {
             event.preventDefault()
             action({ action: 'change_password', ...passwords })
@@ -272,7 +272,7 @@ export function StudentOwnerDashboard() {
             <Field label="New password"><TextInput type="password" value={passwords.newPassword} onChange={(event) => setPasswords((current) => ({ ...current, newPassword: event.target.value }))} required /></Field>
             <Field label="Confirm password"><TextInput type="password" value={passwords.confirmPassword} onChange={(event) => setPasswords((current) => ({ ...current, confirmPassword: event.target.value }))} required /></Field>
           </div>
-          <button className="manage-button is-primary" type="submit">Update password</button>
+          <button className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="submit">Update password</button>
         </form>
       ) : null}
     </ManageShell>
@@ -478,7 +478,7 @@ export function StudentEditor() {
     }
   }
 
-  if (!profile) return <div className="manage-state">{error || 'Loading profile editor...'}</div>
+  if (!profile) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error || 'Loading profile editor...'}</div>
 
   const selectedSocials = new Set(fieldString(fields, 'social_stack').split(',').map((item) => item.trim()).filter(Boolean))
   const isClubProfile = profile.organizationType === 'club'
@@ -500,8 +500,8 @@ export function StudentEditor() {
       </header>
 
       <form className="student-edit-form" onSubmit={save}>
-        {error ? <div className="manage-alert student-owner-message">{error}</div> : null}
-        {success ? <div className="manage-alert is-success student-owner-message">{success}</div> : null}
+        {error ? <div className="manage-alert student-owner-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+        {success ? <div className="manage-alert is-success student-owner-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{success}</div> : null}
 
         <section className="student-edit-preview">
           {canEditCover ? (
@@ -730,7 +730,7 @@ export function LegacyStudentEditor() {
     }
   }
 
-  if (!profile) return <div className="manage-state">{error || 'Loading profile editor…'}</div>
+  if (!profile) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error || 'Loading profile editor…'}</div>
   const isClubProfile = profile.organizationType === 'club'
 
   return (
@@ -744,11 +744,11 @@ export function LegacyStudentEditor() {
       userName={String(fields.name)}
       userRole={profile.canManageSchoolFields ? 'School administrator' : 'Profile owner'}
       accent="#3154d7"
-      actions={<a className="manage-button" href={profile.publicUrl} target="_blank" rel="noreferrer"><Eye size={14} />Preview</a>}
+      actions={<a className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={profile.publicUrl} target="_blank" rel="noreferrer"><Eye size={14} />Preview</a>}
     >
       <form onSubmit={save}>
-        {error ? <div className="manage-alert student-owner-message">{error}</div> : null}
-        {success ? <div className="manage-alert is-success student-owner-message">{success}</div> : null}
+        {error ? <div className="manage-alert student-owner-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+        {success ? <div className="manage-alert is-success student-owner-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{success}</div> : null}
 
         <FormSection title="Profile identity" description="Main identity and contact details shown on the digital card.">
           <div className="form-grid">
@@ -830,8 +830,8 @@ export function LegacyStudentEditor() {
         </FormSection>
 
         <div className="form-actions">
-          <a className="manage-button" href={`/student/${studentId}/manage/`}>Cancel</a>
-          <button className="manage-button is-primary" type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save profile'}</button>
+          <a className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={`/student/${studentId}/manage/`}>Cancel</a>
+          <button className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save profile'}</button>
         </div>
       </form>
     </ManageShell>
@@ -868,10 +868,10 @@ export function StudentEditLogin() {
         <span><ShieldCheck size={23} /></span>
         <h1>Manage digital profile</h1>
         <p>Use the profile username and password provided by your organization.</p>
-        {error ? <div className="manage-alert">{error}</div> : null}
+        {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
         <Field label="Username"><TextInput value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" required /></Field>
         <Field label="Password"><TextInput type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required /></Field>
-        <button className="manage-button is-primary" type="submit" disabled={submitting}>{submitting ? 'Signing in…' : 'Sign in'}</button>
+        <button className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="submit" disabled={submitting}>{submitting ? 'Signing in…' : 'Sign in'}</button>
       </form>
     </main>
   )

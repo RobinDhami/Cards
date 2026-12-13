@@ -38,6 +38,6 @@ export function CardEditorPage() {
   )
 
   if (!isTemplateStudio) return editor
-  if (!session) return <div className="manage-state">Loading Template Studio…</div>
+  if (!session) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">Loading Template Studio…</div>
   return editor
 }

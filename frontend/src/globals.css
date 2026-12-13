@@ -20,6 +20,12 @@
   --t2c-theme-success-soft: var(--t2c-color-success-soft);
   --t2c-theme-danger: var(--t2c-color-danger);
   --t2c-theme-danger-soft: var(--t2c-color-danger-soft);
+  --manage-page: var(--t2c-theme-background);
+  --manage-surface: var(--t2c-theme-surface);
+  --manage-ink: var(--t2c-theme-foreground);
+  --manage-muted: var(--t2c-theme-muted);
+  --manage-line: var(--t2c-theme-border);
+  --manage-selected: var(--t2c-theme-primary-soft);
 
   color: var(--t2c-theme-foreground);
   font-family: var(--t2c-font-sans);

@@ -191,7 +191,7 @@ export function ProfessionalConnections() {
     }
   }
 
-  if (loading && !data) return <div className="manage-state">Loading connections...</div>
+  if (loading && !data) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">Loading connections...</div>
 
   if (!data) {
     return (

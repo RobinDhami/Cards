@@ -99,7 +99,7 @@ function StaffForm({
     <div className="platform-staff-modal" role="presentation" onMouseDown={(event) => {
       if (event.target === event.currentTarget) onClose()
     }}>
-      <form className="manage-card platform-staff-form" role="dialog" aria-modal="true" aria-labelledby="platform-staff-form-title" onSubmit={(event) => {
+      <form className="manage-card platform-staff-form [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" role="dialog" aria-modal="true" aria-labelledby="platform-staff-form-title" onSubmit={(event) => {
         event.preventDefault()
         onSaved(form)
       }}>
@@ -111,7 +111,7 @@ function StaffForm({
           <button className="platform-text-button" type="button" onClick={onClose}>Cancel</button>
         </header>
 
-        {error ? <div className="manage-alert">{error}</div> : null}
+        {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
 
         <div className="platform-staff-fields">
           <label>Full Name<input required value={form.fullName} onChange={(event) => setForm({ ...form, fullName: event.target.value })} /></label>
@@ -150,8 +150,8 @@ function StaffForm({
         </fieldset>
 
         <footer>
-          <button className="manage-button" type="button" onClick={onClose}>Cancel</button>
-          <button className="manage-button is-primary" type="submit" disabled={saving || form.allowedModules.length === 0}>
+          <button className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="button" onClick={onClose}>Cancel</button>
+          <button className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="submit" disabled={saving || form.allowedModules.length === 0}>
             {saving ? 'Saving…' : member ? 'Save Access' : 'Create Staff'}
           </button>
         </footer>
@@ -215,15 +215,15 @@ function StaffAccessPanel() {
     }, member)
   }
 
-  if (!data && !error) return <div className="manage-state">Loading Platform Staff…</div>
+  if (!data && !error) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">Loading Platform Staff…</div>
 
   return (
-    <section className="manage-card platform-staff-card">
+    <section className="manage-card platform-staff-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
       <header className="platform-staff-card-header">
         <div><h2>Platform Staff</h2><p>Manage internal accounts and their module access.</p></div>
-        <button className="manage-button is-primary" type="button" onClick={() => { setError(''); setEditing(null) }}><Plus size={14} />Add Staff</button>
+        <button className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="button" onClick={() => { setError(''); setEditing(null) }}><Plus size={14} />Add Staff</button>
       </header>
-      {error && editing === undefined ? <div className="manage-alert">{error}</div> : null}
+      {error && editing === undefined ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
       {data?.staff.length ? (
         <div className="platform-staff-table-wrap">
           <table className="platform-staff-table">
@@ -258,7 +258,7 @@ function StaffAccessPanel() {
 
 function GeneralSettings() {
   return (
-    <section className="manage-card platform-settings-placeholder">
+    <section className="manage-card platform-settings-placeholder [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
       <ShieldCheck size={22} />
       <div><h2>General</h2><p>Platform-wide preferences can be added here when configuration requirements are defined.</p></div>
     </section>
@@ -284,7 +284,7 @@ export function PlatformSettings() {
     return () => { current = false }
   }, [])
 
-  if (!session) return <div className="manage-state">{error || 'Loading settings…'}</div>
+  if (!session) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error || 'Loading settings…'}</div>
   const isSuperAdmin = session.platformAccess.isSuperAdmin
   const denied = section === 'staff-access' && !isSuperAdmin
 
@@ -301,7 +301,7 @@ export function PlatformSettings() {
     >
       <div className="platform-settings-page">
         <SettingsTabs isSuperAdmin={isSuperAdmin} />
-        {denied ? <div className="manage-alert">Only Super Admins can manage Platform Staff.</div> : section === 'staff-access' ? <StaffAccessPanel /> : <GeneralSettings />}
+        {denied ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">Only Super Admins can manage Platform Staff.</div> : section === 'staff-access' ? <StaffAccessPanel /> : <GeneralSettings />}
       </div>
     </ManageShell>
   )

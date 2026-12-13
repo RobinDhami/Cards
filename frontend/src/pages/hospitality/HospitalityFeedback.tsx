@@ -150,7 +150,7 @@ export function HospitalityFeedback({ organizationId, googleReviewUrl }: { organ
       <div><h1 className="type-card-title!">Customer Feedback</h1></div>
     </header>
 
-    {error ? <div className="manage-alert" role="alert">{error}</div> : null}
+    {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs" role="alert">{error}</div> : null}
     <section className={`feedback-metrics [&>article]:border-(--manage-line)! [&>article]:bg-(--manage-surface)! ${feedbackStyleFeedbackMetrics}`} aria-label="Feedback summary">
       <article><span className={`feedback-metric-icon is-blue ${feedbackStyleFeedbackMetricIcon}`}><MessageSquare size={21} /></span><div><small className="type-supporting">Feedback received</small><strong className="type-card-title tabular-nums">{summary.count}</strong></div></article>
       <article><span className={`feedback-metric-icon is-green ${feedbackStyleFeedbackMetricIcon}`}><Star size={21} /></span><div><small className="type-supporting">Average rating</small><strong className="type-card-title tabular-nums">{summary.average === null ? 'No ratings yet' : `${Number(summary.average).toFixed(1)} / 5`}</strong></div></article>
@@ -189,7 +189,7 @@ export function HospitalityFeedback({ organizationId, googleReviewUrl }: { organ
           <div className={`feedback-detail-form ${feedbackStyleFeedbackDetailForm}`}>
             <label>Status<select value={selected.status} disabled={saving} onChange={(event) => void updateFeedback({ status: event.target.value as FeedbackStatus })}>{Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
             <label>Internal note <span>Only your team can see this</span><textarea maxLength={5000} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Add a note for your team (not visible to customers)…" /><small>{note.length}/5000</small></label>
-            <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" disabled={saving || note === selected.internal_note} onClick={() => void updateFeedback({ internal_note: note })}>{saving ? 'Saving…' : 'Save note'}</button>
+            <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="button" disabled={saving || note === selected.internal_note} onClick={() => void updateFeedback({ internal_note: note })}>{saving ? 'Saving…' : 'Save note'}</button>
             {notice ? <p className={`feedback-notice ${feedbackStyleFeedbackNotice}`} role="status">{notice}</p> : null}
           </div>
           </> : <div className={`feedback-empty ${feedbackStyleFeedbackEmpty}`}><LockKeyhole size={28} /><h2 className="type-supporting font-medium!">Select feedback</h2></div>}
@@ -197,8 +197,8 @@ export function HospitalityFeedback({ organizationId, googleReviewUrl }: { organ
         <aside className={`feedback-google-separate border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! ${feedbackStyleFeedbackGoogleSeparate}`}>
           <h2 className="type-card-title font-medium!">Google reviews</h2>
           {googleReviewUrl
-            ? <a className={`manage-button font-normal! ${workspaceStyleManageButton}`} href={googleReviewUrl} target="_blank" rel="noreferrer">Open Google review page</a>
-            : <a className={`manage-button ${workspaceStyleManageButton}`} href={organizationWorkspaceHref(organizationId, 'profile')}>Add Google review link</a>}
+            ? <a className={`manage-button font-normal!  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={googleReviewUrl} target="_blank" rel="noreferrer">Open Google review page</a>
+            : <a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={organizationWorkspaceHref(organizationId, 'profile')}>Add Google review link</a>}
         </aside>
       </div>
     </div>

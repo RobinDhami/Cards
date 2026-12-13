@@ -437,11 +437,11 @@ function VenueShell({
         <>
           {school?.id ? <HospitalityActivityNotifications organizationId={school.id} /> : null}
           {school?.id ? <DashboardHeaderTools nav={navigation} organizationId={school.id} enableSupport canRaiseSupport={!shell.isSuperAdmin} /> : null}
-          <button type="button" className="manage-icon-button hospitality-theme-toggle border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)! [[class*=hospitality-theme-dark]_&]:text-amber-300!" onClick={toggleTheme} aria-label={darkTheme ? "Use light theme" : "Use dark theme"} title={darkTheme ? "Use light theme" : "Use dark theme"}>
+          <button type="button" className="manage-icon-button hospitality-theme-toggle border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)! [[class*=hospitality-theme-dark]_&]:text-amber-300! inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" onClick={toggleTheme} aria-label={darkTheme ? "Use light theme" : "Use dark theme"} title={darkTheme ? "Use light theme" : "Use dark theme"}>
             {darkTheme ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <a
-            className="manage-icon-button hospitality-preview-action"
+            className="manage-icon-button hospitality-preview-action inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary"
             href={`/venue/${publicIdentifier}/?preview=dashboard`}
             target="_blank"
             rel="noreferrer"
@@ -542,7 +542,7 @@ export function HospitalityAnalyticsVisuals({ analytics }: { analytics: LegacyAn
     .join(" ");
   return (
     <section className={`hospitality-visual-grid ${workspaceStyleHospitalityVisualGrid}`}>
-      <article className="manage-card hospitality-donut-card">
+      <article className="manage-card hospitality-donut-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
         <header>
           <h2>Social click share</h2>
           <p>
@@ -584,7 +584,7 @@ export function HospitalityAnalyticsVisuals({ analytics }: { analytics: LegacyAn
           </div>
         </div>
       </article>
-      <article className={`manage-card hospitality-trend-card ${workspaceStyleHospitalityTrendCard}`}>
+      <article className={`manage-card hospitality-trend-card  [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface) ${workspaceStyleHospitalityTrendCard}`}>
         <header>
           <h2>Engagement trend</h2>
           <p>All tracked profile actions over the latest active days.</p>
@@ -657,14 +657,14 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
     <section className={`hospitality-analytics ${workspaceStyleHospitalityAnalytics}`}>
       <div className={`hospitality-analytics-grid ${workspaceStyleHospitalityAnalyticsGrid}`}>
         {metrics.map(([label, value]) => (
-          <article className="manage-card" key={label}>
+          <article className="manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" key={label}>
             <span>{label}</span>
             <strong>{value.toLocaleString()}</strong>
           </article>
         ))}
       </div>
       <div className={`hospitality-analytics-columns ${workspaceStyleHospitalityAnalyticsColumns}`}>
-        <section className="manage-card">
+        <section className="manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <header>
             <div>
               <h2>Engagement activity</h2>
@@ -696,7 +696,7 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
             )}
           </div>
         </section>
-        <section className={`manage-card hospitality-rating-breakdown ${workspaceStyleHospitalityRatingBreakdown}`}>
+        <section className={`manage-card hospitality-rating-breakdown  [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface) ${workspaceStyleHospitalityRatingBreakdown}`}>
           <header>
             <div>
               <h2>Customer ratings</h2>
@@ -724,7 +724,7 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
         </section>
       </div>
       <div className={`hospitality-analytics-columns ${workspaceStyleHospitalityAnalyticsColumns}`}>
-        <section className="manage-card">
+        <section className="manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <header>
             <div>
               <h2>Social media clicks</h2>
@@ -744,7 +744,7 @@ export function AnalyticsPanel({ analytics }: { analytics: LegacyAnalytics }) {
             )}
           </div>
         </section>
-        <section className="manage-card">
+        <section className="manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <header>
             <div>
               <h2>Most clicked menu items</h2>
@@ -918,12 +918,12 @@ export function HospitalityMenuManager({
             <div>
               <button
                 type="button"
-                className={`manage-button ${workspaceStyleManageButton}`}
+                className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}
                 onClick={() => setCategoryFormOpen(false)}
               >
                 Cancel
               </button>
-              <button className={`manage-button is-primary ${workspaceStyleManageButton}`}>Add</button>
+              <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}>Add</button>
             </div>
           </form>
         ) : (
@@ -976,7 +976,7 @@ export function HospitalityMenuManager({
           </div>
           <button
             type="button"
-            className={`manage-button is-primary ${workspaceStyleManageButton}`}
+            className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}
             onClick={openItemDrawer}
             disabled={!venue.categories.length}
           >
@@ -1232,13 +1232,13 @@ export function HospitalityMenuManager({
               <footer>
                 <button
                   type="button"
-                  className={`manage-button ${workspaceStyleManageButton}`}
+                  className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}
                   onClick={() => setDrawerOpen(false)}
                 >
                   Cancel
                 </button>
                 <button
-                  className={`manage-button is-primary ${workspaceStyleManageButton}`}
+                  className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}
                   disabled={saving}
                 >
                   {saving ? "Saving…" : "Save item"}
@@ -1512,7 +1512,7 @@ function HospitalityAdminPanel() {
 
   if (!venue || !shell)
     return error ? (
-      <div className="manage-state" role="alert">{error}</div>
+      <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm" role="alert">{error}</div>
     ) : (
       <div className="route-loading-screen"><BrandLoader label="Connecting…" /></div>
     );
@@ -1524,7 +1524,7 @@ function HospitalityAdminPanel() {
       publicIdentifier={venue.venue.publicIdentifier}
       section={activeTab}
     >
-      {error ? <div className="manage-alert">{error}</div> : null}
+      {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
       {activeTab === "analytics" ? (
         <HospitalityAnalytics organizationId={id} />
       ) : null}
@@ -1635,7 +1635,7 @@ function HospitalityAdminPanel() {
                   />
                   Allow anonymous customer feedback
                 </label>
-                <button className={`manage-button is-primary ${workspaceStyleManageButton}`} disabled={profileSaving}>
+                <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} disabled={profileSaving}>
                   <Save size={14} />
                   {profileSaving ? "Saving…" : "Save profile"}
                 </button>
@@ -1669,11 +1669,11 @@ function HospitalityAdminPanel() {
                   onChange={(e) => setLink({ ...link, value: e.target.value })}
                   placeholder="Paste the full profile URL"
                 />
-                <button className={`manage-button ${workspaceStyleManageButton}`}>
+                <button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}>
                   <Plus size={14} />
                   {link.id ? "Save link" : "Add link"}
                 </button>
-                {link.id ? <button type="button" className={`manage-button ${workspaceStyleManageButton}`} onClick={() => setLink({ link_type: "instagram", label: "Instagram", value: "" })}>Cancel</button> : null}
+                {link.id ? <button type="button" className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} onClick={() => setLink({ link_type: "instagram", label: "Instagram", value: "" })}>Cancel</button> : null}
               </form>
               <div className={`hospitality-links-admin ${workspaceStyleHospitalityLinksAdmin}`}>
                 {venue!.links.map((entry) => (
@@ -1691,7 +1691,7 @@ function HospitalityAdminPanel() {
           </div>
         ) : activeTab === "menu" ? (
           <div className={`hospitality-menu-admin ${workspaceStyleHospitalityMenuAdmin}`}>
-            <section className="manage-card">
+            <section className="manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
               <FormSection
                 title="Menu categories"
                 description="Create categories first, then choose one when adding an item."
@@ -1705,7 +1705,7 @@ function HospitalityAdminPanel() {
                     onChange={(e) => setCategoryName(e.target.value)}
                     placeholder="Breakfast, Rooms, Drinks…"
                   />
-                  <button className={`manage-button ${workspaceStyleManageButton}`}>
+                  <button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}>
                     <Plus size={14} />
                     Add category
                   </button>
@@ -1833,7 +1833,7 @@ function HospitalityAdminPanel() {
                     Today’s special
                   </label>
                 </div>
-                <button className={`manage-button is-primary ${workspaceStyleManageButton}`}>
+                <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}>
                   <Plus size={14} />
                   Add menu item
                 </button>
@@ -1902,7 +1902,7 @@ function HospitalityAdminPanel() {
                 </article>
               ))
             ) : (
-              <div className={`manage-card hospitality-empty ${workspaceStyleHospitalityEmpty}`}>
+              <div className={`manage-card hospitality-empty  [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface) ${workspaceStyleHospitalityEmpty}`}>
                 <MessageSquare size={24} />
                 <h3>No feedback yet</h3>
                 <p>

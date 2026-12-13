@@ -138,11 +138,11 @@ function TableQr({ table, orders, onOpenSession, onReleaseSession, canManageQr }
         <small>{table.session ? `${tableState.detail} · code ${table.session.accessCode}` : tableState.detail}</small>
         <div className={`hospitality-table-actions ${ordersStyleHospitalityTableActions}`}>
           {table.session ? (
-            <button className={`manage-button is-danger ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
+            <button className={`manage-button is-danger  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
           ) : (
-            <button className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onOpenSession(table)}>Open table</button>
+            <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onOpenSession(table)}>Open table</button>
           )}
-          {canManageQr ? <a className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`} href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`}>Download QR</a> : null}
+          {canManageQr ? <a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`}>Download QR</a> : null}
         </div>
       </section>
     </article>
@@ -492,12 +492,12 @@ export function HospitalityOrders({
   return (
     <div className={`hospitality-orders-page ${ordersStyleHospitalityOrdersPage}`}>
       {error ? (
-        <div className="manage-alert" role="alert">
+        <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs" role="alert">
           <span>{error}</span>
-          <button type="button" className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`} onClick={() => void load()}>Try again</button>
+          <button type="button" className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} onClick={() => void load()}>Try again</button>
         </div>
       ) : null}
-      {notice ? <div className="manage-alert is-success">{notice}</div> : null}
+      {notice ? <div className="manage-alert is-success flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{notice}</div> : null}
 
       <section aria-busy={loading} className={`hospitality-order-card hospitality-order-workspace type-supporting [&_small]:type-caption! [&_button]:type-supporting! ${ordersStyleHospitalityOrderCard} ${ordersStyleHospitalityOrderWorkspace}`}>
         <header>
@@ -513,7 +513,7 @@ export function HospitalityOrders({
           </div>
           {(role === "owner" || role === "manager") && kitchenUrl ? (
             <a
-              className={`manage-button font-normal! ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
+              className={`manage-button font-normal!  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
               href={kitchenUrl}
               target="_blank"
               rel="noreferrer"
@@ -521,9 +521,9 @@ export function HospitalityOrders({
               <ChefHat size={16} /> Open kitchen display
             </a>
           ) : null}
-          {!isKitchen ? <button className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={openTakeOrder} disabled={!tables.length || !menuItems.length}><Plus size={16} /> Take order</button> : null}
+          {!isKitchen ? <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={openTakeOrder} disabled={!tables.length || !menuItems.length}><Plus size={16} /> Take order</button> : null}
           {browserAlerts !== 'granted' && browserAlerts !== 'unsupported' ? (
-            <button className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => void enableBrowserAlerts()}>
+            <button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => void enableBrowserAlerts()}>
               <BellRing size={16} /> Enable order alerts
             </button>
           ) : null}
@@ -777,7 +777,7 @@ export function HospitalityOrders({
               <Field label="Table name">
                 <TextInput required value={tableName} onChange={(event) => setTableName(event.target.value)} placeholder="e.g. Table 1, Patio 2, Counter" />
               </Field>
-              <button className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`}><Plus size={18} /> Add table</button>
+              <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}><Plus size={18} /> Add table</button>
             </form> : <p className={`hospitality-table-help ${ordersStyleHospitalityTableHelp}`}>Open a table before handing the current six-digit code to a guest.</p>}
           <div className={`hospitality-order-tables ${ordersStyleHospitalityOrderTables}`}>
             {tables.map((table) => (
@@ -959,14 +959,14 @@ export function HospitalityOrders({
             </div>
             <footer>
               <button
-                className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
+                className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 onClick={() => setEditing(null)}
               >
                 Cancel
               </button>
               <button
-                className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
+                className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 onClick={() => void saveEdit()}
               >
@@ -976,7 +976,7 @@ export function HospitalityOrders({
           </section>
         </div>
       ) : null}
-      {takingOrder ? <div className={`hospitality-order-edit-backdrop ${ordersStyleHospitalityOrderEditBackdrop}`} role="presentation"><section className={`hospitality-order-edit hospitality-order-edit--expanded hospitality-take-order ${ordersStyleHospitalityOrderEdit} ${ordersStyleHospitalityTakeOrder}`} role="dialog" aria-modal="true" aria-labelledby="take-order-title"><header><div><h2 className="type-card-title!" id="take-order-title">Take order</h2></div><button type="button" onClick={() => setTakingOrder(false)} aria-label="Close"><X size={20} /></button></header><div className={`hospitality-order-edit-items ${ordersStyleHospitalityOrderEditItems}`}><div className={`hospitality-order-take-details ${ordersStyleHospitalityOrderTakeDetails}`}><Field label="Table"><SelectInput value={takenTableId} onChange={(event) => setTakenTableId(event.target.value)}>{tables.map((table) => <option key={table.id} value={table.id}>{table.name}</option>)}</SelectInput></Field><Field label="Customer name (optional)"><TextInput value={takenCustomerName} maxLength={120} onChange={(event) => setTakenCustomerName(event.target.value)} placeholder="Customer name" /></Field></div>{takenItems.map((item, index) => <div className={`hospitality-order-edit-row ${ordersStyleHospitalityOrderEditRow}`} key={`${item.menuItemId}-${index}`}><SelectInput aria-label={`Menu item ${index + 1}`} value={item.menuItemId} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, menuItemId: Number(event.target.value) } : row))}>{menuItems.map((menuItem) => <option key={menuItem.id} value={menuItem.id}>{menuItem.name} · Rs. {menuItem.price}</option>)}</SelectInput><TextInput type="number" min="1" max="50" value={item.quantity} aria-label={`Quantity for item ${index + 1}`} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, quantity: Math.max(1, Number(event.target.value) || 1) } : row))} /><TextInput value={item.note} aria-label={`Request for item ${index + 1}`} placeholder="Item request" maxLength={300} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, note: event.target.value } : row))} /><button className={`hospitality-order-icon is-reject ${ordersStyleHospitalityOrderIcon}`} type="button" aria-label="Remove item" disabled={takenItems.length === 1} onClick={() => setTakenItems((items) => items.filter((_, rowIndex) => rowIndex !== index))}><Trash2 size={15} /></button></div>)}<button className={`hospitality-order-add-item ${ordersStyleHospitalityOrderAddItem}`} type="button" onClick={addTakenItem} disabled={!menuItems.length}><Plus size={16} /> Add item</button><label className={`hospitality-order-request ${ordersStyleHospitalityOrderRequest}`}><span>Order request <small>(optional)</small></span><TextArea value={takenNote} placeholder="Add a request" maxLength={1000} onChange={(event) => setTakenNote(event.target.value)} /></label><strong className={`hospitality-order-take-total ${ordersStyleHospitalityOrderTakeTotal}`}>Total: Rs. {takenTotal.toFixed(2)}</strong></div><footer><button className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => setTakingOrder(false)}>Cancel</button><button className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" disabled={!takenTableId || !takenItems.length} onClick={() => void submitTakenOrder()}><Check size={16} /> Send to kitchen</button></footer></section></div> : null}
+      {takingOrder ? <div className={`hospitality-order-edit-backdrop ${ordersStyleHospitalityOrderEditBackdrop}`} role="presentation"><section className={`hospitality-order-edit hospitality-order-edit--expanded hospitality-take-order ${ordersStyleHospitalityOrderEdit} ${ordersStyleHospitalityTakeOrder}`} role="dialog" aria-modal="true" aria-labelledby="take-order-title"><header><div><h2 className="type-card-title!" id="take-order-title">Take order</h2></div><button type="button" onClick={() => setTakingOrder(false)} aria-label="Close"><X size={20} /></button></header><div className={`hospitality-order-edit-items ${ordersStyleHospitalityOrderEditItems}`}><div className={`hospitality-order-take-details ${ordersStyleHospitalityOrderTakeDetails}`}><Field label="Table"><SelectInput value={takenTableId} onChange={(event) => setTakenTableId(event.target.value)}>{tables.map((table) => <option key={table.id} value={table.id}>{table.name}</option>)}</SelectInput></Field><Field label="Customer name (optional)"><TextInput value={takenCustomerName} maxLength={120} onChange={(event) => setTakenCustomerName(event.target.value)} placeholder="Customer name" /></Field></div>{takenItems.map((item, index) => <div className={`hospitality-order-edit-row ${ordersStyleHospitalityOrderEditRow}`} key={`${item.menuItemId}-${index}`}><SelectInput aria-label={`Menu item ${index + 1}`} value={item.menuItemId} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, menuItemId: Number(event.target.value) } : row))}>{menuItems.map((menuItem) => <option key={menuItem.id} value={menuItem.id}>{menuItem.name} · Rs. {menuItem.price}</option>)}</SelectInput><TextInput type="number" min="1" max="50" value={item.quantity} aria-label={`Quantity for item ${index + 1}`} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, quantity: Math.max(1, Number(event.target.value) || 1) } : row))} /><TextInput value={item.note} aria-label={`Request for item ${index + 1}`} placeholder="Item request" maxLength={300} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, note: event.target.value } : row))} /><button className={`hospitality-order-icon is-reject ${ordersStyleHospitalityOrderIcon}`} type="button" aria-label="Remove item" disabled={takenItems.length === 1} onClick={() => setTakenItems((items) => items.filter((_, rowIndex) => rowIndex !== index))}><Trash2 size={15} /></button></div>)}<button className={`hospitality-order-add-item ${ordersStyleHospitalityOrderAddItem}`} type="button" onClick={addTakenItem} disabled={!menuItems.length}><Plus size={16} /> Add item</button><label className={`hospitality-order-request ${ordersStyleHospitalityOrderRequest}`}><span>Order request <small>(optional)</small></span><TextArea value={takenNote} placeholder="Add a request" maxLength={1000} onChange={(event) => setTakenNote(event.target.value)} /></label><strong className={`hospitality-order-take-total ${ordersStyleHospitalityOrderTakeTotal}`}>Total: Rs. {takenTotal.toFixed(2)}</strong></div><footer><button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => setTakingOrder(false)}>Cancel</button><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" disabled={!takenTableId || !takenItems.length} onClick={() => void submitTakenOrder()}><Check size={16} /> Send to kitchen</button></footer></section></div> : null}
       {cancelling ? (
         <div className={`hospitality-order-edit-backdrop ${ordersStyleHospitalityOrderEditBackdrop}`} role="presentation">
           <section
@@ -1014,14 +1014,14 @@ export function HospitalityOrders({
             </label>
             <footer>
               <button
-                className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
+                className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 onClick={() => setCancelling(null)}
               >
                 Keep order
               </button>
               <button
-                className={`manage-button is-danger ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
+                className={`manage-button is-danger  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 disabled={cancellationReason.trim().length < 3}
                 onClick={() => void cancelOrder()}
@@ -1080,14 +1080,14 @@ export function HospitalityOrders({
             </label>
             <footer>
               <button
-                className={`manage-button ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
+                className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 onClick={() => setMergeTarget(null)}
               >
                 Cancel
               </button>
               <button
-                className={`manage-button is-primary ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
+                className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
                 type="button"
                 disabled={!mergeSourceId}
                 onClick={() => void mergeOrders()}

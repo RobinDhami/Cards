@@ -190,7 +190,7 @@ function SchoolShell({
         <>
           {!shell.isSuperAdmin && school ? <span className="school-workspace-label">{school.name}</span> : null}
           {school ? <DashboardHeaderTools nav={navigation} organizationId={school.id} enableSupport canRaiseSupport={!shell.isSuperAdmin} /> : null}
-          <button type="button" className="manage-icon-button hospitality-theme-toggle border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)! [[class*=hospitality-theme-dark]_&]:text-amber-300!" onClick={toggleTheme} aria-label={darkTheme ? 'Use light theme' : 'Use dark theme'} title={darkTheme ? 'Use light theme' : 'Use dark theme'}>{darkTheme ? <Sun size={16} /> : <Moon size={16} />}</button>
+          <button type="button" className="manage-icon-button hospitality-theme-toggle border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)! [[class*=hospitality-theme-dark]_&]:text-amber-300! inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" onClick={toggleTheme} aria-label={darkTheme ? 'Use light theme' : 'Use dark theme'} title={darkTheme ? 'Use light theme' : 'Use dark theme'}>{darkTheme ? <Sun size={16} /> : <Moon size={16} />}</button>
           {actions}
         </>
       )}
@@ -201,7 +201,7 @@ function SchoolShell({
 }
 
 function LoadingSchool() {
-  return <div className="manage-state">Loading school workspace…</div>
+  return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">Loading school workspace…</div>
 }
 
 const hospitalityModuleChoices: Array<{ key: string; label: string; locked: boolean; hint?: string }> = [
@@ -231,7 +231,7 @@ function SchoolMetric({
   icon: ReactNode
 }) {
   return (
-    <article className="school-metric manage-card">
+    <article className="school-metric manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
       <span>{icon}</span>
       <div><small>{label}</small><strong>{value}</strong></div>
     </article>
@@ -319,17 +319,17 @@ export function SchoolsPage() {
       shell={shell}
       title="Organizations"
       subtitle={`${filteredSchools.length} of ${schools.length} organizations on the platform`}
-      actions={shell.isSuperAdmin ? <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateOpen((current) => !current)}><Plus size={14} />Add organization</button> : undefined}
+      actions={shell.isSuperAdmin ? <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateOpen((current) => !current)}><Plus size={14} />Add organization</button> : undefined}
     >
-      {error ? <div className="manage-alert school-message">{error}</div> : null}
-      <section className="school-organization-filters manage-card" aria-label="Organization filters">
+      {error ? <div className="manage-alert school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+      <section className="school-organization-filters manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" aria-label="Organization filters">
         <div role="tablist" aria-label="Organization type">
           {typeTabs.map(([value, label]) => <button key={value} type="button" role="tab" aria-selected={typeFilter === value} className={typeFilter === value ? 'is-active' : ''} onClick={() => setTypeFilter(value)}>{label} <span>{organizationTypeCounts[value] ?? 0}</span></button>)}
         </div>
         <label><Search size={14} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search organizations" /></label>
       </section>
       {createOpen ? (
-        <form className="school-create-panel manage-card" onSubmit={createSchool}>
+        <form className="school-create-panel manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" onSubmit={createSchool}>
           <div><h2>Create organization workspace</h2><p>Set the organization and its first administrator account.</p></div>
           <div className="form-grid is-three">
             <Field label="Organization name"><TextInput value={newSchool.name} onChange={(event) => setNewSchool((current) => ({ ...current, name: event.target.value, workspaceSlug: event.target.value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }))} required /></Field>
@@ -345,13 +345,13 @@ export function SchoolsPage() {
             <Field label="Admin password"><TextInput type="password" value={newSchool.adminPassword} onChange={(event) => setNewSchool((current) => ({ ...current, adminPassword: event.target.value }))} required /></Field>
           </div>
           {newSchool.organizationType === 'hospitality' ? <section className="school-module-picker" aria-labelledby="hospitality-modules-title"><div><h3 id="hospitality-modules-title">Hospitality modules</h3><p>Choose what this café purchased. Overview and Profile are always included.</p></div><div className="school-module-options">{hospitalityModuleChoices.map((module) => <label key={module.key} className={newSchool.modules.includes(module.key) ? 'is-selected' : ''}><input type="checkbox" checked={newSchool.modules.includes(module.key)} disabled={module.locked} onChange={(event) => setNewSchool((current) => ({ ...current, modules: event.target.checked ? [...current.modules, module.key] : current.modules.filter((key) => key !== module.key) }))} /><span><strong>{module.label}</strong>{module.hint ? <small>{module.hint}</small> : null}</span></label>)}</div><Field label="Technical owner" hint="Support contact only; this does not grant workspace access."><SelectInput value={newSchool.technicalOwnerId} onChange={(event) => setNewSchool((current) => ({ ...current, technicalOwnerId: event.target.value }))}><option value="">Not assigned</option>{supportStaff.map((person) => <option key={person.id} value={person.id}>{person.name}{person.email ? ` · ${person.email}` : ''}</option>)}</SelectInput></Field></section> : null}
-          <div><button className={`manage-button ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateOpen(false)}>Cancel</button><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={creating}>{creating ? 'Creating…' : 'Create organization'}</button></div>
+          <div><button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateOpen(false)}>Cancel</button><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={creating}>{creating ? 'Creating…' : 'Create organization'}</button></div>
         </form>
       ) : null}
 
       <section className="school-card-grid">
         {filteredSchools.map((school) => (
-          <article className="school-summary-card manage-card" key={school.id}>
+          <article className="school-summary-card manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" key={school.id}>
             <header>
               <span>{school.logo ? <img src={school.logo} alt="" /> : <Building2 size={21} />}</span>
               <div><h2>{school.name}</h2><p>{school.address || 'Address not added'} · <strong>{school.organizationType === 'generic' ? 'Generic / Unclassified' : school.organizationType[0].toUpperCase() + school.organizationType.slice(1)}</strong>{school.organizationCode ? ` · ${school.organizationCode}` : ''}</p></div>
@@ -364,8 +364,8 @@ export function SchoolsPage() {
             </div>
             <footer>
               <span>{school.adminUsername ? `Admin: ${school.adminUsername}` : 'No admin assigned'}</span>
-              {shell.isSuperAdmin ? <a className={`manage-button ${workspaceStyleManageButton}`} href={organizationHomeHref(school)}>Open workspace</a> : null}
-              {shell.isSuperAdmin ? <a className={`manage-button ${workspaceStyleManageButton}`} href={`/dashboard/organizations/${school.id}/settings/`}><Settings size={13} />Edit organization</a> : null}
+              {shell.isSuperAdmin ? <a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={organizationHomeHref(school)}>Open workspace</a> : null}
+              {shell.isSuperAdmin ? <a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={`/dashboard/organizations/${school.id}/settings/`}><Settings size={13} />Edit organization</a> : null}
             </footer>
           </article>
         ))}
@@ -398,7 +398,7 @@ export function OrganizationWorkspaceOverview() {
       .catch((reason) => setError(displayError(reason)))
   }, [schoolId])
 
-  if (!shell || !report) return error ? <div className="manage-state">{error}</div> : <LoadingSchool />
+  if (!shell || !report) return error ? <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error}</div> : <LoadingSchool />
   const organization = shell.currentSchool
   const metrics = dashboardMetrics(organization?.organizationType)
   const workspaceRoot = `/dashboard/organizations/${schoolId}`
@@ -409,27 +409,27 @@ export function OrganizationWorkspaceOverview() {
       title="Overview"
       subtitle={`${shell.isSuperAdmin ? 'Super Admin workspace' : 'Organization administration'} for ${organization?.name}`}
     >
-      {error ? <div className="manage-alert school-message">{error}</div> : null}
-      <section className="manage-card school-organization-context">
+      {error ? <div className="manage-alert school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+      <section className="manage-card school-organization-context [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
         <span><Building2 size={24} aria-hidden="true" /></span>
         <div>
           <h2>{organization?.name}</h2>
           <p>{organization?.address || 'No address has been added.'}</p>
         </div>
-        {shell.isSuperAdmin ? <a className={`manage-button ${workspaceStyleManageButton}`} href="/dashboard/organizations/">Back to Organizations</a> : null}
+        {shell.isSuperAdmin ? <a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href="/dashboard/organizations/">Back to Organizations</a> : null}
       </section>
 
       <section className="school-report-metrics">
         {metrics.map(([key, label]) => <SchoolMetric key={key} label={label} value={report[key as keyof ReportPayload] as number} icon={key === 'activeCardCount' ? <IdCard size={17} /> : key === 'liveProfileCount' ? <BadgeCheck size={17} /> : <UserRound size={17} />} />)}
       </section>
 
-      <section className="manage-card school-workspace-actions">
+      <section className="manage-card school-workspace-actions [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
         <div><h2>Manage this organization</h2><p>These actions stay scoped to {organization?.name} while you remain signed in.</p></div>
         <div>
-          <a className={`manage-button is-primary ${workspaceStyleManageButton}`} href={`${workspaceRoot}/members/`}><UserRound size={14} />Members</a>
-          {organization?.organizationType === 'hospitality' ? <a className={`manage-button is-primary ${workspaceStyleManageButton}`} href={`${workspaceRoot}/hospitality/`}><Building2 size={14} />Profile & Menu</a> : null}
-          <a className={`manage-button ${workspaceStyleManageButton}`} href={`${workspaceRoot}/bulk-upload/`}><Upload size={14} />Bulk Upload</a>
-          <a className={`manage-button ${workspaceStyleManageButton}`} href={`${workspaceRoot}/settings/`}><Settings size={14} />Settings</a>
+          <a className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={`${workspaceRoot}/members/`}><UserRound size={14} />Members</a>
+          {organization?.organizationType === 'hospitality' ? <a className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={`${workspaceRoot}/hospitality/`}><Building2 size={14} />Profile & Menu</a> : null}
+          <a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={`${workspaceRoot}/bulk-upload/`}><Upload size={14} />Bulk Upload</a>
+          <a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={`${workspaceRoot}/settings/`}><Settings size={14} />Settings</a>
         </div>
       </section>
     </SchoolShell>
@@ -479,9 +479,9 @@ function MemberCreatePanel({
   }
 
   return (
-    <form className="school-create-panel manage-card" onSubmit={submit}>
+    <form className="school-create-panel manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" onSubmit={submit}>
       <div><h2>Add {memberType}</h2><p>A username and secure starter password are generated automatically.</p></div>
-      {error ? <div className="manage-alert">{error}</div> : null}
+      {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
       <div className="form-grid is-three">
         <Field label="Full name"><TextInput value={values.name} onChange={(event) => setValues((current) => ({ ...current, name: event.target.value }))} required /></Field>
         <Field label="Phone"><TextInput value={values.phone} onChange={(event) => setValues((current) => ({ ...current, phone: event.target.value }))} required /></Field>
@@ -503,7 +503,7 @@ function MemberCreatePanel({
         {memberType === 'teacher' || memberType === 'staff' ? <Field label="Department"><TextInput value={values.department} onChange={(event) => setValues((current) => ({ ...current, department: event.target.value }))} /></Field> : null}
         {memberType === 'member' ? <><Field label="Committee"><TextInput value={values.committee} onChange={(event) => setValues((current) => ({ ...current, committee: event.target.value }))} /></Field><Field label="Membership term"><TextInput value={values.membership_term} onChange={(event) => setValues((current) => ({ ...current, membership_term: event.target.value }))} /></Field><Field label="Join date"><TextInput type="date" value={values.join_date} onChange={(event) => setValues((current) => ({ ...current, join_date: event.target.value }))} /></Field></> : null}
       </div>
-      <div><button className={`manage-button ${workspaceStyleManageButton}`} type="button" onClick={onCancel}>Cancel</button><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={saving}>{saving ? 'Creating…' : `Add ${memberType}`}</button></div>
+      <div><button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="button" onClick={onCancel}>Cancel</button><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={saving}>{saving ? 'Creating…' : `Add ${memberType}`}</button></div>
     </form>
   )
 }
@@ -569,10 +569,10 @@ export function MembersPage({ memberType }: { memberType: string }) {
   const workspaceRoot = isAllMembers ? `/dashboard/organizations/${schoolId}` : ''
   const createActions = isAllMembers ? (
     <>
-      {config.memberTypes.map((choice, index) => <button className={`manage-button${index === 0 ? ' is-primary' : ''} ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateType(choice.value)} key={choice.value}><Plus size={14} />Add {choice.label.slice(0, -1)}</button>)}
+      {config.memberTypes.map((choice, index) => <button className={`manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${index === 0 ? ' is-primary' : ''} ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateType(choice.value)} key={choice.value}><Plus size={14} />Add {choice.label.slice(0, -1)}</button>)}
     </>
   ) : (
-    <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateType(memberType)}><Plus size={14} />Add {memberType}</button>
+    <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="button" onClick={() => setCreateType(memberType)}><Plus size={14} />Add {memberType}</button>
   )
 
   return (
@@ -582,11 +582,11 @@ export function MembersPage({ memberType }: { memberType: string }) {
       subtitle={`${members.length} member records in ${shell.currentSchool?.name}`}
       actions={createActions}
     >
-      {error ? <div className="manage-alert school-message">{error}</div> : null}
-      {message ? <div className="manage-alert is-success school-message">{message}</div> : null}
+      {error ? <div className="manage-alert school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+      {message ? <div className="manage-alert is-success school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{message}</div> : null}
       {createType ? <MemberCreatePanel memberType={createType} academicLevels={filters.academicLevels} onCancel={() => setCreateType(null)} onCreated={(password) => { setCreateType(null); setMessage(`Profile created. Starter password: ${password}`); load() }} /> : null}
 
-      <section className="school-filter-bar manage-card">
+      <section className="school-filter-bar manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
         <label><Search size={14} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`Search ${title.toLowerCase()}`} /></label>
         {isAllMembers ? <select value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">All members</option>{config.memberTypes.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</select> : null}
         {'filters' in config && config.filters ? <select value={group} onChange={(event) => setGroup(event.target.value)}><option value="">All club members</option>{config.filters.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</select> : null}
@@ -600,7 +600,7 @@ export function MembersPage({ memberType }: { memberType: string }) {
         ) : null}
       </section>
 
-      <section className="school-table-wrap manage-card">
+      <section className="school-table-wrap manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
         {members.length === 0 ? <div className="school-empty">No matching records.</div> : (
           <table className="school-table">
             <thead><tr><th>Member</th><th>{isAllMembers ? 'Type / Role' : (memberType === 'student' ? 'Class' : 'Role')}</th><th>Username</th><th>Card</th><th>Engagement</th><th aria-label="Actions" /></tr></thead>
@@ -650,7 +650,7 @@ export function SchoolReportsPage() {
       .catch((reason) => setError(displayError(reason)))
   }, [schoolId])
 
-  if (!shell || !report) return <div className="manage-state">{error || 'Loading reports…'}</div>
+  if (!shell || !report) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error || 'Loading reports…'}</div>
 
   return (
     <SchoolShell shell={shell} title="Analytics" subtitle="Dynamic organization engagement and member insights">
@@ -661,7 +661,7 @@ export function SchoolReportsPage() {
         <SchoolMetric label="Interactions" value={report.interactionCount} icon={<Activity size={17} />} />
       </section>
       <section className="school-report-grid">
-        <article className="manage-card school-class-report">
+        <article className="manage-card school-class-report [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <header><h2>Member distribution</h2><p>Current organization breakdown</p></header>
           <div>
             {report.classRows.length === 0 ? <div className="school-empty">Assign academic levels to see this report.</div> : report.classRows.map((row) => (
@@ -669,15 +669,15 @@ export function SchoolReportsPage() {
             ))}
           </div>
         </article>
-        <article className="manage-card school-activity-summary">
+        <article className="manage-card school-activity-summary [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <header><h2>Engagement mix</h2><p>Last 30 days</p></header>
           <EngagementDonut report={report} />
         </article>
-        <article className="manage-card school-top-profiles">
+        <article className="manage-card school-top-profiles [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <header><h2>Top card users</h2><p>Highest tracked interaction</p></header>
           {report.topProfiles.map((member) => <a href={member.publicUrl} target="_blank" rel="noreferrer" key={member.id}><span>{member.photo ? <img src={member.photo} alt="" /> : <UserRound size={14} />}</span><strong>{member.name}<small>{member.academicLabel || member.role}</small></strong><em>{member.interactions}</em></a>)}
         </article>
-        <article className="manage-card school-recent-activity">
+        <article className="manage-card school-recent-activity [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <header><h2>Recent activity</h2><p>Latest recorded actions</p></header>
           {report.recentActivities.map((item) => <div key={item.id}><span><Activity size={13} /></span><strong>{item.student}<small>{item.type} · {item.action || 'digital card'}</small></strong><time>{new Date(item.createdAt).toLocaleDateString()}</time></div>)}
         </article>
@@ -782,7 +782,7 @@ export function SchoolSettingsPage() {
     }
   }
 
-  if (!shell || !school) return <div className="manage-state">{error || 'Loading settings…'}</div>
+  if (!shell || !school) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error || 'Loading settings…'}</div>
 
   const update = (key: string, value: string) => setValues((current) => ({ ...current, [key]: value }))
   if (school.organizationType === 'hospitality') {
@@ -804,14 +804,14 @@ export function SchoolSettingsPage() {
     }
     return (
       <SchoolShell shell={shell} title="Edit organization" subtitle={`Platform configuration for ${school.name}`}>
-        <div className="manage-alert is-success school-message">
+        <div className="manage-alert is-success school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">
           <strong>Public business information has one home.</strong>
           <span>Name, contact details, location, images, links, hours, and colours are now managed in Business Profile.</span>
-          <a className={`manage-button ${workspaceStyleManageButton}`} href={`/dashboard/organizations/${school.id}/hospitality/?tab=profile`}>Open Business Profile</a>
+          <a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={`/dashboard/organizations/${school.id}/hospitality/?tab=profile`}>Open Business Profile</a>
         </div>
         <form onSubmit={saveHospitalitySettings}>
-          {error ? <div className="manage-alert school-message">{error}</div> : null}
-          {success ? <div className="manage-alert is-success school-message">{success}</div> : null}
+          {error ? <div className="manage-alert school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+          {success ? <div className="manage-alert is-success school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{success}</div> : null}
           <FormSection title="Workspace">
             <div className="form-grid">
               <Field label="Workspace slug" hint={`Private dashboard: /${values.workspaceSlug || school.workspaceSlug}/dashboard/`}><TextInput value={values.workspaceSlug ?? ''} onChange={(event) => update('workspaceSlug', event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} minLength={3} maxLength={80} required /></Field>
@@ -826,7 +826,7 @@ export function SchoolSettingsPage() {
             </div>
           </FormSection>
           {shell.isSuperAdmin ? <FormSection title="Hospitality modules" description="Choose the modules included in this café’s package. Overview and Profile are always included."><div className="school-module-options">{hospitalityModuleChoices.map((module) => <label key={module.key} className={hospitalityModules.includes(module.key) ? 'is-selected' : ''}><input type="checkbox" checked={hospitalityModules.includes(module.key)} disabled={module.locked} onChange={(event) => setHospitalityModules((current) => event.target.checked ? [...current, module.key] : current.filter((key) => key !== module.key))} /><span><strong>{module.label}</strong>{module.hint ? <small>{module.hint}</small> : null}</span></label>)}</div><div className="school-technical-owner"><Field label="Technical owner" hint="Support contact only; this does not grant workspace access."><SelectInput value={technicalOwnerId} onChange={(event) => setTechnicalOwnerId(event.target.value)}><option value="">Not assigned</option>{supportStaff.map((person) => <option key={person.id} value={person.id}>{person.name}{person.email ? ` · ${person.email}` : ''}</option>)}</SelectInput></Field></div></FormSection> : null}
-          <div className="form-actions"><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save organization configuration'}</button></div>
+          <div className="form-actions"><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save organization configuration'}</button></div>
         </form>
       </SchoolShell>
     )
@@ -834,8 +834,8 @@ export function SchoolSettingsPage() {
   return (
     <SchoolShell shell={shell} title="Settings" subtitle={`Branding and identity defaults for ${school.name}`}>
       <form onSubmit={save}>
-        {error ? <div className="manage-alert school-message">{error}</div> : null}
-        {success ? <div className="manage-alert is-success school-message">{success}</div> : null}
+        {error ? <div className="manage-alert school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+        {success ? <div className="manage-alert is-success school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{success}</div> : null}
         <FormSection title="Organization identity">
           <div className="form-grid">
             <Field label="Organization name"><TextInput value={values.name ?? ''} onChange={(event) => update('name', event.target.value)} required /></Field>
@@ -893,7 +893,7 @@ export function SchoolSettingsPage() {
             <Field label="New password" hint="Leave blank to keep the current password."><TextInput type="password" value={values.adminPassword ?? ''} onChange={(event) => update('adminPassword', event.target.value)} /></Field>
           </div>
         </FormSection>
-        <div className="form-actions"><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save settings'}</button></div>
+        <div className="form-actions"><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save settings'}</button></div>
       </form>
     </SchoolShell>
   )
@@ -941,17 +941,17 @@ export function BulkUploadPage() {
   const config = moduleConfig(shell.currentSchool?.organizationType)
   return (
     <SchoolShell shell={shell} title="Bulk Upload" subtitle={shell.isSuperAdmin ? `Import member data into ${shell.currentSchool?.name}` : 'Create member profiles from CSV and Excel'}>
-      {error ? <div className="manage-alert school-message">{error}</div> : null}
+      {error ? <div className="manage-alert school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
       <section className="school-upload-grid">
-        <form className="manage-card school-upload-panel" onSubmit={upload}>
+        <form className="manage-card school-upload-panel [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" onSubmit={upload}>
           <span><FileSpreadsheet size={25} /></span>
           <h2>Upload member data</h2>
           <p>Required columns: <code>name</code> and <code>phone</code>. {config.bulkHint}</p>
           <Field label="Member category"><SelectInput value={memberType} onChange={(event) => setMemberType(event.target.value)}>{config.memberTypes.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
           <FileInput label="CSV or Excel file" accept=".csv,.xlsx,.xls" onChange={setFile} />
-          <div className="form-actions"><a className={`manage-button ${workspaceStyleManageButton}`} href={`/api/dashboard/bulk-upload/template/${queryString({ school: schoolId })}`} download><Download size={14} />Download Import Template</a><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={!file || uploading}><Upload size={14} />{uploading ? 'Uploading…' : 'Run upload'}</button></div>
+          <div className="form-actions"><a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={`/api/dashboard/bulk-upload/template/${queryString({ school: schoolId })}`} download><Download size={14} />Download Import Template</a><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={!file || uploading}><Upload size={14} />{uploading ? 'Uploading…' : 'Run upload'}</button></div>
         </form>
-        <article className="manage-card school-upload-results">
+        <article className="manage-card school-upload-results [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <h2>Upload result</h2>
           {!summary ? <div className="school-empty">Run an upload to see validation and credential results.</div> : (
             <>
@@ -1003,18 +1003,18 @@ export function StudentCredentialsPage() {
     }
   }
 
-  if (!shell || !credentials) return <div className="manage-state">{error || 'Loading credentials…'}</div>
+  if (!shell || !credentials) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error || 'Loading credentials…'}</div>
   return (
     <SchoolShell shell={shell} title="Member Credentials" subtitle={`Manage login access for this member: ${credentials.name}`}>
-      <form className="manage-card school-credentials-panel" onSubmit={save}>
+      <form className="manage-card school-credentials-panel [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" onSubmit={save}>
         <span><KeyRound size={23} /></span>
         <h2>{credentials.name}</h2>
         <p>Member username prefix: {credentials.usernamePrefix}. Suggested username: <code>{credentials.suggestedUsername}</code>.</p>
-        {error ? <div className="manage-alert">{error}</div> : null}
-        {success ? <div className="manage-alert is-success">{success}</div> : null}
+        {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
+        {success ? <div className="manage-alert is-success flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{success}</div> : null}
         <Field label="Member username"><TextInput value={username} onChange={(event) => setUsername(event.target.value)} required /></Field>
         <Field label="Temporary password" hint="Leave blank to keep the current password. Minimum eight characters."><TextInput type="password" value={password} onChange={(event) => setPassword(event.target.value)} /></Field>
-        <div><a className={`manage-button ${workspaceStyleManageButton}`} href={organizationWorkspace ? `/dashboard/organizations/${schoolId}/members/` : withSchool('/dashboard/students/', schoolId)}>Cancel</a><button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit"><Save size={14} />Save credentials</button></div>
+        <div><a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={organizationWorkspace ? `/dashboard/organizations/${schoolId}/members/` : withSchool('/dashboard/students/', schoolId)}>Cancel</a><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit"><Save size={14} />Save credentials</button></div>
       </form>
     </SchoolShell>
   )
@@ -1054,7 +1054,7 @@ export function PrintControlsPage({ mode }: { mode: 'print' | 'qr' }) {
       .catch((reason) => setError(displayError(reason)))
   }, [schoolId])
 
-  if (!shell) return <div className="manage-state">{error || 'Loading card tools…'}</div>
+  if (!shell) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">{error || 'Loading card tools…'}</div>
 
   const toggle = (memberId: number) => setSelected((current) => {
     const next = new Set(current)
@@ -1066,11 +1066,11 @@ export function PrintControlsPage({ mode }: { mode: 'print' | 'qr' }) {
 
   return (
     <SchoolShell shell={shell} title={title} subtitle={`${selected.size} of ${members.length} members selected`}>
-      {error ? <div className="manage-alert school-message">{error}</div> : null}
+      {error ? <div className="manage-alert school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
       <form className="school-print-layout" action={backendHref(mode === 'qr' ? endpoints.qrZip : endpoints.preview)} method="get" target="_blank">
         <input type="hidden" name="school" value={schoolId} />
         {selected.size > 0 ? [...selected].map((id) => <input key={id} type="hidden" name="selected_members" value={id} />) : null}
-        <aside className="manage-card school-print-options">
+        <aside className="manage-card school-print-options [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <h2>{mode === 'qr' ? 'Export options' : 'Card design'}</h2>
           {mode === 'print' ? (
             <>
@@ -1084,10 +1084,10 @@ export function PrintControlsPage({ mode }: { mode: 'print' | 'qr' }) {
           ) : (
             <p>Download member data and one QR PNG per selected digital card in a ZIP archive.</p>
           )}
-          <button className={`manage-button is-primary ${workspaceStyleManageButton}`} type="submit" disabled={selected.size === 0}>{mode === 'qr' ? <Download size={14} /> : <Eye size={14} />}{mode === 'qr' ? 'Download QR ZIP' : 'Open preview'}</button>
-          {mode === 'print' ? <button className={`manage-button ${workspaceStyleManageButton}`} type="submit" formAction={backendHref(endpoints.pdf)} disabled={selected.size === 0}><Printer size={14} />Export PDF</button> : null}
+          <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={selected.size === 0}>{mode === 'qr' ? <Download size={14} /> : <Eye size={14} />}{mode === 'qr' ? 'Download QR ZIP' : 'Open preview'}</button>
+          {mode === 'print' ? <button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" formAction={backendHref(endpoints.pdf)} disabled={selected.size === 0}><Printer size={14} />Export PDF</button> : null}
         </aside>
-        <section className="manage-card school-print-members">
+        <section className="manage-card school-print-members [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <header><label><input type="checkbox" checked={selected.size === members.length && members.length > 0} onChange={(event) => setSelected(event.target.checked ? new Set(members.map((member) => member.id)) : new Set())} />Select all</label><span>{members.length} records</span></header>
           <div>
             {members.map((member) => (

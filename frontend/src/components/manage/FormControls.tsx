@@ -99,7 +99,7 @@ export function FormSection({
   children: ReactNode
 }) {
   return (
-    <section className="form-section manage-card">
+    <section className="form-section manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
       <div className="form-section-header">
         <div>
           <h2>{title}</h2>
