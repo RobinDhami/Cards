@@ -17,7 +17,7 @@
   border-bottom: 2px solid transparent;
   padding: 0 12px;
   color: var(--manage-muted);
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   text-decoration: none;
 }
@@ -55,7 +55,7 @@
 .platform-staff-form h2 {
   margin: 0;
   color: #0f172a;
-  font-size: var(--t2c-text-ui);
+  font-size: var(--t2c-text-sm);
 }
 
 .platform-staff-card p,
@@ -63,7 +63,7 @@
 .platform-staff-form p {
   margin: 4px 0 0;
   color: var(--manage-muted);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   line-height: var(--t2c-leading-normal);
 }
 
@@ -87,7 +87,7 @@
 .platform-staff-table th {
   background: #f8fafc;
   color: #64748b;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   letter-spacing: var(--t2c-tracking-wide);
   text-transform: uppercase;
@@ -101,7 +101,7 @@
 .platform-staff-table td,
 .platform-staff-table td strong,
 .platform-staff-table td small {
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-staff-table td strong,
@@ -132,7 +132,7 @@
   background: #f1f5f9;
   padding: 4px 7px;
   color: #475569;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 
@@ -158,7 +158,7 @@
   color: #475569;
   cursor: pointer;
   font: inherit;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   white-space: nowrap;
 }
@@ -185,7 +185,7 @@
 }
 
 .platform-staff-empty span {
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-staff-modal {
@@ -227,7 +227,7 @@
 .platform-staff-fields label,
 .platform-staff-form legend {
   color: #334155;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 
@@ -241,7 +241,7 @@
   padding: 0 10px;
   color: #0f172a;
   font: inherit;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-staff-fields input:focus,
@@ -277,7 +277,7 @@
   padding: 8px;
   color: #475569;
   cursor: pointer;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 

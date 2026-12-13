@@ -100,7 +100,7 @@
 .dashboard-brand-subtitle {
   margin-top: 2px;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 
 .dashboard-brand-powered {
@@ -109,7 +109,7 @@
   gap: 4px;
   margin-top: 4px;
   color: #94a3b8;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-medium);
 }
 
@@ -214,7 +214,7 @@
   display: block;
   margin-top: 2px;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 
 .dashboard-user-menu {
@@ -382,7 +382,7 @@
   gap: 8px 20px;
   margin-top: 8px;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 
 .dashboard-school-facts span {
@@ -481,7 +481,7 @@
 .dashboard-metric-note {
   margin-top: 6px;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .dashboard-metric-note.is-green {
@@ -510,7 +510,7 @@
 .dashboard-card p {
   margin: 4px 0 0;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 
 .dashboard-chart-scroll {
@@ -543,7 +543,7 @@
 .dashboard-class-count {
   margin-bottom: 8px;
   color: #334155;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 
@@ -559,7 +559,7 @@
   margin-top: 8px;
   overflow: hidden;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -614,7 +614,7 @@
 
 .dashboard-donut-center span {
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .dashboard-donut-center strong {
@@ -671,7 +671,7 @@
 .dashboard-list-header p {
   margin: 2px 0 0;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .dashboard-profile-list {
@@ -729,7 +729,7 @@
   display: block;
   overflow: hidden;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -745,7 +745,7 @@
   border-top: 1px solid var(--dashboard-line);
   padding: 9px 16px;
   color: var(--dashboard-blue);
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   text-align: center;
   text-decoration: none;
@@ -765,7 +765,7 @@
   gap: 8px;
   margin-top: 8px;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .dashboard-chart-legend span {
@@ -836,7 +836,7 @@
   display: block;
   margin-top: 2px;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .dashboard-card-link {
@@ -886,7 +886,7 @@
 .dashboard-cta-copy p {
   margin: 4px 0 0;
   color: var(--dashboard-muted);
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 
 .dashboard-empty-state {
@@ -1147,7 +1147,7 @@
   display: block;
   overflow: hidden;
   color: #53637b;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-semibold);
   line-height: var(--t2c-leading-ui);
   text-overflow: ellipsis;
@@ -1194,7 +1194,7 @@
 .platform-panel-heading h2 {
   margin: 0;
   color: #08152c;
-  font-size: var(--t2c-text-ui-body);
+  font-size: var(--t2c-text-md);
   font-weight: var(--t2c-font-weight-bold);
   letter-spacing: var(--t2c-tracking-normal);
 }
@@ -1202,7 +1202,7 @@
 .platform-panel-heading p {
   margin: 4px 0 0;
   color: #718096;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   line-height: var(--t2c-leading-description);
 }
 
@@ -1224,7 +1224,7 @@
   padding: 0 12px;
   color: #64748b;
   font-family: inherit;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   cursor: pointer;
 }
@@ -1251,7 +1251,7 @@
 
 .platform-growth-summary span {
   color: #718096;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-growth-chart {
@@ -1276,7 +1276,7 @@
 .platform-chart-month {
   fill: #718096;
   font-family: var(--t2c-font-sans);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-medium);
 }
 
@@ -1321,7 +1321,7 @@
 
 .platform-ranking-position {
   color: #94a3b8;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   text-align: center;
 }
@@ -1341,7 +1341,7 @@
 .platform-ranking-copy strong {
   overflow: hidden;
   color: #22324c;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1350,7 +1350,7 @@
 .platform-ranking-copy span {
   flex: none;
   color: #53637b;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 
@@ -1415,7 +1415,7 @@
 .platform-composition-donut span {
   margin-top: 4px;
   color: #718096;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-composition-list {
@@ -1450,14 +1450,14 @@
 
 .platform-composition-row strong {
   color: #22324c;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 
 .platform-composition-row small {
   margin-top: 3px;
   color: #8491a5;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-composition-row b {
@@ -1525,19 +1525,19 @@
 
 .platform-activity-copy strong {
   color: #22324c;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 
 .platform-activity-copy span {
   margin-top: 3px;
   color: #718096;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-activity-row time {
   color: #8491a5;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   white-space: nowrap;
 }
 
@@ -1548,7 +1548,7 @@
   justify-content: center;
   padding: 28px;
   color: #718096;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   text-align: center;
 }
 

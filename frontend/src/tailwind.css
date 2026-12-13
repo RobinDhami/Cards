@@ -27,7 +27,6 @@
   --text-xl: var(--t2c-text-xl);
   --text-2xl: var(--t2c-text-2xl);
   --text-3xl: var(--t2c-text-3xl);
-  --text-4xl: var(--t2c-text-4xl);
 
   --spacing-1: var(--t2c-space-1);
   --spacing-2: var(--t2c-space-2);
@@ -49,7 +48,7 @@
 /* Use these semantic roles for content when a React primitive is impractical. */
 @utility type-display {
   font-family: var(--t2c-font-sans);
-  font-size: var(--t2c-text-display);
+  font-size: var(--t2c-text-3xl);
   font-weight: var(--t2c-font-weight-bold);
   letter-spacing: var(--t2c-tracking-heading);
   line-height: var(--t2c-leading-tight);
@@ -57,30 +56,30 @@
 
 @utility type-page-title {
   font-family: var(--t2c-font-sans);
-  font-size: var(--t2c-text-4xl);
-  font-weight: var(--t2c-font-weight-bold);
+  font-size: var(--t2c-text-2xl);
+  font-weight: var(--t2c-font-weight-semibold);
   letter-spacing: var(--t2c-tracking-heading);
   line-height: var(--t2c-leading-tight);
 }
 
 @utility type-section-title {
   font-family: var(--t2c-font-sans);
-  font-size: var(--t2c-text-3xl);
-  font-weight: var(--t2c-font-weight-bold);
+  font-size: var(--t2c-text-xl);
+  font-weight: var(--t2c-font-weight-semibold);
   letter-spacing: var(--t2c-tracking-tight);
   line-height: var(--t2c-leading-snug);
 }
 
 @utility type-card-title {
   font-family: var(--t2c-font-sans);
-  font-size: var(--t2c-text-xl);
+  font-size: var(--t2c-text-lg);
   font-weight: var(--t2c-font-weight-semibold);
   line-height: var(--t2c-leading-snug);
 }
 
 @utility type-table-heading {
   font-family: var(--t2c-font-sans);
-  font-size: var(--t2c-text-md);
+  font-size: var(--t2c-text-lg);
   font-weight: var(--t2c-font-weight-semibold);
   line-height: var(--t2c-leading-snug);
 }
@@ -102,13 +101,13 @@
 @utility type-label {
   font-family: var(--t2c-font-sans);
   font-size: var(--t2c-text-sm);
-  font-weight: var(--t2c-font-weight-semibold);
+  font-weight: var(--t2c-font-weight-regular);
   line-height: var(--t2c-leading-snug);
 }
 
 @utility type-caption {
   font-family: var(--t2c-font-sans);
   font-size: var(--t2c-text-xs);
-  font-weight: var(--t2c-font-weight-medium);
+  font-weight: var(--t2c-font-weight-regular);
   line-height: var(--t2c-leading-normal);
 }

@@ -36,13 +36,13 @@
 
 .image-adjust-trigger strong {
   color: #334155;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .image-adjust-trigger small {
   margin-top: 3px;
   color: #64748b;
-  font-size: var(--t2c-text-2xs);
+  font-size: var(--t2c-text-xs);
   line-height: var(--t2c-leading-help);
 }
 
@@ -55,7 +55,7 @@
   background: #f0fdfa;
   padding: 7px 9px;
   color: #0f766e;
-  font-size: var(--t2c-text-2xs);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 
@@ -116,7 +116,7 @@
 .image-adjust-dialog header p {
   margin-top: 4px;
   color: #64748b;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .image-adjust-dialog header > button {
@@ -194,7 +194,7 @@
   border: 0;
   background: #ffffff;
   color: #334155;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   text-transform: capitalize;
 }
@@ -219,12 +219,12 @@
 .image-adjust-slider strong,
 .image-adjust-background > strong {
   color: #172554;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .image-adjust-slider b {
   color: #64748b;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
 }
 
 .image-adjust-slider input {
@@ -269,7 +269,7 @@
   border-radius: 9px;
   background: #ffffff;
   color: #475569;
-  font-size: var(--t2c-text-2xs);
+  font-size: var(--t2c-text-xs);
 }
 
 .image-adjust-background button.is-selected {
@@ -314,13 +314,13 @@
   background: #ffffff;
   padding: 8px 10px;
   color: #334155;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 
 .image-adjust-error {
   color: #be123c;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
 }
 
 .image-adjust-dialog > footer {
@@ -343,7 +343,7 @@
   background: #ffffff;
   padding: 0 14px;
   color: #172554;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 

@@ -23,7 +23,7 @@
 .dashboard-support-popover strong {
   padding: 2px 3px 4px;
   color: #0f172a;
-  font-size: var(--t2c-text-ui);
+  font-size: var(--t2c-text-sm);
 }
 .dashboard-support-action {
   display: flex;
@@ -34,7 +34,7 @@
   border: 1px solid transparent;
   border-radius: 5px;
   padding: 7px 9px;
-  font-size: var(--t2c-text-ui);
+  font-size: var(--t2c-text-sm);
   font-weight: var(--t2c-font-weight-semibold);
   text-decoration: none;
 }
@@ -138,7 +138,7 @@
   border-radius: 4px;
   padding: 9px;
   color: #334155;
-  font-size: var(--t2c-text-ui);
+  font-size: var(--t2c-text-sm);
   text-decoration: none;
 }
 .dashboard-search-results span {

@@ -55,7 +55,7 @@
   border-radius: 8px;
   background: var(--manage-accent);
   color: #fff;
-  font-size: var(--t2c-text-ui-lg);
+  font-size: var(--t2c-text-lg);
   font-weight: var(--t2c-font-weight-bold);
 }
 
@@ -90,7 +90,7 @@
 .manage-brand strong {
   max-width: 154px;
   overflow: hidden;
-  font-size: var(--t2c-text-ui);
+  font-size: var(--t2c-text-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -99,7 +99,7 @@
 .manage-account small {
   margin-top: 2px;
   color: var(--manage-muted);
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
 }
 
 .manage-nav {
@@ -117,7 +117,7 @@
   border-radius: 7px;
   padding: 8px 10px;
   color: #475569;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-semibold);
   text-decoration: none;
   white-space: nowrap;
@@ -151,7 +151,7 @@
   border-radius: 50%;
   background: #e8eefc;
   color: var(--manage-accent);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 .manage-avatar img {
@@ -199,7 +199,7 @@
 
 .manage-account strong {
   overflow: hidden;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -249,7 +249,7 @@
 }
 .manage-app--sidebar-compact .manage-brand-mark::after {
   content: 'T2C';
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   letter-spacing: var(--t2c-tracking-tight);
 }
@@ -324,7 +324,7 @@
   padding: 8px 29px 8px 10px;
   color: #334155;
   font: inherit;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .manage-school-select svg {
@@ -373,7 +373,7 @@
   color: #334155;
   cursor: pointer;
   font: inherit;
-  font-size: var(--t2c-text-ui);
+  font-size: var(--t2c-text-sm);
   font-weight: var(--t2c-font-weight-medium);
   text-decoration: none;
 }
@@ -406,7 +406,7 @@
   place-items: center;
   color: var(--manage-muted);
   font-family: var(--t2c-font-sans);
-  font-size: var(--t2c-text-ui);
+  font-size: var(--t2c-text-sm);
 }
 
 .manage-alert {
@@ -419,13 +419,13 @@
   background: #fff1f2;
   padding: 11px 13px;
   color: #9f1239;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 .manage-alert .manage-button {
   flex: none;
   min-height: 30px;
   padding: 6px 10px;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 
 .manage-alert.is-success {

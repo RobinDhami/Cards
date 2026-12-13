@@ -23,7 +23,7 @@
 .form-section-header p {
   margin: 4px 0 0;
   color: var(--manage-muted);
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   line-height: var(--t2c-leading-normal);
 }
 
@@ -61,7 +61,7 @@
 .form-field small,
 .form-file small {
   color: var(--manage-muted);
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   line-height: var(--t2c-leading-description);
 }
 
@@ -74,7 +74,7 @@
   padding: 6px 8px;
   color: #0f172a;
   font: inherit;
-  font-size: var(--t2c-text-ui);
+  font-size: var(--t2c-text-sm);
   letter-spacing: var(--t2c-tracking-normal);
   outline: none;
 }
@@ -104,7 +104,7 @@ textarea.form-control {
   border-radius: 7px;
   padding: 8px 10px;
   color: #334155;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-semibold);
 }
 
@@ -167,13 +167,13 @@ textarea.form-control {
 
 .form-file strong {
   color: #334155;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .form-file input {
   width: 110px;
   color: var(--manage-muted);
-  font-size: var(--t2c-text-2xs);
+  font-size: var(--t2c-text-xs);
 }
 
 .form-actions {

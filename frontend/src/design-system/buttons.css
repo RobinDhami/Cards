@@ -8,7 +8,7 @@
   border-radius: var(--t2c-radius-md);
   padding: 0.625rem 1rem;
   font-size: var(--t2c-text-sm);
-  font-weight: var(--t2c-font-weight-bold);
+  font-weight: var(--t2c-font-weight-regular);
   line-height: var(--t2c-leading-compact);
   text-decoration: none;
   cursor: pointer;

@@ -19,12 +19,12 @@
 .platform-section-heading p {
   margin: 4px 0 0;
   color: #64748b;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-section-heading > span {
   color: #64748b;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   white-space: nowrap;
 }
@@ -50,7 +50,7 @@
   padding: 6px 10px;
   color: #64748b;
   font: inherit;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   cursor: pointer;
 }
@@ -108,16 +108,16 @@
 }
 
 .platform-activity-feed strong {
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 .platform-activity-feed small {
   margin-top: 3px;
   color: #64748b;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 .platform-activity-feed time {
   color: #64748b;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   white-space: nowrap;
 }
 
@@ -142,7 +142,7 @@
   display: block;
   overflow: hidden;
   color: #64748b;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -168,7 +168,7 @@
   gap: 14px;
   margin-top: 12px;
   color: #64748b;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-report-legend span::before {
@@ -225,7 +225,7 @@
 .platform-growth-bars small {
   align-self: center;
   color: #64748b;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-composition-bars {
@@ -238,7 +238,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .platform-composition-bars small {
@@ -270,7 +270,7 @@
   min-height: 44px;
   border-bottom: 1px solid #edf1f6;
   color: inherit;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   text-decoration: none;
 }
 .platform-report-ranking a > span {
@@ -279,12 +279,12 @@
 }
 .platform-report-ranking a > b {
   color: #64748b;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
 }
 .platform-insights-empty {
   padding: 40px 16px;
   color: #64748b;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   text-align: center;
 }
 

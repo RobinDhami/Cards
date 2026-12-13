@@ -3308,7 +3308,7 @@
 }
 
 .launch .launch-hero h1 {
-  font-size: var(--t2c-text-display);
+  font-size: var(--t2c-text-3xl);
   font-weight: var(--t2c-font-weight-bold);
   letter-spacing: var(--t2c-tracking-heading);
   line-height: var(--t2c-leading-tight);
@@ -3322,7 +3322,7 @@
     .launch-faq h2,
     .launch-closing h2
   ) {
-  font-size: var(--t2c-text-4xl);
+  font-size: var(--t2c-text-3xl);
   font-weight: var(--t2c-font-weight-bold);
   letter-spacing: var(--t2c-tracking-heading);
   line-height: var(--t2c-leading-tight);

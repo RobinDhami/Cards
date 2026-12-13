@@ -29,13 +29,13 @@
 
 .service-icon-picker-trigger strong {
   color: #172554;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 
 .service-icon-picker-trigger small {
   margin-top: 2px;
   color: #64748b;
-  font-size: var(--t2c-text-2xs);
+  font-size: var(--t2c-text-xs);
 }
 
 .service-icon-modal {
@@ -91,7 +91,7 @@
 .service-icon-dialog header p {
   margin-top: 4px;
   color: #64748b;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 
 .service-icon-dialog header > button {
@@ -142,7 +142,7 @@
   background: #f0fdfa;
   padding: 0 12px;
   color: #0f766e;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 
@@ -166,7 +166,7 @@
   background: #ffffff;
   padding: 7px 11px;
   color: #475569;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 
@@ -213,14 +213,14 @@
 
 .service-icon-grid strong {
   color: #172554;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   line-height: var(--t2c-leading-compact);
   text-align: center;
 }
 
 .service-icon-grid small {
   color: #64748b;
-  font-size: var(--t2c-text-3xs);
+  font-size: var(--t2c-text-xs);
 }
 
 .service-icon-check {
@@ -240,7 +240,7 @@
   grid-column: 1 / -1;
   padding: 32px;
   color: #64748b;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   text-align: center;
 }
 
@@ -256,7 +256,7 @@
   border-radius: 9px;
   background: #ffffff;
   color: #172554;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 

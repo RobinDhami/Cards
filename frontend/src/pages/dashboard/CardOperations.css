@@ -47,7 +47,7 @@
   display: block;
   overflow: hidden;
   color: #64748b;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -74,7 +74,7 @@
 .card-operations-heading p {
   margin: 4px 0 0;
   color: #64748b;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 .card-batch-form-grid {
   display: grid;
@@ -86,7 +86,7 @@
   display: grid;
   gap: 5px;
   color: #475569;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 .card-batch-form-grid input,
@@ -99,7 +99,7 @@
   padding: 8px 9px;
   color: #0f172a;
   font: inherit;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 .card-batch-form-grid textarea {
   resize: vertical;
@@ -109,13 +109,13 @@
 }
 .card-batch-form-grid em {
   color: #e11d48;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   font-style: normal;
 }
 .card-batch-form-message {
   margin: -4px 0 12px;
   color: #e11d48;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 .card-batch-warning {
   display: flex;
@@ -123,7 +123,7 @@
   gap: 6px;
   margin: 0 0 12px;
   color: #b45309;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 .manage-button {
   display: inline-flex;
@@ -139,12 +139,12 @@
   width: 100%;
   min-width: 760px;
   border-collapse: collapse;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
 }
 .card-batch-table th {
   padding: 0 9px 9px;
   color: #64748b;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   text-align: left;
 }
 .card-batch-table td {
@@ -163,7 +163,7 @@
 .card-batch-table td small {
   margin-top: 3px;
   color: #94a3b8;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
 }
 .card-batch-actions {
   display: flex;
@@ -177,7 +177,7 @@
   background: transparent;
   color: #0b4bcb;
   font: inherit;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
   cursor: pointer;
 }
@@ -190,7 +190,7 @@
   gap: 8px;
   padding: 44px 16px 28px;
   color: #64748b;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   text-align: center;
 }
 .card-batch-empty svg {
@@ -217,7 +217,7 @@
   display: grid;
   gap: 5px;
   color: #475569;
-  font-size: var(--t2c-text-micro);
+  font-size: var(--t2c-text-xs);
   font-weight: var(--t2c-font-weight-bold);
 }
 .card-entry-form input,
@@ -228,7 +228,7 @@
   border-radius: 7px;
   padding: 8px 9px;
   font: inherit;
-  font-size: var(--t2c-text-meta);
+  font-size: var(--t2c-text-xs);
 }
 .card-entry-form .is-profile {
   position: relative;
@@ -253,7 +253,7 @@
 }
 .card-entry-form small {
   color: #64748b;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
 }
 .card-entry-form small button {
   margin-left: 4px;
@@ -272,7 +272,7 @@
   padding: 6px 8px;
   color: #334155;
   font: inherit;
-  font-size: var(--t2c-text-xxs);
+  font-size: var(--t2c-text-xs);
   text-align: left;
   cursor: pointer;
 }
