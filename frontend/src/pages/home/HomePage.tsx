@@ -14,7 +14,7 @@ import UsersRound from 'lucide-react/dist/esm/icons/users-round.js'
 import X from 'lucide-react/dist/esm/icons/x.js'
 import { apiFetch, displayError } from '../../lib/api'
 import { socialIconAssets } from '../../components/social/socialIconAssets'
-import { ButtonLink } from '../../design-system/Button'
+import { Button, ButtonLink } from '../../design-system/Button'
 import { Heading } from '../../design-system/Heading'
 import brandLogo from '../../../../theme/static/branding/tap2connect-logo-optimized.webp'
 import heroPerson from '../../../../theme/static/home/hero-person-phone-card-transparent.webp'
@@ -306,10 +306,19 @@ function Studio() {
   </div></section>
 }
 
-function Contact({ enquiry, setEnquiry }: { enquiry: Enquiry, setEnquiry: (id: Enquiry) => void }) {
-  const [state, setState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+function Contact({
+  enquiry,
+  setEnquiry,
+}: {
+  enquiry: Enquiry
+  setEnquiry: (id: Enquiry) => void
+}) {
+  const [state, setState] = useState<
+    'idle' | 'submitting' | 'success' | 'error'
+  >('idle')
   const [message, setMessage] = useState('')
-  const active = enquiryOptions.find((item) => item.id === enquiry) ?? enquiryOptions[0]
+  const active =
+    enquiryOptions.find((item) => item.id === enquiry) ?? enquiryOptions[0]
   const artwork = contactArtwork[enquiry]
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -317,23 +326,164 @@ function Contact({ enquiry, setEnquiry }: { enquiry: Enquiry, setEnquiry: (id: E
     const body = new FormData(form)
     body.set('contactType', active.label)
     body.set('hearAbout', 'Website')
-    setState('submitting'); setMessage('')
-    try { const response = await apiFetch<{ message?: string }>('/send-message/', { method: 'POST', body }); form.reset(); setState('success'); setMessage(response.message || 'Thank you. Your enquiry has been sent.') }
-    catch (error) { setState('error'); setMessage(displayError(error)) }
+    setState('submitting')
+    setMessage('')
+    try {
+      const response = await apiFetch<{ message?: string }>('/send-message/', {
+        method: 'POST',
+        body,
+      })
+      form.reset()
+      setState('success')
+      setMessage(response.message || 'Thank you. Your enquiry has been sent.')
+    } catch (error) {
+      setState('error')
+      setMessage(displayError(error))
+    }
   }
-  return <section className="launch-section launch-contact" id="contact"><div className="launch-shell">
-    <div className="launch-section-head"><p className="launch-eyebrow">LET'S BUILD YOUR CONNECTION</p><h2>Let’s build your profile<span>.</span></h2><p>Choose an experience and share a few details. We’ll help you find the right setup.</p></div>
-    <div className="launch-contact-options" role="group" aria-label="Choose an experience">{enquiryOptions.map(({ id, label, Icon }) => <button type="button" key={id} aria-pressed={enquiry === id} onClick={() => setEnquiry(id)}><Icon /> {label}</button>)}</div>
-    <div className="launch-contact-layout"><form onSubmit={submit} className="launch-contact-form"><div className="launch-form-grid">
-      <label>Your full name <b>*</b><input required name="fullName" autoComplete="name" placeholder="e.g. Aayush Thapa" /></label>
-      <label>Phone / WhatsApp <b>*</b><input required name="phone" type="tel" autoComplete="tel" placeholder="e.g. 98XXXXXXXX" /></label>
-      <label className="is-wide">{enquiry === 'personal' ? 'Name on card' : enquiry === 'team' ? 'School or team name' : 'Business name'} <b>*</b><input required name="organization" autoComplete="organization" placeholder={enquiry === 'cafe' ? 'e.g. Himalayan Coffee House' : 'Enter a name'} /></label>
-      <label className="is-wide">Message <b>*</b><textarea required name="message" rows={4} placeholder="Tell us what you would like to create…" /></label>
-    </div><label className="launch-consent"><input required type="checkbox" name="contactConsent" /><span>I agree to be contacted about this enquiry. <b>*</b></span></label>
-    <div className="launch-form-actions"><button type="submit" disabled={state === 'submitting'} className="launch-button launch-button-primary">{state === 'submitting' ? 'Sending…' : 'Send enquiry'} <ArrowRight /></button><a className="launch-button launch-button-outline" href="https://wa.me/9779767452069?text=Hello%20Tap2Connect%2C%20I%27d%20like%20to%20ask%20about%20a%20card%20or%20digital%20profile." target="_blank" rel="noreferrer"><MessageCircle /> Chat on WhatsApp</a></div>
-    {message && <p role="status" className={`launch-form-message is-${state}`}>{message}</p>}</form>
-    <aside className={`launch-contact-art launch-contact-art--${enquiry}`}><picture>{enquiry === 'cafe' && <source media="(max-width: 700px)" srcSet={cafeContactPortrait} />}<img src={artwork.image} alt={artwork.alt} loading="lazy" /></picture><div><h3>{artwork.title}</h3><p>{artwork.description}</p></div></aside></div>
-  </div></section>
+  return (
+    <section
+      className="border-t border-border bg-(--page-surface) py-16 text-foreground max-[700px]:py-10"
+      id="contact"
+    >
+      <div className={homeContainer}>
+        <div className="mb-8 grid gap-3">
+          <p className="type-label! text-primary">
+            LET'S BUILD YOUR CONNECTION
+          </p>
+          <Heading as="h2" variant="display">
+            Let’s build your profile<span className="text-primary">.</span>
+          </Heading>
+          <p className="type-body! text-muted">
+            Choose an experience and share a few details. We’ll help you find
+            the right setup.
+          </p>
+        </div>
+        <div
+          className="mb-5 flex flex-wrap gap-3 [&_svg]:size-5"
+          role="group"
+          aria-label="Choose an experience"
+        >
+          {enquiryOptions.map(({ id, label, Icon }) => (
+            <Button
+              variant={enquiry === id ? 'primary' : 'secondary'}
+              type="button"
+              key={id}
+              aria-pressed={enquiry === id}
+              onClick={() => setEnquiry(id)}
+            >
+              <Icon /> {label}
+            </Button>
+          ))}
+        </div>
+        <div className="grid grid-cols-2 gap-5 max-[700px]:grid-cols-1">
+          <form
+            onSubmit={submit}
+            className="rounded-xl border border-border bg-surface p-7 max-[700px]:p-5"
+          >
+            <div className="grid grid-cols-2 gap-4 max-[700px]:grid-cols-1">
+              <label className="grid gap-2 type-label!">
+                Your full name <span className="text-danger">*</span>
+                <input
+                  className="type-body! w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary"
+                  required
+                  name="fullName"
+                  autoComplete="name"
+                  placeholder="e.g. Aayush Thapa"
+                />
+              </label>
+              <label className="grid gap-2 type-label!">
+                Phone / WhatsApp <span className="text-danger">*</span>
+                <input
+                  className="type-body! w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary"
+                  required
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="e.g. 98XXXXXXXX"
+                />
+              </label>
+              <label className="col-span-full grid gap-2 type-label!">
+                {enquiry === 'personal'
+                  ? 'Name on card'
+                  : enquiry === 'team'
+                    ? 'School or team name'
+                    : 'Business name'}{' '}
+                <span className="text-danger">*</span>
+                <input
+                  className="type-body! w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary"
+                  required
+                  name="organization"
+                  autoComplete="organization"
+                  placeholder={
+                    enquiry === 'cafe'
+                      ? 'e.g. Himalayan Coffee House'
+                      : 'Enter a name'
+                  }
+                />
+              </label>
+              <label className="col-span-full grid gap-2 type-label!">
+                Message <span className="text-danger">*</span>
+                <textarea
+                  className="type-body! w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary min-h-24 resize-y"
+                  required
+                  name="message"
+                  rows={4}
+                  placeholder="Tell us what you would like to create…"
+                />
+              </label>
+            </div>
+            <label className="mt-5 flex items-start gap-2 type-label! text-muted [&_input]:mt-0.5 [&_input]:size-4 [&_input]:accent-primary">
+              <input required type="checkbox" name="contactConsent" />
+              <span>
+                I agree to be contacted about this enquiry.{' '}
+                <span className="text-danger">*</span>
+              </span>
+            </label>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Button type="submit" disabled={state === 'submitting'}>
+                {state === 'submitting' ? 'Sending…' : 'Send enquiry'}{' '}
+                <ArrowRight size={18} />
+              </Button>
+              <ButtonLink
+                variant="secondary"
+                href="https://wa.me/9779767452069?text=Hello%20Tap2Connect%2C%20I%27d%20like%20to%20ask%20about%20a%20card%20or%20digital%20profile."
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle /> Chat on WhatsApp
+              </ButtonLink>
+            </div>
+            {message && (
+              <p
+                role="status"
+                className={`mt-4 type-body! ${state === 'error' ? 'text-danger' : 'text-success'}`}
+              >
+                {message}
+              </p>
+            )}
+          </form>
+          <aside className="relative min-h-[490px] overflow-hidden rounded-xl bg-surface-subtle max-[700px]:min-h-[420px] [&_picture]:absolute [&_picture]:inset-0 [&_img]:size-full [&_img]:object-cover after:absolute after:inset-0 after:bg-linear-to-b after:from-surface/95 after:via-surface/65 after:to-transparent after:pointer-events-none">
+            <picture>
+              {enquiry === 'cafe' && (
+                <source
+                  media="(max-width: 700px)"
+                  srcSet={cafeContactPortrait}
+                />
+              )}
+              <img src={artwork.image} alt={artwork.alt} loading="lazy" />
+            </picture>
+            <div className="relative z-1 grid max-w-md gap-3 p-7 max-[700px]:p-5">
+              <Heading as="h3" variant="card-title">
+                {artwork.title}
+              </Heading>
+              <p className="type-body! text-muted">{artwork.description}</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  )
 }
 
 function Faq() {
