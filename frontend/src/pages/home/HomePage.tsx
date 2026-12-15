@@ -130,18 +130,119 @@ function Hero() {
 
 function HowItWorks() {
   const steps = [
-    { number: '1', title: 'Create your profile', image: howProfileEditor, alt: 'A complete phone showing the Tap2Connect profile editor', description: 'Add your contact details, links and branding in minutes.' },
-    { number: '2', title: 'Tap or scan', image: howTapShare, alt: 'A complete phone showing an NFC and QR sharing screen', description: 'Share instantly through NFC or a simple QR code.' },
-    { number: '3', title: 'Stay connected', image: howLiveProfile, alt: 'A complete phone showing a live digital profile and saved contact confirmation', description: 'Visitors save your details and return to an always-current profile.' },
+    {
+      number: '1',
+      title: 'Create your profile',
+      image: howProfileEditor,
+      alt: 'A complete phone showing the Tap2Connect profile editor',
+      description: 'Add your contact details, links and branding in minutes.',
+    },
+    {
+      number: '2',
+      title: 'Tap or scan',
+      image: howTapShare,
+      alt: 'A complete phone showing an NFC and QR sharing screen',
+      description: 'Share instantly through NFC or a simple QR code.',
+    },
+    {
+      number: '3',
+      title: 'Stay connected',
+      image: howLiveProfile,
+      alt: 'A complete phone showing a live digital profile and saved contact confirmation',
+      description:
+        'Visitors save your details and return to an always-current profile.',
+    },
   ]
-  return <section className="launch-section launch-how" id="how-it-works"><div className="launch-shell launch-how-inner">
-    <div className="launch-section-head launch-how-head"><p className="launch-eyebrow">HOW IT WORKS</p><h2>Tap. Share. Connect<span>.</span></h2><p>From your first setup to every new connection, Tap2Connect keeps sharing simple.</p></div>
-    <div className="launch-steps">
-      <svg className="launch-how-path" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true"><path d="M70 220 C260 120 330 280 510 190 S780 110 900 205 S1070 250 1140 165" /><circle cx="330" cy="210" r="7" /><circle cx="725" cy="155" r="7" /><circle cx="1010" cy="220" r="7" /></svg>
-      <span className="launch-how-float launch-how-float--profile" aria-hidden="true"><UserRound /></span><span className="launch-how-float launch-how-float--qr" aria-hidden="true"><QrCode /></span><span className="launch-how-float launch-how-float--network" aria-hidden="true"><UsersRound /></span>
-      {steps.map((step, index) => <article className={`launch-step-card launch-step-card--${index + 1}`} key={step.number}><div className="launch-step-art"><span className="launch-step-orbit" aria-hidden="true" />{index === 1 && <img className="launch-step-card-back" src={previewPlastic} alt="" loading="lazy" draggable={false} />}<img className="launch-step-phone" src={step.image} alt={step.alt} loading="lazy" draggable={false} /></div><div className="launch-step-copy"><span className="launch-step-number">{step.number}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></div></article>)}
-    </div>
-  </div></section>
+  return (
+    <section
+      className="border-t border-border bg-(--page-surface) py-16 max-[700px]:py-10"
+      id="how-it-works"
+    >
+      <div className={homeContainer}>
+        <div className="mx-auto mb-8 grid max-w-2xl gap-3 text-center">
+          <p className="type-label! text-primary">HOW IT WORKS</p>
+          <Heading as="h2" variant="display">
+            Tap. Share. Connect<span className="text-primary">.</span>
+          </Heading>
+          <p className="type-body! text-muted">
+            From your first setup to every new connection, Tap2Connect keeps
+            sharing simple.
+          </p>
+        </div>
+        <div className="relative grid grid-cols-3 items-end max-[700px]:flex max-[700px]:snap-x max-[700px]:snap-mandatory max-[700px]:gap-4 max-[700px]:overflow-x-auto">
+          <svg
+            className="pointer-events-none absolute top-1 left-[3%] h-[72%] w-[94%] overflow-visible fill-none stroke-primary max-[700px]:hidden [&_path]:stroke-2 [&_circle]:fill-surface [&_circle]:stroke-[6]"
+            viewBox="0 0 1200 360"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M70 220 C260 120 330 280 510 190 S780 110 900 205 S1070 250 1140 165" />
+            <circle cx="330" cy="210" r="7" />
+            <circle cx="725" cy="155" r="7" />
+            <circle cx="1010" cy="220" r="7" />
+          </svg>
+          <span
+            className="absolute z-10 grid size-14 place-items-center rounded-xl bg-surface text-primary shadow-md max-[700px]:hidden top-1/4 left-[1%]"
+            aria-hidden="true"
+          >
+            <UserRound />
+          </span>
+          <span
+            className="absolute z-10 grid size-14 place-items-center rounded-xl bg-surface text-primary shadow-md max-[700px]:hidden top-[32%] left-[66%]"
+            aria-hidden="true"
+          >
+            <QrCode />
+          </span>
+          <span
+            className="absolute z-10 grid size-14 place-items-center rounded-xl bg-surface text-primary shadow-md max-[700px]:hidden top-[29%] right-[0.5%]"
+            aria-hidden="true"
+          >
+            <UsersRound />
+          </span>
+          {steps.map((step, index) => (
+            <article
+              className="group relative min-w-0 max-[700px]:w-full max-[700px]:shrink-0 max-[700px]:snap-start"
+              key={step.number}
+            >
+              <div className="relative grid h-[clamp(390px,50vh,500px)] place-items-center max-[700px]:h-[365px]">
+                <span
+                  className="grid size-56 place-items-center rounded-full bg-primary-soft before:size-36 before:rounded-full before:border before:border-border"
+                  aria-hidden="true"
+                />
+                {index === 1 && (
+                  <img
+                    className="absolute top-1/4 left-[11%] w-[48%] -rotate-11 drop-shadow-lg motion-safe:transition-transform motion-safe:group-hover:-rotate-8"
+                    src={previewPlastic}
+                    alt=""
+                    loading="lazy"
+                    draggable={false}
+                  />
+                )}
+                <img
+                  className={`absolute bottom-0 h-full -translate-x-1/2 object-contain drop-shadow-lg motion-safe:transition-transform motion-safe:group-hover:-translate-y-1 ${index === 1 ? 'left-[57%] w-[86%] max-[700px]:w-[96%]' : 'left-1/2 w-[65%] max-[700px]:w-[72%]'}`}
+                  src={step.image}
+                  alt={step.alt}
+                  loading="lazy"
+                  draggable={false}
+                />
+              </div>
+              <div className="flex min-h-28 items-start gap-3 px-2 pt-3">
+                <span className="type-label grid size-10 shrink-0 place-items-center rounded-full border-4 border-primary-soft bg-primary text-primary-foreground">
+                  {step.number}
+                </span>
+                <div>
+                  <Heading as="h3" variant="card-title">
+                    {step.title}
+                  </Heading>
+                  <p className="type-body! text-muted">{step.description}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }
 
 const liveProfiles = [
