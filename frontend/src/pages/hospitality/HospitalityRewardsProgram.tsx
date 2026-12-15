@@ -98,7 +98,7 @@ export function HospitalityRewardsProgram({ organizationId }: { organizationId: 
               <Heading as="h2" variant="card-title" className="m-0 text-(--manage-ink)">{copy.title}</Heading>
               <Text as="p" variant="supporting" className="mt-1 mb-0 text-(--manage-muted)">{copy.hint}</Text>
             </div>
-            <label className={rewardsProgramToggle}>
+            <label className={(rewardsProgramToggle) + " type-label!"}>
               <input className="size-[18px] accent-success" type="checkbox" checked={draft.isActive} onChange={(event) => setDraft({ ...draft, isActive: event.target.checked })} />
               <span>{draft.isActive ? 'Active' : 'Paused'}</span>
             </label>

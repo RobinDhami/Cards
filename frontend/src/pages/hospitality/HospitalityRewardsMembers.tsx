@@ -910,7 +910,7 @@ export function HospitalityRewardsMembers({
                             ? "Reversed"
                             : "Expired"}
                     </span>
-                    <strong className="text-right text-success">
+                    <strong className="text-right text-success type-supporting!">
                       {row.amount.startsWith("-") ? "-" : "+"}
                       {programType(program) === "rewards"
                         ? money(row.amount.replace("-", ""))

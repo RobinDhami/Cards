@@ -357,8 +357,8 @@ export function HospitalityBills({
             <FileText size={18} />
           </span>
           <div>
-            <small>Open bills</small>
-            <strong>{summary.open}</strong>
+            <small className="type-caption!">Open bills</small>
+            <strong className="type-supporting!">{summary.open}</strong>
           </div>
         </article>
         <article className={billsSummaryItem}>
@@ -366,8 +366,8 @@ export function HospitalityBills({
             <ReceiptText size={18} />
           </span>
           <div>
-            <small>Open value</small>
-            <strong>Rs. {money(summary.openTotal)}</strong>
+            <small className="type-caption!">Open value</small>
+            <strong className="type-supporting!">Rs. {money(summary.openTotal)}</strong>
           </div>
         </article>
         <article className={billsSummaryItem}>
@@ -375,8 +375,8 @@ export function HospitalityBills({
             <CheckCircle2 size={18} />
           </span>
           <div>
-            <small>Paid today</small>
-            <strong>{summary.paidToday}</strong>
+            <small className="type-caption!">Paid today</small>
+            <strong className="type-supporting!">{summary.paidToday}</strong>
           </div>
         </article>
         <article className={billsSummaryItem}>
@@ -384,8 +384,8 @@ export function HospitalityBills({
             <Banknote size={18} />
           </span>
           <div>
-            <small>Collected today</small>
-            <strong>Rs. {money(summary.paidTodayTotal)}</strong>
+            <small className="type-caption!">Collected today</small>
+            <strong className="type-supporting!">Rs. {money(summary.paidTodayTotal)}</strong>
           </div>
         </article>
       </section>
@@ -442,8 +442,8 @@ export function HospitalityBills({
               onClick={() => openBill(bill)}
             >
               <span>
-                <strong>{bill.number}</strong>
-                <small>
+                <strong className="type-supporting!">{bill.number}</strong>
+                <small className="type-caption!">
                   {new Date(bill.paidAt || bill.openedAt).toLocaleString()}
                 </small>
               </span>
@@ -455,7 +455,7 @@ export function HospitalityBills({
                 </em>
               </span>
               <span>
-                <strong>Rs. {money(bill.finalTotal)}</strong>
+                <strong className="type-supporting!">Rs. {money(bill.finalTotal)}</strong>
               </span>
               <span>View</span>
             </button>
@@ -463,14 +463,14 @@ export function HospitalityBills({
           {!loading && !visibleBills.length ? (
             <div className={billsEmpty}>
               <ReceiptText size={42} />
-              <strong>
+              <strong className="type-supporting!">
                 {scope === "open"
                   ? "No open bills"
                   : scope === "paid"
                     ? "No paid bills yet"
                     : "No voided or refunded bills"}
               </strong>
-              <p>
+              <p className="type-body!">
                 {scope === "open"
                   ? "A bill appears after a waiter verifies the first order for a table."
                   : "Bills will remain here for review and receipt reprinting."}
@@ -513,8 +513,8 @@ export function HospitalityBills({
                 {selected.orders.map((order) => (
                   <article className="overflow-hidden rounded-md border border-(--manage-line)" key={order.id}>
                     <header className="flex items-start justify-between gap-3 px-3 py-[10px] bg-surface-subtle text-(--manage-ink) type-caption!">
-                      <strong>Order #{order.number}</strong>
-                      <small>
+                      <strong className="type-supporting!">Order #{order.number}</strong>
+                      <small className="type-caption!">
                         {new Date(order.createdAt).toLocaleTimeString([], {
                           hour: "2-digit",
                           minute: "2-digit",
@@ -525,9 +525,9 @@ export function HospitalityBills({
                       <div className="flex items-start justify-between gap-3 border-t border-(--manage-line) px-3 py-[10px] type-supporting! text-(--manage-ink)" key={item.id}>
                         <span>
                           {item.quantity}× {item.name}
-                          {item.note ? <small>{item.note}</small> : null}
+                          {item.note ? <small className="type-caption!">{item.note}</small> : null}
                         </span>
-                        <strong>
+                        <strong className="type-supporting!">
                           Rs. {money(Number(item.unitPrice) * item.quantity)}
                         </strong>
                       </div>
@@ -538,7 +538,7 @@ export function HospitalityBills({
               <section className="grid gap-[9px] border-y border-(--manage-line) py-[17px]">
                 <div className="flex items-center justify-between gap-4 type-supporting! text-(--manage-muted)">
                   <span>Subtotal</span>
-                  <strong>Rs. {money(selected.subtotal)}</strong>
+                  <strong className="type-supporting!">Rs. {money(selected.subtotal)}</strong>
                 </div>
                 {selected.status === "open" && canManageBills ? (
                   <>
@@ -571,17 +571,17 @@ export function HospitalityBills({
                   <>
                     <div className="flex items-center justify-between gap-4 type-supporting! text-(--manage-muted)">
                       <span>Service charge</span>
-                      <strong>Rs. {money(selected.serviceChargeAmount)}</strong>
+                      <strong className="type-supporting!">Rs. {money(selected.serviceChargeAmount)}</strong>
                     </div>
                     <div className="flex items-center justify-between gap-4 type-supporting! text-(--manage-muted)">
                       <span>Discount</span>
-                      <strong>− Rs. {money(selected.discountAmount)}</strong>
+                      <strong className="type-supporting!">− Rs. {money(selected.discountAmount)}</strong>
                     </div>
                   </>
                 )}
-                <div className="mt-1 flex items-center justify-between gap-4 border-t border-(--manage-line) pt-[13px] text-xs font-bold text-(--manage-ink)">
+                <div className="mt-1 flex items-center justify-between gap-4 border-t border-(--manage-line) pt-[13px] type-label! text-(--manage-ink)">
                   <span>Final total</span>
-                  <strong>
+                  <strong className="type-supporting!">
                     Rs.{" "}
                     {selected.status === "open" && canManageBills
                       ? money(
@@ -620,7 +620,7 @@ export function HospitalityBills({
                     </button> : null}
                   </div>
                   <label className="grid gap-[6px] type-label! text-(--manage-ink)">
-                    Payment reference <small>optional</small>
+                    Payment reference <small className="type-caption!">optional</small>
                     <input
                       className={billsField}
                       value={reference}
@@ -629,7 +629,7 @@ export function HospitalityBills({
                     />
                   </label>
                   {canManageBills ? <label className="grid gap-[6px] type-label! text-(--manage-ink)">
-                    Change reason <small>recommended for discounts</small>
+                    Change reason <small className="type-caption!">recommended for discounts</small>
                     <input
                       className={billsField}
                       value={reason}
@@ -645,20 +645,20 @@ export function HospitalityBills({
                       {statusLabel[selected.status]}
                     </em>
                     {selected.payments.map((payment) => (
-                      <p key={payment.id}>
+                      <p className="type-body!" key={payment.id}>
                         {paymentLabel[payment.method] || payment.method} · Rs.{" "}
                         {money(payment.amount)}
                         {payment.reference ? ` · ${payment.reference}` : ""}
                       </p>
                     ))}
                     {selected.receipt ? (
-                      <strong>{selected.receipt.number}</strong>
+                      <strong className="type-supporting!">{selected.receipt.number}</strong>
                     ) : null}
                   </section>
                   {canManageBills && (selected.status === "paid" ||
                   selected.status === "complimentary") ? (
                     <label className="grid gap-[7px] type-label! text-(--manage-ink)">
-                      Refund reason <small>required</small>
+                      Refund reason <small className="type-caption!">required</small>
                       <input
                         className={billsField}
                         value={reason}
@@ -671,7 +671,7 @@ export function HospitalityBills({
                     <section className="grid gap-[9px] border-t border-(--manage-line) pt-4">
                   <Heading as="h3" variant="card-title" className="m-0 text-(--manage-ink)">Loyalty</Heading>
                       {selected.loyaltyRewarded ? (
-                        <p>
+                        <p className="type-body!">
                           <CheckCircle2 size={16} /> Loyalty credit has already
                           been added for this bill.
                         </p>

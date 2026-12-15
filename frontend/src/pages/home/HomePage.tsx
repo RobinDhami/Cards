@@ -14,6 +14,8 @@ import UsersRound from 'lucide-react/dist/esm/icons/users-round.js'
 import X from 'lucide-react/dist/esm/icons/x.js'
 import { apiFetch, displayError } from '../../lib/api'
 import { socialIconAssets } from '../../components/social/socialIconAssets'
+import { ButtonLink } from '../../design-system/Button'
+import { Heading } from '../../design-system/Heading'
 import brandLogo from '../../../../theme/static/branding/tap2connect-logo-optimized.webp'
 import heroPerson from '../../../../theme/static/home/hero-person-phone-card-transparent.webp'
 import audienceStudent from '../../../../theme/static/home/figma-assets/audience-student-mobile.webp'
@@ -86,29 +88,43 @@ const contactArtwork = {
   },
 } as const
 
+const homeContainer = 'mx-auto w-[min(1380px,calc(100%-80px))] max-[1000px]:w-[calc(100%-48px)] max-[700px]:w-[calc(100%-36px)]'
+
 function Logo() {
-  return <span className="launch-logo"><img src={brandLogo} alt="" /><span><strong>TAP<span>2</span>CONNECT</strong><small>NEPAL</small></span></span>
+  return <span className="inline-flex items-center gap-2.5">
+    <img className="size-11 object-contain max-[700px]:size-9" src={brandLogo} alt="" />
+    <span className="grid gap-0.5">
+      <strong className="type-card-title! whitespace-nowrap">TAP<span className="text-primary">2</span>CONNECT</strong>
+      <small className="type-caption! tracking-widest text-success">NEPAL</small>
+    </span>
+  </span>
 }
 
 function Header() {
   const [open, setOpen] = useState(false)
-  return <header className="launch-header"><div className="launch-shell launch-header-inner">
+  return <header className="relative z-20 border-b border-border bg-(--page-surface) text-foreground"><div className={`${homeContainer} flex min-h-[82px] items-center justify-between max-[700px]:min-h-[66px]`}>
     <a href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
-    <button className="launch-menu-button" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
-    <nav className={open ? 'is-open' : ''} aria-label="Main navigation">
-      {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-      <a className="launch-login" href="/login/">Log in</a>
+    <button className="cursor-pointer rounded-md p-2 min-[701px]:hidden" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
+    <nav className={`${open ? 'flex' : 'hidden'} type-label! items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-(--page-surface) max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
+      {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="type-label! hover:text-primary! max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+      <ButtonLink variant="secondary" href="/login/">Log in</ButtonLink>
     </nav>
   </div></header>
 }
 
 function Hero() {
-  return <section className="launch-hero" id="home"><div className="launch-shell launch-hero-layout">
-    <div className="launch-hero-copy"><h1>One tap.<br />Endless connections<span>.</span></h1><p>NFC cards and QR profiles for people and businesses in Nepal.</p>
-      <div className="launch-actions"><a className="launch-button launch-button-primary" href="#cards">Explore cards <ArrowRight /></a><a className="launch-button launch-button-outline" href="#live-profile">View a live profile <ArrowRight /></a></div>
-      <div className="launch-benefits"><span><CircleSlash2 /> No app needed</span><span><Settings /> Easy to update</span><span><ShieldCheck /> Made for Nepal</span></div>
+  return <section className="bg-(--page-surface) text-foreground" id="home"><div className={`${homeContainer} grid min-h-[680px] grid-cols-[48%_52%] items-center [@media(min-width:1001px)_and_(max-height:760px)]:min-h-[calc(100svh-82px)] max-[1000px]:min-h-[580px] max-[700px]:flex max-[700px]:min-h-0 max-[700px]:flex-col`}>
+    <div className="relative z-1 py-9 max-[700px]:w-full max-[700px]:pt-12 max-[700px]:pb-0">
+      <Heading as="h1" variant="display" className="mb-6!">One tap.<br />Endless connections<span className="text-primary">.</span></Heading>
+      <p className="type-body! mb-7 max-w-[550px] text-muted max-[700px]:max-w-[380px]">NFC cards and QR profiles for people and businesses in Nepal.</p>
+      <div className="flex flex-wrap gap-3 max-[700px]:max-w-[390px] max-[700px]:flex-col"><ButtonLink href="#cards">Explore cards <ArrowRight size={17} /></ButtonLink><ButtonLink variant="secondary" href="#live-profile">View a live profile <ArrowRight size={17} /></ButtonLink></div>
+      <div className="mt-9 flex flex-wrap gap-5 type-label! text-muted max-[1000px]:gap-3 max-[700px]:mt-6">
+        <span className="inline-flex items-center gap-2"><CircleSlash2 size={20} /> No app needed</span><span className="inline-flex items-center gap-2"><Settings size={20} /> Easy to update</span><span className="inline-flex items-center gap-2"><ShieldCheck size={20} /> Made for Nepal</span>
+      </div>
     </div>
-    <div className="launch-hero-media" onContextMenu={(event) => event.preventDefault()}><img src={heroPerson} alt="A Tap2Connect card and a digital profile shown together" fetchPriority="high" draggable={false} /></div>
+    <div className="flex h-[680px] min-w-0 items-end justify-center overflow-hidden select-none max-[1000px]:h-[580px] max-[700px]:mt-2 max-[700px]:h-[320px] max-[700px]:w-full max-[390px]:h-[300px] min-[1001px]:max-h-[calc(100svh-82px)]" onContextMenu={(event) => event.preventDefault()}>
+      <img className="pointer-events-none block h-full w-[110%] max-w-none shrink-0 -translate-x-[8%] object-contain object-bottom select-none max-[700px]:w-[112%] max-[700px]:-translate-x-[clamp(58px,18vw,82px)] max-[390px]:w-[108%]" src={heroPerson} alt="A Tap2Connect card and a digital profile shown together" fetchPriority="high" draggable={false} />
+    </div>
   </div></section>
 }
 
