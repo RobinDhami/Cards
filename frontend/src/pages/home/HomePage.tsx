@@ -93,7 +93,6 @@ const homeContainer = 'mx-auto w-[min(1380px,calc(100%-80px))] max-[1000px]:w-[c
 
 const homeDisplay = 'text-[clamp(2.75rem,5.4vw,var(--t2c-text-display))]! font-[number:var(--t2c-font-weight-extrabold)]! leading-[1.04]! tracking-[-0.045em]!'
 const homeHeading = 'text-[clamp(2.25rem,4vw,var(--t2c-text-heading))]! font-bold! leading-[1.12]! tracking-[-0.035em]!'
-const homeCardHeading = 'text-2xl! font-bold! leading-snug!'
 const homeBody = 'text-[length:var(--t2c-text-lg)]! font-normal! leading-relaxed!'
 const homeSmall = 'text-[length:var(--t2c-text-sm)]! font-normal! leading-normal!'
 const homeSmallHeading = 'text-[length:var(--t2c-text-sm)]! font-medium! leading-snug!'
