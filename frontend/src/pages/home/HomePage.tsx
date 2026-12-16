@@ -112,12 +112,22 @@ function Logo() {
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const [checkingLogin, setCheckingLogin] = useState(false)
+  async function openLogin() {
+    setCheckingLogin(true)
+    try {
+      const session = await apiFetch<{ authenticated: boolean; redirectPath: string }>('/api/session/')
+      window.location.assign(session.authenticated && session.redirectPath ? session.redirectPath : '/login/')
+    } catch {
+      window.location.assign('/login/')
+    }
+  }
   return <header className="relative z-20 border-b border-border bg-surface text-foreground"><div className={`${homeContainer} flex min-h-[82px] items-center justify-between max-[700px]:min-h-[66px]`}>
     <a href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
     <button className="cursor-pointer rounded-md p-2 min-[701px]:hidden" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
     <nav className={`${open ? 'flex' : 'hidden'} text-base font-normal items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-surface max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
-      {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="text-base font-normal underline-offset-4 hover:text-primary! hover:underline max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-      <ButtonLink variant="secondary" href="/login/">Log in</ButtonLink>
+      {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="relative text-base font-normal hover:text-primary! after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+      <Button type="button" variant="secondary" disabled={checkingLogin} onClick={openLogin}>{checkingLogin ? 'Checking…' : 'Log in'}</Button>
     </nav>
   </div></header>
 }
@@ -271,7 +281,11 @@ function LiveProfiles() {
   }
   const rotate = (direction: number) => setActive((current) => (current + direction + liveProfiles.length) % liveProfiles.length)
   return <section className="launch-section launch-live" id="live-profile"><div className={homeContainer}>
-    <div className="launch-live__intro"><div><p className={`mb-3 text-primary ${homeSmallHeading}`}>LIVE PROFILE PREVIEW</p><h2 className={homeHeading}>Profiles in action<span className="text-primary">.</span></h2></div><p className={homeBody}>Explore professional, café and club profiles to see what visitors open with one tap.</p></div>
+    <div className="mb-8">
+      <p className={`mb-3 text-primary ${homeSmallHeading}`}>LIVE PROFILE PREVIEW</p>
+      <h2 className={homeHeading}>Profiles in action<span className="text-primary">.</span></h2>
+      <p className={`mt-3 max-w-2xl text-muted ${homeBody}`}>Explore professional, café and club profiles to see what visitors open with one tap.</p>
+    </div>
     <div className="launch-live__tabs" role="tablist" aria-label="Choose a live profile">{liveProfiles.map((profile, index) => <button className="font-semibold!" key={profile.id} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)}>{profile.tab}</button>)}</div>
     <div className="launch-live__stage" onPointerDown={(event) => { pointerStart.current = event.clientX; didSwipe.current = false }} onPointerUp={(event) => { if (pointerStart.current === null) return; const distance = event.clientX - pointerStart.current; if (Math.abs(distance) > 45) { didSwipe.current = true; rotate(distance > 0 ? -1 : 1) } pointerStart.current = null }}>
       {liveProfiles.map((profile, index) => <button className={`launch-live__phone-slot ${positionFor(index)}`} type="button" key={profile.id} aria-label={`Show ${profile.tab} profile`} aria-pressed={active === index} onClick={() => { if (didSwipe.current) { didSwipe.current = false; return } setActive(index) }}><img className="launch-live__profile-image" src={profile.preview} alt={`${profile.title} ${profile.tab.toLowerCase()} profile preview`} loading="lazy" /></button>)}

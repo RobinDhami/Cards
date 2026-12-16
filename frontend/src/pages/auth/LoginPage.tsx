@@ -15,20 +15,27 @@ function LoginForm({ surface }: { surface: LoginSurface }) {
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [checkingSession, setCheckingSession] = useState(true)
 
   useEffect(() => {
+    let active = true
     const isPlatform = surface === 'platform'
+    setCheckingSession(true)
     document.title = `${isPlatform ? 'Platform Admin Login' : 'Login'} | Tap2Connect`
     apiFetch<{ authenticated: boolean; redirectPath: string; user: { role: string } }>('/api/session/')
       .then((session) => {
+        if (!active) return
         const matchesSurface = isPlatform
           ? ['super_admin', 'platform_staff'].includes(session.user.role)
           : !['super_admin', 'platform_staff'].includes(session.user.role)
         if (session.authenticated && matchesSurface && session.redirectPath) {
           window.location.replace(session.redirectPath)
+          return
         }
+        setCheckingSession(false)
       })
-      .catch(() => undefined)
+      .catch(() => { if (active) setCheckingSession(false) })
+    return () => { active = false }
   }, [surface])
 
   async function submit(event: FormEvent) {
@@ -75,7 +82,7 @@ function LoginForm({ surface }: { surface: LoginSurface }) {
 
         {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
 
-        <form className="auth-form" onSubmit={submit}>
+        {checkingSession ? <p className="auth-copy" role="status">Checking your session…</p> : <form className="auth-form" onSubmit={submit}>
           <div className="auth-field">
             <label htmlFor="login-username">Username</label>
             <input
@@ -117,7 +124,7 @@ function LoginForm({ surface }: { surface: LoginSurface }) {
           <button className="auth-submit" type="submit" disabled={submitting}>
             {submitting ? 'Logging in...' : (surface === 'platform' ? 'Login to Platform' : 'Login to your account')}
           </button>
-        </form>
+        </form>}
 
         <p className="auth-support">
           {surface === 'platform'
