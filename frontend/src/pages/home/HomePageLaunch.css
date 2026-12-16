@@ -26,12 +26,8 @@
   margin: 0;
   color: var(--muted);
 }
-.launch-products{
-  background: var(--t2c-theme-background);
-}
 
-.launch-audience-grid,
-.launch-product-grid {
+.launch-audience-grid{
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
@@ -74,47 +70,6 @@
   width: 19px;
   color: #fff;
 }
-.launch-product {
-  display: block;
-  min-width: 0;
-  padding: 12px 12px 18px;
-  border: 1px solid #dce3eb;
-  border-radius: 14px;
-  background: #fff;
-}
-.launch-product > div {
-  display: grid;
-  place-items: center;
-  height: 215px;
-  border-radius: 9px;
-  background: #f1f3f5;
-}
-.launch-product img {
-  width: 85%;
-  height: 87%;
-  object-fit: contain;
-}
-.launch-product h3 {
-  margin: 17px 10px 5px;
-}
-.launch-product p {
-  margin: 0 10px 15px;
-  color: var(--muted);
-}
-.launch-product span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin: 0 10px;
-  color: var(--blue);
-}
-.launch-product span svg {
-  width: 15px;
-}
-.launch-product-carousel,
-.launch-carousel-dots {
-  display: none;
-}
 
 @media (max-width: 1000px) {
   
@@ -145,52 +100,6 @@
     right: 10px;
     bottom: 15px;
   }
-  .launch-product-grid {
-    display: none;
-  }
-  .launch-product-carousel {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .launch-product-carousel > .launch-product {
-    flex: 1;
-  }
-  .launch-product-carousel > button {
-    display: grid;
-    width: 27px;
-    flex: 0 0 27px;
-    place-items: center;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-  }
-  .launch-product-carousel svg {
-    width: 19px;
-  }
-  .launch-product > div {
-    height: 220px;
-  }
-  .launch-carousel-dots {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 16px;
-  }
-  .launch-carousel-dots button {
-    width: 7px;
-    height: 7px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: #c2cbd6;
-  }
-  .launch-carousel-dots button[aria-current='true'] {
-    width: 22px;
-    border-radius: 6px;
-    background: var(--blue);
-  }
   
   
   
@@ -201,20 +110,15 @@
   
   
   
-}
-/* Keep transparent card renders inside their product tiles. */
-.launch-product > div {
-  position: relative;
-  overflow: hidden;
-}
-.launch-product > div img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  
+  
+  
+  
+  
+  
+  
+  
+  
 }
 
 /* Keep the hero artwork presentation-only: prevent common select, drag, and save gestures. */
@@ -279,19 +183,14 @@
 
 /* Interactive live-profile gallery. Each phone keeps its own visual language. */
 .launch {
-  --section-white: var(--t2c-theme-surface);
   --section-grey: var(--t2c-theme-surface-subtle);
 }
 .launch-audience {
   background: var(--section-grey);
 }
-.launch-products {
-  background: var(--section-white);
-}
 
 .launch-live,
-.launch-audience,
-.launch-products{
+.launch-audience{
   border-top: 1px solid #dfe4e9;
 }
 .launch-live {
@@ -517,14 +416,12 @@
 /* One visual system across the public landing page. Design Yours stays dark. */
 
 .launch .launch-live,
-.launch .launch-audience,
-.launch .launch-products{
+.launch .launch-audience{
   color: var(--ink);
   background: var(--t2c-theme-background);
 }
 .launch .launch-live,
-.launch .launch-audience,
-.launch .launch-products{
+.launch .launch-audience{
   border-color: #dfe4e9;
 }
 

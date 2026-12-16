@@ -288,14 +288,39 @@ function Audience({ onSelect }: { onSelect: (id: Enquiry) => void }) {
   </div></section>
 }
 
+function ProductCard({ product }: { product: (typeof products)[number] }) {
+  return <a href="#design-yours" className="block min-w-0 rounded-xl border border-border bg-surface p-3 pb-5">
+    <div className="relative grid h-[215px] place-items-center overflow-hidden rounded-lg bg-surface-subtle max-[700px]:h-[220px]">
+      <img className="absolute inset-0 size-full object-contain" src={product.image} alt={`${product.name} preview`} loading="lazy" />
+    </div>
+    <h3 className={`mt-4 px-2 ${homeCardHeading}`}>{product.name}</h3>
+    <p className={`mt-1 px-2 text-muted ${homeBody}`}>{product.detail}</p>
+    <span className="mt-3 flex items-center gap-2 px-2 text-sm font-semibold text-primary">Design yours <ArrowRight size={16} /></span>
+  </a>
+}
+
 function Products() {
   const [active, setActive] = useState(0)
   const product = products[active]
-  return <section className="launch-section launch-products" id="cards"><div className={homeContainer}>
-    <div className="launch-section-head"><p className={`mb-3 text-primary ${homeSmallHeading}`}>FIND YOUR FIT</p><h2 className={homeHeading}>Choose your card<span className="text-primary">.</span></h2><p className={homeBody}>Four materials. One simple way to connect.</p></div>
-    <div className="launch-product-grid">{products.map(({ name, detail, image }) => <a href="#design-yours" className="launch-product" key={name}><div><img src={image} alt={`${name} preview`} loading="lazy" /></div><h3 className={homeCardHeading}>{name}</h3><p className={homeBody}>{detail}</p><span className="text-sm font-semibold text-primary">Design yours <ArrowRight /></span></a>)}</div>
-    <div className="launch-product-carousel" aria-roledescription="carousel" aria-label="Choose your card"><button type="button" aria-label="Previous card" onClick={() => setActive((active + 3) % 4)}><ChevronLeft /></button><a href="#design-yours" className="launch-product"><div><img src={product.image} alt={`${product.name} preview`} /></div><h3 className={homeCardHeading}>{product.name}</h3><p className={homeBody}>{product.detail}</p><span className="text-sm font-semibold text-primary">Design yours <ArrowRight /></span></a><button type="button" aria-label="Next card" onClick={() => setActive((active + 1) % 4)}><ChevronRight /></button></div>
-    <div className="launch-carousel-dots">{products.map((item, index) => <button key={item.key} type="button" aria-label={`Show ${item.name}`} aria-current={index === active} onClick={() => setActive(index)} />)}</div>
+  return <section className="border-t border-border bg-background py-20 max-[700px]:py-16" id="cards"><div className={homeContainer}>
+    <div className="mb-8">
+      <p className={`mb-3 text-primary ${homeSmallHeading}`}>FIND YOUR FIT</p>
+      <h2 className={`mb-3 ${homeHeading}`}>Choose your card<span className="text-primary">.</span></h2>
+      <p className={`text-muted ${homeBody}`}>Four materials. One simple way to connect.</p>
+    </div>
+    <div className="grid grid-cols-4 gap-4 max-[700px]:hidden">
+      {products.map((item) => <ProductCard key={item.key} product={item} />)}
+    </div>
+    <div className="hidden items-center gap-2 max-[700px]:flex" role="region" aria-roledescription="carousel" aria-label="Choose your card">
+      <button className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-foreground hover:bg-surface-subtle" type="button" aria-label="Previous card" onClick={() => setActive((active + products.length - 1) % products.length)}><ChevronLeft size={20} /></button>
+      <div className="min-w-0 flex-1"><ProductCard product={product} /></div>
+      <button className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-foreground hover:bg-surface-subtle" type="button" aria-label="Next card" onClick={() => setActive((active + 1) % products.length)}><ChevronRight size={20} /></button>
+    </div>
+    <div className="mt-3 hidden justify-center max-[700px]:flex">
+      {products.map((item, index) => <button className="p-2" key={item.key} type="button" aria-label={`Show ${item.name}`} aria-current={index === active} onClick={() => setActive(index)}>
+        <span className={`block h-2 rounded-full ${index === active ? 'w-6 bg-primary' : 'w-2 bg-border-strong'}`} />
+      </button>)}
+    </div>
   </div></section>
 }
 
