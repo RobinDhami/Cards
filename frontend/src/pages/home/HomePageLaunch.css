@@ -4,11 +4,6 @@
   --blue: var(--t2c-theme-primary);
 }
 
-.launch :where(button:not(.t2c-button)),
-.launch input,
-.launch textarea {
-  font: inherit;
-}
 .launch button {
   cursor: pointer;
 }
@@ -59,54 +54,11 @@
   -webkit-touch-callout: none;
 }
 
-/* Preserve the earlier card designer without letting its heading crowd the intro. */
-.launch .fig-studio h2 {
-  line-height: 1.03;
-  margin-bottom: 16px;
-}
-.launch .fig-studio__lead {
-  margin-top: 0;
-}
-.launch .fig-studio__button {
-  color: #fff;
-}
-
 /* A compact footer that leads visitors to the right contact choice. */
 
 /* Keep the footer quiet: the existing information gets a compact, easy-to-scan hierarchy. */
 
 /* Footer panel: intentionally sparse, using only the content already in the footer. */
-
-@media (max-width: 600px) {
-  .launch .fig-studio__layout {
-    display: flex;
-    flex-direction: column;
-  }
-  .launch .fig-studio__controls {
-    display: contents;
-  }
-  .launch .fig-studio__controls > .fig-eyebrow {
-    order: 1;
-  }
-  .launch .fig-studio__controls > h2 {
-    order: 2;
-  }
-  .launch .fig-studio__controls > .fig-studio__lead {
-    order: 3;
-  }
-  .launch .fig-studio__preview {
-    order: 4;
-    width: 100%;
-    min-height: 330px;
-    margin: 26px 0 14px;
-    border-radius: 14px;
-  }
-  .launch .fig-studio__controls > fieldset,
-  .launch .fig-studio__controls > .fig-name-field,
-  .launch .fig-studio__controls > .fig-studio__button {
-    order: 5;
-  }
-}
 
 /* Interactive live-profile gallery. Each phone keeps its own visual language. */
 
@@ -321,5 +273,4 @@
 .launch .launch-live{
   border-color: #dfe4e9;
 }
-
 

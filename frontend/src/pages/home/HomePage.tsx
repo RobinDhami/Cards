@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type SyntheticEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type SyntheticEvent } from 'react'
 import ArrowRight from 'lucide-react/dist/esm/icons/arrow-right.js'
 import ArrowUp from 'lucide-react/dist/esm/icons/arrow-up.js'
 import ChevronLeft from 'lucide-react/dist/esm/icons/chevron-left.js'
@@ -38,7 +38,6 @@ import educationContactArtwork from '../../../../theme/static/home/figma-assets/
 import professionalProfilePreview from '../../../../theme/static/home/figma-assets/live-profile-professional.webp'
 import cafeProfilePreview from '../../../../theme/static/home/figma-assets/live-profile-cafe.webp'
 import clubProfilePreview from '../../../../theme/static/home/figma-assets/live-profile-club.webp'
-import './HomePageFigma.css'
 import './HomePageLaunch.css'
 
 const products = [
@@ -362,15 +361,66 @@ function Studio() {
   const [accent, setAccent] = useState('#3e57ff')
   const [name, setName] = useState('Tap2Connect Nepal')
   const image = products.find((item) => item.key === material)?.image ?? previewPlastic
-  return <section className="fig-studio" id="design-yours" aria-labelledby="studio-title"><div className="fig-shell fig-studio__layout">
-    <div className="fig-studio__controls"><p className="fig-eyebrow text-sm! font-bold! leading-snug!">Design yours</p><h2 id="studio-title" className={homeHeading}>Make it yours.<br />Tap to stand out.</h2><p className={`fig-studio__lead ${homeBody}`}>Customize every detail and see it come to life in real time.</p>
-      <fieldset><legend>Material</legend><div className="fig-materials">{products.map((item) => <button className={`${item.key}${material === item.key ? ' is-selected' : ''}`} key={item.key} type="button" aria-pressed={material === item.key} onClick={() => setMaterial(item.key)}><i /><span>{item.key}</span></button>)}</div></fieldset>
-      <fieldset><legend>Finish</legend><div className="fig-finishes">{['Matte', 'Brushed', 'Gloss'].map((item) => <button className={finish === item ? 'is-selected' : ''} key={item} type="button" aria-pressed={finish === item} onClick={() => setFinish(item)}>{item}</button>)}</div></fieldset>
-      <fieldset><legend>Accent</legend><div className="fig-accents">{['#3e57ff', '#63ddca', '#ffbd45', '#aeb4be'].map((color) => <button className={accent === color ? 'is-selected' : ''} key={color} type="button" aria-label={`Set accent to ${color}`} aria-pressed={accent === color} onClick={() => setAccent(color)} style={{ backgroundColor: color }} />)}</div></fieldset>
-      <label className="fig-name-field">Name on card <span><input maxLength={20} value={name} onChange={(event) => setName(event.target.value)} /><small>{name.length} / 20</small></span></label>
-      <a className="fig-button fig-button--primary fig-studio__button" href="/card-editor/">Continue to Advanced Editor <ArrowRight /></a>
-    </div><div className={`fig-studio__preview fig-studio__preview--${finish.toLowerCase()}`} style={{ '--card-accent': accent } as CSSProperties}><img src={image} alt={`${material} ${finish.toLowerCase()} card preview`} loading="lazy" decoding="async" /></div>
-  </div></section>
+  return <section className="bg-[#111a35] py-10 text-white max-[600px]:pt-16" id="design-yours" aria-labelledby="studio-title">
+    <div className={`${homeContainer} grid min-h-[590px] grid-cols-[36%_64%] max-[900px]:grid-cols-1 max-[600px]:flex max-[600px]:flex-col`}>
+      <div className="border-r border-white/20 pr-16 max-[900px]:border-0 max-[900px]:pr-0 max-[600px]:contents">
+        <p className="mb-4 text-sm font-medium uppercase tracking-wide text-sky-300 max-[600px]:order-1">Design yours</p>
+        <h2 id="studio-title" className={`mb-4 max-[600px]:order-2 ${homeHeading}`}>Make it yours.<br />Tap to stand out.</h2>
+        <p className="text-base font-normal leading-relaxed text-white/75 max-[600px]:order-3">Customize every detail and see it come to life in real time.</p>
+        <fieldset className="mt-6 max-[600px]:order-5">
+          <legend className="mb-3 text-sm font-medium">Material</legend>
+          <div className="grid grid-cols-4 gap-2">
+            {products.map((item) => <button
+              className="group grid gap-2 text-center text-sm font-medium capitalize text-white/80"
+              key={item.key} type="button" aria-pressed={material === item.key} onClick={() => setMaterial(item.key)}
+            >
+              <span className={`h-14 rounded-md border border-white/20 group-aria-pressed:border-sky-300 group-aria-pressed:ring-1 group-aria-pressed:ring-sky-300 ${
+                item.key === 'metal' ? 'bg-[linear-gradient(145deg,#f2f2f2,#9b9da1_58%,#e3e3e3)]'
+                  : item.key === 'wood' ? 'bg-[linear-gradient(140deg,#562915,#995528,#60311b)]'
+                  : item.key === 'custom' ? 'bg-[linear-gradient(135deg,#052264,#124a9c_48%,#c19a44_49%,#09347c_57%,#041c4d)]'
+                  : 'bg-slate-700'
+              }`} />
+              {item.key}
+            </button>)}
+          </div>
+        </fieldset>
+        <fieldset className="mt-6 max-[600px]:order-5">
+          <legend className="mb-3 text-sm font-medium">Finish</legend>
+          <div className="grid grid-cols-3 gap-2">
+            {['Matte', 'Brushed', 'Gloss'].map((item) => <button
+              className="min-h-10 rounded-md border border-white/20 text-sm font-medium aria-pressed:border-sky-300 aria-pressed:text-sky-300"
+              key={item} type="button" aria-pressed={finish === item} onClick={() => setFinish(item)}
+            >{item}</button>)}
+          </div>
+        </fieldset>
+        <fieldset className="mt-6 max-[600px]:order-5">
+          <legend className="mb-3 text-sm font-medium">Accent</legend>
+          <div className="flex gap-4">
+            {['#3e57ff', '#63ddca', '#ffbd45', '#aeb4be'].map((color) => <button
+              className="size-9 rounded-full border border-white/50 aria-pressed:outline-2 aria-pressed:outline-offset-3 aria-pressed:outline-sky-300"
+              key={color} type="button" aria-label={`Set accent to ${color}`} aria-pressed={accent === color}
+              onClick={() => setAccent(color)} style={{ backgroundColor: color }}
+            />)}
+          </div>
+        </fieldset>
+        <label className="mt-6 grid gap-3 text-sm font-medium max-[600px]:order-5">
+          Name on card
+          <span className="flex min-h-11 items-center rounded-md border border-white/20 px-3">
+            <input className="min-w-0 flex-1 bg-transparent text-base font-normal text-white outline-none" maxLength={20} value={name} onChange={(event) => setName(event.target.value)} />
+            <small className="text-sm font-normal text-white/60">{name.length} / 20</small>
+          </span>
+        </label>
+        <ButtonLink className="mt-4 w-full max-[600px]:order-5" href="/card-editor/">Continue to Advanced Editor <ArrowRight size={18} /></ButtonLink>
+      </div>
+      <div
+        className="group grid min-h-[590px] place-items-center overflow-hidden max-[900px]:mt-8 max-[900px]:min-h-[500px] max-[600px]:order-4 max-[600px]:mt-4 max-[600px]:min-h-[330px] max-[600px]:rounded-xl"
+        style={{ backgroundImage: `radial-gradient(circle at 48% 48%, ${accent}33, transparent 56%)` }}
+      >
+        <img className="max-h-[510px] w-[min(58%,390px)] rotate-[5deg] object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:rotate-3 max-[600px]:w-[70%]"
+          src={image} alt={`${material} ${finish.toLowerCase()} card preview`} loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
 }
 
 function Contact({
