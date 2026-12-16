@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type SyntheticEvent } from 'react'
 import ArrowRight from 'lucide-react/dist/esm/icons/arrow-right.js'
+import ArrowUp from 'lucide-react/dist/esm/icons/arrow-up.js'
 import ChevronLeft from 'lucide-react/dist/esm/icons/chevron-left.js'
 import ChevronRight from 'lucide-react/dist/esm/icons/chevron-right.js'
 import CircleSlash2 from 'lucide-react/dist/esm/icons/circle-slash-2.js'
@@ -111,11 +112,11 @@ function Logo() {
 
 function Header() {
   const [open, setOpen] = useState(false)
-  return <header className="relative z-20 border-b border-border bg-background text-foreground"><div className={`${homeContainer} flex min-h-[82px] items-center justify-between max-[700px]:min-h-[66px]`}>
+  return <header className="relative z-20 border-b border-border bg-surface text-foreground"><div className={`${homeContainer} flex min-h-[82px] items-center justify-between max-[700px]:min-h-[66px]`}>
     <a href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
     <button className="cursor-pointer rounded-md p-2 min-[701px]:hidden" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
-    <nav className={`${open ? 'flex' : 'hidden'} text-base font-normal items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-background max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
-      {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="text-base font-normal hover:text-primary! max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+    <nav className={`${open ? 'flex' : 'hidden'} text-base font-normal items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-surface max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
+      {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="text-base font-normal underline-offset-4 hover:text-primary! hover:underline max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
       <ButtonLink variant="secondary" href="/login/">Log in</ButtonLink>
     </nav>
   </div></header>
@@ -526,10 +527,10 @@ function Contact({
               <img src={artwork.image} alt={artwork.alt} loading="lazy" />
             </picture>
             <div className="relative z-1 grid max-w-md gap-3 p-7 max-[700px]:p-5">
-              <Heading as="h3" variant="card-title" className="text-2xl! font-medium! leading-snug!">
+              <Heading as="h3" variant="card-title" className="text-lg! font-medium! leading-snug!">
                 {artwork.title}
               </Heading>
-              <p className={` text-muted ${homeBody}`}>{artwork.description}</p>
+              <p className="text-base font-normal leading-relaxed text-muted">{artwork.description}</p>
             </div>
           </aside>
         </div>
@@ -597,6 +598,7 @@ function Footer({ onSelect }: { onSelect: (id: Enquiry) => void }) {
       <div className={`flex flex-wrap items-center justify-between gap-3 border-t border-border py-5 text-muted ${homeSmall}`}>
         <span>© {new Date().getFullYear()} Tap2Connect Nepal</span>
         <span className="inline-flex items-center gap-1.5">Made for Nepal <span className="text-base" aria-hidden="true">🇳🇵</span></span>
+        <ButtonLink variant="secondary" href="#home"><ArrowUp size={16} /> Go to top</ButtonLink>
       </div>
     </div>
   </footer>
