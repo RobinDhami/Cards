@@ -90,12 +90,19 @@ const contactArtwork = {
 
 const homeContainer = 'mx-auto w-[min(1380px,calc(100%-80px))] max-[1000px]:w-[calc(100%-48px)] max-[700px]:w-[calc(100%-36px)]'
 
+const homeDisplay = 'text-[clamp(2.75rem,5.4vw,var(--t2c-text-display))]! font-[number:var(--t2c-font-weight-extrabold)]! leading-[1.04]! tracking-[-0.045em]!'
+const homeHeading = 'text-[clamp(2.25rem,4vw,var(--t2c-text-heading))]! font-bold! leading-[1.12]! tracking-[-0.035em]!'
+const homeCardHeading = 'text-2xl! font-bold! leading-snug!'
+const homeBody = 'text-[length:var(--t2c-text-lg)]! font-normal! leading-relaxed!'
+const homeSmall = 'text-[length:var(--t2c-text-sm)]! font-normal! leading-normal!'
+const homeSmallHeading = 'text-[length:var(--t2c-text-sm)]! font-bold! leading-snug!'
+
 function Logo() {
   return <span className="inline-flex items-center gap-2.5">
     <img className="size-11 object-contain max-[700px]:size-9" src={brandLogo} alt="" />
     <span className="grid gap-0.5">
-      <strong className="type-card-title! whitespace-nowrap">TAP<span className="text-primary">2</span>CONNECT</strong>
-      <small className="type-caption! tracking-widest text-success">NEPAL</small>
+      <strong className="text-xl font-bold leading-tight whitespace-nowrap">TAP<span className="text-primary">2</span>CONNECT</strong>
+      <small className={`${homeSmallHeading} tracking-widest text-success`}>NEPAL</small>
     </span>
   </span>
 }
@@ -105,9 +112,9 @@ function Header() {
   return <header className="relative z-20 border-b border-border bg-(--page-surface) text-foreground"><div className={`${homeContainer} flex min-h-[82px] items-center justify-between max-[700px]:min-h-[66px]`}>
     <a href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
     <button className="cursor-pointer rounded-md p-2 min-[701px]:hidden" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
-    <nav className={`${open ? 'flex' : 'hidden'} type-label! items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-(--page-surface) max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
-      {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="type-label! hover:text-primary! max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-      <ButtonLink variant="secondary" href="/login/">Log in</ButtonLink>
+    <nav className={`${open ? 'flex' : 'hidden'} text-sm font-normal items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-(--page-surface) max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
+      {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="text-sm font-normal hover:text-primary! max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+      <ButtonLink className={homeSmallHeading} variant="secondary" href="/login/">Log in</ButtonLink>
     </nav>
   </div></header>
 }
@@ -115,10 +122,10 @@ function Header() {
 function Hero() {
   return <section className="bg-(--page-surface) text-foreground" id="home"><div className={`${homeContainer} grid min-h-[680px] grid-cols-[48%_52%] items-center [@media(min-width:1001px)_and_(max-height:760px)]:min-h-[calc(100svh-82px)] max-[1000px]:min-h-[580px] max-[700px]:flex max-[700px]:min-h-0 max-[700px]:flex-col`}>
     <div className="relative z-1 py-9 max-[700px]:w-full max-[700px]:pt-12 max-[700px]:pb-0">
-      <Heading as="h1" variant="display" className="mb-6!">One tap.<br />Endless connections<span className="text-primary">.</span></Heading>
-      <p className="type-body! mb-7 max-w-[550px] text-muted max-[700px]:max-w-[380px]">NFC cards and QR profiles for people and businesses in Nepal.</p>
-      <div className="flex flex-wrap gap-3 max-[700px]:max-w-[390px] max-[700px]:flex-col"><ButtonLink href="#cards">Explore cards <ArrowRight size={17} /></ButtonLink><ButtonLink variant="secondary" href="#live-profile">View a live profile <ArrowRight size={17} /></ButtonLink></div>
-      <div className="mt-9 flex flex-wrap gap-5 type-label! text-muted max-[1000px]:gap-3 max-[700px]:mt-6">
+      <Heading as="h1" variant="display" className={`mb-6! ${homeDisplay}`}>One tap.<br />Endless connections<span className="text-primary">.</span></Heading>
+      <p className={`mb-7 max-w-[550px] text-muted max-[700px]:max-w-[380px] ${homeBody}`}>NFC cards and QR profiles for people and businesses in Nepal.</p>
+      <div className="flex flex-wrap gap-3 max-[700px]:max-w-[390px] max-[700px]:flex-col"><ButtonLink className={homeSmallHeading} href="#cards">Explore cards <ArrowRight size={17} /></ButtonLink><ButtonLink className={homeSmallHeading} variant="secondary" href="#live-profile">View a live profile <ArrowRight size={17} /></ButtonLink></div>
+      <div className={`mt-9 flex flex-wrap gap-5 text-muted max-[1000px]:gap-3 max-[700px]:mt-6 ${homeSmall}`}>
         <span className="inline-flex items-center gap-2"><CircleSlash2 size={20} /> No app needed</span><span className="inline-flex items-center gap-2"><Settings size={20} /> Easy to update</span><span className="inline-flex items-center gap-2"><ShieldCheck size={20} /> Made for Nepal</span>
       </div>
     </div>
@@ -160,11 +167,11 @@ function HowItWorks() {
     >
       <div className={homeContainer}>
         <div className="mx-auto mb-8 grid max-w-2xl gap-3 text-center">
-          <p className="type-label! text-primary">HOW IT WORKS</p>
-          <Heading as="h2" variant="display">
+          <p className={` text-primary ${homeSmallHeading}`}>HOW IT WORKS</p>
+          <Heading as="h2" variant="display" className={homeHeading}>
             Tap. Share. Connect<span className="text-primary">.</span>
           </Heading>
-          <p className="type-body! text-muted">
+          <p className={` text-muted ${homeBody}`}>
             From your first setup to every new connection, Tap2Connect keeps
             sharing simple.
           </p>
@@ -231,10 +238,10 @@ function HowItWorks() {
                   {step.number}
                 </span>
                 <div>
-                  <Heading as="h3" variant="card-title">
+                  <Heading as="h3" variant="card-title" className={homeCardHeading}>
                     {step.title}
                   </Heading>
-                  <p className="type-body! text-muted">{step.description}</p>
+                  <p className={` text-muted ${homeBody}`}>{step.description}</p>
                 </div>
               </div>
             </article>
@@ -261,7 +268,7 @@ function LiveProfiles() {
   }
   const rotate = (direction: number) => setActive((current) => (current + direction + liveProfiles.length) % liveProfiles.length)
   return <section className="launch-section launch-live" id="live-profile"><div className="launch-shell">
-    <div className="launch-live__intro"><div><p className="launch-eyebrow">LIVE PROFILE PREVIEW</p><h2>Profiles in action<span>.</span></h2></div><p>Explore professional, café and club profiles to see what visitors open with one tap.</p></div>
+    <div className="launch-live__intro"><div><p className={`launch-eyebrow ${homeSmallHeading}`}>LIVE PROFILE PREVIEW</p><h2 className={homeHeading}>Profiles in action<span>.</span></h2></div><p className={homeBody}>Explore professional, café and club profiles to see what visitors open with one tap.</p></div>
     <div className="launch-live__tabs" role="tablist" aria-label="Choose a live profile">{liveProfiles.map((profile, index) => <button key={profile.id} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)}>{profile.tab}</button>)}</div>
     <div className="launch-live__stage" onPointerDown={(event) => { pointerStart.current = event.clientX; didSwipe.current = false }} onPointerUp={(event) => { if (pointerStart.current === null) return; const distance = event.clientX - pointerStart.current; if (Math.abs(distance) > 45) { didSwipe.current = true; rotate(distance > 0 ? -1 : 1) } pointerStart.current = null }}>
       {liveProfiles.map((profile, index) => <button className={`launch-live__phone-slot ${positionFor(index)}`} type="button" key={profile.id} aria-label={`Show ${profile.tab} profile`} aria-pressed={active === index} onClick={() => { if (didSwipe.current) { didSwipe.current = false; return } setActive(index) }}><img className="launch-live__profile-image" src={profile.preview} alt={`${profile.title} ${profile.tab.toLowerCase()} profile preview`} loading="lazy" /></button>)}
@@ -273,7 +280,7 @@ function LiveProfiles() {
 
 function Audience({ onSelect }: { onSelect: (id: Enquiry) => void }) {
   return <section className="launch-section launch-audience"><div className="launch-shell">
-    <div className="launch-section-head"><p className="launch-eyebrow">MADE FOR YOU</p><h2>Made for everyone<span>.</span></h2><p>From personal introductions to places people love.</p></div>
+    <div className="launch-section-head"><p className={`launch-eyebrow ${homeSmallHeading}`}>MADE FOR YOU</p><h2 className={homeHeading}>Made for everyone<span>.</span></h2><p className={homeBody}>From personal introductions to places people love.</p></div>
     <div className="launch-audience-grid">{audiences.map(({ name, image, enquiry }) => <a href="#contact" key={name} onClick={() => onSelect(enquiry)} className="launch-audience-card"><img src={image} alt="" loading="lazy" /><strong>{name}</strong><ArrowRight /></a>)}</div>
   </div></section>
 }
@@ -282,9 +289,9 @@ function Products() {
   const [active, setActive] = useState(0)
   const product = products[active]
   return <section className="launch-section launch-products" id="cards"><div className="launch-shell">
-    <div className="launch-section-head"><p className="launch-eyebrow">FIND YOUR FIT</p><h2>Choose your card<span>.</span></h2><p>Four materials. One simple way to connect.</p></div>
-    <div className="launch-product-grid">{products.map(({ name, detail, image }) => <a href="#design-yours" className="launch-product" key={name}><div><img src={image} alt={`${name} preview`} loading="lazy" /></div><h3>{name}</h3><p>{detail}</p><span>Design yours <ArrowRight /></span></a>)}</div>
-    <div className="launch-product-carousel" aria-roledescription="carousel" aria-label="Choose your card"><button type="button" aria-label="Previous card" onClick={() => setActive((active + 3) % 4)}><ChevronLeft /></button><a href="#design-yours" className="launch-product"><div><img src={product.image} alt={`${product.name} preview`} /></div><h3>{product.name}</h3><p>{product.detail}</p><span>Design yours <ArrowRight /></span></a><button type="button" aria-label="Next card" onClick={() => setActive((active + 1) % 4)}><ChevronRight /></button></div>
+    <div className="launch-section-head"><p className={`launch-eyebrow ${homeSmallHeading}`}>FIND YOUR FIT</p><h2 className={homeHeading}>Choose your card<span>.</span></h2><p className={homeBody}>Four materials. One simple way to connect.</p></div>
+    <div className="launch-product-grid">{products.map(({ name, detail, image }) => <a href="#design-yours" className="launch-product" key={name}><div><img src={image} alt={`${name} preview`} loading="lazy" /></div><h3 className={homeCardHeading}>{name}</h3><p className={homeBody}>{detail}</p><span>Design yours <ArrowRight /></span></a>)}</div>
+    <div className="launch-product-carousel" aria-roledescription="carousel" aria-label="Choose your card"><button type="button" aria-label="Previous card" onClick={() => setActive((active + 3) % 4)}><ChevronLeft /></button><a href="#design-yours" className="launch-product"><div><img src={product.image} alt={`${product.name} preview`} /></div><h3 className={homeCardHeading}>{product.name}</h3><p className={homeBody}>{product.detail}</p><span>Design yours <ArrowRight /></span></a><button type="button" aria-label="Next card" onClick={() => setActive((active + 1) % 4)}><ChevronRight /></button></div>
     <div className="launch-carousel-dots">{products.map((item, index) => <button key={item.key} type="button" aria-label={`Show ${item.name}`} aria-current={index === active} onClick={() => setActive(index)} />)}</div>
   </div></section>
 }
@@ -296,7 +303,7 @@ function Studio() {
   const [name, setName] = useState('Tap2Connect Nepal')
   const image = products.find((item) => item.key === material)?.image ?? previewPlastic
   return <section className="fig-studio" id="design-yours" aria-labelledby="studio-title"><div className="fig-shell fig-studio__layout">
-    <div className="fig-studio__controls"><p className="fig-eyebrow">Design yours</p><h2 id="studio-title">Make it yours.<br />Tap to stand out.</h2><p className="fig-studio__lead">Customize every detail and see it come to life in real time.</p>
+    <div className="fig-studio__controls"><p className={`fig-eyebrow ${homeSmallHeading}`}>Design yours</p><h2 id="studio-title" className={homeHeading}>Make it yours.<br />Tap to stand out.</h2><p className={`fig-studio__lead ${homeBody}`}>Customize every detail and see it come to life in real time.</p>
       <fieldset><legend>Material</legend><div className="fig-materials">{products.map((item) => <button className={`${item.key}${material === item.key ? ' is-selected' : ''}`} key={item.key} type="button" aria-pressed={material === item.key} onClick={() => setMaterial(item.key)}><i /><span>{item.key}</span></button>)}</div></fieldset>
       <fieldset><legend>Finish</legend><div className="fig-finishes">{['Matte', 'Brushed', 'Gloss'].map((item) => <button className={finish === item ? 'is-selected' : ''} key={item} type="button" aria-pressed={finish === item} onClick={() => setFinish(item)}>{item}</button>)}</div></fieldset>
       <fieldset><legend>Accent</legend><div className="fig-accents">{['#3e57ff', '#63ddca', '#ffbd45', '#aeb4be'].map((color) => <button className={accent === color ? 'is-selected' : ''} key={color} type="button" aria-label={`Set accent to ${color}`} aria-pressed={accent === color} onClick={() => setAccent(color)} style={{ backgroundColor: color }} />)}</div></fieldset>
@@ -348,13 +355,13 @@ function Contact({
     >
       <div className={homeContainer}>
         <div className="mb-8 grid gap-3">
-          <p className="type-label! text-primary">
+          <p className={` text-primary ${homeSmallHeading}`}>
             LET'S BUILD YOUR CONNECTION
           </p>
-          <Heading as="h2" variant="display">
+          <Heading as="h2" variant="display" className={homeHeading}>
             Let’s build your profile<span className="text-primary">.</span>
           </Heading>
-          <p className="type-body! text-muted">
+          <p className={` text-muted ${homeBody}`}>
             Choose an experience and share a few details. We’ll help you find
             the right setup.
           </p>
@@ -366,6 +373,7 @@ function Contact({
         >
           {enquiryOptions.map(({ id, label, Icon }) => (
             <Button
+              className={homeSmallHeading}
               variant={enquiry === id ? 'primary' : 'secondary'}
               type="button"
               key={id}
@@ -382,20 +390,20 @@ function Contact({
             className="rounded-xl border border-border bg-surface p-7 max-[700px]:p-5"
           >
             <div className="grid grid-cols-2 gap-4 max-[700px]:grid-cols-1">
-              <label className="grid gap-2 type-label!">
-                Your full name <span className="text-danger">*</span>
+              <label className={`grid gap-2 ${homeSmallHeading}`}>
+                <span>Your full name <span className="text-danger">*</span></span>
                 <input
-                  className="type-body! w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary"
+                  className={`${homeBody} w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary`}
                   required
                   name="fullName"
                   autoComplete="name"
                   placeholder="e.g. Aayush Thapa"
                 />
               </label>
-              <label className="grid gap-2 type-label!">
-                Phone / WhatsApp <span className="text-danger">*</span>
+              <label className={`grid gap-2 ${homeSmallHeading}`}>
+                <span>Phone / WhatsApp <span className="text-danger">*</span></span>
                 <input
-                  className="type-body! w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary"
+                  className={`${homeBody} w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary`}
                   required
                   name="phone"
                   type="tel"
@@ -403,15 +411,15 @@ function Contact({
                   placeholder="e.g. 98XXXXXXXX"
                 />
               </label>
-              <label className="col-span-full grid gap-2 type-label!">
-                {enquiry === 'personal'
+              <label className={`col-span-full grid gap-2 ${homeSmallHeading}`}>
+                <span>{enquiry === 'personal'
                   ? 'Name on card'
                   : enquiry === 'team'
                     ? 'School or team name'
                     : 'Business name'}{' '}
-                <span className="text-danger">*</span>
+                <span className="text-danger">*</span></span>
                 <input
-                  className="type-body! w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary"
+                  className={`${homeBody} w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary`}
                   required
                   name="organization"
                   autoComplete="organization"
@@ -422,10 +430,10 @@ function Contact({
                   }
                 />
               </label>
-              <label className="col-span-full grid gap-2 type-label!">
-                Message <span className="text-danger">*</span>
+              <label className={`col-span-full grid gap-2 ${homeSmallHeading}`}>
+                <span>Message <span className="text-danger">*</span></span>
                 <textarea
-                  className="type-body! w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary min-h-24 resize-y"
+                  className={`${homeBody} w-full rounded-md border border-border bg-surface-subtle px-3 py-3 text-foreground focus-visible:outline-primary min-h-24 resize-y`}
                   required
                   name="message"
                   rows={4}
@@ -433,7 +441,7 @@ function Contact({
                 />
               </label>
             </div>
-            <label className="mt-5 flex items-start gap-2 type-label! text-muted [&_input]:mt-0.5 [&_input]:size-4 [&_input]:accent-primary">
+            <label className={`mt-5 flex items-start gap-2 text-muted [&_input]:mt-0.5 [&_input]:size-4 [&_input]:accent-primary ${homeSmall}`}>
               <input required type="checkbox" name="contactConsent" />
               <span>
                 I agree to be contacted about this enquiry.{' '}
@@ -441,11 +449,12 @@ function Contact({
               </span>
             </label>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Button type="submit" disabled={state === 'submitting'}>
+              <Button className={homeSmallHeading} type="submit" disabled={state === 'submitting'}>
                 {state === 'submitting' ? 'Sending…' : 'Send enquiry'}{' '}
                 <ArrowRight size={18} />
               </Button>
               <ButtonLink
+                className={homeSmallHeading}
                 variant="secondary"
                 href="https://wa.me/9779767452069?text=Hello%20Tap2Connect%2C%20I%27d%20like%20to%20ask%20about%20a%20card%20or%20digital%20profile."
                 target="_blank"
@@ -457,7 +466,7 @@ function Contact({
             {message && (
               <p
                 role="status"
-                className={`mt-4 type-body! ${state === 'error' ? 'text-danger' : 'text-success'}`}
+                className={`mt-4 ${homeBody} ${state === 'error' ? 'text-danger' : 'text-success'}`}
               >
                 {message}
               </p>
@@ -474,10 +483,10 @@ function Contact({
               <img src={artwork.image} alt={artwork.alt} loading="lazy" />
             </picture>
             <div className="relative z-1 grid max-w-md gap-3 p-7 max-[700px]:p-5">
-              <Heading as="h3" variant="card-title">
+              <Heading as="h3" variant="card-title" className={homeCardHeading}>
                 {artwork.title}
               </Heading>
-              <p className="type-body! text-muted">{artwork.description}</p>
+              <p className={` text-muted ${homeBody}`}>{artwork.description}</p>
             </div>
           </aside>
         </div>
@@ -492,10 +501,10 @@ function Faq() {
     ['Can I update my details later?', 'Yes. You can update your digital profile without replacing your physical card.'],
     ['Can a café show its menu through a QR code?', 'Yes. Guests can scan or tap to open the café profile and browse its menu.'],
   ]
-  return <section className="launch-section launch-faq" id="faq"><div className="launch-shell launch-faq-layout"><div><p className="launch-eyebrow">GOOD TO KNOW</p><h2>Questions, answered<span>.</span></h2></div><div>{questions.map(([question, answer]) => <details key={question}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></div></section>
+  return <section className="launch-section launch-faq" id="faq"><div className="launch-shell launch-faq-layout"><div><p className={`launch-eyebrow ${homeSmallHeading}`}>GOOD TO KNOW</p><h2 className={homeHeading}>Questions, answered<span>.</span></h2></div><div>{questions.map(([question, answer]) => <details key={question}><summary className={homeCardHeading}>{question}<span>+</span></summary><p className={homeBody}>{answer}</p></details>)}</div></div></section>
 }
 
-function Closing() { return <section className="launch-closing"><div className="launch-shell"><h2>Ready to connect<span>?</span></h2><a className="launch-button launch-button-primary" href="#contact">Let's connect <ArrowRight /></a></div></section> }
+function Closing() { return <section className="launch-closing"><div className="launch-shell"><h2 className={homeHeading}>Ready to connect<span>?</span></h2><a className="launch-button launch-button-primary" href="#contact">Let's connect <ArrowRight /></a></div></section> }
 
 function Footer({ onSelect }: { onSelect: (id: Enquiry) => void }) {
   return <footer className="launch-footer">
@@ -503,16 +512,16 @@ function Footer({ onSelect }: { onSelect: (id: Enquiry) => void }) {
       <div className="launch-footer-brand">
         <a href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
         <strong>One tap. Endless connections.</strong>
-        <p>Digital profiles and NFC cards made for real connections.</p>
+        <p className={homeBody}>Digital profiles and NFC cards made for real connections.</p>
       </div>
       <nav className="launch-footer-fit" aria-label="Find your fit">
-        <h3>Explore</h3>
+        <h3 className={homeSmallHeading}>Explore</h3>
         <ul>
           {footerFitOptions.map(({ id, label }) => <li key={id}><a href="#contact" onClick={() => onSelect(id)}>{label}</a></li>)}
         </ul>
       </nav>
       <nav className="launch-footer-cards" aria-label="Cards">
-        <h3>NFC cards</h3>
+        <h3 className={homeSmallHeading}>NFC cards</h3>
         <ul>
           <li><a href="#contact">Professional</a></li>
           <li><a href="#contact">Café</a></li>
@@ -521,7 +530,7 @@ function Footer({ onSelect }: { onSelect: (id: Enquiry) => void }) {
         </ul>
       </nav>
       <div className="launch-footer-contact">
-        <h3>Connect</h3>
+        <h3 className={homeSmallHeading}>Connect</h3>
         <div className="launch-footer-socials" aria-label="Contact and social links">
           <a href="mailto:hello@tap2connect.com.np" aria-label="Email Tap2Connect Nepal"><img src={socialIconAssets.email} alt="" /></a>
           <a href="https://wa.me/9779767452069" target="_blank" rel="noreferrer" aria-label="Chat with Tap2Connect Nepal on WhatsApp"><img src={socialIconAssets.whatsapp} alt="" /></a>
@@ -530,7 +539,7 @@ function Footer({ onSelect }: { onSelect: (id: Enquiry) => void }) {
         </div>
       </div>
     </div>
-    <div className="launch-shell launch-footer-bottom"><span>© {new Date().getFullYear()} Tap2Connect Nepal</span><span>Made for Nepal <span aria-hidden="true">🇳🇵</span></span></div>
+    <div className={`launch-shell launch-footer-bottom ${homeSmall}`}><span>© {new Date().getFullYear()} Tap2Connect Nepal</span><span>Made for Nepal <span aria-hidden="true">🇳🇵</span></span></div>
   </footer>
 }
 
