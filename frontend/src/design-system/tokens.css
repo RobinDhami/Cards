@@ -23,6 +23,7 @@
   --t2c-font-weight-medium: 500;
   --t2c-font-weight-semibold: 600;
   --t2c-font-weight-bold: 700;
+  --t2c-font-weight-extrabold: 800;
   --t2c-leading-tight: 1.1;
   --t2c-leading-flat: 1;
   --t2c-leading-compact: 1.15;
@@ -40,6 +41,8 @@
   --t2c-text-xl: 1.25rem;
   --t2c-text-2xl: 1.5rem;
   --t2c-text-3xl: 2rem;
+  --t2c-text-display: 4.5rem;
+  --t2c-text-heading: 3.5rem;
   --t2c-tracking-normal: 0;
   --t2c-tracking-label: 0.04em;
   --t2c-tracking-wide: 0.055em;
