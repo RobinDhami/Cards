@@ -112,10 +112,10 @@ function Logo() {
 
 function Header() {
   const [open, setOpen] = useState(false)
-  return <header className="relative z-20 border-b border-border bg-primary-soft text-foreground"><div className={`${homeContainer} flex min-h-[82px] items-center justify-between max-[700px]:min-h-[66px]`}>
+  return <header className="relative z-20 border-b border-border bg-surface text-foreground"><div className={`${homeContainer} flex min-h-[82px] items-center justify-between max-[700px]:min-h-[66px]`}>
     <a href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
     <button className="cursor-pointer rounded-md p-2 min-[701px]:hidden" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
-    <nav className={`${open ? 'flex' : 'hidden'} text-base font-normal items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-primary-soft max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
+    <nav className={`${open ? 'flex' : 'hidden'} text-base font-normal items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-surface max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
       {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="text-base font-normal underline-offset-4 hover:text-primary! hover:underline max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
       <ButtonLink variant="secondary" href="/login/">Log in</ButtonLink>
     </nav>
@@ -562,31 +562,31 @@ function Faq() {
 function Closing() { return <section className="bg-background py-14 max-[700px]:py-10"><div className={`${homeContainer} flex flex-wrap items-center justify-between gap-6`}><h2 className={homeHeading}>Ready to connect<span className="text-primary">?</span></h2><ButtonLink href="#contact">Let's connect <ArrowRight /></ButtonLink></div></section> }
 
 function Footer({ onSelect }: { onSelect: (id: Enquiry) => void }) {
-  return <footer className="border-t border-border bg-surface text-foreground">
+  return <footer className="border-t border-white/15 bg-[var(--t2c-color-navy)] text-white">
     <div className={`${homeContainer} grid grid-cols-1 gap-x-8 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] lg:py-16`}>
       <div className="flex flex-col items-start gap-3">
-        <a href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
+        <a className="[&_strong]:text-white [&_strong_span]:text-sky-300 [&_small]:text-emerald-300" href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
         <strong className="mt-3 text-lg font-semibold">One tap. Endless connections.</strong>
-        <p className={`max-w-sm text-muted ${homeBody}`}>Digital profiles and NFC cards made for real connections.</p>
+        <p className={`max-w-sm text-white/75 ${homeBody}`}>Digital profiles and NFC cards made for real connections.</p>
       </div>
       <nav aria-label="Find your fit">
         <h3 className={homeSmallHeading}>Explore</h3>
-        <ul className="mt-4 grid gap-3 text-sm font-normal text-muted">
-          {footerFitOptions.map(({ id, label }) => <li key={id}><a className="hover:text-primary" href="#contact" onClick={() => onSelect(id)}>{label}</a></li>)}
+        <ul className="mt-4 grid gap-3 text-sm font-normal text-white/75">
+          {footerFitOptions.map(({ id, label }) => <li key={id}><a className="hover:text-white" href="#contact" onClick={() => onSelect(id)}>{label}</a></li>)}
         </ul>
       </nav>
       <nav aria-label="Cards">
         <h3 className={homeSmallHeading}>NFC cards</h3>
-        <ul className="mt-4 grid gap-3 text-sm font-normal text-muted">
-          <li><a className="hover:text-primary" href="#contact">Professional</a></li>
-          <li><a className="hover:text-primary" href="#contact">Café</a></li>
-          <li><a className="hover:text-primary" href="#contact">Gym &amp; club</a></li>
-          <li><a className="hover:text-primary" href="#contact">Membership</a></li>
+        <ul className="mt-4 grid gap-3 text-sm font-normal text-white/75">
+          <li><a className="hover:text-white" href="#contact">Professional</a></li>
+          <li><a className="hover:text-white" href="#contact">Café</a></li>
+          <li><a className="hover:text-white" href="#contact">Gym &amp; club</a></li>
+          <li><a className="hover:text-white" href="#contact">Membership</a></li>
         </ul>
       </nav>
       <div>
         <h3 className={homeSmallHeading}>Connect</h3>
-        <div className="mt-4 flex flex-nowrap gap-2 [&_a]:grid [&_a]:size-10 [&_a]:shrink-0 [&_a]:place-items-center [&_a]:rounded-full [&_a]:border [&_a]:border-border [&_a]:bg-surface-subtle [&_a]:text-primary [&_a:hover]:border-primary [&_svg]:size-5" aria-label="Contact and social links">
+        <div className="mt-4 flex flex-nowrap gap-2 [&_a]:grid [&_a]:size-10 [&_a]:shrink-0 [&_a]:place-items-center [&_a]:rounded-full [&_a]:border [&_a]:border-white/20 [&_a]:bg-white/10 [&_a]:text-white [&_a:hover]:bg-white/20 [&_svg]:size-5" aria-label="Contact and social links">
           <a href="mailto:hello@tap2connect.com.np" aria-label="Email Tap2Connect Nepal"><Mail /></a>
           <a href="https://wa.me/9779767452069" target="_blank" rel="noreferrer" aria-label="Chat with Tap2Connect Nepal on WhatsApp"><FaWhatsapp /></a>
           <a href="https://www.facebook.com/Tap2connectnepal/" target="_blank" rel="noreferrer" aria-label="Tap2Connect Nepal on Facebook"><FaFacebookF /></a>
@@ -595,10 +595,9 @@ function Footer({ onSelect }: { onSelect: (id: Enquiry) => void }) {
       </div>
     </div>
     <div className={homeContainer}>
-      <div className={`flex flex-wrap items-center justify-between gap-3 border-t border-border py-5 text-muted ${homeSmall}`}>
+      <div className={`flex flex-wrap items-center justify-between gap-3 border-t border-white/20 py-5 text-white/70 ${homeSmall}`}>
         <span>© {new Date().getFullYear()} Tap2Connect Nepal</span>
         <span className="inline-flex items-center gap-1.5">Made for Nepal <span className="text-base" aria-hidden="true">🇳🇵</span></span>
-        <ButtonLink variant="secondary" href="#home"><ArrowUp size={16} /> Go to top</ButtonLink>
       </div>
     </div>
   </footer>
@@ -606,7 +605,25 @@ function Footer({ onSelect }: { onSelect: (id: Enquiry) => void }) {
 
 export function HomePage() {
   const [enquiry, setEnquiry] = useState<Enquiry>('cafe')
-  useEffect(() => { document.documentElement.style.scrollBehavior = 'smooth'; return () => { document.documentElement.style.scrollBehavior = '' } }, [])
+  const [showGoToTop, setShowGoToTop] = useState(false)
+  useEffect(() => {
+    const updateGoToTop = () => setShowGoToTop(window.scrollY > 320)
+    updateGoToTop()
+    window.addEventListener('scroll', updateGoToTop, { passive: true })
+    const previousScrollBehavior = document.documentElement.style.scrollBehavior
+    document.documentElement.style.scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    return () => {
+      window.removeEventListener('scroll', updateGoToTop)
+      document.documentElement.style.scrollBehavior = previousScrollBehavior
+    }
+  }, [])
   const protectImage = (event: SyntheticEvent) => { if (event.target instanceof HTMLImageElement) event.preventDefault() }
-  return <div className="launch overflow-hidden bg-background font-sans text-foreground [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-primary [&_:focus-visible]:outline-offset-3" onContextMenu={protectImage} onDragStart={protectImage}><Header /><main><Hero /><HowItWorks /><LiveProfiles /><Audience onSelect={setEnquiry} /><Products /><Studio /><Contact enquiry={enquiry} setEnquiry={setEnquiry} /><Faq /><Closing /></main><Footer onSelect={setEnquiry} /></div>
+  return <div className="launch overflow-hidden bg-background font-sans text-foreground [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-primary [&_:focus-visible]:outline-offset-3" onContextMenu={protectImage} onDragStart={protectImage}><Header /><main><Hero /><HowItWorks /><LiveProfiles /><Audience onSelect={setEnquiry} /><Products /><Studio /><Contact enquiry={enquiry} setEnquiry={setEnquiry} /><Faq /><Closing /></main><Footer onSelect={setEnquiry} />
+    {showGoToTop && <button
+      type="button"
+      className="fixed right-5 bottom-5 z-30 grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg hover:brightness-95"
+      aria-label="Go to top"
+      onClick={() => window.scrollTo({ top: 0 })}
+    ><ArrowUp size={22} /></button>}
+  </div>
 }
