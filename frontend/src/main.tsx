@@ -5,6 +5,9 @@ import './index.css'
 import App from './App.tsx'
 import { AppNotices } from './components/AppNotices.tsx'
 import { brandFavicon } from './lib/assets'
+import { initializeTheme } from './lib/theme'
+
+initializeTheme()
 
 const staleChunkReloadKey = 'tap2connect-stale-chunk-reload'
 const queryClient = new QueryClient()

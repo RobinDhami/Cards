@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useTheme } from '../../lib/theme'
 import type { FormEvent, ReactNode } from 'react'
 import { brandLogo } from '../../lib/assets'
 import Activity from 'lucide-react/dist/esm/icons/activity.js'
@@ -165,12 +166,7 @@ function SchoolShell({
   children: ReactNode
 }) {
   const school = shell.currentSchool
-  const [darkTheme, setDarkTheme] = useState(() => window.localStorage.getItem('tap2connect:hospitality-theme') !== 'light')
-  const toggleTheme = () => setDarkTheme((current) => {
-    const next = !current
-    window.localStorage.setItem('tap2connect:hospitality-theme', next ? 'dark' : 'light')
-    return next
-  })
+  const { darkTheme, toggleTheme } = useTheme()
   const navigation = school
     ? schoolWorkspaceNav(school.id, shell.isSuperAdmin, school.organizationType)
     : platformNavigation(shell.platformAccess.allowedModules)

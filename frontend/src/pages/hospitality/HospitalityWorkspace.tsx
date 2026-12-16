@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTheme } from '../../lib/theme'
 import type { CSSProperties, FormEvent, ReactNode } from "react";
 import { BrandLoader } from "../../components/BrandLoader";
 import { create } from "zustand";
@@ -398,12 +399,7 @@ function VenueShell({
   const navigation = baseNavigation;
   const [moreOpen, setMoreOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
-  const [darkTheme, setDarkTheme] = useState(() => window.localStorage.getItem("tap2connect:hospitality-theme") !== "light");
-  const toggleTheme = () => setDarkTheme((current) => {
-    const next = !current;
-    window.localStorage.setItem("tap2connect:hospitality-theme", next ? "dark" : "light");
-    return next;
-  });
+  const { darkTheme, toggleTheme } = useTheme()
   async function signOut() {
     if (isSigningOut) return;
     setIsSigningOut(true);

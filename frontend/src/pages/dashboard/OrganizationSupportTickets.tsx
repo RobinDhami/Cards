@@ -1,3 +1,4 @@
+import { useTheme } from '../../lib/theme'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import Check from 'lucide-react/dist/esm/icons/check.js'
@@ -38,7 +39,7 @@ export function OrganizationSupportTickets() {
   const [showForm, setShowForm] = useState(() => new URLSearchParams(window.location.search).get('new') === '1')
   const [form, setForm] = useState(emptyForm)
   const [saving, setSaving] = useState(false)
-  const [darkTheme, setDarkTheme] = useState(() => window.localStorage.getItem('tap2connect:hospitality-theme') !== 'light')
+  const { darkTheme, toggleTheme } = useTheme()
 
   useEffect(() => {
     apiFetch<Payload>(`/api/organizations/${id}/support/tickets/`).then(setData).catch((reason) => setError(displayError(reason)))
@@ -62,11 +63,6 @@ export function OrganizationSupportTickets() {
   const organization = data.organization
   const navigation = schoolWorkspaceNav(organization.id, data.isSuperAdmin, organization.organizationType, data.capabilities)
   const isHospitality = organization.organizationType === 'hospitality'
-  const toggleTheme = () => setDarkTheme((current) => {
-    const next = !current
-    window.localStorage.setItem('tap2connect:hospitality-theme', next ? 'dark' : 'light')
-    return next
-  })
 
   return (
     <ManageShell brand={organization.name} logo={organization.logo || undefined} nav={navigation} title="Support" userName={data.user.displayName} userRole="" accent={organization.themePrimary || '#0b4bcb'} showNotifications={!isHospitality} className={isHospitality ? `manage-app--hospitality ${darkTheme ? 'manage-app--hospitality-theme-dark' : 'manage-app--hospitality-theme-light'}` : ''} actions={<>{isHospitality ? <HospitalityActivityNotifications organizationId={organization.id} /> : null}<DashboardHeaderTools nav={navigation} organizationId={organization.id} enableSupport canRaiseSupport={!data.isSuperAdmin} />{isHospitality ? <button type="button" className="manage-icon-button hospitality-theme-toggle border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)! [[class*=hospitality-theme-dark]_&]:text-amber-300! inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" onClick={toggleTheme} aria-label={darkTheme ? 'Use light theme' : 'Use dark theme'} title={darkTheme ? 'Use light theme' : 'Use dark theme'}>{darkTheme ? <Sun size={16} /> : <Moon size={16} />}</button> : null}</>}>

@@ -1,3 +1,4 @@
+import { ThemeButton } from '../../lib/theme'
 import { useState } from 'react'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 import Bell from 'lucide-react/dist/esm/icons/bell.js'
@@ -237,6 +238,7 @@ export function ManageShell({
               </button>
             )}
             {actions}
+            {!hospitality ? <ThemeButton /> : null}
           </div>
         </header>
         <div className="manage-content mx-auto max-w-[1500px] p-[18px] max-[640px]:p-3">{children}</div>

@@ -16,6 +16,7 @@ import UsersRound from 'lucide-react/dist/esm/icons/users-round.js'
 import X from 'lucide-react/dist/esm/icons/x.js'
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import { apiFetch, displayError } from '../../lib/api'
+import { ThemeButton } from '../../lib/theme'
 import { Button, ButtonLink } from '../../design-system/Button'
 import { Heading } from '../../design-system/Heading'
 import brandLogo from '../../../../theme/static/branding/tap2connect-logo-optimized.webp'
@@ -126,6 +127,7 @@ function Header() {
     <nav className={`${open ? 'flex' : 'hidden'} text-base font-normal items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-surface max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
       {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="relative text-base font-normal hover:text-primary! after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
       <Button type="button" variant="secondary" disabled={checkingLogin} onClick={openLogin}>{checkingLogin ? 'Checking…' : 'Log in'}</Button>
+      <ThemeButton />
     </nav>
   </div></header>
 }
@@ -274,11 +276,9 @@ function LiveProfiles() {
   const pointerStart = useRef<number | null>(null)
   const didSwipe = useRef(false)
   const positionFor = (index: number) => {
-    if (index === active) return 'z-5 cursor-default opacity-100 transform-[translateX(-50%)_translateZ(100px)_scale(1)]'
+    if (index === active) return 'order-2 scale-100 opacity-100 cursor-default'
     const right = (index - active + liveProfiles.length) % liveProfiles.length === 1
-    return right
-      ? 'z-2 cursor-pointer opacity-70 saturate-80 transform-[translateX(calc(-50%_-_255px))_translateY(45px)_translateZ(-90px)_rotateY(-15deg)_scale(0.84)] max-[900px]:transform-[translateX(calc(-50%_-_205px))_translateY(48px)_translateZ(-90px)_rotateY(-15deg)_scale(0.78)] max-[700px]:opacity-40 max-[700px]:transform-[translateX(calc(-50%_+_150px))_translateY(42px)_translateZ(-100px)_rotateY(-18deg)_scale(0.78)]'
-      : 'z-2 cursor-pointer opacity-70 saturate-80 transform-[translateX(calc(-50%_-_255px))_translateY(45px)_translateZ(-90px)_rotateY(15deg)_scale(0.84)] max-[900px]:transform-[translateX(calc(-50%_-_205px))_translateY(48px)_translateZ(-90px)_rotateY(15deg)_scale(0.78)] max-[700px]:opacity-40 max-[700px]:transform-[translateX(calc(-50%_-_150px))_translateY(42px)_translateZ(-100px)_rotateY(18deg)_scale(0.78)]'
+    return `${right ? 'order-3' : 'order-1'} cursor-pointer scale-90 opacity-75`
   }
   const rotate = (direction: number) => setActive((current) => (current + direction + liveProfiles.length) % liveProfiles.length)
   return <section className="border-t border-border bg-background py-[68px] max-[700px]:py-14" id="live-profile"><div className={homeContainer}>
@@ -291,13 +291,13 @@ function LiveProfiles() {
       className="min-h-10 min-w-[125px] cursor-pointer rounded-full px-5 text-sm font-semibold text-muted transition-colors aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:shadow-md max-[700px]:min-w-0 max-[700px]:flex-1 max-[700px]:px-2"
       key={profile.id} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)}
     >{profile.tab}</button>)}</div>
-    <div className="relative -mt-2 h-[520px] overflow-hidden touch-pan-y select-none [perspective:1500px] max-[700px]:-ml-[18px] max-[700px]:h-[445px] max-[700px]:w-[calc(100%_+_36px)]" onPointerDown={(event) => { pointerStart.current = event.clientX; didSwipe.current = false }} onPointerUp={(event) => { if (pointerStart.current === null) return; const distance = event.clientX - pointerStart.current; if (Math.abs(distance) > 45) { didSwipe.current = true; rotate(distance > 0 ? -1 : 1) } pointerStart.current = null }}>
+    <div className="relative mx-auto grid max-w-[1000px] grid-cols-3 items-center justify-items-center gap-3 px-12 py-6 touch-pan-y select-none max-[700px]:gap-1 max-[700px]:px-8" onPointerDown={(event) => { pointerStart.current = event.clientX; didSwipe.current = false }} onPointerUp={(event) => { if (pointerStart.current === null) return; const distance = event.clientX - pointerStart.current; if (Math.abs(distance) > 45) { didSwipe.current = true; rotate(distance > 0 ? -1 : 1) } pointerStart.current = null }}>
       {liveProfiles.map((profile, index) => <button
-        className={`absolute top-7 left-1/2 w-[240px] border-0 bg-transparent p-0 [transform-style:preserve-3d] transition-[transform,opacity,filter] duration-[580ms] ease-[cubic-bezier(0.2,0.72,0.2,1)] motion-reduce:transition-none max-[700px]:top-[22px] max-[700px]:w-[200px] ${positionFor(index)}`}
+        className={`w-full max-w-[240px] border-0 bg-transparent p-0 transition-[transform,opacity] duration-300 motion-reduce:transition-none ${positionFor(index)}`}
         type="button" key={profile.id} aria-label={`Show ${profile.tab} profile`} aria-pressed={active === index} onClick={() => { if (didSwipe.current) { didSwipe.current = false; return } setActive(index) }}
       ><img className="pointer-events-none block h-auto w-full rounded-[38px] drop-shadow-[0_24px_30px_#10244322] max-[700px]:rounded-[30px]" src={profile.preview} alt={`${profile.title} ${profile.tab.toLowerCase()} profile preview`} loading="lazy" /></button>)}
-      <button className="absolute top-[48%] left-[calc(50%_-_475px)] z-7 grid size-[42px] cursor-pointer place-items-center rounded-full border border-border bg-surface/90 text-foreground shadow-md max-[900px]:left-[6%] max-[700px]:top-[47%] max-[700px]:left-[7px] max-[700px]:size-9" type="button" aria-label="Previous profile" onClick={() => rotate(-1)}><ChevronLeft size={19} /></button>
-      <button className="absolute top-[48%] right-[calc(50%_-_475px)] z-7 grid size-[42px] cursor-pointer place-items-center rounded-full border border-border bg-surface/90 text-foreground shadow-md max-[900px]:right-[6%] max-[700px]:top-[47%] max-[700px]:right-[7px] max-[700px]:size-9" type="button" aria-label="Next profile" onClick={() => rotate(1)}><ChevronRight size={19} /></button>
+      <button className="absolute top-1/2 left-0 -translate-y-1/2 grid size-[42px] cursor-pointer place-items-center rounded-full border border-border bg-surface text-foreground shadow-md max-[700px]:size-7" type="button" aria-label="Previous profile" onClick={() => rotate(-1)}><ChevronLeft size={19} /></button>
+      <button className="absolute top-1/2 right-0 -translate-y-1/2 grid size-[42px] cursor-pointer place-items-center rounded-full border border-border bg-surface text-foreground shadow-md max-[700px]:size-7" type="button" aria-label="Next profile" onClick={() => rotate(1)}><ChevronRight size={19} /></button>
     </div>
   </div></section>
 }
