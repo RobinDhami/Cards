@@ -38,7 +38,6 @@ import educationContactArtwork from '../../../../theme/static/home/figma-assets/
 import professionalProfilePreview from '../../../../theme/static/home/figma-assets/live-profile-professional.webp'
 import cafeProfilePreview from '../../../../theme/static/home/figma-assets/live-profile-cafe.webp'
 import clubProfilePreview from '../../../../theme/static/home/figma-assets/live-profile-club.webp'
-import './HomePageLaunch.css'
 
 const products = [
   { name: 'Plastic Card', detail: 'Everyday ready', image: previewPlastic, key: 'plastic' },
@@ -275,21 +274,30 @@ function LiveProfiles() {
   const pointerStart = useRef<number | null>(null)
   const didSwipe = useRef(false)
   const positionFor = (index: number) => {
-    if (index === active) return 'is-active'
-    return (index - active + liveProfiles.length) % liveProfiles.length === 1 ? 'is-right' : 'is-left'
+    if (index === active) return 'z-5 cursor-default opacity-100 transform-[translateX(-50%)_translateZ(100px)_scale(1)]'
+    const right = (index - active + liveProfiles.length) % liveProfiles.length === 1
+    return right
+      ? 'z-2 cursor-pointer opacity-70 saturate-80 transform-[translateX(calc(-50%_-_255px))_translateY(45px)_translateZ(-90px)_rotateY(-15deg)_scale(0.84)] max-[900px]:transform-[translateX(calc(-50%_-_205px))_translateY(48px)_translateZ(-90px)_rotateY(-15deg)_scale(0.78)] max-[700px]:opacity-40 max-[700px]:transform-[translateX(calc(-50%_+_150px))_translateY(42px)_translateZ(-100px)_rotateY(-18deg)_scale(0.78)]'
+      : 'z-2 cursor-pointer opacity-70 saturate-80 transform-[translateX(calc(-50%_-_255px))_translateY(45px)_translateZ(-90px)_rotateY(15deg)_scale(0.84)] max-[900px]:transform-[translateX(calc(-50%_-_205px))_translateY(48px)_translateZ(-90px)_rotateY(15deg)_scale(0.78)] max-[700px]:opacity-40 max-[700px]:transform-[translateX(calc(-50%_-_150px))_translateY(42px)_translateZ(-100px)_rotateY(18deg)_scale(0.78)]'
   }
   const rotate = (direction: number) => setActive((current) => (current + direction + liveProfiles.length) % liveProfiles.length)
-  return <section className="launch-section launch-live" id="live-profile"><div className={homeContainer}>
+  return <section className="border-t border-border bg-background py-[68px] max-[700px]:py-14" id="live-profile"><div className={homeContainer}>
     <div className="mb-8">
       <p className={`mb-3 text-primary ${homeSmallHeading}`}>LIVE PROFILE PREVIEW</p>
       <h2 className={homeHeading}>Profiles in action<span className="text-primary">.</span></h2>
       <p className={`mt-3 max-w-2xl text-muted ${homeBody}`}>Explore professional, café and club profiles to see what visitors open with one tap.</p>
     </div>
-    <div className="launch-live__tabs" role="tablist" aria-label="Choose a live profile">{liveProfiles.map((profile, index) => <button className="font-semibold!" key={profile.id} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)}>{profile.tab}</button>)}</div>
-    <div className="launch-live__stage" onPointerDown={(event) => { pointerStart.current = event.clientX; didSwipe.current = false }} onPointerUp={(event) => { if (pointerStart.current === null) return; const distance = event.clientX - pointerStart.current; if (Math.abs(distance) > 45) { didSwipe.current = true; rotate(distance > 0 ? -1 : 1) } pointerStart.current = null }}>
-      {liveProfiles.map((profile, index) => <button className={`launch-live__phone-slot ${positionFor(index)}`} type="button" key={profile.id} aria-label={`Show ${profile.tab} profile`} aria-pressed={active === index} onClick={() => { if (didSwipe.current) { didSwipe.current = false; return } setActive(index) }}><img className="launch-live__profile-image" src={profile.preview} alt={`${profile.title} ${profile.tab.toLowerCase()} profile preview`} loading="lazy" /></button>)}
-      <button className="launch-live__arrow launch-live__arrow--left" type="button" aria-label="Previous profile" onClick={() => rotate(-1)}><ChevronLeft /></button>
-      <button className="launch-live__arrow launch-live__arrow--right" type="button" aria-label="Next profile" onClick={() => rotate(1)}><ChevronRight /></button>
+    <div className="relative z-8 mx-auto mt-8 mb-1 flex w-max justify-center gap-2 rounded-full border border-border bg-surface p-1 shadow-md max-[700px]:mt-6 max-[700px]:w-full" role="tablist" aria-label="Choose a live profile">{liveProfiles.map((profile, index) => <button
+      className="min-h-10 min-w-[125px] cursor-pointer rounded-full px-5 text-sm font-semibold text-muted transition-colors aria-selected:bg-primary aria-selected:text-primary-foreground aria-selected:shadow-md max-[700px]:min-w-0 max-[700px]:flex-1 max-[700px]:px-2"
+      key={profile.id} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)}
+    >{profile.tab}</button>)}</div>
+    <div className="relative -mt-2 h-[520px] overflow-hidden touch-pan-y select-none [perspective:1500px] max-[700px]:-ml-[18px] max-[700px]:h-[445px] max-[700px]:w-[calc(100%_+_36px)]" onPointerDown={(event) => { pointerStart.current = event.clientX; didSwipe.current = false }} onPointerUp={(event) => { if (pointerStart.current === null) return; const distance = event.clientX - pointerStart.current; if (Math.abs(distance) > 45) { didSwipe.current = true; rotate(distance > 0 ? -1 : 1) } pointerStart.current = null }}>
+      {liveProfiles.map((profile, index) => <button
+        className={`absolute top-7 left-1/2 w-[240px] border-0 bg-transparent p-0 [transform-style:preserve-3d] transition-[transform,opacity,filter] duration-[580ms] ease-[cubic-bezier(0.2,0.72,0.2,1)] motion-reduce:transition-none max-[700px]:top-[22px] max-[700px]:w-[200px] ${positionFor(index)}`}
+        type="button" key={profile.id} aria-label={`Show ${profile.tab} profile`} aria-pressed={active === index} onClick={() => { if (didSwipe.current) { didSwipe.current = false; return } setActive(index) }}
+      ><img className="pointer-events-none block h-auto w-full rounded-[38px] drop-shadow-[0_24px_30px_#10244322] max-[700px]:rounded-[30px]" src={profile.preview} alt={`${profile.title} ${profile.tab.toLowerCase()} profile preview`} loading="lazy" /></button>)}
+      <button className="absolute top-[48%] left-[calc(50%_-_475px)] z-7 grid size-[42px] cursor-pointer place-items-center rounded-full border border-border bg-surface/90 text-foreground shadow-md max-[900px]:left-[6%] max-[700px]:top-[47%] max-[700px]:left-[7px] max-[700px]:size-9" type="button" aria-label="Previous profile" onClick={() => rotate(-1)}><ChevronLeft size={19} /></button>
+      <button className="absolute top-[48%] right-[calc(50%_-_475px)] z-7 grid size-[42px] cursor-pointer place-items-center rounded-full border border-border bg-surface/90 text-foreground shadow-md max-[900px]:right-[6%] max-[700px]:top-[47%] max-[700px]:right-[7px] max-[700px]:size-9" type="button" aria-label="Next profile" onClick={() => rotate(1)}><ChevronRight size={19} /></button>
     </div>
   </div></section>
 }
@@ -343,12 +351,12 @@ function Products() {
       {products.map((item) => <ProductCard key={item.key} product={item} />)}
     </div>
     <div className="hidden items-center gap-2 max-[700px]:flex" role="region" aria-roledescription="carousel" aria-label="Choose your card">
-      <button className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-foreground hover:bg-surface-subtle" type="button" aria-label="Previous card" onClick={() => setActive((active + products.length - 1) % products.length)}><ChevronLeft size={20} /></button>
+      <button className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-border text-foreground hover:bg-surface-subtle" type="button" aria-label="Previous card" onClick={() => setActive((active + products.length - 1) % products.length)}><ChevronLeft size={20} /></button>
       <div className="min-w-0 flex-1"><ProductCard product={product} /></div>
-      <button className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-foreground hover:bg-surface-subtle" type="button" aria-label="Next card" onClick={() => setActive((active + 1) % products.length)}><ChevronRight size={20} /></button>
+      <button className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-border text-foreground hover:bg-surface-subtle" type="button" aria-label="Next card" onClick={() => setActive((active + 1) % products.length)}><ChevronRight size={20} /></button>
     </div>
     <div className="mt-3 hidden justify-center max-[700px]:flex">
-      {products.map((item, index) => <button className="p-2" key={item.key} type="button" aria-label={`Show ${item.name}`} aria-current={index === active} onClick={() => setActive(index)}>
+      {products.map((item, index) => <button className="cursor-pointer p-2" key={item.key} type="button" aria-label={`Show ${item.name}`} aria-current={index === active} onClick={() => setActive(index)}>
         <span className={`block h-2 rounded-full ${index === active ? 'w-6 bg-primary' : 'w-2 bg-border-strong'}`} />
       </button>)}
     </div>
@@ -371,7 +379,7 @@ function Studio() {
           <legend className="mb-3 text-sm font-medium">Material</legend>
           <div className="grid grid-cols-4 gap-2">
             {products.map((item) => <button
-              className="group grid gap-2 text-center text-sm font-medium capitalize text-white/80"
+              className="group grid cursor-pointer gap-2 text-center text-sm font-medium capitalize text-white/80"
               key={item.key} type="button" aria-pressed={material === item.key} onClick={() => setMaterial(item.key)}
             >
               <span className={`h-14 rounded-md border border-white/20 group-aria-pressed:border-sky-300 group-aria-pressed:ring-1 group-aria-pressed:ring-sky-300 ${
@@ -388,7 +396,7 @@ function Studio() {
           <legend className="mb-3 text-sm font-medium">Finish</legend>
           <div className="grid grid-cols-3 gap-2">
             {['Matte', 'Brushed', 'Gloss'].map((item) => <button
-              className="min-h-10 rounded-md border border-white/20 text-sm font-medium aria-pressed:border-sky-300 aria-pressed:text-sky-300"
+              className="min-h-10 cursor-pointer rounded-md border border-white/20 text-sm font-medium aria-pressed:border-sky-300 aria-pressed:text-sky-300"
               key={item} type="button" aria-pressed={finish === item} onClick={() => setFinish(item)}
             >{item}</button>)}
           </div>
@@ -397,7 +405,7 @@ function Studio() {
           <legend className="mb-3 text-sm font-medium">Accent</legend>
           <div className="flex gap-4">
             {['#3e57ff', '#63ddca', '#ffbd45', '#aeb4be'].map((color) => <button
-              className="size-9 rounded-full border border-white/50 aria-pressed:outline-2 aria-pressed:outline-offset-3 aria-pressed:outline-sky-300"
+              className="size-9 cursor-pointer rounded-full border border-white/50 aria-pressed:outline-2 aria-pressed:outline-offset-3 aria-pressed:outline-sky-300"
               key={color} type="button" aria-label={`Set accent to ${color}`} aria-pressed={accent === color}
               onClick={() => setAccent(color)} style={{ backgroundColor: color }}
             />)}
@@ -682,7 +690,7 @@ export function HomePage() {
     }
   }, [])
   const protectImage = (event: SyntheticEvent) => { if (event.target instanceof HTMLImageElement) event.preventDefault() }
-  return <div className="launch overflow-hidden bg-background font-sans text-foreground [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-primary [&_:focus-visible]:outline-offset-3" onContextMenu={protectImage} onDragStart={protectImage}><Header /><main><Hero /><HowItWorks /><LiveProfiles /><Audience onSelect={setEnquiry} /><Products /><Studio /><Contact enquiry={enquiry} setEnquiry={setEnquiry} /><Faq /><Closing /></main><Footer onSelect={setEnquiry} />
+  return <div className="overflow-hidden bg-background font-sans text-foreground [&_img]:select-none [&_img]:[-webkit-user-drag:none] [&_img]:[-webkit-touch-callout:none] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-primary [&_:focus-visible]:outline-offset-3" onContextMenu={protectImage} onDragStart={protectImage}><Header /><main><Hero /><HowItWorks /><LiveProfiles /><Audience onSelect={setEnquiry} /><Products /><Studio /><Contact enquiry={enquiry} setEnquiry={setEnquiry} /><Faq /><Closing /></main><Footer onSelect={setEnquiry} />
     {showGoToTop && <button
       type="button"
       className="fixed right-5 bottom-5 z-30 grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg hover:brightness-95"
