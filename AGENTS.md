@@ -4,6 +4,17 @@ Use the smallest change that fully addresses the requested work. Follow the
 ponytail/YAGNI principle: do not add abstractions, dependencies, options, or
 unrequested features. Reuse existing patterns and dependencies where possible.
 
+## Minimal operation
+
+- Execute only the requested operation. Do not infer adjacent work.
+- Do not scan the repository, inspect unrelated files or full Git diffs, or
+  spawn subagents unless the request requires it.
+- Read only the files needed to perform the requested change.
+- Do not run tests or builds unless required by this file, the requested
+  operation, or a necessary verification step.
+- Keep terminal output and handoff notes minimal. Stop after completing and
+  verifying the requested work.
+
 ## Branches and delivery
 
 - First determine whether the request changes code, configuration, tests, or
