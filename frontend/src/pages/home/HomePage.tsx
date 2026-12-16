@@ -5,6 +5,7 @@ import ChevronRight from 'lucide-react/dist/esm/icons/chevron-right.js'
 import CircleSlash2 from 'lucide-react/dist/esm/icons/circle-slash-2.js'
 import Coffee from 'lucide-react/dist/esm/icons/coffee.js'
 import Menu from 'lucide-react/dist/esm/icons/menu.js'
+import Mail from 'lucide-react/dist/esm/icons/mail.js'
 import MessageCircle from 'lucide-react/dist/esm/icons/message-circle.js'
 import QrCode from 'lucide-react/dist/esm/icons/qr-code.js'
 import Settings from 'lucide-react/dist/esm/icons/settings.js'
@@ -12,8 +13,8 @@ import ShieldCheck from 'lucide-react/dist/esm/icons/shield-check.js'
 import UserRound from 'lucide-react/dist/esm/icons/user-round.js'
 import UsersRound from 'lucide-react/dist/esm/icons/users-round.js'
 import X from 'lucide-react/dist/esm/icons/x.js'
+import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import { apiFetch, displayError } from '../../lib/api'
-import { socialIconAssets } from '../../components/social/socialIconAssets'
 import { Button, ButtonLink } from '../../design-system/Button'
 import { Heading } from '../../design-system/Heading'
 import brandLogo from '../../../../theme/static/branding/tap2connect-logo-optimized.webp'
@@ -111,10 +112,10 @@ function Logo() {
 
 function Header() {
   const [open, setOpen] = useState(false)
-  return <header className="relative z-20 border-b border-border bg-(--page-surface) text-foreground"><div className={`${homeContainer} flex min-h-[82px] items-center justify-between max-[700px]:min-h-[66px]`}>
+  return <header className="relative z-20 border-b border-border bg-background text-foreground"><div className={`${homeContainer} flex min-h-[82px] items-center justify-between max-[700px]:min-h-[66px]`}>
     <a href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
     <button className="cursor-pointer rounded-md p-2 min-[701px]:hidden" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
-    <nav className={`${open ? 'flex' : 'hidden'} text-sm font-normal items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-(--page-surface) max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
+    <nav className={`${open ? 'flex' : 'hidden'} text-sm font-normal items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-background max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
       {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="text-sm font-normal hover:text-primary! max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
       <ButtonLink variant="secondary" href="/login/">Log in</ButtonLink>
     </nav>
@@ -122,7 +123,7 @@ function Header() {
 }
 
 function Hero() {
-  return <section className="bg-(--page-surface) text-foreground" id="home"><div className={`${homeContainer} grid min-h-[680px] grid-cols-[48%_52%] items-center [@media(min-width:1001px)_and_(max-height:760px)]:min-h-[calc(100svh-82px)] max-[1000px]:min-h-[580px] max-[700px]:flex max-[700px]:min-h-0 max-[700px]:flex-col`}>
+  return <section className="bg-background text-foreground" id="home"><div className={`${homeContainer} grid min-h-[680px] grid-cols-[48%_52%] items-center [@media(min-width:1001px)_and_(max-height:760px)]:min-h-[calc(100svh-82px)] max-[1000px]:min-h-[580px] max-[700px]:flex max-[700px]:min-h-0 max-[700px]:flex-col`}>
     <div className="relative z-1 py-9 max-[700px]:w-full max-[700px]:pt-12 max-[700px]:pb-0">
       <Heading as="h1" variant="display" className={`mb-6! ${homeDisplay}`}>One tap.<br />Endless connections<span className="text-primary">.</span></Heading>
       <p className={`mb-7 max-w-[550px] text-muted max-[700px]:max-w-[380px] ${homeBody}`}>NFC cards and QR profiles for people and businesses in Nepal.</p>
@@ -164,7 +165,7 @@ function HowItWorks() {
   ]
   return (
     <section
-      className="border-t border-border bg-(--page-surface) py-16 max-[700px]:py-10"
+      className="border-t border-border bg-background py-16 max-[700px]:py-10"
       id="how-it-works"
     >
       <div className={homeContainer}>
@@ -269,8 +270,8 @@ function LiveProfiles() {
     return (index - active + liveProfiles.length) % liveProfiles.length === 1 ? 'is-right' : 'is-left'
   }
   const rotate = (direction: number) => setActive((current) => (current + direction + liveProfiles.length) % liveProfiles.length)
-  return <section className="launch-section launch-live" id="live-profile"><div className="launch-shell">
-    <div className="launch-live__intro"><div><p className={`launch-eyebrow ${homeSmallHeading}`}>LIVE PROFILE PREVIEW</p><h2 className={homeHeading}>Profiles in action<span>.</span></h2></div><p className={homeBody}>Explore professional, café and club profiles to see what visitors open with one tap.</p></div>
+  return <section className="launch-section launch-live" id="live-profile"><div className={homeContainer}>
+    <div className="launch-live__intro"><div><p className={`mb-3 text-primary ${homeSmallHeading}`}>LIVE PROFILE PREVIEW</p><h2 className={homeHeading}>Profiles in action<span className="text-primary">.</span></h2></div><p className={homeBody}>Explore professional, café and club profiles to see what visitors open with one tap.</p></div>
     <div className="launch-live__tabs" role="tablist" aria-label="Choose a live profile">{liveProfiles.map((profile, index) => <button className="font-semibold!" key={profile.id} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)}>{profile.tab}</button>)}</div>
     <div className="launch-live__stage" onPointerDown={(event) => { pointerStart.current = event.clientX; didSwipe.current = false }} onPointerUp={(event) => { if (pointerStart.current === null) return; const distance = event.clientX - pointerStart.current; if (Math.abs(distance) > 45) { didSwipe.current = true; rotate(distance > 0 ? -1 : 1) } pointerStart.current = null }}>
       {liveProfiles.map((profile, index) => <button className={`launch-live__phone-slot ${positionFor(index)}`} type="button" key={profile.id} aria-label={`Show ${profile.tab} profile`} aria-pressed={active === index} onClick={() => { if (didSwipe.current) { didSwipe.current = false; return } setActive(index) }}><img className="launch-live__profile-image" src={profile.preview} alt={`${profile.title} ${profile.tab.toLowerCase()} profile preview`} loading="lazy" /></button>)}
@@ -281,19 +282,19 @@ function LiveProfiles() {
 }
 
 function Audience({ onSelect }: { onSelect: (id: Enquiry) => void }) {
-  return <section className="launch-section launch-audience"><div className="launch-shell">
-    <div className="launch-section-head"><p className={`launch-eyebrow ${homeSmallHeading}`}>MADE FOR YOU</p><h2 className={homeHeading}>Made for everyone<span>.</span></h2><p className={homeBody}>From personal introductions to places people love.</p></div>
-    <div className="launch-audience-grid">{audiences.map(({ name, image, enquiry }) => <a href="#contact" key={name} onClick={() => onSelect(enquiry)} className="launch-audience-card"><img src={image} alt="" loading="lazy" /><strong>{name}</strong><ArrowRight /></a>)}</div>
+  return <section className="launch-section launch-audience"><div className={homeContainer}>
+    <div className="launch-section-head"><p className={`mb-3 text-primary ${homeSmallHeading}`}>MADE FOR YOU</p><h2 className={homeHeading}>Made for everyone<span className="text-primary">.</span></h2><p className={homeBody}>From personal introductions to places people love.</p></div>
+    <div className="launch-audience-grid">{audiences.map(({ name, image, enquiry }) => <a href="#contact" key={name} onClick={() => onSelect(enquiry)} className="launch-audience-card"><img src={image} alt="" loading="lazy" /><strong className="text-lg font-medium text-white">{name}</strong><ArrowRight /></a>)}</div>
   </div></section>
 }
 
 function Products() {
   const [active, setActive] = useState(0)
   const product = products[active]
-  return <section className="launch-section launch-products" id="cards"><div className="launch-shell">
-    <div className="launch-section-head"><p className={`launch-eyebrow ${homeSmallHeading}`}>FIND YOUR FIT</p><h2 className={homeHeading}>Choose your card<span>.</span></h2><p className={homeBody}>Four materials. One simple way to connect.</p></div>
-    <div className="launch-product-grid">{products.map(({ name, detail, image }) => <a href="#design-yours" className="launch-product" key={name}><div><img src={image} alt={`${name} preview`} loading="lazy" /></div><h3 className={homeCardHeading}>{name}</h3><p className={homeBody}>{detail}</p><span>Design yours <ArrowRight /></span></a>)}</div>
-    <div className="launch-product-carousel" aria-roledescription="carousel" aria-label="Choose your card"><button type="button" aria-label="Previous card" onClick={() => setActive((active + 3) % 4)}><ChevronLeft /></button><a href="#design-yours" className="launch-product"><div><img src={product.image} alt={`${product.name} preview`} /></div><h3 className={homeCardHeading}>{product.name}</h3><p className={homeBody}>{product.detail}</p><span>Design yours <ArrowRight /></span></a><button type="button" aria-label="Next card" onClick={() => setActive((active + 1) % 4)}><ChevronRight /></button></div>
+  return <section className="launch-section launch-products" id="cards"><div className={homeContainer}>
+    <div className="launch-section-head"><p className={`mb-3 text-primary ${homeSmallHeading}`}>FIND YOUR FIT</p><h2 className={homeHeading}>Choose your card<span className="text-primary">.</span></h2><p className={homeBody}>Four materials. One simple way to connect.</p></div>
+    <div className="launch-product-grid">{products.map(({ name, detail, image }) => <a href="#design-yours" className="launch-product" key={name}><div><img src={image} alt={`${name} preview`} loading="lazy" /></div><h3 className={homeCardHeading}>{name}</h3><p className={homeBody}>{detail}</p><span className="text-sm font-semibold text-primary">Design yours <ArrowRight /></span></a>)}</div>
+    <div className="launch-product-carousel" aria-roledescription="carousel" aria-label="Choose your card"><button type="button" aria-label="Previous card" onClick={() => setActive((active + 3) % 4)}><ChevronLeft /></button><a href="#design-yours" className="launch-product"><div><img src={product.image} alt={`${product.name} preview`} /></div><h3 className={homeCardHeading}>{product.name}</h3><p className={homeBody}>{product.detail}</p><span className="text-sm font-semibold text-primary">Design yours <ArrowRight /></span></a><button type="button" aria-label="Next card" onClick={() => setActive((active + 1) % 4)}><ChevronRight /></button></div>
     <div className="launch-carousel-dots">{products.map((item, index) => <button key={item.key} type="button" aria-label={`Show ${item.name}`} aria-current={index === active} onClick={() => setActive(index)} />)}</div>
   </div></section>
 }
@@ -352,7 +353,7 @@ function Contact({
   }
   return (
     <section
-      className="border-t border-border bg-(--page-surface) py-16 text-foreground max-[700px]:py-10"
+      className="border-t border-border bg-background py-16 text-foreground max-[700px]:py-10"
       id="contact"
     >
       <div className={homeContainer}>
@@ -501,56 +502,61 @@ function Faq() {
     ['Can I update my details later?', 'Yes. You can update your digital profile without replacing your physical card.'],
     ['Can a café show its menu through a QR code?', 'Yes. Guests can scan or tap to open the café profile and browse its menu.'],
   ]
-  return <section className="launch-section launch-faq" id="faq">
-    <div className="launch-shell launch-faq-layout">
+  return <section className="border-t border-border bg-background py-16 max-[700px]:py-10" id="faq">
+    <div className={`${homeContainer} grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16`}>
       <div>
-        <p className={`launch-eyebrow ${homeSmallHeading}`}>GOOD TO KNOW</p>
-        <h2 className={homeHeading}>Questions, answered<span>.</span></h2>
+        <p className={`mb-3 text-primary ${homeSmallHeading}`}>GOOD TO KNOW</p>
+        <h2 className={homeHeading}>Questions, answered<span className="text-primary">.</span></h2>
       </div>
-      <div>{questions.map(([question, answer]) => <details key={question}>
-        <summary className="text-lg! font-medium! leading-snug! tracking-normal!">{question}<span aria-hidden="true">+</span></summary>
-        <p className={homeBody}>{answer}</p>
+      <div>{questions.map(([question, answer]) => <details className="group border-b border-border" key={question}>
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-medium leading-snug [&::-webkit-details-marker]:hidden">{question}<span className="text-2xl font-normal text-primary transition-transform group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">+</span></summary>
+        <p className={`mb-5 text-muted ${homeBody}`}>{answer}</p>
       </details>)}</div>
     </div>
   </section>
 }
 
-function Closing() { return <section className="launch-closing"><div className="launch-shell"><h2 className={homeHeading}>Ready to connect<span>?</span></h2><ButtonLink href="#contact">Let's connect <ArrowRight /></ButtonLink></div></section> }
+function Closing() { return <section className="bg-background py-14 max-[700px]:py-10"><div className={`${homeContainer} flex flex-wrap items-center justify-between gap-6`}><h2 className={homeHeading}>Ready to connect<span className="text-primary">?</span></h2><ButtonLink href="#contact">Let's connect <ArrowRight /></ButtonLink></div></section> }
 
 function Footer({ onSelect }: { onSelect: (id: Enquiry) => void }) {
-  return <footer className="launch-footer">
-    <div className="launch-shell launch-footer-main">
-      <div className="launch-footer-brand">
+  return <footer className="border-t border-border bg-surface text-foreground">
+    <div className={`${homeContainer} grid grid-cols-1 gap-x-8 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))] lg:py-16`}>
+      <div className="flex flex-col items-start gap-3">
         <a href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
-        <strong>One tap. Endless connections.</strong>
-        <p className={homeBody}>Digital profiles and NFC cards made for real connections.</p>
+        <strong className="mt-3 text-lg font-semibold">One tap. Endless connections.</strong>
+        <p className={`max-w-sm text-muted ${homeBody}`}>Digital profiles and NFC cards made for real connections.</p>
       </div>
-      <nav className="launch-footer-fit" aria-label="Find your fit">
+      <nav aria-label="Find your fit">
         <h3 className={homeSmallHeading}>Explore</h3>
-        <ul>
-          {footerFitOptions.map(({ id, label }) => <li key={id}><a href="#contact" onClick={() => onSelect(id)}>{label}</a></li>)}
+        <ul className="mt-4 grid gap-3 text-sm font-normal text-muted">
+          {footerFitOptions.map(({ id, label }) => <li key={id}><a className="hover:text-primary" href="#contact" onClick={() => onSelect(id)}>{label}</a></li>)}
         </ul>
       </nav>
-      <nav className="launch-footer-cards" aria-label="Cards">
+      <nav aria-label="Cards">
         <h3 className={homeSmallHeading}>NFC cards</h3>
-        <ul>
-          <li><a href="#contact">Professional</a></li>
-          <li><a href="#contact">Café</a></li>
-          <li><a href="#contact">Gym &amp; club</a></li>
-          <li><a href="#contact">Membership</a></li>
+        <ul className="mt-4 grid gap-3 text-sm font-normal text-muted">
+          <li><a className="hover:text-primary" href="#contact">Professional</a></li>
+          <li><a className="hover:text-primary" href="#contact">Café</a></li>
+          <li><a className="hover:text-primary" href="#contact">Gym &amp; club</a></li>
+          <li><a className="hover:text-primary" href="#contact">Membership</a></li>
         </ul>
       </nav>
-      <div className="launch-footer-contact">
+      <div>
         <h3 className={homeSmallHeading}>Connect</h3>
-        <div className="launch-footer-socials" aria-label="Contact and social links">
-          <a href="mailto:hello@tap2connect.com.np" aria-label="Email Tap2Connect Nepal"><img src={socialIconAssets.email} alt="" /></a>
-          <a href="https://wa.me/9779767452069" target="_blank" rel="noreferrer" aria-label="Chat with Tap2Connect Nepal on WhatsApp"><img src={socialIconAssets.whatsapp} alt="" /></a>
-          <a href="https://www.facebook.com/Tap2connectnepal/" target="_blank" rel="noreferrer" aria-label="Tap2Connect Nepal on Facebook"><img src={socialIconAssets.facebook} alt="" /></a>
-          <a href="https://www.instagram.com/tap2connectnepal/" target="_blank" rel="noreferrer" aria-label="Tap2Connect Nepal on Instagram"><img src={socialIconAssets.instagram} alt="" /></a>
+        <div className="mt-4 flex flex-nowrap gap-2 [&_a]:grid [&_a]:size-10 [&_a]:shrink-0 [&_a]:place-items-center [&_a]:rounded-full [&_a]:border [&_a]:border-border [&_a]:bg-surface-subtle [&_a]:text-primary [&_a:hover]:border-primary [&_svg]:size-5" aria-label="Contact and social links">
+          <a href="mailto:hello@tap2connect.com.np" aria-label="Email Tap2Connect Nepal"><Mail /></a>
+          <a href="https://wa.me/9779767452069" target="_blank" rel="noreferrer" aria-label="Chat with Tap2Connect Nepal on WhatsApp"><FaWhatsapp /></a>
+          <a href="https://www.facebook.com/Tap2connectnepal/" target="_blank" rel="noreferrer" aria-label="Tap2Connect Nepal on Facebook"><FaFacebookF /></a>
+          <a href="https://www.instagram.com/tap2connectnepal/" target="_blank" rel="noreferrer" aria-label="Tap2Connect Nepal on Instagram"><FaInstagram /></a>
         </div>
       </div>
     </div>
-    <div className={`launch-shell launch-footer-bottom ${homeSmall}`}><span>© {new Date().getFullYear()} Tap2Connect Nepal</span><span>Made for Nepal <span aria-hidden="true">🇳🇵</span></span></div>
+    <div className={homeContainer}>
+      <div className={`flex flex-wrap items-center justify-between gap-3 border-t border-border py-5 text-muted ${homeSmall}`}>
+        <span>© {new Date().getFullYear()} Tap2Connect Nepal</span>
+        <span className="inline-flex items-center gap-1.5">Made for Nepal <span className="text-base" aria-hidden="true">🇳🇵</span></span>
+      </div>
+    </div>
   </footer>
 }
 
@@ -558,5 +564,5 @@ export function HomePage() {
   const [enquiry, setEnquiry] = useState<Enquiry>('cafe')
   useEffect(() => { document.documentElement.style.scrollBehavior = 'smooth'; return () => { document.documentElement.style.scrollBehavior = '' } }, [])
   const protectImage = (event: SyntheticEvent) => { if (event.target instanceof HTMLImageElement) event.preventDefault() }
-  return <div className="launch" onContextMenu={protectImage} onDragStart={protectImage}><Header /><main><Hero /><HowItWorks /><LiveProfiles /><Audience onSelect={setEnquiry} /><Products /><Studio /><Contact enquiry={enquiry} setEnquiry={setEnquiry} /><Faq /><Closing /></main><Footer onSelect={setEnquiry} /></div>
+  return <div className="launch overflow-hidden bg-background font-sans text-foreground [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-primary [&_:focus-visible]:outline-offset-3" onContextMenu={protectImage} onDragStart={protectImage}><Header /><main><Hero /><HowItWorks /><LiveProfiles /><Audience onSelect={setEnquiry} /><Products /><Studio /><Contact enquiry={enquiry} setEnquiry={setEnquiry} /><Faq /><Closing /></main><Footer onSelect={setEnquiry} /></div>
 }
