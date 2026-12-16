@@ -282,9 +282,27 @@ function LiveProfiles() {
 }
 
 function Audience({ onSelect }: { onSelect: (id: Enquiry) => void }) {
-  return <section className="launch-section launch-audience"><div className={homeContainer}>
-    <div className="launch-section-head"><p className={`mb-3 text-primary ${homeSmallHeading}`}>MADE FOR YOU</p><h2 className={homeHeading}>Made for everyone<span className="text-primary">.</span></h2><p className={homeBody}>From personal introductions to places people love.</p></div>
-    <div className="launch-audience-grid">{audiences.map(({ name, image, enquiry }) => <a href="#contact" key={name} onClick={() => onSelect(enquiry)} className="launch-audience-card"><img src={image} alt="" loading="lazy" /><strong className="text-lg font-medium text-white">{name}</strong><ArrowRight /></a>)}</div>
+  return <section className="border-t border-border bg-background py-20 max-[700px]:py-16"><div className={homeContainer}>
+    <div className="mb-8">
+      <p className={`mb-3 text-primary ${homeSmallHeading}`}>MADE FOR YOU</p>
+      <h2 className={`mb-3 max-w-[930px] ${homeHeading}`}>Made for everyone<span className="text-primary">.</span></h2>
+      <p className={`text-muted ${homeBody}`}>From personal introductions to places people love.</p>
+    </div>
+    <div className="grid grid-cols-4 gap-4 max-[700px]:grid-cols-2 max-[700px]:gap-2.5">
+      {audiences.map(({ name, image, enquiry }) => <a
+        href="#contact"
+        key={name}
+        onClick={() => onSelect(enquiry)}
+        className="group relative h-[350px] overflow-hidden rounded-2xl bg-surface-subtle max-[1000px]:h-[300px] max-[700px]:h-[250px]"
+      >
+        <img className="size-full object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105" src={image} alt="" loading="lazy" />
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/70 to-transparent" aria-hidden="true" />
+        <span className="absolute inset-x-4 bottom-5 flex items-end justify-between gap-2 text-white max-[700px]:inset-x-3 max-[700px]:bottom-3">
+          <strong className="text-lg font-medium leading-snug max-[700px]:text-base">{name}</strong>
+          <ArrowRight className="shrink-0" size={18} />
+        </span>
+      </a>)}
+    </div>
   </div></section>
 }
 

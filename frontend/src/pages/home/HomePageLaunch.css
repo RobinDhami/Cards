@@ -15,68 +15,7 @@
 .launch-section {
   padding: 82px 0;
 }
-.launch-section-head {
-  margin-bottom: 32px;
-}
-.launch-section-head h2 {
-  max-width: 930px;
-  margin: 0 0 12px;
-}
-.launch-section-head > p:last-child {
-  margin: 0;
-  color: var(--muted);
-}
 
-.launch-audience-grid{
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-.launch-audience-card {
-  position: relative;
-  height: 350px;
-  overflow: hidden;
-  border-radius: 16px;
-  background: #dce4ec;
-}
-.launch-audience-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s;
-}
-.launch-audience-card:hover img {
-  transform: scale(1.05);
-}
-.launch-audience-card:after {
-  position: absolute;
-  inset: 50% 0 0;
-  background: linear-gradient(transparent, #05152ecc);
-  content: '';
-}
-.launch-audience-card strong {
-  position: absolute;
-  z-index: 1;
-  bottom: 22px;
-  left: 18px;
-  max-width: 80%;
-  color: #fff;
-}
-.launch-audience-card svg {
-  position: absolute;
-  z-index: 1;
-  right: 15px;
-  bottom: 23px;
-  width: 19px;
-  color: #fff;
-}
-
-@media (max-width: 1000px) {
-  
-  .launch-audience-card {
-    height: 300px;
-  }
-}
 @media (max-width: 700px) {
   
   .launch-section {
@@ -84,22 +23,10 @@
   }
   
   
-  .launch-audience-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .launch-audience-card {
-    height: 250px;
-  }
-  .launch-audience-card strong {
-    left: 12px;
-    bottom: 15px;
-  }
-  .launch-audience-card svg {
-    width: 16px;
-    right: 10px;
-    bottom: 15px;
-  }
+  
+  
+  
+  
   
   
   
@@ -182,15 +109,8 @@
 }
 
 /* Interactive live-profile gallery. Each phone keeps its own visual language. */
-.launch {
-  --section-grey: var(--t2c-theme-surface-subtle);
-}
-.launch-audience {
-  background: var(--section-grey);
-}
 
-.launch-live,
-.launch-audience{
+.launch-live{
   border-top: 1px solid #dfe4e9;
 }
 .launch-live {
@@ -415,21 +335,18 @@
 
 /* One visual system across the public landing page. Design Yours stays dark. */
 
-.launch .launch-live,
-.launch .launch-audience{
+.launch .launch-live{
   color: var(--ink);
   background: var(--t2c-theme-background);
 }
-.launch .launch-live,
-.launch .launch-audience{
+.launch .launch-live{
   border-color: #dfe4e9;
 }
 
-.launch .launch-section-head h2 span,
 .launch .launch-live__intro h2 span{
   color: var(--blue);
 }
-.launch .launch-section-head,
+
 .launch .launch-live__intro {
   margin-bottom: 32px;
 }
