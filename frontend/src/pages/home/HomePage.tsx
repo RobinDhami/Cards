@@ -311,8 +311,8 @@ function ProductCard({ product }: { product: (typeof products)[number] }) {
     <div className="relative grid h-[215px] place-items-center overflow-hidden rounded-lg bg-surface-subtle max-[700px]:h-[220px]">
       <img className="absolute inset-0 size-full object-contain" src={product.image} alt={`${product.name} preview`} loading="lazy" />
     </div>
-    <h3 className={`mt-4 px-2 ${homeCardHeading}`}>{product.name}</h3>
-    <p className={`mt-1 px-2 text-muted ${homeBody}`}>{product.detail}</p>
+    <h3 className="mt-4 px-2 text-2xl font-medium leading-snug">{product.name}</h3>
+    <p className="mt-1 px-2 text-base font-normal leading-relaxed text-muted">{product.detail}</p>
     <span className="mt-3 flex items-center gap-2 px-2 text-sm font-semibold text-primary">Design yours <ArrowRight size={16} /></span>
   </a>
 }
