@@ -32,6 +32,7 @@ import {
   Toggle,
 } from '../../components/manage/FormControls'
 import { ManageShell } from '../../components/manage/ManageShell'
+import { MediaDropZone } from '../../components/manage/MediaDropZone'
 import { Feedback } from '../../design-system/Feedback'
 import { DigitalContactCard } from '../../features/digital-card/DigitalContactCard'
 import { usePublicStudent } from '../../features/digital-card/api'
@@ -368,6 +369,8 @@ function UploadZone({
   file,
   emptyText,
   onPick,
+  onFile,
+  accept,
 }: {
   label: string
   icon: ReactNode
@@ -375,14 +378,18 @@ function UploadZone({
   file?: File | null
   emptyText: string
   onPick: () => void
+  onFile: (file: File) => void
+  accept: string
 }) {
   return (
     <div>
       <span className="student-edit-upload-label">{label}</span>
+      <MediaDropZone accept={accept} onFile={onFile}>
       <button className={`student-edit-upload${currentUrl || file ? ' has-file' : ''}`} type="button" onClick={onPick}>
         {icon}
         <span>{file?.name || fileNameFromUrl(currentUrl || '') || emptyText}</span>
       </button>
+      </MediaDropZone>
     </div>
   )
 }
@@ -654,9 +661,9 @@ export function StudentEditor() {
         {isClubProfile ? null : (
           <EditSection icon={<UploadIcon size={16} />} title="Uploads" delay={0.7}>
             <div className="student-edit-upload-grid">
-              <UploadZone label="Profile Photo" icon={<Camera size={24} />} currentUrl={profile.profilePhoto} file={files.profile_photo} emptyText="Tap preview above or here" onPick={() => document.getElementById(profileInputId)?.click()} />
-              <UploadZone label="Cover Photo" icon={<ImageIcon size={24} />} currentUrl={profile.coverPhoto} file={files.cover_photo} emptyText="Tap preview above or here" onPick={() => document.getElementById(coverInputId)?.click()} />
-              <UploadZone label="DOB Certificate" icon={<FileBadge size={24} />} currentUrl={profile.birthCertificate} file={files.birth_certificate} emptyText="Upload birth / DOB certificate" onPick={() => document.getElementById(birthInputId)?.click()} />
+              <UploadZone label="Profile Photo" icon={<Camera size={24} />} currentUrl={profile.profilePhoto} file={files.profile_photo} emptyText="Drop or choose a photo" accept="image/*" onFile={(file) => updateFile('profile_photo', file)} onPick={() => document.getElementById(profileInputId)?.click()} />
+              <UploadZone label="Cover Photo" icon={<ImageIcon size={24} />} currentUrl={profile.coverPhoto} file={files.cover_photo} emptyText="Drop or choose a photo" accept="image/*" onFile={(file) => updateFile('cover_photo', file)} onPick={() => document.getElementById(coverInputId)?.click()} />
+              <UploadZone label="DOB Certificate" icon={<FileBadge size={24} />} currentUrl={profile.birthCertificate} file={files.birth_certificate} emptyText="Drop or choose a birth certificate" accept=".pdf,image/*" onFile={(file) => updateFile('birth_certificate', file)} onPick={() => document.getElementById(birthInputId)?.click()} />
               <input id={birthInputId} type="file" accept=".pdf,image/*" hidden onChange={(event) => updateFile('birth_certificate', event.target.files?.[0] ?? null)} />
             </div>
           </EditSection>

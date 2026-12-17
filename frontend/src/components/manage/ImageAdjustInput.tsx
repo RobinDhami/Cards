@@ -8,6 +8,7 @@ import Minus from 'lucide-react/dist/esm/icons/minus.js'
 import Plus from 'lucide-react/dist/esm/icons/plus.js'
 import RotateCcw from 'lucide-react/dist/esm/icons/rotate-ccw.js'
 import Upload from 'lucide-react/dist/esm/icons/upload.js'
+import { MediaDropZone } from './MediaDropZone'
 import X from 'lucide-react/dist/esm/icons/x.js'
 import './ImageAdjustInput.css'
 
@@ -224,17 +225,19 @@ export function ImageAdjustInput({
 
   return (
     <>
+      <MediaDropZone accept="image/png,image/jpeg,image/webp" onFile={selectFile}>
       <label className="image-adjust-trigger">
         <span className="image-adjust-thumb">
           {previewUrl ? <img src={previewUrl} alt="" /> : <ImageIcon size={19} aria-hidden="true" />}
         </span>
         <span>
           <strong>{label}</strong>
-          <small>{pendingPreviewUrl ? 'New image ready — save the profile to publish it.' : currentUrl ? 'Current image saved. Choose another to adjust it.' : 'Choose, crop and preview an image.'}</small>
+          <small>{pendingPreviewUrl ? 'New image ready — save the profile to publish it.' : currentUrl ? 'Drop or choose a replacement to adjust it.' : 'Drop or choose an image to crop and preview.'}</small>
         </span>
         <span className="image-adjust-choose"><Upload size={13} /> Choose</span>
         <input ref={inputRef} type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => selectFile(event.target.files?.[0] ?? null)} />
       </label>
+      </MediaDropZone>
 
       {sourceUrl ? createPortal(
         <div className="image-adjust-modal" role="presentation" onMouseDown={(event) => {

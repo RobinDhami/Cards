@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { MediaDropZone } from '../../components/manage/MediaDropZone'
 import { backendHref } from '../../lib/api'
 import AlignCenter from 'lucide-react/dist/esm/icons/align-center.js'
 import AlignHorizontalDistributeCenter from 'lucide-react/dist/esm/icons/align-horizontal-distribute-center.js'
@@ -492,10 +493,11 @@ export function EditorLibraryPanel({
 
         {tool === 'assets' ? (
           <>
+            <MediaDropZone accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml" disabled={uploading} onFile={(file) => onUpload(file, assetType, globalUpload)}>
             <section className="t2c-upload-drop">
               <UploadCloud size={26} />
               <strong>{authenticated ? 'Upload to your media library' : 'Sign in to keep uploads'}</strong>
-              <p>PNG, JPG, WebP, or safe SVG. Up to 10 MB.</p>
+              <p>Drop or choose a PNG, JPG, WebP, or safe SVG. Up to 10 MB.</p>
               <label>
                 <span>Asset type</span>
                 <select value={assetType} onChange={(event) => setAssetType(event.target.value)}>
@@ -540,6 +542,7 @@ export function EditorLibraryPanel({
                 {uploading ? 'Uploading…' : 'Choose file'}
               </button>
             </section>
+            </MediaDropZone>
             <section className="t2c-library-section">
               <h3>Your media</h3>
               <div className="t2c-asset-grid">

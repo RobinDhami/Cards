@@ -48,6 +48,7 @@ import {
   TextArea,
 } from "../../components/manage/FormControls";
 import { ManageShell } from "../../components/manage/ManageShell";
+import { MediaDropZone } from '../../components/manage/MediaDropZone'
 import { DashboardHeaderTools } from "../../components/manage/DashboardHeaderTools";
 import { Heading, Text } from "../../design-system/typography";
 import { apiFetch, apiHref, displayError, jsonBody, queryString } from "../../lib/api";
@@ -1129,10 +1130,11 @@ export function HospitalityMenuManager({
                   />
                 </Field>
                 <Field label="Photo (optional)">
+                  <MediaDropZone accept="image/jpeg,image/png,image/webp" onFile={(file) => setItem({ ...item, image: file })}>
                   <label className={`hospitality-photo-upload ${workspaceStyleHospitalityPhotoUpload}`}>
                     <ImageIcon size={21} />
                     <strong>{item.image?.name || "+ Upload photo"}</strong>
-                    <small>JPG or PNG</small>
+                    <small>Drop or choose a JPG, PNG or WebP</small>
                     <input
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
@@ -1144,6 +1146,7 @@ export function HospitalityMenuManager({
                       }
                     />
                   </label>
+                  </MediaDropZone>
                 </Field>
                 <label className={`hospitality-drawer-toggle ${workspaceStyleHospitalityDrawerToggle}`}>
                   <span>

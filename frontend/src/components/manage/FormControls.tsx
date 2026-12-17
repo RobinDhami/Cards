@@ -1,5 +1,6 @@
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
 import Upload from 'lucide-react/dist/esm/icons/upload.js'
+import { MediaDropZone } from './MediaDropZone'
 import './FormControls.css'
 
 export function Field({
@@ -72,11 +73,12 @@ export function FileInput({
   onChange: (file: File | null) => void
 }) {
   return (
+    <MediaDropZone accept={accept} onFile={onChange}>
     <label className="form-file">
       <Upload size={16} aria-hidden="true" />
       <span>
         <strong>{label}</strong>
-        <small>{currentUrl ? 'Current file saved. Choose another to replace it.' : 'Choose a file to upload.'}</small>
+        <small>{currentUrl ? 'Current file saved. Drop or choose a replacement.' : 'Drop or choose a file to upload.'}</small>
       </span>
       <input
         type="file"
@@ -84,6 +86,7 @@ export function FileInput({
         onChange={(event) => onChange(event.target.files?.[0] ?? null)}
       />
     </label>
+    </MediaDropZone>
   )
 }
 
