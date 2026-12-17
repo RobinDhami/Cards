@@ -1,3 +1,4 @@
+import { formGridClass } from '../../components/manage/FormControls'
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from '../../lib/theme'
 import type { CSSProperties, FormEvent, ReactNode } from "react";
@@ -1568,7 +1569,7 @@ function HospitalityAdminPanel() {
                 title="Home profile"
                 description="This information appears on the public Home tab."
               >
-                <div className="form-grid">
+                <div className={formGridClass}>
                   <Field label="Venue type">
                     <SelectInput
                       value={venue!.venue.type}
@@ -1723,7 +1724,7 @@ function HospitalityAdminPanel() {
               title="Add a menu item"
               description="Add a picture, description, price, offer, or today’s special label."
             >
-              <form onSubmit={addItem} className="form-grid">
+              <form onSubmit={addItem} className={formGridClass}>
                 <Field label="Choose category" wide>
                   <div className={`hospitality-category-picker ${workspaceStyleHospitalityCategoryPicker}`}>
                     {venue!.categories.map((category) => (

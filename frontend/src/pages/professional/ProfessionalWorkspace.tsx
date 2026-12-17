@@ -1,3 +1,4 @@
+import { formGridThreeClass, formGridClass, formActionsClass } from '../../components/manage/FormControls'
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import BadgeCheck from 'lucide-react/dist/esm/icons/badge-check.js'
@@ -748,7 +749,7 @@ export function ProfessionalProfileEditor() {
           title="Main identity"
           description={isOrganizationProfile ? 'The person appears as the brand representative for this organization card.' : 'The headline information at the top of the public card.'}
         >
-          <div className="form-grid">
+          <div className={formGridClass}>
             {!route.isOwner && !isOrganizationProfile ? (
               <Field label="Profile type" error={fieldErrors.profile_type?.[0]}>
                 <SelectInput
@@ -789,7 +790,7 @@ export function ProfessionalProfileEditor() {
             title="Brand details"
             description="Optional brand name and tagline shown with your profile."
           >
-            <div className="form-grid">
+            <div className={formGridClass}>
               {headerFields.map((config) => <ConfiguredField key={config.key} config={config} fields={fields} errors={fieldErrors} onChange={updateField} />)}
             </div>
           </FormSection>
@@ -798,13 +799,13 @@ export function ProfessionalProfileEditor() {
         {!isOrganizationProfile ? (
           <>
             <FormSection title="Work identity" description="This section uses its own role, organization, experience, and address.">
-              <div className="form-grid">
+              <div className={formGridClass}>
                 {workFields.map((config) => <ConfiguredField key={config.key} config={config} fields={fields} errors={fieldErrors} onChange={updateField} />)}
               </div>
             </FormSection>
 
             <FormSection title="Academic background" description="Complete education details shown on the public academic card.">
-              <div className="form-grid">
+              <div className={formGridClass}>
                 {academicFields.map((config) => <ConfiguredField key={config.key} config={config} fields={fields} errors={fieldErrors} onChange={updateField} />)}
               </div>
             </FormSection>
@@ -813,7 +814,7 @@ export function ProfessionalProfileEditor() {
 
         {!isOrganizationProfile ? (
           <FormSection title="Opportunity status">
-            <div className="form-grid is-three">
+            <div className={formGridThreeClass}>
               <Field label="Current status">
                 <SelectInput value={fieldString(fields.current_status)} onChange={(event) => updateField('current_status', event.target.value)}>
                   {options.statuses.map((choice) => <option value={choice.value} key={choice.value}>{choice.label}</option>)}
@@ -849,14 +850,14 @@ export function ProfessionalProfileEditor() {
         ) : null}
 
         <FormSection title="Contact and social links">
-          <div className="form-grid">
+          <div className={formGridClass}>
             {contactFields.map((config) => <ConfiguredField key={config.key} config={config} fields={fields} errors={fieldErrors} onChange={updateField} />)}
             <Toggle label="Show map on public profile" checked={Boolean(fields.show_map_on_profile)} onChange={(checked) => updateField('show_map_on_profile', checked)} />
           </div>
         </FormSection>
 
         <FormSection title="Primary CTA" description={isOrganizationProfile ? 'Choose the main action shown beside Save Contact.' : 'Choose one useful action visitors should take from the Modern profile.'}>
-            <div className="form-grid is-three">
+            <div className={formGridThreeClass}>
               <Field label="CTA type">
                 <SelectInput value={fieldString(fields.primary_cta_type)} onChange={(event) => updateField('primary_cta_type', event.target.value)}>
                   {options.ctaTypes.map((choice) => <option value={choice.value} key={choice.value}>{choice.label}</option>)}
@@ -876,7 +877,7 @@ export function ProfessionalProfileEditor() {
             <div className="professional-repeat-list">
               {services.map((row, index) => (
                 <RepeatRow key={fieldString(row.id) || `service-${index}`} onRemove={() => removeRow(setServices, index)}>
-                  <div className="form-grid is-three">
+                  <div className={formGridThreeClass}>
                     <Field label="Service / offering"><TextInput value={fieldString(row.title)} onChange={(event) => updateRow(setServices, index, 'title', event.target.value)} /></Field>
                     <Field label="Icon">
                       <ServiceIconPicker
@@ -895,7 +896,7 @@ export function ProfessionalProfileEditor() {
         </FormSection>
 
         <FormSection title={isOrganizationProfile ? 'Brand story' : 'About and current focus'}>
-          <div className="form-grid">
+          <div className={formGridClass}>
             {storyFields.map((config) => <ConfiguredField key={config.key} config={config} fields={fields} errors={fieldErrors} onChange={updateField} />)}
           </div>
         </FormSection>
@@ -910,7 +911,7 @@ export function ProfessionalProfileEditor() {
                 <div className="professional-repeat-list">
                   {portfolio.map((row, index) => (
                     <RepeatRow key={fieldString(row.id) || `portfolio-${index}`} onRemove={() => removeRow(setPortfolio, index)}>
-                      <div className={`form-grid${isOrganizationProfile ? '' : ' is-three'}`}>
+                      <div className={isOrganizationProfile ? formGridClass : formGridThreeClass}>
                         {isOrganizationProfile ? (
                           <>
                             <Field label="Title"><TextInput value={fieldString(row.title)} onChange={(event) => updateRow(setPortfolio, index, 'title', event.target.value)} /></Field>
@@ -944,7 +945,7 @@ export function ProfessionalProfileEditor() {
                   <div className="professional-repeat-list">
                     {testimonials.map((row, index) => (
                       <RepeatRow key={fieldString(row.id) || `testimonial-${index}`} onRemove={() => removeRow(setTestimonials, index)}>
-                        <div className="form-grid is-three">
+                        <div className={formGridThreeClass}>
                           <Field label="Client name"><TextInput value={fieldString(row.client_name)} onChange={(event) => updateRow(setTestimonials, index, 'client_name', event.target.value)} /></Field>
                           <Field label="Role"><TextInput value={fieldString(row.client_role)} onChange={(event) => updateRow(setTestimonials, index, 'client_role', event.target.value)} /></Field>
                           <Field label="Organization"><TextInput value={fieldString(row.organization)} onChange={(event) => updateRow(setTestimonials, index, 'organization', event.target.value)} /></Field>
@@ -970,7 +971,7 @@ export function ProfessionalProfileEditor() {
               <div className="professional-repeat-list">
                 {documents.map((row, index) => (
                   <RepeatRow key={fieldString(row.id) || `document-${index}`} onRemove={() => removeRow(setDocuments, index)}>
-                    <div className="form-grid is-three">
+                    <div className={formGridThreeClass}>
                       <Field label="Title"><TextInput value={fieldString(row.title)} onChange={(event) => updateRow(setDocuments, index, 'title', event.target.value)} /></Field>
                       <Field label="Document type"><SelectInput value={fieldString(row.document_type)} onChange={(event) => updateRow(setDocuments, index, 'document_type', event.target.value)}>{options.documentTypes.map((choice) => <option value={choice.value} key={choice.value}>{choice.label}</option>)}</SelectInput></Field>
                       <Toggle label="Public document" checked={Boolean(row.is_public)} onChange={(checked) => updateRow(setDocuments, index, 'is_public', checked)} />
@@ -984,7 +985,7 @@ export function ProfessionalProfileEditor() {
         ) : null}
 
         <FormSection title="Profile login" description="The owner can use these credentials to manage their own card.">
-          <div className="form-grid">
+          <div className={formGridClass}>
             <Field label="Login username" error={fieldErrors.login_username?.[0]}>
               <TextInput value={loginUsername} onChange={(event) => setLoginUsername(event.target.value)} autoComplete="username" />
             </Field>
@@ -996,14 +997,14 @@ export function ProfessionalProfileEditor() {
 
         {!route.isOwner ? (
           <FormSection title="Publishing">
-            <div className="form-grid">
+            <div className={formGridClass}>
               <Toggle label="Profile is active" checked={Boolean(fields.is_active)} onChange={(checked) => updateField('is_active', checked)} />
               <Toggle label="Verified identity" checked={Boolean(fields.is_verified)} onChange={(checked) => updateField('is_verified', checked)} />
             </div>
           </FormSection>
         ) : null}
 
-        <div className="form-actions">
+        <div className={formActionsClass}>
           <a className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={route.isOwner ? publicUrl || `/p/${route.slug}/` : '/dashboard/professional-cards/'}>Cancel</a>
           <button className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="submit" disabled={saving}>
             <Save size={14} />

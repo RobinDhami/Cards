@@ -1,3 +1,4 @@
+import { formGridClass } from '../../components/manage/FormControls'
 import { useEffect, useMemo, useState } from 'react'
 import Gift from 'lucide-react/dist/esm/icons/gift.js'
 import Save from 'lucide-react/dist/esm/icons/save.js'
@@ -103,7 +104,7 @@ export function HospitalityRewardsProgram({ organizationId }: { organizationId: 
               <span>{draft.isActive ? 'Active' : 'Paused'}</span>
             </label>
           </header>
-          <div className="form-grid">
+          <div className={formGridClass}>
             <Field label="Loyalty system" wide>
               <SelectInput value={draft.programType} onChange={(event) => setDraft({ ...draft, programType: event.target.value as ProgramType })}>
                 <option value="rewards">Spend rewards</option>

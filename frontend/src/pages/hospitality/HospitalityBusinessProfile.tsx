@@ -1,3 +1,4 @@
+import { formGridClass } from '../../components/manage/FormControls'
 import { useEffect, useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import Plus from 'lucide-react/dist/esm/icons/plus.js'
@@ -181,7 +182,7 @@ export function HospitalityBusinessProfile({
         <section className="manage-card business-profile-form-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           {tab === 'basic' ? <>
             <header><h2>Basic details</h2><p>Introduce the business using the information customers should see.</p></header>
-            <div className="form-grid">
+            <div className={formGridClass}>
               <Field label="Business name" wide><TextInput required value={draft.organization.name} onChange={(event) => updateOrganizationName(event.target.value)} /></Field>
               <Field label="Venue type"><SelectInput value={draft.venue.type} onChange={(event) => updateVenue('type', event.target.value)}><option value="hotel">Hotel</option><option value="cafe">Café</option><option value="restaurant">Restaurant</option><option value="bar">Bar</option><option value="other">Other</option></SelectInput></Field>
               <Field label="Customer feedback"><label className="business-inline-check"><input type="checkbox" checked={draft.feedbackEnabled} onChange={(event) => { setDraft((current) => ({ ...current, feedbackEnabled: event.target.checked })); setStatus('idle') }} /> Enable feedback form</label></Field>
@@ -192,7 +193,7 @@ export function HospitalityBusinessProfile({
           </> : null}
           {tab === 'contact' ? <>
             <header><h2>Contact & location</h2><p>Make it easy for customers to visit, call, message, or reserve.</p></header>
-            <div className="form-grid">
+            <div className={formGridClass}>
               <Field label="Address" wide><TextArea value={draft.venue.address} onChange={(event) => updateVenue('address', event.target.value)} /></Field>
               <Field label="Google Maps / directions link" wide><TextInput type="url" value={draft.venue.mapUrl} onChange={(event) => updateVenue('mapUrl', event.target.value)} placeholder="https://maps.google.com/..." /></Field>
               <Field label="Phone"><div className="business-phone"><SelectInput aria-label="Phone country code" value={phone.country} onChange={(event) => setPhone({ ...phone, country: event.target.value })}>{countries.map(([code, label]) => <option value={code} key={code}>{label}</option>)}</SelectInput><TextInput type="tel" value={phone.number} onChange={(event) => setPhone({ ...phone, number: event.target.value })} /></div></Field>

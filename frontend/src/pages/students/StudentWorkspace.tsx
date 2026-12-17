@@ -1,3 +1,4 @@
+import { formGridThreeClass, formGridClass, formActionsClass } from '../../components/manage/FormControls'
 import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import Activity from 'lucide-react/dist/esm/icons/activity.js'
@@ -268,7 +269,7 @@ export function StudentOwnerDashboard() {
           }}
         >
           <h2>{passwordChangeRequired ? 'Set your password' : 'Change password'}</h2>
-          <div className="form-grid is-three">
+          <div className={formGridThreeClass}>
             <Field label="Current password"><TextInput type="password" value={passwords.currentPassword} onChange={(event) => setPasswords((current) => ({ ...current, currentPassword: event.target.value }))} required /></Field>
             <Field label="New password"><TextInput type="password" value={passwords.newPassword} onChange={(event) => setPasswords((current) => ({ ...current, newPassword: event.target.value }))} required /></Field>
             <Field label="Confirm password"><TextInput type="password" value={passwords.confirmPassword} onChange={(event) => setPasswords((current) => ({ ...current, confirmPassword: event.target.value }))} required /></Field>
@@ -758,7 +759,7 @@ export function LegacyStudentEditor() {
         {success ? <div className="manage-alert is-success student-owner-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{success}</div> : null}
 
         <FormSection title="Profile identity" description="Main identity and contact details shown on the digital card.">
-          <div className="form-grid">
+          <div className={formGridClass}>
             {basicFields.map(([key, label]) => (
               <Field label={label} key={key} wide={key === 'address'}>
                 {key === 'address' ? (
@@ -777,7 +778,7 @@ export function LegacyStudentEditor() {
 
         {profile.canManageSchoolFields ? (
           <FormSection title="School identity" description="School-managed academic and member details.">
-            <div className="form-grid is-three">
+            <div className={formGridThreeClass}>
               <Field label="Profile category"><SelectInput value={String(fields.profile_category ?? '')} onChange={(event) => update('profile_category', event.target.value)}>{profile.options.profileCategories.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
               {profile.organizationType !== 'club' ? <Field label="Member type"><SelectInput value={String(fields.member_type ?? '')} onChange={(event) => update('member_type', event.target.value)}>{profile.options.memberTypes.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field> : null}
               <Field label="Academic level"><SelectInput value={String(fields.academic_level ?? '')} onChange={(event) => update('academic_level', event.target.value)}><option value="">Not set</option>{profile.options.academicLevels.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
@@ -789,7 +790,7 @@ export function LegacyStudentEditor() {
         ) : null}
 
         <FormSection title={isClubProfile ? 'About Me' : 'About and focus'}>
-          <div className="form-grid">
+          <div className={formGridClass}>
             <Field label="Short introduction" wide><TextArea value={String(fields.about_intro ?? fields.bio ?? '')} onChange={(event) => update('about_intro', event.target.value)} /></Field>
             {isClubProfile ? <Field label="Quote" wide><TextArea value={profile.quote} onChange={(event) => setProfile((current) => current ? { ...current, quote: event.target.value } : current)} /></Field> : <>
               <Field label="Featured interest" wide><TextArea value={String(fields.about_featured ?? '')} onChange={(event) => update('about_featured', event.target.value)} /></Field>
@@ -800,7 +801,7 @@ export function LegacyStudentEditor() {
         </FormSection>
 
         <FormSection title="Private and additional details">
-          <div className="form-grid">
+          <div className={formGridClass}>
             <Field label="Emergency contact name"><TextInput value={String(fields.emergency_contact_name ?? '')} onChange={(event) => update('emergency_contact_name', event.target.value)} /></Field>
             <Field label="Emergency contact phone"><TextInput value={String(fields.emergency_contact_phone ?? '')} onChange={(event) => update('emergency_contact_phone', event.target.value)} /></Field>
             <Field label="Blood group"><TextInput value={String(fields.blood_group ?? '')} onChange={(event) => update('blood_group', event.target.value)} /></Field>
@@ -815,7 +816,7 @@ export function LegacyStudentEditor() {
         </FormSection>
 
         <FormSection title="Social links">
-          <div className="form-grid">
+          <div className={formGridClass}>
             {socialFields.map(([key, label]) => (
               <Field label={label} key={key}>
                 <TextInput value={String(fields[key] ?? '')} onChange={(event) => update(key, event.target.value)} />
@@ -825,7 +826,7 @@ export function LegacyStudentEditor() {
         </FormSection>
 
         <FormSection title="Card visibility and print defaults">
-          <div className="form-grid is-three">
+          <div className={formGridThreeClass}>
             <Toggle label="Public card visible" checked={Boolean(fields.show_contact_card)} onChange={(checked) => update('show_contact_card', checked)} />
             <Field label="Card type"><SelectInput value={String(fields.print_card_type ?? '')} onChange={(event) => update('print_card_type', event.target.value)}>{profile.options.printCardTypes.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
             <Field label="Orientation"><SelectInput value={String(fields.print_orientation ?? '')} onChange={(event) => update('print_orientation', event.target.value)}>{profile.options.printOrientations.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
@@ -836,7 +837,7 @@ export function LegacyStudentEditor() {
           </div>
         </FormSection>
 
-        <div className="form-actions">
+        <div className={formActionsClass}>
           <a className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={`/student/${studentId}/manage/`}>Cancel</a>
           <button className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save profile'}</button>
         </div>

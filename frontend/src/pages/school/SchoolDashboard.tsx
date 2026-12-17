@@ -1,3 +1,4 @@
+import { formGridThreeClass, formGridClass, formActionsClass } from '../../components/manage/FormControls'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTheme } from '../../lib/theme'
 import type { FormEvent, ReactNode } from 'react'
@@ -327,7 +328,7 @@ export function SchoolsPage() {
       {createOpen ? (
         <form className="school-create-panel manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" onSubmit={createSchool}>
           <div><h2>Create organization workspace</h2><p>Set the organization and its first administrator account.</p></div>
-          <div className="form-grid is-three">
+          <div className={formGridThreeClass}>
             <Field label="Organization name"><TextInput value={newSchool.name} onChange={(event) => setNewSchool((current) => ({ ...current, name: event.target.value, workspaceSlug: event.target.value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }))} required /></Field>
             <Field label="Workspace slug" hint={slugMessage || `Private dashboard: /${newSchool.workspaceSlug || 'your-slug'}/dashboard/`}><TextInput value={newSchool.workspaceSlug} onChange={(event) => { setSlugMessage(''); setNewSchool((current) => ({ ...current, workspaceSlug: event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') })) }} onBlur={checkWorkspaceSlug} minLength={3} maxLength={80} required /></Field>
             <Field label="Organization code" hint="Unique uppercase code, e.g. VIS"><TextInput value={newSchool.organizationCode} onChange={(event) => setNewSchool((current) => ({ ...current, organizationCode: event.target.value.toUpperCase() }))} maxLength={12} required /></Field>
@@ -478,7 +479,7 @@ function MemberCreatePanel({
     <form className="school-create-panel manage-card [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)" onSubmit={submit}>
       <div><h2>Add {memberType}</h2><p>A username and secure starter password are generated automatically.</p></div>
       {error ? <div className="manage-alert flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
-      <div className="form-grid is-three">
+      <div className={formGridThreeClass}>
         <Field label="Full name"><TextInput value={values.name} onChange={(event) => setValues((current) => ({ ...current, name: event.target.value }))} required /></Field>
         <Field label="Phone"><TextInput value={values.phone} onChange={(event) => setValues((current) => ({ ...current, phone: event.target.value }))} required /></Field>
         <Field label="Email"><TextInput type="email" value={values.email} onChange={(event) => setValues((current) => ({ ...current, email: event.target.value }))} /></Field>
@@ -809,20 +810,20 @@ export function SchoolSettingsPage() {
           {error ? <div className="manage-alert school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
           {success ? <div className="manage-alert is-success school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{success}</div> : null}
           <FormSection title="Workspace">
-            <div className="form-grid">
+            <div className={formGridClass}>
               <Field label="Workspace slug" hint={`Private dashboard: /${values.workspaceSlug || school.workspaceSlug}/dashboard/`}><TextInput value={values.workspaceSlug ?? ''} onChange={(event) => update('workspaceSlug', event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} minLength={3} maxLength={80} required /></Field>
               <Field label="Organization code" hint="Used for organization administration and member identifiers."><TextInput value={values.organizationCode ?? ''} onChange={(event) => update('organizationCode', event.target.value.toUpperCase())} maxLength={12} /></Field>
               {shell.isSuperAdmin ? <Field label="Organization type"><SelectInput value={values.organizationType ?? 'hospitality'} onChange={(event) => update('organizationType', event.target.value)}><option value="hospitality">Hospitality</option><option value="business">Business</option><option value="other">Other</option></SelectInput></Field> : null}
             </div>
           </FormSection>
           <FormSection title="Team access" description="Dashboard credentials are managed here and stay separate from public staff profiles.">
-            <div className="form-grid">
+            <div className={formGridClass}>
               <Field label="Admin username"><TextInput value={values.adminUsername ?? ''} onChange={(event) => update('adminUsername', event.target.value)} /></Field>
               <Field label="New password" hint="Leave blank to keep the current password."><TextInput type="password" value={values.adminPassword ?? ''} onChange={(event) => update('adminPassword', event.target.value)} /></Field>
             </div>
           </FormSection>
           {shell.isSuperAdmin ? <FormSection title="Hospitality modules" description="Choose the modules included in this café’s package. Overview and Profile are always included."><div className="school-module-options">{hospitalityModuleChoices.map((module) => <label key={module.key} className={hospitalityModules.includes(module.key) ? 'is-selected' : ''}><input type="checkbox" checked={hospitalityModules.includes(module.key)} disabled={module.locked} onChange={(event) => setHospitalityModules((current) => event.target.checked ? [...current, module.key] : current.filter((key) => key !== module.key))} /><span><strong>{module.label}</strong>{module.hint ? <small>{module.hint}</small> : null}</span></label>)}</div><div className="school-technical-owner"><Field label="Technical owner" hint="Support contact only; this does not grant workspace access."><SelectInput value={technicalOwnerId} onChange={(event) => setTechnicalOwnerId(event.target.value)}><option value="">Not assigned</option>{supportStaff.map((person) => <option key={person.id} value={person.id}>{person.name}{person.email ? ` · ${person.email}` : ''}</option>)}</SelectInput></Field></div></FormSection> : null}
-          <div className="form-actions"><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save organization configuration'}</button></div>
+          <div className={formActionsClass}><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save organization configuration'}</button></div>
         </form>
       </SchoolShell>
     )
@@ -833,7 +834,7 @@ export function SchoolSettingsPage() {
         {error ? <div className="manage-alert school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{error}</div> : null}
         {success ? <div className="manage-alert is-success school-message flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 text-xs [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:text-xs">{success}</div> : null}
         <FormSection title="Organization identity">
-          <div className="form-grid">
+          <div className={formGridClass}>
             <Field label="Organization name"><TextInput value={values.name ?? ''} onChange={(event) => update('name', event.target.value)} required /></Field>
             {shell.isSuperAdmin ? <Field label="Workspace slug" hint={`Private dashboard: /${values.workspaceSlug || school.workspaceSlug}/dashboard/`}><TextInput value={values.workspaceSlug ?? ''} onChange={(event) => update('workspaceSlug', event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))} minLength={3} maxLength={80} required /></Field> : null}
             <Field label="Organization code" hint="Unique uppercase code; changing it does not rewrite member usernames."><TextInput value={values.organizationCode ?? ''} onChange={(event) => update('organizationCode', event.target.value.toUpperCase())} maxLength={12} /></Field>
@@ -852,10 +853,10 @@ export function SchoolSettingsPage() {
             <FileInput label={shell.isSuperAdmin ? 'Authorized signature' : 'Principal signature'} currentUrl={school.principalSignature} accept="image/*" onChange={setSignature} />
           </div>
         </FormSection>
-        {values.organizationType === 'hospitality' ? <FormSection title="Location"><div className="form-grid"><Field label="Map / directions link" wide><TextInput type="url" value={values.mapUrl ?? ''} onChange={(event) => update('mapUrl', event.target.value)} placeholder="Paste a Google Maps link" /></Field></div></FormSection> : null}
+        {values.organizationType === 'hospitality' ? <FormSection title="Location"><div className={formGridClass}><Field label="Map / directions link" wide><TextInput type="url" value={values.mapUrl ?? ''} onChange={(event) => update('mapUrl', event.target.value)} placeholder="Paste a Google Maps link" /></Field></div></FormSection> : null}
         {values.organizationType === 'club' ? <>
           <FormSection title="Club profile">
-            <div className="form-grid">
+            <div className={formGridClass}>
               <Field label="Zone"><TextInput value={values.clubZone ?? ''} onChange={(event) => update('clubZone', event.target.value)} /></Field>
               <Field label="District"><TextInput value={values.clubDistrict ?? ''} onChange={(event) => update('clubDistrict', event.target.value)} /></Field>
               <Field label="Chartered on"><TextInput type="date" value={values.charteredOn ?? ''} onChange={(event) => update('charteredOn', event.target.value)} /></Field>
@@ -864,7 +865,7 @@ export function SchoolSettingsPage() {
             </div>
           </FormSection>
           <FormSection title="Club social links">
-            <div className="form-grid is-three">
+            <div className={formGridThreeClass}>
               <Field label="Instagram"><TextInput type="url" value={values.instagram ?? ''} onChange={(event) => update('instagram', event.target.value)} /></Field>
               <Field label="LinkedIn"><TextInput type="url" value={values.linkedin ?? ''} onChange={(event) => update('linkedin', event.target.value)} /></Field>
               <Field label="Facebook"><TextInput type="url" value={values.facebook ?? ''} onChange={(event) => update('facebook', event.target.value)} /></Field>
@@ -873,7 +874,7 @@ export function SchoolSettingsPage() {
           </FormSection>
         </> : null}
         <FormSection title="Card theme">
-          <div className="form-grid is-three">
+          <div className={formGridThreeClass}>
             {[
               ['themePrimary', 'Primary'],
               ['themeLightPrimary', 'Light surface'],
@@ -884,12 +885,12 @@ export function SchoolSettingsPage() {
           </div>
         </FormSection>
         <FormSection title="Administrator login">
-          <div className="form-grid">
+          <div className={formGridClass}>
             <Field label="Admin username"><TextInput value={values.adminUsername ?? ''} onChange={(event) => update('adminUsername', event.target.value)} /></Field>
             <Field label="New password" hint="Leave blank to keep the current password."><TextInput type="password" value={values.adminPassword ?? ''} onChange={(event) => update('adminPassword', event.target.value)} /></Field>
           </div>
         </FormSection>
-        <div className="form-actions"><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save settings'}</button></div>
+        <div className={formActionsClass}><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={saving}><Save size={14} />{saving ? 'Saving…' : 'Save settings'}</button></div>
       </form>
     </SchoolShell>
   )
@@ -945,7 +946,7 @@ export function BulkUploadPage() {
           <p>Required columns: <code>name</code> and <code>phone</code>. {config.bulkHint}</p>
           <Field label="Member category"><SelectInput value={memberType} onChange={(event) => setMemberType(event.target.value)}>{config.memberTypes.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
           <FileInput label="CSV or Excel file" accept=".csv,.xlsx,.xls" onChange={setFile} />
-          <div className="form-actions"><a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={`/api/dashboard/bulk-upload/template/${queryString({ school: schoolId })}`} download><Download size={14} />Download Import Template</a><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={!file || uploading}><Upload size={14} />{uploading ? 'Uploading…' : 'Run upload'}</button></div>
+          <div className={formActionsClass}><a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={`/api/dashboard/bulk-upload/template/${queryString({ school: schoolId })}`} download><Download size={14} />Download Import Template</a><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} type="submit" disabled={!file || uploading}><Upload size={14} />{uploading ? 'Uploading…' : 'Run upload'}</button></div>
         </form>
         <article className="manage-card school-upload-results [border-width:0.5px] border-(--manage-line) rounded-md bg-(--manage-surface)">
           <h2>Upload result</h2>
