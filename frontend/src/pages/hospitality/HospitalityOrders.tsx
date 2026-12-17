@@ -101,7 +101,7 @@ type WaiterCall = {
   createdAt: string;
 };
 type TakenOrderItem = { menuItemId: number; quantity: number; note: string };
-type Queue = "waiter" | "kitchen";
+type Queue = "all" | "waiter" | "kitchen" | "ready";
 type WorkspaceView = "orders" | "tables";
 
 const statusLabel: Record<string, string> = {
@@ -135,7 +135,7 @@ function TableQr({ table, orders, onOpenSession, onReleaseSession, canManageQr }
       <section>
         <strong className="type-supporting!">{table.name}</strong>
         <span className={`hospitality-table-state is-${tableState.tone} ${ordersStyleHospitalityTableState}`}>{tableState.label}</span>
-        <small className="type-caption!">{table.session ? `${tableState.detail} · code ${table.session.accessCode}` : tableState.detail}</small>
+        <small className="type-caption!">{table.session ? `${tableState.detail} � code ${table.session.accessCode}` : tableState.detail}</small>
         <div className={`hospitality-table-actions ${ordersStyleHospitalityTableActions}`}>
           {table.session ? (
             <button className={`manage-button is-danger  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
@@ -171,7 +171,7 @@ export function HospitalityOrders({
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [kitchenUrl, setKitchenUrl] = useState("");
   const [tableName, setTableName] = useState("");
-  const [queue, setQueue] = useState<Queue>("waiter");
+  const [queue, setQueue] = useState<Queue>("all");
   const [workspaceView, setWorkspaceView] = useState<WorkspaceView>("orders");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -208,7 +208,7 @@ export function HospitalityOrders({
       const nextIds = new Set(data.orders.map((order) => order.id));
       if (knownOrderIds.current) {
         data.orders.filter((order) => !knownOrderIds.current?.has(order.id)).forEach((order) => {
-          const message = `Order #${order.number} from ${order.table}: ${order.items.map((item) => `${item.quantity}× ${item.name}`).join(', ')}`;
+          const message = `Order #${order.number} from ${order.table}: ${order.items.map((item) => `${item.quantity}� ${item.name}`).join(', ')}`;
           notify({ kind: 'info', title: 'New table order', message });
           sendBrowserAlert('New table order', message, `venue-order-${order.id}`);
         });
@@ -249,14 +249,13 @@ export function HospitalityOrders({
     }),
     [orders],
   );
-  const queueOrders =
-    queue === "waiter"
-      ? orders.filter((order) =>
-          ["new", "accepted", "ready"].includes(order.status),
-        )
-      : orders.filter((order) =>
-          ["accepted", "preparing"].includes(order.status),
-        );
+  const queueOrders = queue === "all"
+    ? orders.filter((order) => ["new", "accepted", "preparing", "ready"].includes(order.status))
+    : queue === "waiter"
+      ? orders.filter((order) => ["new", "accepted", "ready"].includes(order.status))
+      : queue === "kitchen"
+        ? orders.filter((order) => ["accepted", "preparing"].includes(order.status))
+        : orders.filter((order) => order.status === "ready");
   const activeTables = tables.filter((table) => table.session).length;
 
   async function createTable(event: React.FormEvent) {
@@ -435,7 +434,7 @@ export function HospitalityOrders({
     );
   }
   function nextAction(order: Order) {
-    if (queue === "kitchen" && order.status === "accepted")
+    if (["all", "kitchen"].includes(queue) && order.status === "accepted")
       return (
         <button
           className={`hospitality-order-icon is-approve ${ordersStyleHospitalityOrderIcon}`}
@@ -452,7 +451,7 @@ export function HospitalityOrders({
           <ChefHat size={17} />
         </button>
       );
-    if (queue === "kitchen" && order.status === "preparing")
+    if (["all", "kitchen"].includes(queue) && order.status === "preparing")
       return (
         <button
           className={`hospitality-order-icon is-approve ${ordersStyleHospitalityOrderIcon}`}
@@ -469,7 +468,7 @@ export function HospitalityOrders({
           <BellRing size={17} />
         </button>
       );
-    if (queue === "waiter" && order.status === "ready")
+    if (["all", "waiter", "ready"].includes(queue) && order.status === "ready")
       return (
         <button
           className={`hospitality-order-icon is-approve ${ordersStyleHospitalityOrderIcon}`}
@@ -499,9 +498,9 @@ export function HospitalityOrders({
       ) : null}
       {notice ? <div className="manage-alert is-success flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 type-caption! [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:type-caption!">{notice}</div> : null}
 
-      <section aria-busy={loading} className={`hospitality-order-card hospitality-order-workspace type-supporting [&_small]:type-caption! [&_button]:type-supporting! ${ordersStyleHospitalityOrderCard} ${ordersStyleHospitalityOrderWorkspace}`}>
-        <header>
-          <div>
+      <section aria-busy={loading} className={`hospitality-order-card hospitality-order-workspace type-supporting max-[700px]:border-0! max-[700px]:bg-transparent! max-[700px]:shadow-none! [&_small]:type-caption! [&_button]:type-supporting! ${ordersStyleHospitalityOrderCard} ${ordersStyleHospitalityOrderWorkspace}`}>
+        <header className="max-[700px]:grid! max-[700px]:grid-cols-2! max-[700px]:gap-2! max-[700px]:p-0!">
+          <div className="max-[700px]:hidden">
             <h2 className="type-card-title!">{isKitchen ? "Kitchen orders" : "Orders"}</h2>
             <p className="type-body!">
               {isKitchen
@@ -513,44 +512,44 @@ export function HospitalityOrders({
           </div>
           {(role === "owner" || role === "manager") && kitchenUrl ? (
             <a
-              className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
+              className={`manage-button order-kitchen max-[700px]:order-2! max-[700px]:w-full! max-[700px]:px-2! inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}
               href={kitchenUrl}
               target="_blank"
               rel="noreferrer"
             >
-              <ChefHat size={16} /> Open kitchen display
+              <ChefHat size={16} /> Kitchen Display
             </a>
           ) : null}
-          {!isKitchen ? <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={openTakeOrder} disabled={!tables.length || !menuItems.length}><Plus size={16} /> Take order</button> : null}
+          {!isKitchen ? <button className={`manage-button order-take is-primary max-[700px]:order-1! max-[700px]:col-span-2! max-[700px]:w-full! max-[700px]:min-h-12! inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={openTakeOrder} disabled={!tables.length || !menuItems.length}><Plus size={16} /> Take New Order</button> : null}
           {browserAlerts !== 'granted' && browserAlerts !== 'unsupported' ? (
-            <button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => void enableBrowserAlerts()}>
-              <BellRing size={16} /> Enable order alerts
+            <button className={`manage-button order-alerts max-[700px]:order-3! max-[700px]:w-full! max-[700px]:px-2! inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => void enableBrowserAlerts()}>
+              <BellRing size={16} /> Order Alerts
             </button>
           ) : null}
         </header>
         <div
-          className={`hospitality-order-metrics [&_strong]:type-card-title! [&_strong]:tabular-nums ${ordersStyleHospitalityOrderMetrics}`}
+          className={`hospitality-order-metrics max-[700px]:mt-3 max-[700px]:p-0! max-[700px]:[&_span]:min-h-16! max-[700px]:[&_span]:px-3! [&_strong]:type-card-title! [&_strong]:tabular-nums ${ordersStyleHospitalityOrderMetrics}`}
           aria-label="Live order counts"
         >
           <span className="is-attention">
             <Clock3 size={17} />
-            <b className="type-supporting!">{counts.pending + waiterCalls.length}</b> needs attention
+            <b className="type-supporting!">{counts.pending + waiterCalls.length}</b> Attention
           </span>
           <span>
             <ClipboardCheck size={17} />
-            <b className="type-supporting!">{counts.verified + counts.preparing}</b> in kitchen
+            <b className="type-supporting!">{counts.verified + counts.preparing}</b> Preparing
           </span>
           <span className="is-ready">
             <BellRing size={17} />
-            <b className="type-supporting!">{counts.ready}</b> ready to serve
+            <b className="type-supporting!">{counts.ready}</b> Ready
           </span>
           <span className="is-tables">
             <QrCode size={17} />
-            <b className="type-supporting!">{activeTables}/{tables.length}</b> tables open
+            <b className="type-supporting!">{activeTables}/{tables.length}</b> Tables
           </span>
         </div>
         {!isKitchen ? (
-          <nav className={`hospitality-order-view-tabs ${ordersStyleHospitalityOrderViewTabs}`} aria-label="Order sections">
+          <nav className={`hospitality-order-view-tabs max-[700px]:mt-3! max-[700px]:rounded-xl! max-[700px]:border! max-[700px]:border-(--manage-line)! max-[700px]:bg-(--manage-surface)! max-[700px]:p-1! ${ordersStyleHospitalityOrderViewTabs}`} aria-label="Order sections">
             <button type="button" className={workspaceView === "orders" ? "is-active" : ""} onClick={() => setWorkspaceView("orders")}>
               <ClipboardCheck size={17} /> Live orders
             </button>
@@ -562,15 +561,22 @@ export function HospitalityOrders({
         {workspaceView === "orders" || isKitchen ? <>
         {role === "owner" || role === "manager" ? (
           <nav
-            className={`hospitality-order-queue-tabs ${ordersStyleHospitalityOrderQueueTabs}`}
+            className={`hospitality-order-queue-tabs max-[700px]:overflow-x-auto max-[700px]:px-0! max-[700px]:pt-3! max-[700px]:[&_button]:flex-none! ${ordersStyleHospitalityOrderQueueTabs}`}
             aria-label="Order workspace"
           >
+            <button
+              type="button"
+              className={queue === "all" ? "is-active" : ""}
+              onClick={() => setQueue("all")}
+            >
+              All <span>{counts.pending + counts.verified + counts.preparing + counts.ready}</span>
+            </button>
             <button
               type="button"
               className={queue === "waiter" ? "is-active" : ""}
               onClick={() => setQueue("waiter")}
             >
-              <UserRound size={17} /> Waiter queue{" "}
+              <UserRound size={17} /> Waiter{" "}
               <span>{counts.pending + counts.ready}</span>
             </button>
             <button
@@ -578,14 +584,21 @@ export function HospitalityOrders({
               className={queue === "kitchen" ? "is-active" : ""}
               onClick={() => setQueue("kitchen")}
             >
-              <ChefHat size={17} /> Kitchen queue{" "}
+              <ChefHat size={17} /> Kitchen{" "}
               <span>{counts.verified + counts.preparing}</span>
+            </button>
+            <button
+              type="button"
+              className={queue === "ready" ? "is-active" : ""}
+              onClick={() => setQueue("ready")}
+            >
+              <BellRing size={17} /> Ready <span>{counts.ready}</span>
             </button>
           </nav>
         ) : null}
-        {queue === "waiter" && waiterCalls.length && !isKitchen ? (
+        {["all", "waiter"].includes(queue) && waiterCalls.length && !isKitchen ? (
           <section
-            className={`hospitality-waiter-calls ${ordersStyleHospitalityWaiterCalls}`}
+            className={`hospitality-waiter-calls max-[700px]:mx-0! ${ordersStyleHospitalityWaiterCalls}`}
             aria-label="Waiter requests"
           >
             <header>
@@ -597,7 +610,7 @@ export function HospitalityOrders({
                 <div>
                   <b className="type-supporting!">{call.table}</b>
                   <small className="type-caption!">
-                    {call.note || "Customer asked for assistance"} ·{" "}
+                    {call.note || "Customer asked for assistance"} �{" "}
                     {orderAge(call.createdAt)}
                   </small>
                 </div>
@@ -614,7 +627,7 @@ export function HospitalityOrders({
             ))}
           </section>
         ) : null}
-        <div className={`hospitality-order-list hospitality-order-queue-list ${ordersStyleHospitalityOrderList} ${ordersStyleHospitalityOrderQueueList}`}>
+        <div className={`hospitality-order-list hospitality-order-queue-list max-[700px]:px-0! ${ordersStyleHospitalityOrderList} ${ordersStyleHospitalityOrderQueueList}`}>
           {queueOrders.map((order) => (
             <article key={order.id} className={`is-${order.status}`}>
               <div className={`hospitality-order-copy ${ordersStyleHospitalityOrderCopy}`}>
@@ -622,11 +635,11 @@ export function HospitalityOrders({
                   {statusLabel[order.status]}
                 </span>
                 <strong className="type-supporting">
-                  #{order.number} · {order.table}
+                  #{order.number} � {order.table}
                 </strong>
                 <small className="type-caption!">
                   {order.items
-                    .map((item) => `${item.quantity}× ${item.name}`)
+                    .map((item) => `${item.quantity}� ${item.name}`)
                     .join(", ")}
                 </small>
                 {order.note ? <small className="type-caption!">Request: {order.note}</small> : null}
@@ -741,21 +754,13 @@ export function HospitalityOrders({
             </article>
           ))}
           {!queueOrders.length ? (
-            <div className={`hospitality-orders-empty is-queue ${ordersStyleHospitalityOrdersEmpty}`}>
-              {queue === "waiter" ? (
-                <UserRound size={48} />
-              ) : (
-                <ChefHat size={48} />
-              )}
+            <div className={`hospitality-orders-empty is-queue max-[700px]:min-h-52! max-[700px]:rounded-xl max-[700px]:border max-[700px]:border-(--manage-line) ${ordersStyleHospitalityOrdersEmpty}`}>
+              {queue === "all" ? <ClipboardCheck size={48} /> : queue === "waiter" ? <UserRound size={48} /> : queue === "ready" ? <BellRing size={48} /> : <ChefHat size={48} />}
               <strong className="type-supporting!">
-                {queue === "waiter"
-                  ? "No waiter actions right now"
-                  : "Kitchen queue is clear"}
+                {queue === "all" ? "No active orders" : queue === "waiter" ? "No waiter actions right now" : queue === "ready" ? "Nothing is ready to serve" : "Kitchen queue is clear"}
               </strong>
               <p className="type-body!">
-                {queue === "waiter"
-                  ? "New table orders and meals ready to serve will appear here."
-                  : "Verified orders will appear here once a waiter confirms them."}
+                {queue === "all" ? "New orders will appear here." : queue === "waiter" ? "New table orders and meals ready to serve will appear here." : queue === "ready" ? "Orders will appear here when the kitchen marks them ready." : "Verified orders will appear here once a waiter confirms them."}
               </p>
             </div>
           ) : null}
@@ -807,7 +812,7 @@ export function HospitalityOrders({
                 <small className="type-caption!">{statusLabel[editing.status].toUpperCase()}</small>
                 <h2 className="type-card-title!" id="edit-order-title">Edit order #{editing.number}</h2>
                 <p className="type-body!">
-                  {editing.table} · add items or record any special request.
+                  {editing.table} � add items or record any special request.
                 </p>
               </div>
               <button
@@ -863,7 +868,7 @@ export function HospitalityOrders({
                     ) : null}
                     {menuItems.map((menuItem) => (
                       <option key={menuItem.id} value={menuItem.id}>
-                        {menuItem.name} · Rs. {menuItem.price}
+                        {menuItem.name} � Rs. {menuItem.price}
                       </option>
                     ))}
                   </select>
@@ -976,7 +981,7 @@ export function HospitalityOrders({
           </section>
         </div>
       ) : null}
-      {takingOrder ? <div className={`hospitality-order-edit-backdrop ${ordersStyleHospitalityOrderEditBackdrop}`} role="presentation"><section className={`hospitality-order-edit hospitality-order-edit--expanded hospitality-take-order ${ordersStyleHospitalityOrderEdit} ${ordersStyleHospitalityTakeOrder}`} role="dialog" aria-modal="true" aria-labelledby="take-order-title"><header><div><h2 className="type-card-title!" id="take-order-title">Take order</h2></div><button type="button" onClick={() => setTakingOrder(false)} aria-label="Close"><X size={20} /></button></header><div className={`hospitality-order-edit-items ${ordersStyleHospitalityOrderEditItems}`}><div className={`hospitality-order-take-details ${ordersStyleHospitalityOrderTakeDetails}`}><Field label="Table"><SelectInput value={takenTableId} onChange={(event) => setTakenTableId(event.target.value)}>{tables.map((table) => <option key={table.id} value={table.id}>{table.name}</option>)}</SelectInput></Field><Field label="Customer name (optional)"><TextInput value={takenCustomerName} maxLength={120} onChange={(event) => setTakenCustomerName(event.target.value)} placeholder="Customer name" /></Field></div>{takenItems.map((item, index) => <div className={`hospitality-order-edit-row ${ordersStyleHospitalityOrderEditRow}`} key={`${item.menuItemId}-${index}`}><SelectInput aria-label={`Menu item ${index + 1}`} value={item.menuItemId} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, menuItemId: Number(event.target.value) } : row))}>{menuItems.map((menuItem) => <option key={menuItem.id} value={menuItem.id}>{menuItem.name} · Rs. {menuItem.price}</option>)}</SelectInput><TextInput type="number" min="1" max="50" value={item.quantity} aria-label={`Quantity for item ${index + 1}`} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, quantity: Math.max(1, Number(event.target.value) || 1) } : row))} /><TextInput value={item.note} aria-label={`Request for item ${index + 1}`} placeholder="Item request" maxLength={300} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, note: event.target.value } : row))} /><button className={`hospitality-order-icon is-reject ${ordersStyleHospitalityOrderIcon}`} type="button" aria-label="Remove item" disabled={takenItems.length === 1} onClick={() => setTakenItems((items) => items.filter((_, rowIndex) => rowIndex !== index))}><Trash2 size={15} /></button></div>)}<button className={`hospitality-order-add-item ${ordersStyleHospitalityOrderAddItem}`} type="button" onClick={addTakenItem} disabled={!menuItems.length}><Plus size={16} /> Add item</button><label className={(`hospitality-order-request ${ordersStyleHospitalityOrderRequest}`) + " type-label!"}><span>Order request <small className="type-caption!">(optional)</small></span><TextArea value={takenNote} placeholder="Add a request" maxLength={1000} onChange={(event) => setTakenNote(event.target.value)} /></label><strong className={(`hospitality-order-take-total ${ordersStyleHospitalityOrderTakeTotal}`) + " type-supporting!"}>Total: Rs. {takenTotal.toFixed(2)}</strong></div><footer><button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => setTakingOrder(false)}>Cancel</button><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" disabled={!takenTableId || !takenItems.length} onClick={() => void submitTakenOrder()}><Check size={16} /> Send to kitchen</button></footer></section></div> : null}
+      {takingOrder ? <div className={`hospitality-order-edit-backdrop ${ordersStyleHospitalityOrderEditBackdrop}`} role="presentation"><section className={`hospitality-order-edit hospitality-order-edit--expanded hospitality-take-order ${ordersStyleHospitalityOrderEdit} ${ordersStyleHospitalityTakeOrder}`} role="dialog" aria-modal="true" aria-labelledby="take-order-title"><header><div><h2 className="type-card-title!" id="take-order-title">Take order</h2></div><button type="button" onClick={() => setTakingOrder(false)} aria-label="Close"><X size={20} /></button></header><div className={`hospitality-order-edit-items ${ordersStyleHospitalityOrderEditItems}`}><div className={`hospitality-order-take-details ${ordersStyleHospitalityOrderTakeDetails}`}><Field label="Table"><SelectInput value={takenTableId} onChange={(event) => setTakenTableId(event.target.value)}>{tables.map((table) => <option key={table.id} value={table.id}>{table.name}</option>)}</SelectInput></Field><Field label="Customer name (optional)"><TextInput value={takenCustomerName} maxLength={120} onChange={(event) => setTakenCustomerName(event.target.value)} placeholder="Customer name" /></Field></div>{takenItems.map((item, index) => <div className={`hospitality-order-edit-row ${ordersStyleHospitalityOrderEditRow}`} key={`${item.menuItemId}-${index}`}><SelectInput aria-label={`Menu item ${index + 1}`} value={item.menuItemId} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, menuItemId: Number(event.target.value) } : row))}>{menuItems.map((menuItem) => <option key={menuItem.id} value={menuItem.id}>{menuItem.name} � Rs. {menuItem.price}</option>)}</SelectInput><TextInput type="number" min="1" max="50" value={item.quantity} aria-label={`Quantity for item ${index + 1}`} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, quantity: Math.max(1, Number(event.target.value) || 1) } : row))} /><TextInput value={item.note} aria-label={`Request for item ${index + 1}`} placeholder="Item request" maxLength={300} onChange={(event) => setTakenItems((items) => items.map((row, rowIndex) => rowIndex === index ? { ...row, note: event.target.value } : row))} /><button className={`hospitality-order-icon is-reject ${ordersStyleHospitalityOrderIcon}`} type="button" aria-label="Remove item" disabled={takenItems.length === 1} onClick={() => setTakenItems((items) => items.filter((_, rowIndex) => rowIndex !== index))}><Trash2 size={15} /></button></div>)}<button className={`hospitality-order-add-item ${ordersStyleHospitalityOrderAddItem}`} type="button" onClick={addTakenItem} disabled={!menuItems.length}><Plus size={16} /> Add item</button><label className={(`hospitality-order-request ${ordersStyleHospitalityOrderRequest}`) + " type-label!"}><span>Order request <small className="type-caption!">(optional)</small></span><TextArea value={takenNote} placeholder="Add a request" maxLength={1000} onChange={(event) => setTakenNote(event.target.value)} /></label><strong className={(`hospitality-order-take-total ${ordersStyleHospitalityOrderTakeTotal}`) + " type-supporting!"}>Total: Rs. {takenTotal.toFixed(2)}</strong></div><footer><button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => setTakingOrder(false)}>Cancel</button><button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" disabled={!takenTableId || !takenItems.length} onClick={() => void submitTakenOrder()}><Check size={16} /> Send to kitchen</button></footer></section></div> : null}
       {cancelling ? (
         <div className={`hospitality-order-edit-backdrop ${ordersStyleHospitalityOrderEditBackdrop}`} role="presentation">
           <section
@@ -1073,7 +1078,7 @@ export function HospitalityOrders({
                   )
                   .map((order) => (
                     <option key={order.id} value={order.id}>
-                      #{order.number} · Rs. {order.total}
+                      #{order.number} � Rs. {order.total}
                     </option>
                   ))}
               </select>
@@ -1101,3 +1106,4 @@ export function HospitalityOrders({
     </div>
   );
 }
+
