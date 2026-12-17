@@ -5,7 +5,7 @@ import { MediaDropZone } from './MediaDropZone'
 export const formGridClass = 'form-grid grid grid-cols-2 gap-3 max-[720px]:grid-cols-1'
 export const formGridThreeClass = 'form-grid is-three grid grid-cols-3 gap-3 max-[720px]:grid-cols-1'
 export const formActionsClass = 'form-actions sticky bottom-2.5 z-10 mt-3 flex items-center justify-end gap-2 rounded-md border border-(--manage-line) bg-(--manage-surface) p-2'
-const controlClass = 'form-control min-h-[42px] w-full rounded-(--t2c-radius-sm) border border-(--manage-line) bg-(--manage-surface) px-2.5 py-2 text-(length:--t2c-text-md) font-normal tracking-normal text-(--manage-ink) outline-none focus:border-(--manage-accent) focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--manage-accent)_12%,transparent)]'
+const controlClass = 'form-control min-h-[42px] w-full rounded-(--t2c-radius-sm) border border-(--manage-line) bg-(--manage-surface) px-2.5 py-2 text-(length:--t2c-text-md) font-normal tracking-normal text-(--manage-ink) placeholder:text-(length:--t2c-text-sm) placeholder:font-normal placeholder:text-(--manage-muted) outline-none focus:border-(--manage-accent) focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--manage-accent)_12%,transparent)]'
 
 export function Field({
   label,
