@@ -3,7 +3,7 @@ import type { InputHTMLAttributes, ReactNode } from 'react'
 import ChevronDown from 'lucide-react/dist/esm/icons/chevron-down.js'
 import Search from 'lucide-react/dist/esm/icons/search.js'
 
-const control = 'min-h-11 min-w-0 rounded-xl! border border-(--manage-line) bg-(--manage-surface) px-3 type-supporting! text-(--manage-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60'
+const control = 'min-h-11 min-w-0 rounded-(--t2c-radius-button)! border border-(--manage-line) bg-(--manage-surface) px-3 type-supporting! text-(--manage-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60'
 
 export function SearchFilters({ children }: { children: ReactNode }) {
   return <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:[&>details:nth-child(2)]:ml-auto">{children}</div>
