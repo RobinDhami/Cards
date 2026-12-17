@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Bell from 'lucide-react/dist/esm/icons/bell.js'
 import Clock3 from 'lucide-react/dist/esm/icons/clock-3.js'
 import { apiFetch, displayError } from '../../lib/api'
+import { AnchoredPopover } from '../../components/manage/AnchoredPopover'
 import './HospitalityActivityNotifications.css'
 
 type Activity = { id: number; type: string; summary: string; actor: string; createdAt: string }
@@ -21,6 +22,7 @@ export function HospitalityActivityNotifications({ organizationId }: { organizat
   const [loaded, setLoaded] = useState(false)
   const [rows, setRows] = useState<Activity[]>([])
   const [error, setError] = useState('')
+  const trigger = useRef<HTMLButtonElement>(null)
 
   async function toggle() {
     const next = !open
@@ -36,8 +38,8 @@ export function HospitalityActivityNotifications({ organizationId }: { organizat
   }
 
   return <div className="hospitality-notification-control">
-    <button className="manage-icon-button inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" type="button" title="Recent activity" aria-label="Recent activity" aria-expanded={open} onClick={() => void toggle()}><Bell size={17} /></button>
-    {open ? <section className="hospitality-notification-popover" role="dialog" aria-label="Recent activity notifications">
+    <button ref={trigger} className="manage-icon-button inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" type="button" title="Recent activity" aria-label="Recent activity" aria-expanded={open} onClick={() => void toggle()}><Bell size={17} /></button>
+    {open ? <AnchoredPopover anchor={trigger} onClose={() => setOpen(false)} width={340} className="hospitality-notification-popover" label="Recent activity notifications">
       <header><strong>Recent activity</strong></header>
       <div className="hospitality-notification-list">
         {error ? <p>{error}</p> : null}
@@ -45,6 +47,6 @@ export function HospitalityActivityNotifications({ organizationId }: { organizat
         {loaded && rows.length === 0 ? <p>No activity yet.</p> : null}
         {rows.map((row) => <article key={row.id}><span><Clock3 size={14} /></span><div><strong>{row.summary}</strong><small>{row.actor} · {activityTime(row.createdAt)}</small></div></article>)}
       </div>
-    </section> : null}
+    </AnchoredPopover> : null}
   </div>
 }
