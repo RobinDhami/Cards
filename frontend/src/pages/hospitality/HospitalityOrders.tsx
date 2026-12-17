@@ -23,7 +23,7 @@ const ordersStyleHospitalityTableState = "[width:max-content] [border-radius:999
 const ordersStyleHospitalityTableActions = "[display:flex] [flex-wrap:wrap] [gap:8px] [margin-top:5px]"
 const ordersStyleManageButton = "[&.is-danger]:[border-color:#c33b52] [&.is-danger]:[background:#c33b52] [&.is-danger]:[color:#fff]"
 const ordersStyleHospitalityOrderIcon = "[display:grid] [width:36px] [height:36px] [place-items:center] [border:1px_solid_var(--manage-line)] [border-radius:8px] [background:var(--manage-surface)] [color:#36516f] [cursor:pointer] [&:hover]:[border-color:#86a8cd] [&:hover]:[background:#eef5fd] [&:hover]:[color:#1764e6] [&:focus-visible]:[outline:3px_solid_#8fc3ff] [&:focus-visible]:[outline-offset:2px] [&:disabled]:[opacity:.38] [&:disabled]:[cursor:not-allowed] [&.is-approve]:[border-color:#1764e6] [&.is-approve]:[background:#1764e6] [&.is-approve]:[color:#fff] [&.is-reject]:[color:#c33b52] [.manage-app--hospitality-theme-dark_&]:[border-color:#475a76] [.manage-app--hospitality-theme-dark_&]:[background:#172235] [.manage-app--hospitality-theme-dark_&]:[color:#cbd5e1] [.manage-app--hospitality-theme-dark_&.is-approve]:[border-color:#2a72e8] [.manage-app--hospitality-theme-dark_&.is-approve]:[background:#2a72e8] [.manage-app--hospitality-theme-dark_&.is-approve]:[color:#fff] [.manage-app--hospitality-theme-dark_&.is-reject]:[color:#fb7185] [&.is-loyalty]:[color:#7c3aed] [&.is-loyalty:hover]:[border-color:#b9a0ed] [&.is-loyalty:hover]:[background:#f4efff] [&.is-loyalty:hover]:[color:#6d28d9] [.manage-app--hospitality-theme-dark_&.is-loyalty]:[color:#c4b5fd] [.manage-app--hospitality-theme-dark_&.is-loyalty:hover]:[border-color:#8b5cf6] [.manage-app--hospitality-theme-dark_&.is-loyalty:hover]:[background:#2e2251] [.manage-app--hospitality-theme-dark_&.is-loyalty:hover]:[color:#ddd6fe]"
-const ordersStyleHospitalityOrdersPage = "[display:grid] [gap:22px] [max-width:1160px] [&_.form-control]:[background:var(--manage-surface)]"
+const ordersStyleHospitalityOrdersPage = "[display:grid] [width:100%] [min-width:0] [max-width:1160px] [overflow-x:clip] [gap:22px] [&_.form-control]:[background:var(--manage-surface)]"
 const ordersStyleHospitalityOrderCard = "[overflow:hidden] [border:1px_solid_var(--manage-line)] [border-radius:15px] [background:var(--manage-surface)] [box-shadow:0_10px_28px_#0a213315] [&>header]:[padding:22px_26px_8px] [&_h2]:[margin:0] [&_h2]:[color:var(--manage-ink)] [&_p]:[margin:6px_0_0] [&_p]:[color:var(--manage-muted)] [&_form]:[display:grid] [&_form]:[grid-template-columns:minmax(0,1fr)_auto] [&_form]:[gap:18px] [&_form]:[align-items:end] [&_form]:[padding:20px_26px_26px] [&_form_.field]:[margin:0] [&_.manage-button]:[min-height:50px] [&_.manage-button]:[padding-inline:22px] [.manage-app--hospitality-theme-dark_&]:[background:#1f2937] [.manage-app--hospitality-theme-dark_&]:[color:#e2e8f0] [.manage-app--hospitality-theme-dark_&]:[box-shadow:none] [@media(max-width:700px)]:[&>header]:[padding:18px_18px_5px] [@media(max-width:700px)]:[&_form]:[grid-template-columns:1fr] [@media(max-width:700px)]:[&_form]:[padding:16px_18px_20px] [@media(max-width:700px)]:[&_.manage-button]:[width:100%]"
 const ordersStyleHospitalityOrderWorkspace = "[&>header]:[padding-bottom:16px] [&>header]:[display:flex] [&>header]:[align-items:flex-start] [&>header]:[justify-content:space-between] [&>header]:[gap:16px] [&>header>.manage-button]:[flex:none] [&>header>.manage-button]:[min-height:38px] [&>header>.manage-button]:[padding-inline:13px] [@media(max-width:700px)]:[&>header]:[align-items:flex-start] [@media(max-width:700px)]:[&>header]:[flex-direction:column] [@media(max-width:700px)]:[&>header>.manage-button]:[width:100%] [overflow:visible] [&>header]:[padding:26px_26px_18px] [&>header>div:first-child]:[margin-right:auto] [&>header_p]:[max-width:520px] [@media(max-width:700px)]:[&>header]:[padding:20px_18px_14px] "
 const ordersStyleHospitalityOrderMetrics = "[display:grid] [grid-template-columns:repeat(4,1fr)] [border-top:1px_solid_var(--manage-line)] [border-bottom:1px_solid_var(--manage-line)] [&_span]:[display:flex] [&_span]:[align-items:center] [&_span]:[gap:7px] [&_span]:[min-height:68px] [&_span]:[padding:0_14px] [&_span]:[border-right:1px_solid_var(--manage-line)] [&_span]:[color:#637790] [&_span:last-child]:[border-right:1px_solid_var(--manage-line)] [&_svg]:[color:#1764e6] [&_b]:[color:var(--manage-ink)] [.manage-app--hospitality-theme-dark_&]:[border-color:rgba(148,163,184,.18)] [.manage-app--hospitality-theme-dark_&_span]:[border-color:#3a4b65] [@media(max-width:700px)]:[grid-template-columns:1fr_1fr] [@media(max-width:700px)]:[&_span]:[min-height:58px] [@media(max-width:700px)]:[&_span]:[padding:0_11px] [@media(max-width:700px)]:[&_span]:[border-bottom:1px_solid_var(--manage-line)] [@media(max-width:700px)]:[&_span:nth-child(2n)]:[border-right:0] [@media(max-width:700px)]:[&_span:nth-last-child(-n+2)]:[border-bottom:0] [gap:10px] [border:0] [padding:0_26px_18px] [&_span]:[border:1px_solid_var(--manage-line)] [&_span]:[border-radius:11px] [&_span]:[background:#f8fbff] [&_span_svg]:[flex:none] [&_span_svg]:[color:#3774d7] [&_.is-attention_svg]:[color:#bc7a10] [&_.is-ready_svg]:[color:#168454] [.manage-app--hospitality-theme-dark_&_span]:[background:#172235] [@media(max-width:700px)]:[gap:8px] [@media(max-width:700px)]:[padding:0_18px_14px] [@media(max-width:700px)]:[&_span:nth-child(n)]:[border:1px_solid_var(--manage-line)] "
@@ -498,7 +498,7 @@ export function HospitalityOrders({
       ) : null}
       {notice ? <div className="manage-alert is-success flex items-center justify-between gap-3 border border-red-200 rounded-md bg-red-50 p-3 text-red-800 type-caption! [&.is-success]:border-emerald-200 [&.is-success]:bg-emerald-50 [&.is-success]:text-emerald-700 [&_.manage-button]:min-h-[30px] [&_.manage-button]:px-2.5 [&_.manage-button]:py-1.5 [&_.manage-button]:type-caption!">{notice}</div> : null}
 
-      <section aria-busy={loading} className={`hospitality-order-card hospitality-order-workspace type-supporting max-[700px]:border-0! max-[700px]:bg-transparent! max-[700px]:shadow-none! [&_small]:type-caption! [&_button]:type-supporting! ${ordersStyleHospitalityOrderCard} ${ordersStyleHospitalityOrderWorkspace}`}>
+      <section aria-busy={loading} className={`hospitality-order-card hospitality-order-workspace min-w-0 max-w-full type-supporting max-[700px]:border-0! max-[700px]:bg-transparent! max-[700px]:shadow-none! [&_small]:type-caption! [&_button]:type-supporting! ${ordersStyleHospitalityOrderCard} ${ordersStyleHospitalityOrderWorkspace}`}>
         <header className="max-[700px]:grid! max-[700px]:grid-cols-2! max-[700px]:gap-2! max-[700px]:p-0!">
           <div className="max-[700px]:hidden">
             <h2 className="type-card-title!">{isKitchen ? "Kitchen orders" : "Orders"}</h2>
@@ -521,14 +521,14 @@ export function HospitalityOrders({
             </a>
           ) : null}
           {!isKitchen ? <button className={`manage-button order-take is-primary max-[700px]:order-1! max-[700px]:col-span-2! max-[700px]:w-full! max-[700px]:min-h-12! inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={openTakeOrder} disabled={!tables.length || !menuItems.length}><Plus size={16} /> Take New Order</button> : null}
-          {browserAlerts !== 'granted' && browserAlerts !== 'unsupported' ? (
-            <button className={`manage-button order-alerts max-[700px]:order-3! max-[700px]:w-full! max-[700px]:px-2! inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => void enableBrowserAlerts()}>
-              <BellRing size={16} /> Order Alerts
+          {browserAlerts !== 'unsupported' ? (
+            <button className={`manage-button order-alerts max-[700px]:order-3! max-[700px]:w-full! max-[700px]:px-2! inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" disabled={browserAlerts === 'granted'} onClick={() => void enableBrowserAlerts()}>
+              <BellRing size={16} /> {browserAlerts === 'granted' ? 'Alerts On' : 'Order Alerts'}
             </button>
           ) : null}
         </header>
         <div
-          className={`hospitality-order-metrics max-[700px]:mt-3 max-[700px]:p-0! max-[700px]:[&_span]:min-h-16! max-[700px]:[&_span]:px-3! [&_strong]:type-card-title! [&_strong]:tabular-nums ${ordersStyleHospitalityOrderMetrics}`}
+          className={`hospitality-order-metrics min-w-0 max-w-full max-[700px]:mt-3 max-[700px]:p-0! max-[700px]:[&_span]:min-h-16! max-[700px]:[&_span]:min-w-0! max-[700px]:[&_span]:px-3! [&_strong]:type-card-title! [&_strong]:tabular-nums ${ordersStyleHospitalityOrderMetrics}`}
           aria-label="Live order counts"
         >
           <span className="is-attention">
@@ -549,7 +549,7 @@ export function HospitalityOrders({
           </span>
         </div>
         {!isKitchen ? (
-          <nav className={`hospitality-order-view-tabs max-[700px]:mt-3! max-[700px]:rounded-xl! max-[700px]:border! max-[700px]:border-(--manage-line)! max-[700px]:bg-(--manage-surface)! max-[700px]:p-1! ${ordersStyleHospitalityOrderViewTabs}`} aria-label="Order sections">
+          <nav className={`hospitality-order-view-tabs min-w-0 max-w-full max-[700px]:mt-3! max-[700px]:rounded-xl! max-[700px]:border! max-[700px]:border-(--manage-line)! max-[700px]:bg-(--manage-surface)! max-[700px]:p-1! ${ordersStyleHospitalityOrderViewTabs}`} aria-label="Order sections">
             <button type="button" className={workspaceView === "orders" ? "is-active" : ""} onClick={() => setWorkspaceView("orders")}>
               <ClipboardCheck size={17} /> Live orders
             </button>
@@ -561,7 +561,7 @@ export function HospitalityOrders({
         {workspaceView === "orders" || isKitchen ? <>
         {role === "owner" || role === "manager" ? (
           <nav
-            className={`hospitality-order-queue-tabs max-[700px]:overflow-x-auto max-[700px]:px-0! max-[700px]:pt-3! max-[700px]:[&_button]:flex-none! ${ordersStyleHospitalityOrderQueueTabs}`}
+            className={`hospitality-order-queue-tabs min-w-0 max-w-full max-[700px]:overflow-x-auto max-[700px]:overscroll-x-contain max-[700px]:px-0! max-[700px]:pt-3! max-[700px]:[&_button]:flex-none! ${ordersStyleHospitalityOrderQueueTabs}`}
             aria-label="Order workspace"
           >
             <button
@@ -627,7 +627,7 @@ export function HospitalityOrders({
             ))}
           </section>
         ) : null}
-        <div className={`hospitality-order-list hospitality-order-queue-list max-[700px]:px-0! ${ordersStyleHospitalityOrderList} ${ordersStyleHospitalityOrderQueueList}`}>
+        <div className={`hospitality-order-list hospitality-order-queue-list min-w-0 max-w-full max-[700px]:px-0! ${ordersStyleHospitalityOrderList} ${ordersStyleHospitalityOrderQueueList}`}>
           {queueOrders.map((order) => (
             <article key={order.id} className={`is-${order.status}`}>
               <div className={`hospitality-order-copy ${ordersStyleHospitalityOrderCopy}`}>
@@ -754,7 +754,7 @@ export function HospitalityOrders({
             </article>
           ))}
           {!queueOrders.length ? (
-            <div className={`hospitality-orders-empty is-queue max-[700px]:min-h-52! max-[700px]:rounded-xl max-[700px]:border max-[700px]:border-(--manage-line) ${ordersStyleHospitalityOrdersEmpty}`}>
+            <div className={`hospitality-orders-empty is-queue min-w-0 max-w-full max-[700px]:min-h-52! max-[700px]:rounded-xl max-[700px]:border max-[700px]:border-(--manage-line) max-[700px]:px-4! ${ordersStyleHospitalityOrdersEmpty}`}>
               {queue === "all" ? <ClipboardCheck size={48} /> : queue === "waiter" ? <UserRound size={48} /> : queue === "ready" ? <BellRing size={48} /> : <ChefHat size={48} />}
               <strong className="type-supporting!">
                 {queue === "all" ? "No active orders" : queue === "waiter" ? "No waiter actions right now" : queue === "ready" ? "Nothing is ready to serve" : "Kitchen queue is clear"}
