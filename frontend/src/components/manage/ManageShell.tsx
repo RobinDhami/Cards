@@ -78,7 +78,6 @@ export function ManageShell({
   const hospitality = className.includes('manage-app--hospitality')
   const workspaceStyles = hospitality ? `${workspaceStyleManageAppHospitality} ${className.includes('manage-app--hospitality-theme-dark') ? workspaceStyleManageAppHospitalityThemeDark : workspaceStyleManageAppHospitalityThemeLight}` : ''
   const hospitalityTheme = hospitality ? [
-    '[&_.manage-button]:rounded-lg! [&_.manage-icon-button]:rounded-lg!',
     'type-supporting max-[640px]:w-full max-[640px]:min-w-0 max-[640px]:overflow-x-hidden',
     '[&_.manage-main]:max-[640px]:min-w-0 [&_.manage-content]:max-[640px]:min-w-0',
     '[&_h1]:text-(--manage-ink)! [&_h2]:text-(--manage-ink)! [&_h3]:text-(--manage-ink)!',
@@ -180,7 +179,7 @@ export function ManageShell({
   )
 
   return (
-    <div className={`manage-app manage-app--sidebar-${sidebarMode} min-h-screen bg-(--manage-page) font-sans text-(--manage-ink) ${className} ${hospitalityTheme} ${workspaceStyles} ${hospitality ? 'bg-(--manage-page)! text-(--manage-ink)! [&_input:not([type=checkbox]):not([type=radio])]:border-(--manage-line)! [&_input:not([type=checkbox]):not([type=radio])]:bg-(--manage-surface)! [&_input:not([type=checkbox]):not([type=radio])]:text-(--manage-ink)! [&_select]:border-(--manage-line)! [&_select]:bg-(--manage-surface)! [&_select]:text-(--manage-ink)! [&_textarea]:border-(--manage-line)! [&_textarea]:bg-(--manage-surface)! [&_textarea]:text-(--manage-ink)!' : ''}`.trim()} style={{ '--manage-accent': accent } as React.CSSProperties}>
+    <div className={`manage-app [&_.manage-button]:rounded-(--t2c-radius-button)! [&_.manage-icon-button]:rounded-(--t2c-radius-button)! manage-app--sidebar-${sidebarMode} min-h-screen bg-(--manage-page) font-sans text-(--manage-ink) ${className} ${hospitalityTheme} ${workspaceStyles} ${hospitality ? 'bg-(--manage-page)! text-(--manage-ink)! [&_input:not([type=checkbox]):not([type=radio])]:border-(--manage-line)! [&_input:not([type=checkbox]):not([type=radio])]:bg-(--manage-surface)! [&_input:not([type=checkbox]):not([type=radio])]:text-(--manage-ink)! [&_select]:border-(--manage-line)! [&_select]:bg-(--manage-surface)! [&_select]:text-(--manage-ink)! [&_textarea]:border-(--manage-line)! [&_textarea]:bg-(--manage-surface)! [&_textarea]:text-(--manage-ink)!' : ''}`.trim()} style={{ '--manage-accent': accent } as React.CSSProperties}>
       {sidebarMode !== 'hidden' ? sidebar : null}
       <div
         className={`manage-overlay fixed inset-0 z-[30] hidden bg-slate-900/40 motion-safe:transition-opacity motion-safe:duration-200 motion-safe:starting:opacity-0 ${menuOpen ? 'max-[960px]:block' : 'max-[960px]:hidden'}`}

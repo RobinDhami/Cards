@@ -5,7 +5,7 @@
   justify-content: center;
   gap: var(--t2c-space-2);
   border: 1px solid transparent;
-  border-radius: var(--t2c-radius-md);
+  border-radius: var(--t2c-radius-button);
   padding: 0.625rem 1rem;
   font-size: var(--t2c-text-sm);
   font-weight: var(--t2c-font-weight-semibold);
@@ -57,7 +57,7 @@
   flex: none;
   place-items: center;
   border: 1px solid var(--t2c-theme-border);
-  border-radius: var(--t2c-radius-md);
+  border-radius: var(--t2c-radius-button);
   background: var(--t2c-theme-surface);
   color: var(--t2c-theme-foreground);
   text-decoration: none;
