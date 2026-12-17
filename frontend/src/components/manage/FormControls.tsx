@@ -42,18 +42,20 @@ export function SelectInput(props: SelectHTMLAttributes<HTMLSelectElement>) {
 
 export function Toggle({
   label,
+  description,
   checked,
   onChange,
   disabled,
 }: {
   label: string
+  description?: string
   checked: boolean
   onChange: (checked: boolean) => void
   disabled?: boolean
 }) {
   return (
     <label className="form-toggle-row relative flex min-h-[38px] items-center justify-between gap-3 rounded-[7px] border border-(--manage-line) px-2.5 py-2 text-(length:--t2c-text-sm) font-normal text-(--manage-ink)">
-      <span>{label}</span>
+      <span className={description ? 'font-medium' : ''}>{label}{description ? <small className="mt-0.5 block text-(length:--t2c-text-xs) font-normal text-(--manage-muted)">{description}</small> : null}</span>
       <input
         className="peer absolute opacity-0"
         type="checkbox"

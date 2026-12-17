@@ -89,11 +89,6 @@
 .manage-app--hospitality-theme-dark .business-profile-conflict{border-color:#6c3f4d;background:#2c1d25;color:#fecdd3}
 .manage-app--hospitality-theme-dark .business-profile-conflict strong{color:#fecdd3}
 .manage-app--hospitality-theme-dark .business-profile-conflict span{color:#fda4af}
-.manage-app--hospitality-theme-dark .image-adjust-trigger{border-color:#3b4a61;background:#172235}
-.manage-app--hospitality-theme-dark .image-adjust-thumb{border-color:#3b4a61;background:#101827;color:#5eead4}
-.manage-app--hospitality-theme-dark .image-adjust-trigger strong{color:#f1f5f9}
-.manage-app--hospitality-theme-dark .image-adjust-trigger small{color:#aebcd0}
-.manage-app--hospitality-theme-dark .image-adjust-choose{border-color:#168a77;background:#123a38;color:#5eead4}
 @media (max-width: 760px) {
   .business-predefined-links article,
   .business-custom-app-list article { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 9px; padding: 12px; }
