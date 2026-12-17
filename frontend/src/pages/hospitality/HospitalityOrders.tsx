@@ -154,18 +154,18 @@ function TableQr({ table, orders, onOpenSession, onReleaseSession, canManageQr }
         <span className={`hospitality-table-state is-${tableState.tone} ${ordersStyleHospitalityTableState}`}>{tableState.label}</span>
       </header>
       <div className="grid min-w-0 grid-cols-[76px_minmax(0,1fr)] items-center gap-3">
-        <div className="grid size-[76px] place-items-center overflow-hidden rounded-lg bg-(--manage-page)">
+        <div className="grid size-[76px] place-items-center overflow-hidden bg-(--manage-page)">
           {image ? <img src={image} alt={`QR code for ${table.name}`} className="size-[76px] object-cover" /> : <QrCode size={36} />}
         </div>
         <section className="min-w-0">
           <small className="block truncate text-(--manage-muted) type-caption!">{table.session ? `${tableState.detail} ? code ${table.session.accessCode}` : tableState.detail}</small>
           <div className="mt-3 flex min-w-0 gap-2">
             {table.session ? (
-              <button className={`manage-button is-danger min-w-0 flex-1 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-(--manage-line) bg-(--manage-surface) px-3 type-label! text-(--manage-ink) cursor-pointer [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
+              <button className={`manage-button is-danger inline-flex min-h-8! items-center justify-center gap-2 rounded-md border border-(--manage-line) bg-(--manage-surface) px-3! type-caption! text-(--manage-ink) cursor-pointer [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
             ) : (
-              <button className={`manage-button is-primary min-w-0 flex-1 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-(--manage-accent) bg-(--manage-accent) px-3 type-label! text-white cursor-pointer ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onOpenSession(table)}>Open table</button>
+              <button className={`manage-button is-primary inline-flex min-h-8! items-center justify-center gap-2 rounded-md border border-(--manage-accent) bg-(--manage-accent) px-3! type-caption! text-white cursor-pointer ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onOpenSession(table)}>Open table</button>
             )}
-            {canManageQr ? <a className="grid size-10 shrink-0 place-items-center rounded-lg border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink)" href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`} aria-label={`Download QR code for ${table.name}`} title="Download QR"><Download size={17} /></a> : null}
+            {canManageQr ? <a className="grid size-8 shrink-0 place-items-center text-(--manage-muted) hover:text-(--manage-accent)" href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`} aria-label={`Download QR code for ${table.name}`} title="Download QR"><Download size={17} /></a> : null}
           </div>
         </section>
       </div>
