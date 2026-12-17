@@ -299,7 +299,7 @@ export function HospitalityMenuManagement({ organizationId, publicIdentifier }: 
 
   if (loading && !items.length) return null
   return (
-    <section className={`menu-management min-w-0${draft ? ' is-editing' : ''} ${menuStyleMenuManagement}`}>
+    <section className={`menu-management min-w-0 [&.menu-management_button:not(.menu-drawer-backdrop)]:rounded-2xl! [&.menu-management_input[type=search]]:rounded-2xl! [&.menu-management_details:not(.menu-editor-section)>summary]:rounded-2xl!${draft ? ' is-editing' : ''} ${menuStyleMenuManagement}`}>
       <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 max-w-full gap-5 overflow-x-auto" role="tablist" aria-label="Menu filters">
           {([['categories', 'Categories'], ['items', 'Items'], ['specials', 'Specials'], ['offers', 'Offers']] as const).map(([key, label]) => <button type="button" role="tab" aria-selected={menuTab === key} className="shrink-0 whitespace-nowrap border-b-2 border-transparent px-0.5 pb-1 pt-2 text-(--manage-muted) type-supporting! aria-selected:border-(--manage-accent) aria-selected:text-(--manage-accent)" onClick={() => { setMenuTab(key); setSelected([]) }} key={key}>{label}</button>)}
