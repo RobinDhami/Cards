@@ -7,6 +7,7 @@ import ChefHat from "lucide-react/dist/esm/icons/chef-hat.js";
 import GitMerge from "lucide-react/dist/esm/icons/git-merge.js";
 import ClipboardCheck from "lucide-react/dist/esm/icons/clipboard-check.js";
 import Clock3 from "lucide-react/dist/esm/icons/clock-3.js";
+import Download from "lucide-react/dist/esm/icons/download.js";
 import Pencil from "lucide-react/dist/esm/icons/pencil.js";
 import Plus from "lucide-react/dist/esm/icons/plus.js";
 import QrCode from "lucide-react/dist/esm/icons/qr-code.js";
@@ -124,7 +125,8 @@ function TableQr({ table, orders, onOpenSession, onReleaseSession, canManageQr }
     );
   }, [table.qrUrl]);
   return (
-    <article className={`hospitality-order-table ${ordersStyleHospitalityOrderTable}`}>
+    <>
+    <article className={`hospitality-order-table max-[700px]:hidden ${ordersStyleHospitalityOrderTable}`}>
       <div>
         {image ? (
           <img src={image} alt={`QR code for ${table.name}`} />
@@ -146,6 +148,29 @@ function TableQr({ table, orders, onOpenSession, onReleaseSession, canManageQr }
         </div>
       </section>
     </article>
+    <article className="hidden gap-3 rounded-xl border border-(--manage-line) bg-(--manage-surface) p-3.5 max-[700px]:grid">
+      <header className="flex min-w-0 items-center justify-between gap-3 border-b border-(--manage-line) pb-3">
+        <strong className="min-w-0 truncate text-(--manage-ink) type-supporting!">{table.name}</strong>
+        <span className={`hospitality-table-state is-${tableState.tone} ${ordersStyleHospitalityTableState}`}>{tableState.label}</span>
+      </header>
+      <div className="grid min-w-0 grid-cols-[76px_minmax(0,1fr)] items-center gap-3">
+        <div className="grid size-[76px] place-items-center overflow-hidden rounded-lg bg-(--manage-page)">
+          {image ? <img src={image} alt={`QR code for ${table.name}`} className="size-[76px] object-cover" /> : <QrCode size={36} />}
+        </div>
+        <section className="min-w-0">
+          <small className="block truncate text-(--manage-muted) type-caption!">{table.session ? `${tableState.detail} ? code ${table.session.accessCode}` : tableState.detail}</small>
+          <div className="mt-3 flex min-w-0 gap-2">
+            {table.session ? (
+              <button className={`manage-button is-danger min-w-0 flex-1 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-(--manage-line) bg-(--manage-surface) px-3 type-label! text-(--manage-ink) cursor-pointer [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onReleaseSession(table, activeOrders.length > 0)}>Release table</button>
+            ) : (
+              <button className={`manage-button is-primary min-w-0 flex-1 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-(--manage-accent) bg-(--manage-accent) px-3 type-label! text-white cursor-pointer ${workspaceStyleManageButton} ${ordersStyleManageButton}`} type="button" onClick={() => onOpenSession(table)}>Open table</button>
+            )}
+            {canManageQr ? <a className="grid size-10 shrink-0 place-items-center rounded-lg border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink)" href={image || undefined} download={`${table.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-qr.png`} aria-label={`Download QR code for ${table.name}`} title="Download QR"><Download size={17} /></a> : null}
+          </div>
+        </section>
+      </div>
+    </article>
+    </>
   );
 }
 
@@ -769,22 +794,22 @@ export function HospitalityOrders({
       </section>
 
       {!isKitchen && workspaceView === "tables" ? (
-        <section className={`hospitality-order-card hospitality-order-table-workspace ${ordersStyleHospitalityOrderCard} ${ordersStyleHospitalityOrderTableWorkspace}`}>
-          <header>
+        <section className={`hospitality-order-card hospitality-order-table-workspace min-w-0 max-w-full max-[700px]:overflow-visible! max-[700px]:border-0! max-[700px]:bg-transparent! max-[700px]:shadow-none! ${ordersStyleHospitalityOrderCard} ${ordersStyleHospitalityOrderTableWorkspace}`}>
+          <header className="max-[700px]:p-0! max-[700px]:pb-3!">
             <div>
               <h2 className="type-card-title!">Tables</h2>
               <p className="type-body!">
-                Open a table for guests and manage its QR code when needed.
+                Manage seating, sessions and QR codes.
               </p>
             </div>
           </header>
-          {role === "owner" || role === "manager" ? <form onSubmit={createTable}>
+          {role === "owner" || role === "manager" ? <form className="max-[700px]:grid-cols-[minmax(0,1fr)_44px]! max-[700px]:gap-2! max-[700px]:border-0! max-[700px]:bg-transparent! max-[700px]:p-0! max-[700px]:pb-4! max-[700px]:[&_.form-label]:sr-only" onSubmit={createTable}>
               <Field label="Table name">
-                <TextInput required value={tableName} onChange={(event) => setTableName(event.target.value)} placeholder="e.g. Table 1, Patio 2, Counter" />
+                <TextInput required value={tableName} onChange={(event) => setTableName(event.target.value)} placeholder="Table name" />
               </Field>
-              <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`}><Plus size={18} /> Add table</button>
+              <button className={`manage-button is-primary max-[700px]:size-11! max-[700px]:min-h-11! max-[700px]:p-0! inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton} ${ordersStyleManageButton}`} aria-label="Add table"><Plus size={18} /><span className="max-[700px]:sr-only">Add table</span></button>
             </form> : <p className={(`hospitality-table-help ${ordersStyleHospitalityTableHelp}`) + " type-body!"}>Open a table before handing the current six-digit code to a guest.</p>}
-          <div className={`hospitality-order-tables ${ordersStyleHospitalityOrderTables}`}>
+          <div className={`hospitality-order-tables min-w-0 max-w-full max-[700px]:gap-3 ${ordersStyleHospitalityOrderTables}`}>
             {tables.map((table) => (
               <TableQr key={table.id} table={table} orders={orders} onOpenSession={openTableSession} onReleaseSession={releaseTableSession} canManageQr={role === "owner" || role === "manager"} />
             ))}
