@@ -1,71 +1,17 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import QRCode from 'qrcode'
-import ArrowDownRight from 'lucide-react/dist/esm/icons/arrow-down-right.js'
-import ArrowUpRight from 'lucide-react/dist/esm/icons/arrow-up-right.js'
-import { FilterSelect, SearchFilters } from '../../components/manage/SearchFilters'
-import Check from 'lucide-react/dist/esm/icons/check.js'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import BellRing from 'lucide-react/dist/esm/icons/bell-ring.js'
 import ChevronRight from 'lucide-react/dist/esm/icons/chevron-right.js'
-import Clipboard from 'lucide-react/dist/esm/icons/clipboard.js'
-import Download from 'lucide-react/dist/esm/icons/download.js'
-import Eye from 'lucide-react/dist/esm/icons/eye.js'
-import MessageSquare from 'lucide-react/dist/esm/icons/message-square.js'
+import Clock3 from 'lucide-react/dist/esm/icons/clock-3.js'
 import Plus from 'lucide-react/dist/esm/icons/plus.js'
-import QrCode from 'lucide-react/dist/esm/icons/qr-code.js'
+import ReceiptText from 'lucide-react/dist/esm/icons/receipt-text.js'
+import RefreshCw from 'lucide-react/dist/esm/icons/refresh-cw.js'
 import Store from 'lucide-react/dist/esm/icons/store.js'
 import Utensils from 'lucide-react/dist/esm/icons/utensils.js'
-import Users from 'lucide-react/dist/esm/icons/users.js'
-import X from 'lucide-react/dist/esm/icons/x.js'
+import { apiFetch, displayError } from '../../lib/api'
 import { organizationWorkspaceHref } from '../../lib/organizationRoute'
 
-const workspaceStyleHospitalityMetricCard = "[min-width:0] [border:1px_solid_var(--manage-line)] [border-radius:11px] [background:var(--manage-surface)] [display:grid] [grid-template-columns:44px_minmax(0,1fr)] [align-content:start] [column-gap:11px] [row-gap:6px] [padding:16px] [&_h2]:[align-self:end] [&_h2]:[margin:0] [&_h2]:[color:var(--manage-ink)]"
-const workspaceStyleHospitalityMetricIcon = "[display:grid] [width:42px] [height:42px] [grid-row:span_2] [place-items:center] [border-radius:50%] [&.is-blue]:[background:#e7f0ff] [&.is-blue]:[color:var(--manage-muted)] [&.is-green]:[background:#e1f8ed] [&.is-green]:[color:var(--manage-muted)] [&.is-amber]:[background:#fff2dc] [&.is-amber]:[color:var(--manage-muted)] [&.is-violet]:[background:#f1e8ff] [&.is-violet]:[color:var(--manage-muted)]"
-const workspaceStyleHospitalityMetricValue = "[grid-column:2] [color:var(--manage-ink)] [font-variant-numeric:tabular-nums]"
-const workspaceStyleHospitalityMetricComparison = "[display:flex] [grid-column:1/-1] [align-items:center] [gap:4px] [margin:4px_0_0] [color:var(--manage-muted)] [&_span]:[margin-left:3px] [&.is-positive]:[color:var(--manage-muted)] [&.is-negative]:[color:var(--manage-muted)]"
-const workspaceStyleHospitalityMetricNote = "[grid-column:1/-1] [color:var(--manage-muted)]"
-const workspaceStyleHospitalityOverviewPanel = "[min-width:0] [border:1px_solid_var(--manage-line)] [border-radius:11px] [background:var(--manage-surface)] [padding:16px] [&>header]:[display:flex] [&>header]:[align-items:flex-start] [&>header]:[justify-content:space-between] [&>header]:[gap:12px] [&>header]:[margin-bottom:12px] [&>header_h2]:[margin:0] [&>header_h2]:[color:var(--manage-ink)] [&>header_p]:[margin:4px_0_0] [&>header_p]:[color:var(--manage-muted)] [&>header>a]:[flex:none] [&>header>a]:[color:var(--manage-ink)] [&>header>a]:[text-decoration:none] [@media(max-width:620px)]:[padding:13px]"
-const workspaceStyleHospitalityVisitorsPanel = "[grid-column:1] [@media(max-width:1050px)]:[grid-column:auto] [@media(max-width:1050px)]:[grid-row:auto] [@media(max-width:960px)]:[grid-column:1/-1] [@media(max-width:960px)]:[order:4]"
-const workspaceStyleHospitalityChartWrap = "[height:220px] [&_svg]:[width:100%] [&_svg]:[height:100%] [&_svg]:[overflow:visible] [@media(max-width:620px)]:[height:180px]"
-const workspaceStyleHospitalityChartGridline = "[stroke:#e8edf4] [stroke-width:.45] [vector-effect:non-scaling-stroke]"
-const workspaceStyleHospitalityChartLine = "[fill:none] [stroke:#0b765e] [stroke-width:2.3] [vector-effect:non-scaling-stroke] [stroke-linecap:round] [stroke-linejoin:round]"
-const workspaceStyleHospitalityChartPoint = "[fill:#0b765e] [stroke:#fff] [stroke-width:1] [vector-effect:non-scaling-stroke]"
-const workspaceStyleHospitalityChartLabels = "[display:flex] [justify-content:space-between] [gap:5px] [color:var(--manage-muted)]"
-const workspaceStyleHospitalityChartEmpty = "[display:grid] [min-height:198px] [place-items:center] [align-content:center] [padding:20px] [color:var(--manage-muted)] [text-align:center] [&_span]:[display:grid] [&_span]:[width:42px] [&_span]:[height:42px] [&_span]:[place-items:center] [&_span]:[border-radius:50%] [&_span]:[background:#e5f5ef] [&_span]:[color:var(--manage-ink)] [&_strong]:[margin-top:10px] [&_strong]:[color:var(--manage-ink)] [&_p]:[margin:4px_0_0]"
-const workspaceStyleHospitalityQrBackdrop = "[position:fixed] [inset:0] [z-index:60] [display:grid] [place-items:center] [overflow:auto] [background:#0c1c32a8] [padding:20px] [@media(max-width:620px)]:[align-items:end] [@media(max-width:620px)]:[padding:10px]"
-const workspaceStyleHospitalityQrDialog = "[position:relative] [width:min(100%,420px)] [border:1px_solid_#e0e7f0] [border-radius:14px] [background:#fff] [padding:24px] [color:#102644] [box-shadow:0_22px_70px_#09182b40] [&_h2]:[margin:0_42px_5px_0] [&>p]:[margin:0] [&>p]:[color:#708098] [@media(max-width:620px)]:[padding:20px]"
-const workspaceStyleHospitalityQrClose = "[position:absolute] [top:14px] [right:14px] [display:grid] [width:34px] [height:34px] [place-items:center] [border:1px_solid_#e0e7f0] [border-radius:8px] [background:#fff] [color:#52657d] [cursor:pointer]"
-const workspaceStyleHospitalityQrImage = "[display:block] [width:220px] [height:220px] [margin:18px_auto] [border:1px_solid_#e5eaf1] [border-radius:10px] [object-fit:contain] [@media(max-width:620px)]:[width:190px] [@media(max-width:620px)]:[height:190px]"
-const workspaceStyleHospitalityQrLoading = "[display:grid] [place-items:center] [color:#718098]"
-const workspaceStyleHospitalityQrUrl = "[display:grid] [gap:6px] [color:#344a66] [&_input]:[width:100%] [&_input]:[min-height:38px] [&_input]:[border:1px_solid_#dbe3ed] [&_input]:[border-radius:7px] [&_input]:[padding:8px] [&_input]:[color:#586b84]"
-const workspaceStyleHospitalityQrMessage = "[margin:8px_0_0]! [color:#16744d]!"
-const workspaceStyleHospitalityQrActions = "[display:flex] [justify-content:flex-end] [gap:8px] [margin-top:14px] [&_.manage-button]:[display:inline-flex] [&_.manage-button]:[align-items:center] [&_.manage-button]:[gap:7px] [&_.manage-button]:[min-height:38px] [&_.manage-button]:[border:1px_solid_#d9e2ec] [&_.manage-button]:[border-radius:8px] [&_.manage-button]:[padding:8px_12px] [&_.manage-button]:[color:#263d5a] [&_.manage-button]:[text-decoration:none] [&_.manage-button.is-primary]:[border-color:#0b5d4b] [&_.manage-button.is-primary]:[background:#0b5d4b] [&_.manage-button.is-primary]:[color:#fff] [&_[aria-disabled=true]]:[pointer-events:none] [&_[aria-disabled=true]]:[opacity:.55]"
-const workspaceStyleHospitalityOverview = "[display:grid] [gap:16px] [min-width:0] [color:var(--manage-ink)] [@media(max-width:620px)]:[gap:12px] [@media(max-width:960px)]:[gap:12px] [@media(max-width:960px)]:[display:flex] [@media(max-width:960px)]:[flex-direction:column]"
-const workspaceStyleHospitalityOverviewHeading = "[display:flex] [align-items:center] [justify-content:space-between] [gap:16px] [&_h2]:[margin:0] [&_h2]:[color:var(--manage-ink)] [&_p]:[margin:5px_0_0] [&_p]:[color:var(--manage-muted)] [@media(max-width:620px)]:[align-items:flex-start] [@media(max-width:620px)]:[flex-direction:column] [@media(max-width:960px)]:[&>div]:[display:none] [@media(max-width:960px)]:[display:flex] [@media(max-width:960px)]:[order:0] [@media(max-width:960px)]:[align-items:center] [@media(max-width:960px)]:[justify-content:flex-end] [@media(max-width:960px)]:[flex-direction:row]"
-const workspaceStyleHospitalityReadiness = "grid items-center gap-4 rounded-xl border border-(--manage-line) bg-(--manage-surface) p-4 min-[961px]:grid-cols-[minmax(0,1fr)_minmax(180px,.65fr)_auto] max-[960px]:order-3"
-const workspaceStyleHospitalityReadinessProgress = "grid gap-2 [&>span]:flex [&>span]:justify-between [&>span]:gap-2 [&>span]:type-caption [&>i]:block [&>i]:h-1.5 [&>i]:overflow-hidden [&>i]:rounded-full [&>i]:bg-(--manage-line) [&_b]:block [&_b]:h-full [&_b]:rounded-full [&_b]:bg-(--manage-accent) motion-safe:[&_b]:transition-[width]"
-const workspaceStyleHospitalityReadinessActions = "[display:flex] [align-items:center] [gap:8px] [flex-wrap:wrap] [&_.manage-button]:[white-space:nowrap] [@media(max-width:760px)]:[width:100%] [@media(max-width:760px)]:[&_.manage-button]:[flex:1] [@media(max-width:960px)]:[order:3] [@media(max-width:620px)]:[&_.manage-button]:[min-height:42px] [@media(max-width:960px)]:[display:none]"
-const workspaceStyleHospitalityMobileSetupTasks = "[display:none]! [@media(max-width:960px)]:[display:block]! [@media(max-width:960px)]:[order:2] [@media(max-width:960px)]:[border-top:1px_solid_var(--manage-line)] [@media(max-width:960px)]:[padding-top:8px] [@media(max-width:960px)]:[&_summary]:[display:flex] [@media(max-width:960px)]:[&_summary]:[min-height:40px] [@media(max-width:960px)]:[&_summary]:[align-items:center] [@media(max-width:960px)]:[&_summary]:[justify-content:space-between] [@media(max-width:960px)]:[&_summary]:[color:var(--manage-ink)] [@media(max-width:960px)]:[&_summary]:[cursor:pointer] [@media(max-width:960px)]:[&_summary]:[list-style:none] [@media(max-width:960px)]:[&_summary::-webkit-details-marker]:[display:none] [@media(max-width:960px)]:[&[open]_summary_svg]:[transform:rotate(90deg)] [@media(max-width:960px)]:[&>div]:[display:grid] [@media(max-width:960px)]:[&>div]:[border-top:1px_solid_var(--manage-line)] [@media(max-width:960px)]:[&_article]:[display:grid] [@media(max-width:960px)]:[&_article]:[grid-template-columns:18px_minmax(0,1fr)_auto] [@media(max-width:960px)]:[&_article]:[align-items:center] [@media(max-width:960px)]:[&_article]:[gap:8px] [@media(max-width:960px)]:[&_article]:[min-height:46px] [@media(max-width:960px)]:[&_article]:[border-bottom:1px_solid_var(--manage-line)] [@media(max-width:960px)]:[&_article:last-child]:[border-bottom:0] [@media(max-width:960px)]:[&_:is(a,button)]:[display:inline-flex] [@media(max-width:960px)]:[&_:is(a,button)]:[align-items:center] [@media(max-width:960px)]:[&_:is(a,button)]:[gap:2px] [@media(max-width:960px)]:[&_:is(a,button)]:[border:0] [@media(max-width:960px)]:[&_:is(a,button)]:[background:transparent] [@media(max-width:960px)]:[&_:is(a,button)]:[padding:8px_0] [@media(max-width:960px)]:[&_:is(a,button)]:[color:var(--manage-ink)] [@media(max-width:960px)]:[&_:is(a,button)]:[text-decoration:none]"
-const workspaceStyleHospitalitySetupCheck = "[display:grid] [width:18px] [height:18px] [flex:none] [place-items:center] [border:1px_solid_#aab8c9] [border-radius:50%] [color:#fff]"
-const workspaceStyleHospitalityAttentionPanel = "[border:1px_solid_var(--manage-line)] [border-radius:12px] [background:var(--manage-surface)] [&>header]:[display:flex] [&>header]:[align-items:flex-start] [&>header]:[justify-content:space-between] [&>header]:[padding:16px_18px_12px] [&_h2]:[margin:0] [&_h2]:[color:var(--manage-ink)] [&_header_p]:[margin:4px_0_0] [&_header_p]:[color:var(--manage-muted)] [@media(max-width:960px)]:[display:none]"
-const workspaceStyleHospitalityAttentionList = "[display:grid] [grid-template-columns:repeat(2,minmax(0,1fr))] [border-top:1px_solid_var(--manage-line)] [&_article]:[display:grid] [&_article]:[grid-template-columns:19px_minmax(0,1fr)_auto] [&_article]:[align-items:center] [&_article]:[gap:11px] [&_article]:[padding:13px_18px] [&_article]:[border-bottom:1px_solid_var(--manage-line)] [&_article:nth-child(odd)]:[border-right:1px_solid_var(--manage-line)] [&_article:nth-last-child(-n+2)]:[border-bottom:0] [&_strong]:[display:block] [&_strong]:[color:var(--manage-ink)] [&_small]:[display:block] [&_small]:[margin-top:3px] [&_small]:[color:var(--manage-muted)] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:3px] [&_a]:[border:0] [&_a]:[background:transparent] [&_a]:[padding:4px] [&_a]:[color:var(--manage-ink)] [&_a]:[text-decoration:none] [&_a]:[cursor:pointer] [&_button]:[display:inline-flex] [&_button]:[align-items:center] [&_button]:[gap:3px] [&_button]:[border:0] [&_button]:[background:transparent] [&_button]:[padding:4px] [&_button]:[color:var(--manage-ink)] [&_button]:[text-decoration:none] [&_button]:[cursor:pointer] [@media(max-width:760px)]:[grid-template-columns:1fr] [@media(max-width:760px)]:[&_article]:[border-right:0] [@media(max-width:760px)]:[&_article]:[border-bottom:1px_solid_var(--manage-line)] [@media(max-width:760px)]:[&_article:nth-child(odd)]:[border-right:0] [@media(max-width:760px)]:[&_article:nth-child(odd)]:[border-bottom:1px_solid_var(--manage-line)] [@media(max-width:760px)]:[&_article:nth-last-child(-n+2)]:[border-right:0] [@media(max-width:760px)]:[&_article:nth-last-child(-n+2)]:[border-bottom:1px_solid_var(--manage-line)] [@media(max-width:760px)]:[&_article:last-child]:[border-bottom:0] [@media(max-width:620px)]:[&_article]:[grid-template-columns:19px_minmax(0,1fr)] [@media(max-width:620px)]:[&_a]:[grid-column:2] [@media(max-width:620px)]:[&_a]:[justify-self:start] [@media(max-width:620px)]:[&_a]:[padding-left:0] [@media(max-width:620px)]:[&_button]:[grid-column:2] [@media(max-width:620px)]:[&_button]:[justify-self:start] [@media(max-width:620px)]:[&_button]:[padding-left:0] [@media(max-width:960px)]:[grid-template-columns:1fr] [@media(max-width:960px)]:[&_article]:[border-right:0] [@media(max-width:960px)]:[&_article]:[border-bottom:1px_solid_var(--manage-line)] [@media(max-width:960px)]:[&_article:nth-child(odd)]:[border-right:0] [@media(max-width:960px)]:[&_article:nth-child(odd)]:[border-bottom:1px_solid_var(--manage-line)] [@media(max-width:960px)]:[&_article:nth-last-child(-n+2)]:[border-right:0] [@media(max-width:960px)]:[&_article:nth-last-child(-n+2)]:[border-bottom:1px_solid_var(--manage-line)] [@media(max-width:960px)]:[&_article:last-child]:[border-bottom:0]"
-const workspaceStyleHospitalityAttentionComplete = "[display:flex] [align-items:center] [gap:8px] [border-top:1px_solid_var(--manage-line)] [padding:15px_18px] [color:var(--manage-ink)]"
-const workspaceStyleHospitalityActivitySummary = "[&>header]:[display:flex] [&>header]:[align-items:flex-start] [&>header]:[justify-content:space-between] [&>header]:[padding:16px_18px_12px] [&_h2]:[margin:0] [&_h2]:[color:var(--manage-ink)] [&_header_p]:[margin:4px_0_0] [&_header_p]:[color:var(--manage-muted)] [min-width:0] [border:1px_solid_var(--manage-line)] [border-radius:12px] [background:var(--manage-surface)] [&.is-refreshing]:[opacity:.68] [&>div]:[display:grid] [&>div]:[grid-template-columns:repeat(4,minmax(0,1fr))] [&>div]:[border-top:1px_solid_var(--manage-line)] [&_article]:[display:flex] [&_article]:[align-items:center] [&_article]:[gap:11px] [&_article]:[padding:15px_18px] [&_article]:[border-left:1px_solid_var(--manage-line)] [&_article:first-child]:[border-left:0] [&_article>svg]:[flex:none] [&_article>svg]:[color:var(--manage-ink)] [&_article>span]:[display:grid] [&_article>span]:[min-width:0] [&_small]:[overflow:hidden] [&_small]:[color:var(--manage-muted)] [&_small]:[text-overflow:ellipsis] [&_small]:[white-space:nowrap] [&_strong]:[margin-top:2px] [&_strong]:[color:var(--manage-ink)] [&_strong]:[font-variant-numeric:tabular-nums] [&_em]:[color:var(--manage-muted)] [&_em]:[font-style:normal] [@media(max-width:1050px)]:[&>div]:[grid-template-columns:repeat(2,minmax(0,1fr))] [@media(max-width:1050px)]:[&_article:nth-child(3)]:[border-left:0] [@media(max-width:1050px)]:[&_article:nth-child(3)]:[border-top:1px_solid_var(--manage-line)] [@media(max-width:1050px)]:[&_article:nth-child(4)]:[border-top:1px_solid_var(--manage-line)] [@media(max-width:620px)]:[&_article]:[padding:11px] [@media(max-width:960px)]:[&>header]:[display:none] [@media(max-width:960px)]:[&>div]:[grid-template-columns:repeat(2,minmax(0,1fr))] [@media(max-width:960px)]:[&>div]:[border:0] [@media(max-width:960px)]:[&>div]:[gap:10px] [@media(max-width:960px)]:[&_article]:[min-height:80px] [@media(max-width:960px)]:[&_article]:[border:1px_solid_var(--manage-line)] [@media(max-width:960px)]:[&_article]:[border-radius:12px] [@media(max-width:960px)]:[&_article]:[padding:12px] [@media(max-width:960px)]:[&_article]:[gap:10px] [@media(max-width:960px)]:[&_article]:[background:var(--manage-surface)] [@media(max-width:960px)]:[&_article:nth-child(n)]:[min-height:80px] [@media(max-width:960px)]:[&_article:nth-child(n)]:[border:1px_solid_var(--manage-line)] [@media(max-width:960px)]:[&_article:nth-child(n)]:[border-radius:12px] [@media(max-width:960px)]:[&_article:nth-child(n)]:[padding:12px] [@media(max-width:960px)]:[&_article:nth-child(n)]:[gap:10px] [@media(max-width:960px)]:[&_article:nth-child(n)]:[background:var(--manage-surface)] [@media(max-width:960px)]:[&_article>svg]:[width:20px] [@media(max-width:960px)]:[&_article>svg]:[height:20px] [@media(max-width:960px)]:[&_small]:[white-space:normal] [@media(max-width:620px)]:[&>div]:[gap:9px] [@media(max-width:620px)]:[&_article]:[min-height:76px] [@media(max-width:620px)]:[&_article:nth-child(n)]:[min-height:76px] [@media(max-width:620px)]:[&_article:nth-child(n)]:[padding:11px] [@media(max-width:960px)]:[order:1] [@media(max-width:960px)]:[border:0] [@media(max-width:960px)]:[background:transparent]"
-const workspaceStyleHospitalityActivityMetricsDesktop = "[@media(max-width:960px)]:[display:none]!"
-const workspaceStyleHospitalityActivityMetricsMobile = "[display:none]! [@media(max-width:960px)]:[display:grid]!"
-const workspaceStyleHospitalityOverviewGrid = "[display:grid] [grid-template-columns:minmax(0,1.25fr)_minmax(310px,.75fr)] [gap:13px] [@media(max-width:1050px)]:[grid-template-columns:1fr] [@media(max-width:960px)]:[grid-template-columns:repeat(2,minmax(0,1fr))] [@media(max-width:960px)]:[gap:14px] [@media(max-width:620px)]:[grid-template-columns:1fr] [@media(max-width:960px)]:[display:contents]"
-const workspaceStyleHospitalityRecentFeedback = "[grid-column:1] [@media(max-width:1050px)]:[grid-column:auto] [@media(max-width:1050px)]:[grid-row:auto] [@media(max-width:960px)]:[grid-column:1/-1] [@media(max-width:960px)]:[order:5]"
-const workspaceStyleHospitalityFeedbackList = "[display:grid] [&_article]:[display:grid] [&_article]:[grid-template-columns:88px_minmax(0,1fr)_auto] [&_article]:[align-items:start] [&_article]:[gap:10px] [&_article]:[border-top:1px_solid_var(--manage-line)] [&_article]:[padding:12px_0] [&_article:first-child]:[border-top:0] [@media(max-width:620px)]:[&_article]:[grid-template-columns:1fr_auto] [@media(max-width:620px)]:[&_article]:[gap:6px]"
-const workspaceStyleHospitalityFeedbackRating = "[color:var(--manage-muted)] [white-space:nowrap] [&_span]:[color:var(--manage-accent)] [@media(max-width:620px)]:[grid-column:1]"
-const workspaceStyleHospitalityFeedbackCopy = "[min-width:0] [&_strong]:[display:flex] [&_strong]:[justify-content:space-between] [&_strong]:[gap:8px] [&_strong]:[color:var(--manage-ink)] [&_time]:[flex:none] [&_time]:[color:var(--manage-muted)] [&_p]:[overflow-wrap:anywhere] [&_p]:[margin:5px_0_0] [&_p]:[color:var(--manage-muted)] [@media(max-width:620px)]:[grid-column:1/-1] [@media(max-width:620px)]:[grid-row:2]"
-const workspaceStyleHospitalityFeedbackStatus = "[border-radius:99px] [background:#f0f3f7] [padding:5px_8px] [color:var(--manage-muted)] [text-transform:capitalize] [&.is-new]:[background:#eaf2ff] [&.is-new]:[color:var(--manage-muted)] [&.is-resolved]:[background:#e5f7ee] [&.is-resolved]:[color:var(--manage-ink)] [&.is-archived]:[background:#f2f3f5] [&.is-archived]:[color:var(--manage-muted)] [@media(max-width:620px)]:[grid-column:2] [@media(max-width:620px)]:[grid-row:1]"
-const workspaceStyleHospitalityOverviewEmpty = "[display:grid] [min-height:130px] [place-items:center] [padding:20px] [color:var(--manage-muted)] [text-align:center]"
-const workspaceStyleHospitalityQuickPanel = "[grid-column:2] [grid-row:1/span_2] [@media(max-width:1050px)]:[grid-column:auto] [@media(max-width:1050px)]:[grid-row:auto] [@media(max-width:960px)]:[grid-column:auto] [@media(max-width:620px)]:[grid-column:auto] [@media(max-width:960px)]:[order:2] [@media(max-width:960px)]:[padding:14px] [@media(max-width:960px)]:[&>header]:[margin-bottom:10px]"
-const workspaceStyleHospitalityQuickList = "[display:grid] [gap:8px] [@media(max-width:960px)]:[grid-template-columns:repeat(2,minmax(0,1fr))] [@media(max-width:960px)]:[gap:8px]"
-const workspaceStyleHospitalityQuickActionMobile = "[display:none]! [@media(max-width:960px)]:[display:grid]!"
-const workspaceStyleHospitalityQuickActionDesktop = "[@media(max-width:960px)]:[display:none]"
-
-const workspaceStyleManageButton = "[.hospitality-feedback>&.is-primary]:[justify-content:center] [.hospitality-feedback>&.is-primary]:[background:#0b4bcb] [.hospitality-feedback>&.is-primary]:[color:#fff]"
-
 type Feedback = { id: number; rating: number; comment: string; status: string; created_at: string }
+
 export type HospitalityOverviewData = {
   days: number
   metrics: { profileViews: number; menuOpens: number; googleReviewClicks: number; feedbackSubmissions: number }
@@ -80,224 +26,175 @@ export type HospitalityOverviewData = {
   loyaltyMetrics?: { activeMembers: number; activityCount: number; earnedCount: number; redeemedCount: number } | null
 }
 
-const metricDetails = [
-  { key: 'profileViews', label: 'Profile views', icon: Eye, tint: 'blue' },
-  { key: 'menuOpens', label: 'Menu opens', icon: Utensils, tint: 'green' },
-  { key: 'googleReviewClicks', label: 'Google review clicks', icon: Store, tint: 'amber' },
-  { key: 'feedbackSubmissions', label: 'Feedback submitted', icon: MessageSquare, tint: 'violet' },
-] as const
+type OrderItem = { id?: number; name: string; quantity: number }
+type Order = {
+  id: number
+  number: number
+  table: string
+  status: string
+  finalTotal: string
+  paymentStatus: string
+  createdAt: string
+  items: OrderItem[]
+}
+type Table = {
+  id: number
+  name: string
+  session?: { publicIdentifier: string; expiresAt: string } | null
+}
+type WaiterCall = { id: number; table: string; note: string; createdAt: string }
+type OperationsData = { orders: Order[]; tables: Table[]; waiterCalls: WaiterCall[] }
+type OverviewView = 'orders' | 'tables'
 
-export function MetricCard({ label, value, previous, icon, tint, note }: {
-  label: string; value: number; previous: number; icon: typeof Eye; tint: string; note?: string
+const activeStatuses = new Set(['new', 'accepted', 'preparing', 'ready'])
+const excludedStatuses = new Set(['cancelled', 'expired'])
+const statusLabels: Record<string, string> = {
+  new: 'New',
+  accepted: 'Accepted',
+  preparing: 'Preparing',
+  ready: 'Ready',
+  completed: 'Served',
+}
+
+function isToday(value: string) {
+  const date = new Date(value)
+  const now = new Date()
+  return date.getFullYear() === now.getFullYear()
+    && date.getMonth() === now.getMonth()
+    && date.getDate() === now.getDate()
+}
+
+function minutesAgo(value: string) {
+  const minutes = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 60000))
+  if (minutes < 1) return 'Now'
+  if (minutes < 60) return `${minutes} min`
+  return `${Math.floor(minutes / 60)}h ${minutes % 60}m`
+}
+
+function money(value: number) {
+  return `NPR ${Math.round(value).toLocaleString()}`
+}
+
+export function HospitalityOverview({ organizationId, organizationName }: {
+  organizationId: number
+  publicIdentifier: string
+  organizationName: string
+  days: number
+  onDaysChange: (days: number) => void
+  data: HospitalityOverviewData | null
+  loading: boolean
+  error: string
+  onRetry: () => void
 }) {
-  const Icon = icon
-  const change = previous > 0 ? Math.round(((value - previous) / previous) * 100) : null
-  return (
-    <article className={`hospitality-metric-card ${workspaceStyleHospitalityMetricCard}`}>
-      <div className={`hospitality-metric-icon is-${tint} ${workspaceStyleHospitalityMetricIcon}`}><Icon size={19} aria-hidden="true" /></div>
-      <h2 className="type-supporting!">{label}</h2>
-      <strong className={`hospitality-metric-value type-card-title! ${workspaceStyleHospitalityMetricValue}`}>{value.toLocaleString()}</strong>
-      {change === null ? <p className={`hospitality-metric-comparison type-caption! ${workspaceStyleHospitalityMetricComparison}`}>{previous === 0 ? 'No prior-period data' : 'Comparison unavailable'}</p> : (
-        <p className={`hospitality-metric-comparison type-caption! ${change >= 0 ? 'is-positive' : 'is-negative'} ${workspaceStyleHospitalityMetricComparison}`}>
-          {change >= 0 ? <ArrowUpRight size={15} /> : <ArrowDownRight size={15} />}
-          {Math.abs(change)}% <span>vs previous period</span>
-        </p>
-      )}
-      {note ? <small className={`hospitality-metric-note type-caption! ${workspaceStyleHospitalityMetricNote}`}>{note}</small> : null}
-    </article>
-  )
-}
+  const [operations, setOperations] = useState<OperationsData | null>(null)
+  const [view, setView] = useState<OverviewView>('orders')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
-function VisitorsChart({ values }: { values: HospitalityOverviewData['dailyVisits'] }) {
-  const max = Math.max(1, ...values.map((point) => point.count))
-  const points = values.map((point, index) => ({
-    ...point,
-    x: values.length < 2 ? 50 : 8 + (index / (values.length - 1)) * 84,
-    y: 90 - (point.count / max) * 76,
-  }))
-  const polyline = points.map((point) => `${point.x},${point.y}`).join(' ')
-  const hasData = values.some((point) => point.count > 0)
-  return (
-    <section className={`border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-overview-panel hospitality-visitors-panel ${workspaceStyleHospitalityOverviewPanel} ${workspaceStyleHospitalityVisitorsPanel}`}>
-      <header><div><h2 className="type-card-title!">Daily profile visits</h2></div></header>
-      {hasData ? <>
-        <div className={`hospitality-chart-wrap ${workspaceStyleHospitalityChartWrap}`}>
-          <svg viewBox="0 0 100 100" role="img" aria-label={`Daily profile visits: ${values.map((point) => `${point.date}, ${point.count}`).join('; ')}`} preserveAspectRatio="none">
-            {[20, 40, 60, 80].map((y) => <line key={y} x1="7" x2="94" y1={y} y2={y} className={`hospitality-chart-gridline text-(--manage-muted)! ${workspaceStyleHospitalityChartGridline}`} />)}
-            <polyline points={polyline} className={`hospitality-chart-line ${workspaceStyleHospitalityChartLine}`} />
-            {points.map((point) => <circle key={point.date} cx={point.x} cy={point.y} r="1.3" className={`hospitality-chart-point ${workspaceStyleHospitalityChartPoint}`}><title>{point.date}: {point.count} visits</title></circle>)}
-          </svg>
-        </div>
-        <div className={`hospitality-chart-labels type-caption! text-(--manage-muted)! ${workspaceStyleHospitalityChartLabels}`} aria-hidden="true">
-          {points.filter((_, index) => index === 0 || index === points.length - 1 || index % Math.ceil(points.length / 5) === 0).map((point) => (
-            <span key={point.date}>{new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date(`${point.date}T12:00:00`))}</span>
-          ))}
-        </div>
-      </> : <div className={`hospitality-chart-empty type-caption text-(--manage-muted)! ${workspaceStyleHospitalityChartEmpty}`}><span><ArrowUpRight size={21} /></span><strong className="type-supporting!">No activity yet</strong></div>}
-    </section>
-  )
-}
-
-function relativeDate(value: string) {
-  const elapsed = Math.max(0, Date.now() - new Date(value).getTime())
-  const hours = Math.floor(elapsed / 3600000)
-  if (hours < 1) return 'Just now'
-  if (hours < 24) return `${hours}h ago`
-  const days = Math.floor(hours / 24)
-  return days === 1 ? '1 day ago' : `${days} days ago`
-}
-
-function ShareQrDialog({ url, name, onClose, onDownloaded }: { url: string; name: string; onClose: () => void; onDownloaded: () => void }) {
-  const [image, setImage] = useState('')
-  const [message, setMessage] = useState('')
-  const closeButton = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    closeButton.current?.focus()
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        onClose()
-      }
-      if (event.key !== 'Tab') return
-      const dialog = closeButton.current?.closest<HTMLElement>('[role="dialog"]')
-      const focusable = dialog ? Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled)')) : []
-      if (!focusable.length) return
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
+  const loadOperations = useCallback(async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const response = await apiFetch<OperationsData>(`/api/organizations/${organizationId}/venue/orders/`)
+      setOperations(response)
+    } catch (reason) {
+      setError(displayError(reason))
+    } finally {
+      setLoading(false)
     }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [onClose])
+  }, [organizationId])
+
   useEffect(() => {
-    let active = true
-    void QRCode.toDataURL(url, { width: 280, margin: 2, color: { dark: '#102644', light: '#ffffff' } })
-      .then((result) => { if (active) setImage(result) })
-      .catch(() => { if (active) setMessage('Could not generate the QR code. Please try again.') })
-    return () => { active = false }
-  }, [url])
-  async function copyLink() {
-    try { await navigator.clipboard.writeText(url); setMessage('Profile link copied.') }
-    catch { setMessage('Copy is unavailable in this browser. You can select the profile link below.') }
-  }
+    void loadOperations()
+    const timer = window.setInterval(() => void loadOperations(), 30000)
+    return () => window.clearInterval(timer)
+  }, [loadOperations])
+
+  const summary = useMemo(() => {
+    const orders = operations?.orders ?? []
+    const todaysOrders = orders.filter((order) => isToday(order.createdAt) && !excludedStatuses.has(order.status))
+    const paidOrders = todaysOrders.filter((order) => order.paymentStatus === 'paid')
+    const sales = paidOrders.reduce((total, order) => total + Number(order.finalTotal || 0), 0)
+    const liveOrders = orders.filter((order) => activeStatuses.has(order.status))
+    const openBills = orders.filter((order) => !excludedStatuses.has(order.status) && order.paymentStatus !== 'paid').length
+    return {
+      todaysOrders,
+      sales,
+      average: paidOrders.length ? sales / paidOrders.length : 0,
+      liveOrders,
+      openBills,
+      ready: liveOrders.filter((order) => order.status === 'ready').length,
+      openTables: (operations?.tables ?? []).filter((table) => table.session).length,
+    }
+  }, [operations])
+
+  const ordersHref = organizationWorkspaceHref(organizationId, 'orders')
+  const topWaiterCall = operations?.waiterCalls?.[0]
+
   return (
-    <div className={`hospitality-qr-backdrop ${workspaceStyleHospitalityQrBackdrop}`} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
-      <section className={`hospitality-qr-dialog ${workspaceStyleHospitalityQrDialog}`} role="dialog" aria-modal="true" aria-labelledby="hospitality-qr-title">
-        <button ref={closeButton} className={`hospitality-qr-close ${workspaceStyleHospitalityQrClose}`} type="button" onClick={onClose} aria-label="Close QR code"><X size={19} /></button>
-        <h2 className="type-card-title!" id="hospitality-qr-title">Share {name}</h2>
-        {image ? <img className={`hospitality-qr-image ${workspaceStyleHospitalityQrImage}`} src={image} alt={`QR code for ${name} public profile`} /> : <div className={`hospitality-qr-image hospitality-qr-loading type-supporting! ${workspaceStyleHospitalityQrImage} ${workspaceStyleHospitalityQrLoading}`}>Preparing QR code…</div>}
-        <label className={`hospitality-qr-url type-label! [&_input]:type-supporting ${workspaceStyleHospitalityQrUrl}`}>Profile link<input readOnly value={url} onFocus={(event) => event.currentTarget.select()} /></label>
-        {message ? <p className={`hospitality-qr-message type-caption! ${workspaceStyleHospitalityQrMessage}`} role="status">{message}</p> : null}
-        <div className={`hospitality-qr-actions ${workspaceStyleHospitalityQrActions}`}>
-          <button type="button" className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} onClick={() => void copyLink()}><Clipboard size={15} />Copy link</button>
-          <a className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={image || undefined} download={`${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-profile-qr.png`} aria-disabled={!image} onClick={onDownloaded}><Download size={15} />Download QR</a>
+    <div className="grid min-w-0 gap-3 text-(--manage-ink)">
+      <header className="flex items-center justify-between gap-3">
+        <div>
+          <h2 className="m-0 type-card-title! text-(--manage-ink)!">{organizationName}</h2>
+          <p className="mt-1 mb-0 type-caption! text-(--manage-muted)!">Today&apos;s caf� operations</p>
+        </div>
+        <button type="button" onClick={() => void loadOperations()} disabled={loading} className="grid size-9 place-items-center rounded-lg border border-(--manage-line) bg-(--manage-surface) text-(--manage-muted) disabled:opacity-50" aria-label="Refresh overview">
+          <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
+        </button>
+      </header>
+
+      {error ? <div className="flex items-center justify-between gap-3 rounded-lg border border-danger-soft bg-danger-soft p-3 type-supporting! text-danger" role="alert">{error}<button type="button" className="type-label!" onClick={() => void loadOperations()}>Retry</button></div> : null}
+
+      <section className="grid gap-3 rounded-xl border border-(--manage-line) bg-(--manage-surface) p-4 md:grid-cols-[minmax(0,1.4fr)_minmax(260px,1fr)]">
+        <div className="min-w-0 md:border-r md:border-(--manage-line) md:pr-4">
+          <span className="type-supporting! text-(--manage-muted)!">Today&apos;s sales</span>
+          <strong className="mt-1 block text-2xl font-semibold tabular-nums text-(--manage-ink)">{money(summary.sales)}</strong>
+          <small className="mt-1 block type-caption! text-(--manage-muted)!">Paid orders today</small>
+        </div>
+        <div className="grid grid-cols-2 gap-3 border-t border-(--manage-line) pt-3 md:border-t-0 md:pt-0">
+          <div><strong className="block type-card-title! tabular-nums">{summary.todaysOrders.length}</strong><span className="type-caption! text-(--manage-muted)!">Orders</span></div>
+          <div><strong className="block type-card-title! tabular-nums">{money(summary.average)}</strong><span className="type-caption! text-(--manage-muted)!">Average order</span></div>
         </div>
       </section>
-    </div>
-  )
-}
 
-function QuickAction({ href, icon: Icon, title, onClick, className = '' }: { href?: string; icon: typeof Plus; title: string; onClick?: () => void; className?: string }) {
-  const content = <><span className="grid size-9 place-items-center rounded-full bg-[#e5f5ef] text-[#0b765e]"><Icon size={19} aria-hidden="true" /></span><span className="min-w-0 type-body">{title}</span><ChevronRight className="max-md:hidden" size={17} aria-hidden="true" /></>
-  const classes = `grid min-h-14 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl border border-current/15 px-3 py-2 text-left text-inherit no-underline hover:bg-black/5 dark:hover:bg-white/5 max-md:grid-cols-[auto_minmax(0,1fr)] ${className}`.trim()
-  return href ? <a className={classes} href={href}>{content}</a> : <button className={classes} type="button" onClick={onClick}>{content}</button>
-}
-
-export function HospitalityOverview({ organizationId, publicIdentifier, organizationName, days, onDaysChange, data, loading, error, onRetry }: {
-  organizationId: number; publicIdentifier: string; organizationName: string; days: number; onDaysChange: (days: number) => void
-  data: HospitalityOverviewData | null; loading: boolean; error: string; onRetry: () => void
-}) {
-  const [shareOpen, setShareOpen] = useState(false)
-  const qrStorageKey = `tap2connect:venue:${organizationId}:qr-downloaded`
-  const [qrDownloaded, setQrDownloaded] = useState(() => window.localStorage.getItem(qrStorageKey) === 'true')
-  const publicUrl = `${window.location.origin}/venue/${publicIdentifier}/`
-  const closeShareDialog = useCallback(() => setShareOpen(false), [])
-  const markQrDownloaded = useCallback(() => {
-    window.localStorage.setItem(qrStorageKey, 'true')
-    setQrDownloaded(true)
-  }, [qrStorageKey])
-  const checklist = data ? [
-    ...data.setup.slice(0, 2),
-    { key: 'qr', label: 'QR code downloaded and ready to test', complete: qrDownloaded },
-    ...data.setup.slice(2),
-  ] : []
-  const doneCount = checklist.filter((step) => step.complete).length
-  const progress = checklist.length ? Math.round((doneCount / checklist.length) * 100) : 0
-  const readyForCustomers = Boolean(data?.readiness.profileReady && data.readiness.menuItemCount > 0 && data.readiness.feedbackEnabled && qrDownloaded)
-  const incompleteSteps = checklist.filter((step) => !step.complete)
-  const hasLoyalty = Boolean(data?.enabledModules?.includes('loyalty') && data.loyaltyMetrics)
-  const stepActions: Record<string, { label: string; href?: string; onClick?: () => void }> = {
-    profile: { label: 'Complete profile', href: organizationWorkspaceHref(organizationId, 'profile') },
-    menu: { label: 'Add menu item', href: organizationWorkspaceHref(organizationId, 'menu', 'action=add-item') },
-    qr: { label: 'Download QR', onClick: () => setShareOpen(true) },
-    feedback: { label: 'Enable feedback', href: organizationWorkspaceHref(organizationId, 'profile') },
-  }
-
-  return (
-    <div className={`hospitality-overview ${workspaceStyleHospitalityOverview}`}>
-      <div className={`hospitality-overview-heading ${workspaceStyleHospitalityOverviewHeading}`}>
-        <div><h2 className="type-card-title! text-(--manage-ink)!">{organizationName}</h2></div>
-        <div className="[&>div]:mb-0">
-          <SearchFilters>
-            <FilterSelect label="Overview date range" value={String(days)} options={[[ '7', 'Last 7 days'], ['30', 'Last 30 days'], ['90', 'Last 90 days']]} onChange={(value) => onDaysChange(Number(value))} />
-          </SearchFilters>
+      <section>
+        <h2 className="mb-2 mt-0 type-label! text-(--manage-ink)!">Operations</h2>
+        <div className="grid grid-cols-3 overflow-hidden rounded-xl border border-(--manage-line) bg-(--manage-surface)">
+          <article className="flex min-w-0 items-center gap-2 border-r border-(--manage-line) p-3"><Store className="shrink-0 text-(--manage-accent)" size={18} /><span className="min-w-0"><strong className="block type-supporting! tabular-nums">{summary.openTables}/{operations?.tables.length ?? 0}</strong><small className="block truncate type-caption! text-(--manage-muted)!">Tables open</small></span></article>
+          <article className="flex min-w-0 items-center gap-2 border-r border-(--manage-line) p-3"><ReceiptText className="shrink-0 text-(--manage-accent)" size={18} /><span className="min-w-0"><strong className="block type-supporting! tabular-nums">{summary.openBills}</strong><small className="block truncate type-caption! text-(--manage-muted)!">Open bills</small></span></article>
+          <article className="flex min-w-0 items-center gap-2 p-3"><Utensils className="shrink-0 text-emerald-500" size={18} /><span className="min-w-0"><strong className="block type-supporting! tabular-nums">{summary.ready}</strong><small className="block truncate type-caption! text-(--manage-muted)!">Ready</small></span></article>
         </div>
-      </div>
-      {error ? <div className="flex items-center justify-between gap-3 rounded-md border border-danger-soft bg-danger-soft p-3 type-supporting! text-danger" role="alert">{error} <button className="type-label!" type="button" onClick={onRetry}>Retry</button></div> : null}
-      {data ? <>
-        <section className={`border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-readiness ${workspaceStyleHospitalityReadiness}`}>
-          <div><h2 className="type-card-title!">{readyForCustomers ? `${organizationName} is ready` : `Set up ${organizationName}`}</h2></div>
-          <div className={`hospitality-readiness-progress [&_span]:text-(--manage-ink)! [&_strong]:text-(--manage-ink)! ${workspaceStyleHospitalityReadinessProgress}`}><span>Pilot setup <strong className="type-caption!">{doneCount} of {checklist.length} complete</strong></span><i><b style={{ width: `${progress}%` }} /></i></div>
-          <div className={`hospitality-readiness-actions ${workspaceStyleHospitalityReadinessActions}`}>
-            {!readyForCustomers && !data.readiness.profileReady ? <a className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} href={organizationWorkspaceHref(organizationId, 'profile')}><Check size={15} />Complete profile</a> : null}
-            <button type="button" className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 type-label! text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} onClick={() => setShareOpen(true)}><QrCode size={15} />Share QR code</button>
-          </div>
-          {incompleteSteps.length ? <details className={`hospitality-mobile-setup-tasks border-(--manage-line)! [&_article]:border-(--manage-line)! [&>div]:border-(--manage-line)! [&_strong]:text-(--manage-ink)! ${workspaceStyleHospitalityMobileSetupTasks}`}><summary className="type-label!">View {incompleteSteps.length} setup {incompleteSteps.length === 1 ? 'task' : 'tasks'}<ChevronRight size={16} /></summary><div>{incompleteSteps.map((step) => {
-            const action = stepActions[step.key]
-            return <article key={step.key}><span className={`hospitality-setup-check ${workspaceStyleHospitalitySetupCheck}`} /><strong className="type-body!">{step.label}</strong>{action.href ? <a className="type-label!" href={action.href}>{action.label}<ChevronRight size={15} /></a> : <button className="type-label!" type="button" onClick={action.onClick}>{action.label}<ChevronRight size={15} /></button>}</article>
-          })}</div></details> : null}
-        </section>
-        <section className={`border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-attention-panel [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)! ${workspaceStyleHospitalityAttentionPanel}`}>
-          <header><div><h2 className="type-card-title!">{incompleteSteps.length ? 'Needs attention' : 'Setup complete'}</h2></div></header>
-          {incompleteSteps.length ? <div className={`hospitality-attention-list ${workspaceStyleHospitalityAttentionList}`}>{incompleteSteps.map((step) => {
-            const action = stepActions[step.key]
-            return <article key={step.key}><span className={`hospitality-setup-check ${workspaceStyleHospitalitySetupCheck}`} aria-label="Incomplete" /><div><strong className="type-body!">{step.label}</strong></div>{action.href ? <a className="type-label!" href={action.href}>{action.label}<ChevronRight size={15} /></a> : <button className="type-label!" type="button" onClick={action.onClick}>{action.label}<ChevronRight size={15} /></button>}</article>
-          })}</div> : <div className={`hospitality-attention-complete type-body! ${workspaceStyleHospitalityAttentionComplete}`}><Check size={17} />No setup blockers. You can begin the café pilot.</div>}
-        </section>
-        <section className={`border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-activity-summary [&_article]:border-(--manage-line)! max-[960px]:border-transparent! max-[960px]:bg-transparent! max-[960px]:[&_article]:bg-(--manage-surface)! ${loading ? ' is-refreshing' : ''} ${workspaceStyleHospitalityActivitySummary}`} aria-busy={loading}>
-          <header><div><h2 className="type-card-title!">Customer activity</h2></div></header>
-          <div className={`hospitality-activity-metrics hospitality-activity-metrics--desktop ${workspaceStyleHospitalityActivityMetricsDesktop}`}>{metricDetails.map(({ key, label, icon: Icon }) => <article key={key}><Icon size={19} /><span><small className="type-supporting!">{label}</small><strong className="type-card-title! tabular-nums text-(--manage-ink)!">{data.metrics[key].toLocaleString()}</strong><em className="type-caption! not-italic">Last {days} days</em></span></article>)}</div>
-          <div className={`hospitality-activity-metrics hospitality-activity-metrics--mobile ${workspaceStyleHospitalityActivityMetricsMobile}`}>{(hasLoyalty ? [
-            { key: 'profileViews', label: 'Profile views', icon: Eye, value: data.metrics.profileViews },
-            { key: 'menuOpens', label: 'Menu opens', icon: Utensils, value: data.metrics.menuOpens },
-            { key: 'activeMembers', label: 'Active members', icon: Users, value: data.loyaltyMetrics!.activeMembers },
-            { key: 'loyaltyActivity', label: 'Loyalty activity', icon: QrCode, value: data.loyaltyMetrics!.activityCount },
-          ] : metricDetails.map(({ key, label, icon }) => ({ key, label, icon, value: data.metrics[key] }))).map(({ key, label, icon: Icon, value }) => <article key={key}><Icon size={19} /><span><small className="type-supporting!">{label}</small><strong className="type-card-title! tabular-nums text-(--manage-ink)!">{value.toLocaleString()}</strong><em className="type-caption! not-italic text-(--manage-muted)!">{key === 'activeMembers' ? 'Current total' : `Last ${days} days`}</em></span></article>)}</div>
-        </section>
-        <div className={`hospitality-overview-grid ${workspaceStyleHospitalityOverviewGrid}`}>
-          <VisitorsChart values={data.dailyVisits} />
-          <section className={`border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-overview-panel hospitality-recent-feedback ${workspaceStyleHospitalityOverviewPanel} ${workspaceStyleHospitalityRecentFeedback}`}>
-            <header><div><h2 className="type-card-title!">Recent feedback</h2></div><a className="type-label!" href={organizationWorkspaceHref(organizationId, 'feedback')}>View all</a></header>
-            {data.recentFeedback.length ? <div className={`hospitality-feedback-list ${workspaceStyleHospitalityFeedbackList}`}>{data.recentFeedback.map((entry) => <article key={entry.id}>
-              <div className={`hospitality-feedback-rating type-supporting! ${workspaceStyleHospitalityFeedbackRating}`} aria-label={`${entry.rating} out of 5 stars`}>{'★'.repeat(entry.rating)}<span>{'★'.repeat(5 - entry.rating)}</span></div>
-              <div className={`hospitality-feedback-copy ${workspaceStyleHospitalityFeedbackCopy}`}><strong className="type-supporting!">Anonymous customer <time className="type-caption!" dateTime={entry.created_at}>{relativeDate(entry.created_at)}</time></strong><p className="type-supporting!">{entry.comment || 'Rating only; no comment provided.'}</p></div>
-              <span className={`hospitality-feedback-status type-caption! is-${entry.status} ${workspaceStyleHospitalityFeedbackStatus}`}>{entry.status}</span>
-            </article>)}</div> : <div className={`hospitality-overview-empty type-caption text-(--manage-muted)! ${workspaceStyleHospitalityOverviewEmpty}`}>No feedback yet.</div>}
-          </section>
-          <section className={`border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! shadow-none! [&_h2]:text-(--manage-ink)! hospitality-overview-panel hospitality-quick-panel ${workspaceStyleHospitalityOverviewPanel} ${workspaceStyleHospitalityQuickPanel}`}>
-            <header><div><h2 className="type-card-title!">Quick actions</h2></div></header>
-            <div className={`hospitality-quick-list ${workspaceStyleHospitalityQuickList}`}>
-              {hasLoyalty ? <QuickAction className={`hospitality-quick-action--mobile ${workspaceStyleHospitalityQuickActionMobile}`} href={organizationWorkspaceHref(organizationId, 'members', 'scan=1')} icon={QrCode} title="Scan member" /> : null}
-              <QuickAction href={organizationWorkspaceHref(organizationId, 'menu', 'action=add-item')} icon={Plus} title="Add menu item" />
-              <QuickAction href={organizationWorkspaceHref(organizationId, 'profile')} icon={Store} title="Edit profile" />
-              <QuickAction className={`hospitality-quick-action--desktop ${workspaceStyleHospitalityQuickActionDesktop}`} href={organizationWorkspaceHref(organizationId, 'staff')} icon={QrCode} title="QR & NFC touchpoints" />
-              <QuickAction icon={QrCode} title="Share or download QR" onClick={() => setShareOpen(true)} />
-            </div>
-          </section>
-        </div>
-      </> : null}
-      {shareOpen ? <ShareQrDialog url={publicUrl} name={organizationName} onClose={closeShareDialog} onDownloaded={markQrDownloaded} /> : null}
+      </section>
+
+      {topWaiterCall ? <section>
+        <h2 className="mb-2 mt-0 type-label! text-(--manage-ink)!">Needs attention</h2>
+        <a href={ordersHref} className="grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 rounded-xl border border-amber-500/70 bg-amber-500/10 px-3 text-inherit no-underline">
+          <BellRing className="text-amber-500" size={18} /><span className="truncate type-supporting! font-medium">{topWaiterCall.table} requested a waiter{topWaiterCall.note ? ` � ${topWaiterCall.note}` : ''}</span><time className="type-caption! text-(--manage-muted)!" dateTime={topWaiterCall.createdAt}>{minutesAgo(topWaiterCall.createdAt)}</time><ChevronRight size={17} />
+        </a>
+      </section> : null}
+
+      <section className="overflow-hidden rounded-xl border border-(--manage-line) bg-(--manage-surface)">
+        <nav className="grid grid-cols-2 border-b border-(--manage-line) p-1" aria-label="Overview details">
+          <button type="button" onClick={() => setView('orders')} className={`min-h-10 rounded-lg border-0 type-label! ${view === 'orders' ? 'bg-(--manage-accent) text-white' : 'bg-transparent text-(--manage-muted)'}`}>Live orders <span className="ml-1 tabular-nums">{summary.liveOrders.length}</span></button>
+          <button type="button" onClick={() => setView('tables')} className={`min-h-10 rounded-lg border-0 type-label! ${view === 'tables' ? 'bg-(--manage-accent) text-white' : 'bg-transparent text-(--manage-muted)'}`}>Tables <span className="ml-1 tabular-nums">{summary.openTables}/{operations?.tables.length ?? 0}</span></button>
+        </nav>
+
+        {view === 'orders' ? <div className="divide-y divide-(--manage-line)">
+          {summary.liveOrders.slice(0, 4).map((order) => <a key={order.id} href={ordersHref} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 p-3 text-inherit no-underline hover:bg-black/3 dark:hover:bg-white/3">
+            <div className="min-w-0"><strong className="block truncate type-supporting!">#{order.number} � {order.table || 'Takeaway'}</strong><span className="mt-1 flex items-center gap-2 type-caption! text-(--manage-muted)!"><Clock3 size={14} />{minutesAgo(order.createdAt)} <span>�</span> {order.items.reduce((count, item) => count + item.quantity, 0)} items</span></div>
+            <div className="text-right"><strong className="block type-supporting! tabular-nums">{money(Number(order.finalTotal || 0))}</strong><span className={`mt-1 inline-block rounded-full px-2 py-1 type-caption! ${order.status === 'ready' ? 'bg-emerald-500/15 text-emerald-500' : order.status === 'new' ? 'bg-amber-500/15 text-amber-500' : 'bg-blue-500/15 text-blue-500'}`}>{statusLabels[order.status] ?? order.status}</span></div>
+          </a>)}
+          {!summary.liveOrders.length ? <div className="grid min-h-28 place-items-center p-4 text-center type-supporting! text-(--manage-muted)!">No active orders right now.</div> : null}
+        </div> : <div className="divide-y divide-(--manage-line)">
+          {(operations?.tables ?? []).slice(0, 6).map((table) => <a key={table.id} href={ordersHref} className="flex min-h-14 items-center justify-between gap-3 px-3 text-inherit no-underline hover:bg-black/3 dark:hover:bg-white/3"><strong className="type-supporting!">{table.name}</strong><span className={`rounded-full px-2 py-1 type-caption! ${table.session ? 'bg-blue-500/15 text-blue-500' : 'bg-emerald-500/15 text-emerald-500'}`}>{table.session ? 'Open' : 'Available'}</span></a>)}
+          {!operations?.tables.length ? <div className="grid min-h-28 place-items-center p-4 text-center type-supporting! text-(--manage-muted)!">No tables have been created.</div> : null}
+        </div>}
+
+        <footer className="flex items-center justify-between gap-3 border-t border-(--manage-line) p-3">
+          <a href={ordersHref} className="inline-flex items-center gap-1 type-label! text-(--manage-accent) no-underline">View all {view}<ChevronRight size={16} /></a>
+          <a href={ordersHref} className="inline-flex min-h-9 items-center gap-2 rounded-lg bg-(--manage-accent) px-3 type-label! text-white no-underline"><Plus size={16} />Take order</a>
+        </footer>
+      </section>
     </div>
   )
 }
