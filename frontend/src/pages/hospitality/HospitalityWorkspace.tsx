@@ -203,7 +203,7 @@ type PublicTableOrder = {
 };
 
 const publicTableOrderStatus: Record<string, { label: string; detail: string }> = {
-  new: { label: "Awaiting confirmation", detail: "Your café team is checking your order." },
+  new: { label: "Awaiting confirmation", detail: "Your caf� team is checking your order." },
   accepted: { label: "Confirmed", detail: "Your order has been received by the kitchen." },
   preparing: { label: "Preparing", detail: "Your food is being prepared." },
   ready: { label: "Ready to serve", detail: "Your order is ready and will be brought to your table." },
@@ -489,7 +489,7 @@ function HospitalityMobileNav({ organizationId, section, navigation, moreOpen, o
       })}
       <button className={moreIsActive ? 'is-active' : ''} type="button" aria-label="More navigation options" aria-expanded={moreOpen} onClick={() => onMoreOpenChange(!moreOpen)}><MoreHorizontal size={21} /><span>More</span></button>
     </nav>
-    {moreOpen ? <section className={`hospitality-mobile-more-sheet ${workspaceStyleHospitalityMobileMoreSheet}`} role="dialog" aria-modal="true" aria-label="More workspace sections"><header><strong>More</strong><button type="button" onClick={() => onMoreOpenChange(false)} aria-label="Close more navigation"><X size={18} /></button></header><div>{moreItems.map((item) => { const Icon = item.icon; return <a key={item.href} className={item.active ? 'is-active' : ''} href={item.href} onClick={() => onMoreOpenChange(false)}><Icon size={19} /><span>{item.label}</span><ChevronRight size={17} /></a> })}<a href={organizationWorkspaceHref(organizationId, 'support')} onClick={() => onMoreOpenChange(false)}><Headphones size={19} /><span>Support</span><ChevronRight size={17} /></a><button className="hospitality-mobile-more-action" type="button" onClick={onToggleTheme}>{darkTheme ? <Sun size={19} /> : <Moon size={19} />}<span>{darkTheme ? 'Light theme' : 'Dark theme'}</span><ChevronRight size={17} /></button><button className="hospitality-mobile-more-action is-sign-out" type="button" onClick={onSignOut} disabled={isSigningOut}><LogOut size={19} /><span>{isSigningOut ? 'Signing out…' : 'Sign out'}</span><ChevronRight size={17} /></button></div></section> : null}
+    {moreOpen ? <section className={`hospitality-mobile-more-sheet ${workspaceStyleHospitalityMobileMoreSheet}`} role="dialog" aria-modal="true" aria-label="More workspace sections"><header><strong>More</strong><button type="button" onClick={() => onMoreOpenChange(false)} aria-label="Close more navigation"><X size={18} /></button></header><div>{moreItems.map((item) => { const Icon = item.icon; return <a key={item.href} className={item.active ? 'is-active' : ''} href={item.href} onClick={() => onMoreOpenChange(false)}><Icon size={19} /><span>{item.label}</span><ChevronRight size={17} /></a> })}<a href={organizationWorkspaceHref(organizationId, 'support')} onClick={() => onMoreOpenChange(false)}><Headphones size={19} /><span>Support</span><ChevronRight size={17} /></a><button className="hospitality-mobile-more-action" type="button" onClick={onToggleTheme}>{darkTheme ? <Sun size={19} /> : <Moon size={19} />}<span>{darkTheme ? 'Light theme' : 'Dark theme'}</span><ChevronRight size={17} /></button><button className="hospitality-mobile-more-action is-sign-out" type="button" onClick={onSignOut} disabled={isSigningOut}><LogOut size={19} /><span>{isSigningOut ? 'Signing out.' : 'Sign out'}</span><ChevronRight size={17} /></button></div></section> : null}
   </>;
 }
 
@@ -987,7 +987,7 @@ export function HospitalityMenuManager({
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search menu items…"
+              placeholder="Search menu items."
             />
           </label>
           <SelectInput
@@ -1189,7 +1189,7 @@ export function HospitalityMenuManager({
                       <strong>Offer settings</strong>
                       <small>Add discount or special offer for this item</small>
                     </span>
-                    <b>{offerSettingsOpen ? "−" : "+"}</b>
+                    <b>{offerSettingsOpen ? "-" : "+"}</b>
                   </button>
                   {offerSettingsOpen ? (
                     <div>
@@ -1241,7 +1241,7 @@ export function HospitalityMenuManager({
                   className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}
                   disabled={saving}
                 >
-                  {saving ? "Saving…" : "Save item"}
+                  {saving ? "Saving." : "Save item"}
                 </button>
               </footer>
             </form>
@@ -1280,13 +1280,23 @@ function HospitalityAdminPanel() {
 
   const load = useCallback(async () => {
     try {
-      const settingsPayload = await apiFetch<{ shell: HospitalityShell }>(
-        `/api/organizations/${id}/venue/settings/`,
-      );
+      const [settingsPayload, payload] = await Promise.all([
+        apiFetch<{ shell: HospitalityShell }>(
+          `/api/organizations/${id}/venue/settings/`,
+          { signal: AbortSignal.timeout(15000) },
+        ),
+        apiFetch<Venue>(
+          `/api/organizations/${id}/venue/`,
+          { signal: AbortSignal.timeout(15000) },
+        ),
+      ]);
+      setShell(settingsPayload.shell);
+      setVenue(payload);
+      setOrganizationContact({ address: "", phone: "", email: "", website: "", mapUrl: "" });
+
       const canReadMenu = settingsPayload.shell.capabilities.includes("menu");
       const canReadFeedback = settingsPayload.shell.capabilities.includes("feedback");
-      const [payload, categories, items, feedbackPayload] = await Promise.all([
-        apiFetch<Venue>(`/api/organizations/${id}/venue/`),
+      const [categories, items, feedbackPayload] = await Promise.all([
         canReadMenu
           ? apiFetch<{ categories: Category[] }>(`/api/organizations/${id}/venue/menu/categories/`)
           : Promise.resolve({ categories: [] }),
@@ -1305,21 +1315,19 @@ function HospitalityAdminPanel() {
             entry,
           ]);
       });
-      setVenue({
-        ...payload,
+      setVenue((current) => current ? {
+        ...current,
         categories: categories.categories.map((entry) => ({
           ...entry,
           items: byCategory.get(entry.id || 0) || [],
         })),
-      });
+      } : current);
       setItem((current) =>
         current.category_id || !categories.categories[0]?.id
           ? current
           : { ...current, category_id: String(categories.categories[0].id) },
       );
       setFeedback(feedbackPayload.feedback);
-      setOrganizationContact({ address: "", phone: "", email: "", website: "", mapUrl: "" });
-      setShell(settingsPayload.shell);
     } catch (reason) {
       setError(displayError(reason));
     }
@@ -1514,7 +1522,7 @@ function HospitalityAdminPanel() {
     return error ? (
       <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm" role="alert">{error}</div>
     ) : (
-      <div className="route-loading-screen"><BrandLoader label="Connecting…" /></div>
+      <div className="route-loading-screen"><BrandLoader label="Connecting." /></div>
     );
   const updateVenue = (field: keyof Venue["venue"], value: string) =>
     setVenue({ ...venue, venue: { ...venue.venue, [field]: value } });
@@ -1576,7 +1584,7 @@ function HospitalityAdminPanel() {
                       onChange={(e) => updateVenue("type", e.target.value)}
                     >
                       <option value="hotel">Hotel</option>
-                      <option value="cafe">Café</option>
+                      <option value="cafe">Caf�</option>
                       <option value="restaurant">Restaurant</option>
                       <option value="bar">Bar</option>
                       <option value="other">Other</option>
@@ -1598,7 +1606,7 @@ function HospitalityAdminPanel() {
                   <Field label="Reservation link">
                     <TextInput type="url" value={venue!.venue.reservationUrl} onChange={(e) => updateVenue("reservationUrl", e.target.value)} placeholder="Booking or reservation page" />
                   </Field>
-                  <Field label="Opening hours" wide hint="For example: Sun–Fri, 8:00 AM–8:00 PM · Saturday, 10:00 AM–6:00 PM">
+                  <Field label="Opening hours" wide hint="For example: Sun-Fri, 8:00 AM-8:00 PM � Saturday, 10:00 AM-6:00 PM">
                     <TextArea value={venue!.venue.openingHours} onChange={(e) => updateVenue("openingHours", e.target.value)} placeholder="Add opening hours customers can see" />
                   </Field>
                   <Field label="About photo / logo">
@@ -1637,7 +1645,7 @@ function HospitalityAdminPanel() {
                 </label>
                 <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`} disabled={profileSaving}>
                   <Save size={14} />
-                  {profileSaving ? "Saving…" : "Save profile"}
+                  {profileSaving ? "Saving." : "Save profile"}
                 </button>
                 {profileSaved ? <small className={`hospitality-profile-saved ${workspaceStyleHospitalityProfileSaved}`} role="status">Profile saved successfully.</small> : null}
               </FormSection>
@@ -1703,7 +1711,7 @@ function HospitalityAdminPanel() {
                   <TextInput
                     value={categoryName}
                     onChange={(e) => setCategoryName(e.target.value)}
-                    placeholder="Breakfast, Rooms, Drinks…"
+                    placeholder="Breakfast, Rooms, Drinks."
                   />
                   <button className={`manage-button  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}>
                     <Plus size={14} />
@@ -1722,7 +1730,7 @@ function HospitalityAdminPanel() {
             </section>
             <FormSection
               title="Add a menu item"
-              description="Add a picture, description, price, offer, or today’s special label."
+              description="Add a picture, description, price, offer, or today's special label."
             >
               <form onSubmit={addItem} className={formGridClass}>
                 <Field label="Choose category" wide>
@@ -1830,7 +1838,7 @@ function HospitalityAdminPanel() {
                         setItem({ ...item, is_today_special: e.target.checked })
                       }
                     />
-                    Today’s special
+                    Today's special
                   </label>
                 </div>
                 <button className={`manage-button is-primary  inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60 ${workspaceStyleManageButton}`}>
@@ -1861,7 +1869,7 @@ function HospitalityAdminPanel() {
                         <small>
                           {entry.is_offer
                             ? entry.offer_label || "Offer"
-                            : "Today’s special"}
+                            : "Today's special"}
                         </small>
                       ) : null}
                     </section>
@@ -1874,16 +1882,16 @@ function HospitalityAdminPanel() {
           <section className={`hospitality-feedback-admin ${workspaceStyleHospitalityFeedbackAdmin}`}>
             <div className={`hospitality-feedback-summary ${workspaceStyleHospitalityFeedbackSummary}`}>
               <strong>{venue.rating.average.toFixed(1)}</strong>
-              <span>out of 5 · {venue.rating.count} public ratings</span>
+              <span>out of 5 � {venue.rating.count} public ratings</span>
             </div>
             {feedback.length ? (
               feedback.map((entry) => (
                 <article className={`hospitality-feedback-card ${workspaceStyleHospitalityFeedbackCard}`} key={entry.id}>
                   <div>
                     <strong>
-                      {"★".repeat(entry.rating)}
+                      {"?".repeat(entry.rating)}
                       <span className={`muted-stars ${workspaceStyleMutedStars}`}>
-                        {"★".repeat(5 - entry.rating)}
+                        {"?".repeat(5 - entry.rating)}
                       </span>
                     </strong>
                     <small>{new Date(entry.created_at).toLocaleString()}</small>
@@ -1928,7 +1936,7 @@ function openingScheduleRows(schedule: Venue["venue"]["openingSchedule"]) {
     const day = schedule?.[key];
     const value = !day || day.closed || !day.intervals.length
       ? "Closed"
-      : day.intervals.map((interval) => `${interval.start}–${interval.end}`).join(", ");
+      : day.intervals.map((interval) => `${interval.start}-${interval.end}`).join(", ");
     return { label, value };
   });
 }
@@ -1949,19 +1957,19 @@ function CafeLoyaltyPanel({ programName, programType, stampGoal, pointsToReward,
 }
 
 const loyaltyPhoneCountries = [
-  { id: "NP", flag: "🇳🇵", label: "Nepal", prefix: "+977", placeholder: "9812345678" },
-  { id: "IN", flag: "🇮🇳", label: "India", prefix: "+91", placeholder: "9876543210" },
-  { id: "BD", flag: "🇧🇩", label: "Bangladesh", prefix: "+880", placeholder: "1712345678" },
-  { id: "BT", flag: "🇧🇹", label: "Bhutan", prefix: "+975", placeholder: "17123456" },
-  { id: "AE", flag: "🇦🇪", label: "United Arab Emirates", prefix: "+971", placeholder: "501234567" },
-  { id: "QA", flag: "🇶🇦", label: "Qatar", prefix: "+974", placeholder: "33123456" },
-  { id: "SA", flag: "🇸🇦", label: "Saudi Arabia", prefix: "+966", placeholder: "501234567" },
-  { id: "GB", flag: "🇬🇧", label: "United Kingdom", prefix: "+44", placeholder: "7700900123" },
-  { id: "US", flag: "🇺🇸", label: "United States / Canada", prefix: "+1", placeholder: "4155550123" },
-  { id: "AU", flag: "🇦🇺", label: "Australia", prefix: "+61", placeholder: "412345678" },
-  { id: "SG", flag: "🇸🇬", label: "Singapore", prefix: "+65", placeholder: "81234567" },
-  { id: "MY", flag: "🇲🇾", label: "Malaysia", prefix: "+60", placeholder: "123456789" },
-  { id: "OTHER", flag: "🌐", label: "Other country", prefix: "", placeholder: "+14155550123" },
+  { id: "NP", flag: "????", label: "Nepal", prefix: "+977", placeholder: "9812345678" },
+  { id: "IN", flag: "????", label: "India", prefix: "+91", placeholder: "9876543210" },
+  { id: "BD", flag: "????", label: "Bangladesh", prefix: "+880", placeholder: "1712345678" },
+  { id: "BT", flag: "????", label: "Bhutan", prefix: "+975", placeholder: "17123456" },
+  { id: "AE", flag: "????", label: "United Arab Emirates", prefix: "+971", placeholder: "501234567" },
+  { id: "QA", flag: "????", label: "Qatar", prefix: "+974", placeholder: "33123456" },
+  { id: "SA", flag: "????", label: "Saudi Arabia", prefix: "+966", placeholder: "501234567" },
+  { id: "GB", flag: "????", label: "United Kingdom", prefix: "+44", placeholder: "7700900123" },
+  { id: "US", flag: "????", label: "United States / Canada", prefix: "+1", placeholder: "4155550123" },
+  { id: "AU", flag: "????", label: "Australia", prefix: "+61", placeholder: "412345678" },
+  { id: "SG", flag: "????", label: "Singapore", prefix: "+65", placeholder: "81234567" },
+  { id: "MY", flag: "????", label: "Malaysia", prefix: "+60", placeholder: "123456789" },
+  { id: "OTHER", flag: "??", label: "Other country", prefix: "", placeholder: "+14155550123" },
 ] as const;
 
 function CafeLoyaltySheet({
@@ -2018,7 +2026,7 @@ function CafeLoyaltySheet({
             <input className="min-h-12 w-full border-0 px-3 [color:var(--cafe-ink)]" autoFocus value={phone} onChange={(event) => onPhoneChange(event.target.value)} type="tel" inputMode="tel" autoComplete="tel-national" placeholder={country.placeholder} required />
           </span>
         </label>
-        <button className="min-h-10 rounded-[10px] border-0 bg-[var(--cafe-brand)] px-3 type-label text-white" type="submit" disabled={joining}>{joining ? "Opening your card…" : "Continue"}</button>
+        <button className="min-h-10 rounded-[10px] border-0 bg-[var(--cafe-brand)] px-3 type-label text-white" type="submit" disabled={joining}>{joining ? "Opening your card." : "Continue"}</button>
         <Text as="small" variant="caption" className="text-center">Already a member? Enter the same number to open your card.</Text>
         {message ? <Text as="p" variant="label" role="status" className="text-center [color:var(--cafe-brand)]">{message}</Text> : null}
       </form> : <div className="grid gap-3.5">
@@ -2027,7 +2035,7 @@ function CafeLoyaltySheet({
         <div className="grid gap-1 border-t border-[var(--cafe-line)] pt-3.5"><Text as="small" variant="caption" className="uppercase">Member ID</Text><Text as="span" variant="label" className="[overflow-wrap:anywhere]">{activeMembership.memberId}</Text></div>
         <Text as="p" variant="supporting">Show this card at {cafeName} to collect {programType === 'stamps' ? 'a stamp' : programType === 'points' ? 'points' : 'rewards'}.</Text>
         <div className="grid grid-cols-[116px_minmax(0,1fr)] items-center gap-3 border-t border-[var(--cafe-line)] pt-3.5 max-[380px]:grid-cols-[102px_minmax(0,1fr)] max-[380px]:gap-2.5">
-          <div className="grid size-[116px] place-items-center overflow-hidden rounded-xl border border-[#e2d7c8] bg-white text-center type-caption [color:var(--cafe-muted)] max-[380px]:size-[102px]">{qrImage ? <img className="size-full object-contain" src={qrImage} alt={`Rewards QR code for ${activeMembership.memberId}`} /> : <span>Preparing QR…</span>}</div>
+          <div className="grid size-[116px] place-items-center overflow-hidden rounded-xl border border-[#e2d7c8] bg-white text-center type-caption [color:var(--cafe-muted)] max-[380px]:size-[102px]">{qrImage ? <img className="size-full object-contain" src={qrImage} alt={`Rewards QR code for ${activeMembership.memberId}`} /> : <span>Preparing QR.</span>}</div>
           <div className="grid gap-2">
             <Text as="p" variant="supporting">Scan at {cafeName} to collect {programType === 'stamps' ? 'a stamp' : programType === 'points' ? 'points' : 'rewards'}.</Text>
             <button className="flex min-h-9 items-center justify-center gap-2 rounded-[9px] border border-black bg-black px-2 type-label text-white disabled:cursor-not-allowed" type="button" disabled title="Wallet pass setup is coming next"><FaApple aria-hidden="true" /> Add to Apple Wallet</button>
@@ -2045,7 +2053,7 @@ export function PublicHospitalityProfile() {
     window.location.pathname.match(/^\/venue\/([^/]+)/)?.[1] || "";
   const publicParams = new URLSearchParams(window.location.search);
   // Older printed table QRs used `table`; current QRs use the common tracked
-  // `source` parameter. Accept both so a café never has to reprint a table code.
+  // `source` parameter. Accept both so a caf� never has to reprint a table code.
   const touchpointSource = publicParams.get("source") || publicParams.get("table") || "public_profile";
   const entryChannel = publicParams.get("entry") || "";
   const dashboardPreview = publicParams.get("preview") === "dashboard" ? "dashboard" : "";
@@ -2197,7 +2205,7 @@ export function PublicHospitalityProfile() {
   }, [identifier, setLoyaltyMembership, venue?.loyalty?.enabled]);
   if (!venue)
     return (
-      <main className={`hospitality-public-state ${workspaceStyleHospitalityPublicState}`}>{loadError ? "This café profile could not be loaded. Please refresh to try again." : "Loading café profile…"}</main>
+      <main className={`hospitality-public-state ${workspaceStyleHospitalityPublicState}`}>{loadError ? "This caf� profile could not be loaded. Please refresh to try again." : "Loading caf� profile."}</main>
     );
   async function submitFeedback(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -2232,7 +2240,7 @@ export function PublicHospitalityProfile() {
       });
       setLoyaltyMembership(response.membership);
       window.localStorage.setItem(`tap2connect:loyalty:${identifier}`, response.membership.memberId);
-      setLoyaltyMessage(response.created ? "Your rewards card is ready." : "Welcome back — your rewards card is ready.");
+      setLoyaltyMessage(response.created ? "Your rewards card is ready." : "Welcome back - your rewards card is ready.");
       setLoyaltySheet("card");
     } catch (reason) {
       setLoyaltyMessage(displayError(reason));
@@ -2265,7 +2273,7 @@ export function PublicHospitalityProfile() {
   const today = new Intl.DateTimeFormat('en-US', { weekday: 'long', timeZone: 'Asia/Kathmandu' }).format(new Date()).toLowerCase();
   const todaySchedule = venue.venue.openingSchedule?.[today];
   const todayHours = todaySchedule
-    ? (todaySchedule.closed || !todaySchedule.intervals.length ? 'Closed today' : todaySchedule.intervals.map((interval) => `${interval.start}–${interval.end}`).join(', '))
+    ? (todaySchedule.closed || !todaySchedule.intervals.length ? 'Closed today' : todaySchedule.intervals.map((interval) => `${interval.start}-${interval.end}`).join(', '))
     : venue.venue.openingHours || 'View weekly hours';
   const todayLabel = todaySchedule ? (todaySchedule.closed || !todaySchedule.intervals.length ? 'Closed today' : 'Open today') : 'Hours';
   const hoursStatusClass = todaySchedule ? (todaySchedule.closed || !todaySchedule.intervals.length ? 'is-closed' : 'is-open') : 'is-neutral';
@@ -2311,11 +2319,11 @@ export function PublicHospitalityProfile() {
     <main className={`mx-auto my-[18px] min-h-screen w-full max-w-[560px] rounded-[26px] border border-[var(--cafe-line)] bg-[#fffdf8] [color:var(--cafe-ink)] [--cafe-ink:#34160d] [--cafe-muted:#6d7180] [--cafe-line:#e8e1d7] shadow-[0_12px_45px_#38201612] max-[560px]:my-0 max-[560px]:min-h-dvh max-[560px]:rounded-none max-[560px]:border-0 max-[560px]:shadow-none [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#bd8445] ${activeTab === "menu" ? "max-[520px]:pb-[78px]" : ""}`} style={{ "--cafe-brand": /^#[0-9a-f]{6}$/i.test(venue.venue.primaryColor) ? venue.venue.primaryColor : "#3e5948" } as CSSProperties}>
       <header className="relative pb-2 text-left">
         <div className="absolute inset-x-5 top-5 z-[2] flex justify-between max-[560px]:inset-x-[17px] max-[560px]:top-[17px]">
-          <button className="grid size-[46px] place-items-center rounded-full border-0 bg-[#fffdfa] [color:var(--cafe-ink)] shadow-[0_8px_24px_#32170d26] max-[560px]:size-[42px]" type="button" aria-label="Back to café home" onClick={() => { setActiveTab("home"); setSelectedCategory(null); }}><ArrowLeft size={24} /></button>
-          <span className="flex gap-2">{tableAccessGranted ? <button className="relative grid size-[46px] place-items-center rounded-full border-0 bg-[#fffdfa] [color:var(--cafe-ink)] shadow-[0_8px_24px_#32170d26] max-[560px]:size-[42px]" type="button" aria-label="View order" onClick={() => setCartOpen(true)}><ShoppingCart size={24} /><Text as="span" variant="label" className="absolute -right-[7px] -top-[7px] grid size-[23px] place-items-center rounded-full border-2 border-white bg-[#1261d8] text-white">{orderItems.reduce((total, item) => total + item.quantity, 0)}</Text></button> : null}<button className="grid size-[46px] place-items-center rounded-full border-0 bg-[#fffdfa] [color:var(--cafe-ink)] shadow-[0_8px_24px_#32170d26] max-[560px]:size-[42px]" type="button" aria-label="Share café profile" onClick={() => void shareProfile()}><Share2 size={24} /></button></span>
+          <button className="grid size-[46px] place-items-center rounded-full border-0 bg-[#fffdfa] [color:var(--cafe-ink)] shadow-[0_8px_24px_#32170d26] max-[560px]:size-[42px]" type="button" aria-label="Back to caf� home" onClick={() => { setActiveTab("home"); setSelectedCategory(null); }}><ArrowLeft size={24} /></button>
+          <span className="flex gap-2">{tableAccessGranted ? <button className="relative grid size-[46px] place-items-center rounded-full border-0 bg-[#fffdfa] [color:var(--cafe-ink)] shadow-[0_8px_24px_#32170d26] max-[560px]:size-[42px]" type="button" aria-label="View order" onClick={() => setCartOpen(true)}><ShoppingCart size={24} /><Text as="span" variant="label" className="absolute -right-[7px] -top-[7px] grid size-[23px] place-items-center rounded-full border-2 border-white bg-[#1261d8] text-white">{orderItems.reduce((total, item) => total + item.quantity, 0)}</Text></button> : null}<button className="grid size-[46px] place-items-center rounded-full border-0 bg-[#fffdfa] [color:var(--cafe-ink)] shadow-[0_8px_24px_#32170d26] max-[560px]:size-[42px]" type="button" aria-label="Share caf� profile" onClick={() => void shareProfile()}><Share2 size={24} /></button></span>
         </div>
         {shareMessage ? <Text as="p" variant="caption" role="status" className="absolute right-4 top-[68px] z-[3] rounded-lg bg-white px-3 py-2">{shareMessage}</Text> : null}
-        {hasCover ? <img className="block h-[250px] w-full object-cover [border-radius:0_0_52%_8%/0_0_9%_5%] max-[560px]:h-[170px] max-[410px]:h-40" src={venue.venue.coverImage} alt={`${venue.organization.name} café`} fetchPriority="high" /> : null}
+        {hasCover ? <img className="block h-[250px] w-full object-cover [border-radius:0_0_52%_8%/0_0_9%_5%] max-[560px]:h-[170px] max-[410px]:h-40" src={venue.venue.coverImage} alt={`${venue.organization.name} caf�`} fetchPriority="high" /> : null}
         <div className={`px-7 max-[560px]:px-[22px] max-[410px]:px-[18px] ${hasCover ? "" : "pt-[70px]"}`}>
           {venue.venue.logo ? <img className={`relative mb-2 flex size-[106px] items-center justify-center rounded-full border-[6px] border-[#fffcf5] bg-[var(--cafe-brand)] object-contain text-white shadow-[0_3px_9px_#38201625] max-[560px]:size-[92px] max-[410px]:size-[86px] ${hasCover ? "-mt-[92px] max-[560px]:-mt-[46px] max-[410px]:-mt-[43px]" : "mt-0"}`} src={venue.venue.logo} alt="" /> : <span className={`relative mb-2 flex size-[106px] items-center justify-center rounded-full border-[6px] border-[#fffcf5] bg-[var(--cafe-brand)] [font-family:Georgia,serif] [font-size:38px] text-white shadow-[0_3px_9px_#38201625] max-[560px]:size-[92px] max-[410px]:size-[86px] ${hasCover ? "-mt-[92px] max-[560px]:-mt-[46px] max-[410px]:-mt-[43px]" : "mt-0"}`} aria-hidden="true">{initials}</span>}
           <div><Heading as="h1" variant="page-title" className="mb-[5px] [overflow-wrap:anywhere]">{venue.organization.name}</Heading>
@@ -2389,13 +2397,13 @@ export function PublicHospitalityProfile() {
               </header>
               <form id="feedback" onSubmit={submitFeedback} className="grid gap-[17px] rounded-[18px] border border-[#dfd7cd] bg-white p-[18px]">
                 <div className="grid gap-3">
-                  <div><Heading as="h3" variant="card-title">How was your visit?</Heading><Text as="span" variant="supporting">Your feedback is private to this café.</Text></div>
+                  <div><Heading as="h3" variant="card-title">How was your visit?</Heading><Text as="span" variant="supporting">Your feedback is private to this caf�.</Text></div>
                   <div className="flex w-full max-w-[250px] justify-between [&>button]:grid [&>button]:size-11 [&>button]:place-items-center [&>button]:[color:#737784] [&>button[data-selected=true]]:[color:#b56900]" role="group" aria-label="Rating">
                     {[1, 2, 3, 4, 5].map((rating) => <button key={rating} type="button" aria-label={`Rate ${rating} out of 5`} aria-pressed={feedback.rating === rating} data-selected={rating <= feedback.rating ? "true" : undefined} onClick={() => { setFeedback({ ...feedback, rating }); track("rating_click", "rating", String(rating)); }}><Star size={27} fill={rating <= feedback.rating ? "currentColor" : "none"} /></button>)}
                   </div>
                 </div>
-                <label className="grid gap-2 type-label [&>textarea]:min-h-24">Message <span>(optional)</span><TextArea value={feedback.comment} maxLength={2000} onChange={(e) => setFeedback({ ...feedback, comment: e.target.value })} placeholder="Tell us more…" /></label>
-                <label className="flex items-center gap-2 type-label [&>input]:size-[19px] [&>input]:accent-[var(--cafe-brand)]"><input type="checkbox" checked={feedback.shareContact} onChange={(e) => setFeedback({ ...feedback, shareContact: e.target.checked })} /> Let the café contact me about this feedback</label>
+                <label className="grid gap-2 type-label [&>textarea]:min-h-24">Message <span>(optional)</span><TextArea value={feedback.comment} maxLength={2000} onChange={(e) => setFeedback({ ...feedback, comment: e.target.value })} placeholder="Tell us more." /></label>
+                <label className="flex items-center gap-2 type-label [&>input]:size-[19px] [&>input]:accent-[var(--cafe-brand)]"><input type="checkbox" checked={feedback.shareContact} onChange={(e) => setFeedback({ ...feedback, shareContact: e.target.checked })} /> Let the caf� contact me about this feedback</label>
                 {feedback.shareContact ? <div className="grid grid-cols-2 gap-2 type-supporting max-[410px]:grid-cols-1 [&>label]:grid [&>small]:col-span-full">
                     <label>Name <span>(optional)</span><TextInput value={feedback.contactName} maxLength={120} onChange={(e) => setFeedback({ ...feedback, contactName: e.target.value })} /></label>
                     <label>Email <span>(optional)</span><TextInput type="email" value={feedback.contactEmail} onChange={(e) => setFeedback({ ...feedback, contactEmail: e.target.value })} /></label>
@@ -2404,7 +2412,7 @@ export function PublicHospitalityProfile() {
                 </div>
                 : null}
                 <label className="sr-only" aria-hidden="true">Company website<input tabIndex={-1} autoComplete="off" value={feedback.company_website} onChange={(e) => setFeedback({ ...feedback, company_website: e.target.value })} /></label>
-                <button type="submit" className="flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--cafe-brand)] px-3 py-2 type-label text-white disabled:opacity-60" disabled={sendingFeedback}>{sendingFeedback ? "Sending…" : "Send feedback"}</button>
+                <button type="submit" className="flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--cafe-brand)] px-3 py-2 type-label text-white disabled:opacity-60" disabled={sendingFeedback}>{sendingFeedback ? "Sending." : "Send feedback"}</button>
                 {feedbackMessage ? <small role="status">{feedbackMessage}</small> : null}
               </form>
             </section> : null}
@@ -2443,13 +2451,13 @@ export function PublicHospitalityProfile() {
                       <small className="mr-1 rounded bg-[#e3f3e8] px-1.5 type-caption [color:#166534]">{itemOfferLabel(entry)}</small>
                     ) : null}
                     {itemIsTodaySpecial(entry) ? (
-                      <small className="mr-1 rounded bg-[#fff2d9] px-1.5 type-caption [color:#845920]"><span aria-hidden="true">★</span>Today’s special</small>
+                      <small className="mr-1 rounded bg-[#fff2d9] px-1.5 type-caption [color:#845920]"><span aria-hidden="true">?</span>Today's special</small>
                     ) : null}
                     {entry.isAvailable === false ? (
                       <small className="rounded bg-[#f4e0dd] px-1.5 type-caption [color:#9c4141]">Sold out</small>
                     ) : null}
                     <p>{entry.description}</p>
-                    {entry.priceVariants?.length ? <small>{entry.priceVariants.map((variant) => `${variant.label}: Rs. ${variant.price}`).join(" · ")}</small> : null}
+                    {entry.priceVariants?.length ? <small>{entry.priceVariants.map((variant) => `${variant.label}: Rs. ${variant.price}`).join(" � ")}</small> : null}
                   </div>
                   <span className="flex flex-wrap items-baseline gap-2 pb-2 pr-12 type-label [&>del]:type-caption">
                     {itemHasReducedPrice(entry) ? <del>Rs. {itemOriginalPrice(entry)}</del> : null}
@@ -2466,14 +2474,14 @@ export function PublicHospitalityProfile() {
         <button className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-[var(--cafe-brand)] text-white" type="button" onClick={() => setSelectedMenuItem(null)} aria-label="Close menu item details"><X size={18} /></button>
         {selectedMenuItem.image ? <img src={selectedMenuItem.image} alt="" /> : null}
         {(itemIsTodaySpecial(selectedMenuItem) || itemIsOffer(selectedMenuItem)) ? <div className="mb-2 flex flex-wrap gap-2">
-          {itemIsTodaySpecial(selectedMenuItem) ? <span className="rounded bg-[#fff2d9] px-2 type-caption [color:#845920]">Today’s special</span> : null}
+          {itemIsTodaySpecial(selectedMenuItem) ? <span className="rounded bg-[#fff2d9] px-2 type-caption [color:#845920]">Today's special</span> : null}
           {itemIsOffer(selectedMenuItem) ? <span className="rounded bg-[#e3f3e8] px-2 type-caption [color:#166534]">{itemOfferLabel(selectedMenuItem)}</span> : null}
         </div> : null}
         <Heading as="h3" variant="card-title" id="hospitality-menu-detail-title">{selectedMenuItem.name}</Heading>
         <Text as="p" variant="body">{selectedMenuItem.description || 'No additional description has been provided.'}</Text>
         {selectedMenuItem.priceVariants?.length ? <ul>{selectedMenuItem.priceVariants.map((variant) => <li key={variant.label}>{variant.label}: Rs. {variant.price}</li>)}</ul> : null}
-        {orderingAvailable && selectedMenuItem.priceVariants?.length ? <label className="my-3 grid gap-1.5 type-label [&>select]:min-h-10 [&>select]:rounded-lg [&>select]:border [&>select]:px-2">Size<select value={selectedVariant} onChange={(event) => setSelectedVariant(event.target.value)}>{selectedMenuItem.priceVariants.map((variant) => <option key={variant.label} value={variant.label}>{variant.label} · Rs. {variant.price}</option>)}</select></label> : null}
-        {orderingAvailable && selectedMenuItem.addOns?.length ? <fieldset className="my-3 grid gap-1.5 type-label [&_input]:accent-[var(--cafe-brand)]"><legend>Add-ons</legend>{selectedMenuItem.addOns.map((addOn) => <label key={addOn.name}><input type="checkbox" checked={selectedAddOns.includes(addOn.name)} onChange={(event) => setSelectedAddOns((items) => event.target.checked ? [...items, addOn.name] : items.filter((item) => item !== addOn.name))} /> {addOn.name} · Rs. {addOn.price}</label>)}</fieldset> : null}
+        {orderingAvailable && selectedMenuItem.priceVariants?.length ? <label className="my-3 grid gap-1.5 type-label [&>select]:min-h-10 [&>select]:rounded-lg [&>select]:border [&>select]:px-2">Size<select value={selectedVariant} onChange={(event) => setSelectedVariant(event.target.value)}>{selectedMenuItem.priceVariants.map((variant) => <option key={variant.label} value={variant.label}>{variant.label} � Rs. {variant.price}</option>)}</select></label> : null}
+        {orderingAvailable && selectedMenuItem.addOns?.length ? <fieldset className="my-3 grid gap-1.5 type-label [&_input]:accent-[var(--cafe-brand)]"><legend>Add-ons</legend>{selectedMenuItem.addOns.map((addOn) => <label key={addOn.name}><input type="checkbox" checked={selectedAddOns.includes(addOn.name)} onChange={(event) => setSelectedAddOns((items) => event.target.checked ? [...items, addOn.name] : items.filter((item) => item !== addOn.name))} /> {addOn.name} � Rs. {addOn.price}</label>)}</fieldset> : null}
         {orderingAvailable && selectedMenuItem.spiceLevels?.length ? <label className="my-3 grid gap-1.5 type-label [&>select]:min-h-10 [&>select]:rounded-lg [&>select]:border [&>select]:px-2">Spice level<select value={selectedSpiceLevel} onChange={(event) => setSelectedSpiceLevel(event.target.value)}>{selectedMenuItem.spiceLevels.map((level) => <option key={level} value={level}>{level}</option>)}</select></label> : null}
         <div className="mt-3 flex items-baseline gap-2 type-label">
           {itemHasReducedPrice(selectedMenuItem) ? <span>Was <del>Rs. {itemOriginalPrice(selectedMenuItem)}</del></span> : null}
@@ -2481,27 +2489,27 @@ export function PublicHospitalityProfile() {
         </div>
         {orderingAvailable && selectedMenuItem.isAvailable !== false ? <button type="button" className="ml-auto mt-3 grid size-11 place-items-center rounded-full bg-[var(--cafe-brand)] text-white" aria-label={`Add ${selectedMenuItem.name} to order`} onClick={() => addOrderItem(selectedMenuItem, { variant: selectedVariant, addOns: selectedAddOns, spiceLevel: selectedSpiceLevel })}><Plus size={21} /></button> : null}
       </section> : null}
-      {orderingAvailable && tableAccessOpen ? <><button className="fixed inset-0 z-[34] bg-[#10264455]" type="button" aria-label="Close table code entry" onClick={() => setTableAccessOpen(false)} /><section className="fixed left-1/2 top-1/2 z-[35] w-[calc(100%-32px)] max-w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-[20px] bg-white p-6 text-center shadow-xl [&>form]:mt-4 [&>form]:grid [&>form]:gap-2.5 [&_input]:min-h-12 [&_input]:rounded-xl [&_input]:border [&_input]:text-center [&>small]:text-red-700" role="dialog" aria-modal="true" aria-labelledby="cafe-table-access-title"><span className="mx-auto mb-3 grid size-11 place-items-center rounded-full bg-[#eaf2ff] [color:var(--cafe-brand)]"><LockKeyhole size={21} /></span><Heading as="h2" variant="section-title" id="cafe-table-access-title">Enter table code</Heading><Text as="p" variant="supporting">Ask your waiter for the current six-digit code for this table.</Text><form onSubmit={(event) => { event.preventDefault(); void unlockTableOrdering(); }}><input autoFocus inputMode="numeric" pattern="[0-9]*" maxLength={6} value={tableAccessCode} onChange={(event) => setTableAccessCode(event.target.value.replace(/\D/g, ''))} placeholder="000000" aria-label="Six-digit table code" /><button className="flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--cafe-brand)] px-3 py-2 type-label text-white disabled:opacity-60" type="submit" disabled={unlockingTable}>{unlockingTable ? 'Checking…' : 'Unlock ordering'}</button></form>{tableAccessMessage ? <small role="status">{tableAccessMessage}</small> : null}</section></> : null}
+      {orderingAvailable && tableAccessOpen ? <><button className="fixed inset-0 z-[34] bg-[#10264455]" type="button" aria-label="Close table code entry" onClick={() => setTableAccessOpen(false)} /><section className="fixed left-1/2 top-1/2 z-[35] w-[calc(100%-32px)] max-w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-[20px] bg-white p-6 text-center shadow-xl [&>form]:mt-4 [&>form]:grid [&>form]:gap-2.5 [&_input]:min-h-12 [&_input]:rounded-xl [&_input]:border [&_input]:text-center [&>small]:text-red-700" role="dialog" aria-modal="true" aria-labelledby="cafe-table-access-title"><span className="mx-auto mb-3 grid size-11 place-items-center rounded-full bg-[#eaf2ff] [color:var(--cafe-brand)]"><LockKeyhole size={21} /></span><Heading as="h2" variant="section-title" id="cafe-table-access-title">Enter table code</Heading><Text as="p" variant="supporting">Ask your waiter for the current six-digit code for this table.</Text><form onSubmit={(event) => { event.preventDefault(); void unlockTableOrdering(); }}><input autoFocus inputMode="numeric" pattern="[0-9]*" maxLength={6} value={tableAccessCode} onChange={(event) => setTableAccessCode(event.target.value.replace(/\D/g, ''))} placeholder="000000" aria-label="Six-digit table code" /><button className="flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--cafe-brand)] px-3 py-2 type-label text-white disabled:opacity-60" type="submit" disabled={unlockingTable}>{unlockingTable ? 'Checking.' : 'Unlock ordering'}</button></form>{tableAccessMessage ? <small role="status">{tableAccessMessage}</small> : null}</section></> : null}
       {tableAccessGranted && cartOpen ? <>
         <button className="fixed inset-0 z-[34] bg-[#10264455]" type="button" aria-label="Close order" onClick={() => setCartOpen(false)} />
         <aside className="fixed bottom-4 right-4 z-[35] grid max-h-[85dvh] w-[calc(100%-32px)] max-w-[360px] gap-2 overflow-auto rounded-2xl border border-[#d9e2ea] bg-white p-3.5 shadow-xl [&>header]:flex [&>header]:justify-between [&>header>span]:flex [&>header>span]:gap-2 [&>div]:flex [&>div]:justify-between [&>label]:grid [&_input]:min-h-9 [&_input]:rounded-lg [&_input]:border [&_input]:px-2" aria-live="polite">
           <header><span><ShoppingCart size={18} /> Your order</span><button type="button" aria-label="Close order" onClick={() => setCartOpen(false)}><X size={18} /></button></header>
-          {orderSent ? <section className="grid gap-2 p-2 text-center type-supporting [&>strong]:type-card-title"><strong>Order sent to kitchen</strong><span>Your table code already confirmed that you are seated here.</span><small>We will update the status here while your café team prepares it.</small><button type="button" onClick={() => { setOrderSent(false); setOrderMessage(''); setCartOpen(false); }}>Continue browsing</button></section> : <>
-            {orderItems.length ? orderItems.map((item) => <div key={item.id}><span>{item.quantity}× {item.name}{item.variant ? ` · ${item.variant}` : ''}{item.addOns?.length ? ` · ${item.addOns.join(', ')}` : ''}{item.spiceLevel ? ` · ${item.spiceLevel}` : ''}</span><button type="button" aria-label={`Remove ${item.name}`} onClick={() => setOrderItems((rows) => rows.filter((row) => row.id !== item.id))}><X size={15} /></button></div>) : <p>Your cart is empty. Add items from the menu.</p>}
-            {orderItems.length ? <><label>Your name <input value={orderName} onChange={(event) => setOrderName(event.target.value)} placeholder="Optional" /></label><button className="flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--cafe-brand)] px-3 py-2 type-label text-white disabled:opacity-60" type="button" disabled={placingOrder} onClick={() => void placeOrder()}>{placingOrder ? 'Sending…' : 'Place order'}</button></> : null}
+          {orderSent ? <section className="grid gap-2 p-2 text-center type-supporting [&>strong]:type-card-title"><strong>Order sent to kitchen</strong><span>Your table code already confirmed that you are seated here.</span><small>We will update the status here while your caf� team prepares it.</small><button type="button" onClick={() => { setOrderSent(false); setOrderMessage(''); setCartOpen(false); }}>Continue browsing</button></section> : <>
+            {orderItems.length ? orderItems.map((item) => <div key={item.id}><span>{item.quantity}� {item.name}{item.variant ? ` � ${item.variant}` : ''}{item.addOns?.length ? ` � ${item.addOns.join(', ')}` : ''}{item.spiceLevel ? ` � ${item.spiceLevel}` : ''}</span><button type="button" aria-label={`Remove ${item.name}`} onClick={() => setOrderItems((rows) => rows.filter((row) => row.id !== item.id))}><X size={15} /></button></div>) : <p>Your cart is empty. Add items from the menu.</p>}
+            {orderItems.length ? <><label>Your name <input value={orderName} onChange={(event) => setOrderName(event.target.value)} placeholder="Optional" /></label><button className="flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--cafe-brand)] px-3 py-2 type-label text-white disabled:opacity-60" type="button" disabled={placingOrder} onClick={() => void placeOrder()}>{placingOrder ? 'Sending.' : 'Place order'}</button></> : null}
             {orderMessage ? <p>{orderMessage}</p> : null}
           </>}
           {tableOrders.length ? <section className="mt-1 grid gap-2 border-t pt-3 type-supporting [&>header]:flex [&>header]:justify-between [&_ol]:grid [&_ol]:gap-2 [&_li]:flex [&_li]:justify-between [&_li]:gap-2 [&_li]:rounded-xl [&_li]:bg-[#f5f8fc] [&_li]:p-2.5 [&_li>span]:grid [&_em]:self-center [&_em]:rounded-full [&_em]:bg-blue-100 [&_em]:px-2 [&_em]:not-italic [&_em]:type-caption [&_li.is-preparing_em]:bg-amber-100 [&_li.is-ready_em]:bg-green-100 [&_li.is-completed_em]:bg-green-100 [&_li.is-cancelled_em]:bg-red-100 [&_li.is-expired_em]:bg-red-100" aria-label="Table order status">
             <header><strong>Table order status</strong><small>Updates automatically</small></header>
             <ol>{tableOrders.map((order) => {
-              const status = publicTableOrderStatus[order.status] || { label: 'Order received', detail: 'Your café team is handling your order.' };
+              const status = publicTableOrderStatus[order.status] || { label: 'Order received', detail: 'Your caf� team is handling your order.' };
               return <li key={order.publicIdentifier} className={`is-${order.status}`}><span><b>Order #{order.number}</b><small>{status.detail}</small></span><em>{status.label}</em></li>;
             })}</ol>
           </section> : null}
         </aside>
       </> : null}
       {orderingAvailable ? <div className="fixed bottom-[22px] right-[18px] z-30 max-[520px]:bottom-[18px] max-[520px]:right-3.5">
-        <button className="grid size-14 place-items-center rounded-full bg-[var(--cafe-brand)] text-white shadow-lg disabled:opacity-65" type="button" aria-label={callingWaiter ? 'Requesting waiter' : 'Request waiter'} disabled={callingWaiter} onClick={() => void callWaiter()}><span className="grid place-items-center"><Bell size={19} /></span><span className="sr-only">{callingWaiter ? 'Requesting…' : 'Request waiter'}</span></button>
+        <button className="grid size-14 place-items-center rounded-full bg-[var(--cafe-brand)] text-white shadow-lg disabled:opacity-65" type="button" aria-label={callingWaiter ? 'Requesting waiter' : 'Request waiter'} disabled={callingWaiter} onClick={() => void callWaiter()}><span className="grid place-items-center"><Bell size={19} /></span><span className="sr-only">{callingWaiter ? 'Requesting.' : 'Request waiter'}</span></button>
       </div> : null}
       {waiterCallMessage ? <p className="fixed bottom-[88px] right-[18px] z-[31] w-[calc(100%-36px)] max-w-[330px] rounded-xl bg-[#173c2e] px-3 py-2.5 type-supporting text-white shadow-lg" role="status">{waiterCallMessage}</p> : null}
       <footer className="mx-[18px] py-[18px] text-center type-caption [color:#70685f]">Powered by <a href="/">Tap2Connect</a></footer>
@@ -2525,3 +2533,4 @@ export function PublicHospitalityProfile() {
     </main>
   );
 }
+
