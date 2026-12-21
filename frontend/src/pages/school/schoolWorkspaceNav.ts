@@ -33,6 +33,7 @@ export function schoolWorkspaceNav(schoolId?: number | null, isSuperAdmin = fals
     const workspaceRoot = `/dashboard/organizations/${schoolId}`
     if (organizationType === 'hospitality') {
       const hospitalityRoot = `${workspaceRoot}/hospitality`
+      const hospitalityLoyaltyEnabled = false
       const section = path.match(/^\/[a-z0-9-]+\/dashboard(?:\/([^/]+))?\/?$/i)?.[1] || new URLSearchParams(search).get('tab') || 'overview'
       const items = [
         { label: 'Overview', href: vanity ? organizationWorkspaceHref(schoolId) : `${hospitalityRoot}/?tab=overview`, icon: LayoutDashboard, active: section === 'overview' },
@@ -40,8 +41,10 @@ export function schoolWorkspaceNav(schoolId?: number | null, isSuperAdmin = fals
         { label: 'Menu', href: vanity ? organizationWorkspaceHref(schoolId, 'menu') : `${hospitalityRoot}/?tab=menu`, icon: Utensils, active: section === 'menu' },
         { label: 'Feedback', href: vanity ? organizationWorkspaceHref(schoolId, 'feedback') : `${hospitalityRoot}/?tab=feedback`, icon: MessageSquare, active: section === 'feedback' },
         { label: 'Employees', href: vanity ? organizationWorkspaceHref(schoolId, 'staff') : `${hospitalityRoot}/?tab=staff`, icon: Users, active: section === 'staff' },
-        { label: 'Rewards', href: vanity ? organizationWorkspaceHref(schoolId, 'loyalty') : `${hospitalityRoot}/?tab=loyalty`, icon: Gift, active: section === 'loyalty' },
-        { label: 'Members', href: vanity ? organizationWorkspaceHref(schoolId, 'members') : `${hospitalityRoot}/?tab=members`, icon: Users, active: section === 'members' },
+        ...(hospitalityLoyaltyEnabled ? [
+          { label: 'Rewards', href: vanity ? organizationWorkspaceHref(schoolId, 'loyalty') : `${hospitalityRoot}/?tab=loyalty`, icon: Gift, active: section === 'loyalty' },
+          { label: 'Members', href: vanity ? organizationWorkspaceHref(schoolId, 'members') : `${hospitalityRoot}/?tab=members`, icon: Users, active: section === 'members' },
+        ] : []),
         { label: 'Ordering', href: vanity ? organizationWorkspaceHref(schoolId, 'orders') : `${hospitalityRoot}/?tab=orders`, icon: QrCode, active: section === 'orders' },
         { label: 'Bills', href: vanity ? organizationWorkspaceHref(schoolId, 'bills') : `${hospitalityRoot}/?tab=bills`, icon: ReceiptText, active: section === 'bills' },
         { label: 'Inventory', href: vanity ? organizationWorkspaceHref(schoolId, 'inventory') : `${hospitalityRoot}/?tab=inventory`, icon: Package, active: section === 'inventory' },
