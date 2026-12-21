@@ -136,7 +136,7 @@ export function HospitalityOverview({ organizationId, organizationName }: {
       <header className="flex items-center justify-between gap-3">
         <div>
           <h2 className="m-0 type-card-title! text-(--manage-ink)!">{organizationName}</h2>
-          <p className="mt-1 mb-0 type-caption! text-(--manage-muted)!">Today&apos;s caf� operations</p>
+          <p className="mt-1 mb-0 type-caption! text-(--manage-muted)!">Today&apos;s caf&eacute; operations</p>
         </div>
         <button type="button" onClick={() => void loadOperations()} disabled={loading} className="grid size-9 place-items-center rounded-lg border border-(--manage-line) bg-(--manage-surface) text-(--manage-muted) disabled:opacity-50" aria-label="Refresh overview">
           <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
@@ -169,7 +169,7 @@ export function HospitalityOverview({ organizationId, organizationName }: {
       {topWaiterCall ? <section>
         <h2 className="mb-2 mt-0 type-label! text-(--manage-ink)!">Needs attention</h2>
         <a href={ordersHref} className="grid min-h-14 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 rounded-xl border border-amber-500/70 bg-amber-500/10 px-3 text-inherit no-underline">
-          <BellRing className="text-amber-500" size={18} /><span className="truncate type-supporting! font-medium">{topWaiterCall.table} requested a waiter{topWaiterCall.note ? ` � ${topWaiterCall.note}` : ''}</span><time className="type-caption! text-(--manage-muted)!" dateTime={topWaiterCall.createdAt}>{minutesAgo(topWaiterCall.createdAt)}</time><ChevronRight size={17} />
+          <BellRing className="text-amber-500" size={18} /><span className="truncate type-supporting! font-medium">{topWaiterCall.table} requested a waiter{topWaiterCall.note ? ` \u00b7 ${topWaiterCall.note}` : ''}</span><time className="type-caption! text-(--manage-muted)!" dateTime={topWaiterCall.createdAt}>{minutesAgo(topWaiterCall.createdAt)}</time><ChevronRight size={17} />
         </a>
       </section> : null}
 
@@ -181,7 +181,7 @@ export function HospitalityOverview({ organizationId, organizationName }: {
 
         {view === 'orders' ? <div className="divide-y divide-(--manage-line)">
           {summary.liveOrders.slice(0, 4).map((order) => <a key={order.id} href={ordersHref} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 p-3 text-inherit no-underline hover:bg-black/3 dark:hover:bg-white/3">
-            <div className="min-w-0"><strong className="block truncate type-supporting!">#{order.number} � {order.table || 'Takeaway'}</strong><span className="mt-1 flex items-center gap-2 type-caption! text-(--manage-muted)!"><Clock3 size={14} />{minutesAgo(order.createdAt)} <span>�</span> {order.items.reduce((count, item) => count + item.quantity, 0)} items</span></div>
+            <div className="min-w-0"><strong className="block truncate type-supporting!">#{order.number} \u00b7 {order.table || 'Takeaway'}</strong><span className="mt-1 flex items-center gap-2 type-caption! text-(--manage-muted)!"><Clock3 size={14} />{minutesAgo(order.createdAt)} <span>\u00b7</span> {order.items.reduce((count, item) => count + item.quantity, 0)} items</span></div>
             <div className="text-right"><strong className="block type-supporting! tabular-nums">{money(Number(order.finalTotal || 0))}</strong><span className={`mt-1 inline-block rounded-full px-2 py-1 type-caption! ${order.status === 'ready' ? 'bg-emerald-500/15 text-emerald-500' : order.status === 'new' ? 'bg-amber-500/15 text-amber-500' : 'bg-blue-500/15 text-blue-500'}`}>{statusLabels[order.status] ?? order.status}</span></div>
           </a>)}
           {!summary.liveOrders.length ? <div className="grid min-h-28 place-items-center p-4 text-center type-supporting! text-(--manage-muted)!">No active orders right now.</div> : null}
