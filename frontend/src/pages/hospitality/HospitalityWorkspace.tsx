@@ -1,4 +1,5 @@
 import { formGridClass } from '../../components/manage/FormControls'
+import './HospitalityMobileNav.css'
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from '../../lib/theme'
 import type { CSSProperties, FormEvent, ReactNode } from "react";
@@ -479,11 +480,11 @@ function HospitalityMobileNav({ organizationId, section, navigation, moreOpen, o
     <nav className={`hospitality-mobile-nav ${workspaceStyleHospitalityMobileNav}`} aria-label="Mobile workspace navigation">
       {primary.slice(0, 2).map((item) => {
         const Icon = item.icon;
-        return <a key={item.section} className={section === item.section ? 'is-active' : ''} href={item.href}><Icon size={20} /><span>{item.label}</span></a>;
+        return <a key={item.section} className={section === item.section ? 'is-active' : ''} aria-current={section === item.section ? 'page' : undefined} href={item.href}><Icon size={22} /><span>{item.label}</span></a>;
       })}
       {primary.slice(2).map((item) => {
         const Icon = item.icon;
-        return <a key={item.section} className={section === item.section ? 'is-active' : ''} href={item.href}><Icon size={20} /><span>{item.label}</span></a>;
+        return <a key={item.section} className={section === item.section ? 'is-active' : ''} aria-current={section === item.section ? 'page' : undefined} href={item.href}><Icon size={22} /><span>{item.label}</span></a>;
       })}
       <button className={moreIsActive ? 'is-active' : ''} type="button" aria-label="More navigation options" aria-expanded={moreOpen} onClick={() => onMoreOpenChange(!moreOpen)}><MoreHorizontal size={21} /><span>More</span></button>
     </nav>
