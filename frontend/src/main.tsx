@@ -39,17 +39,6 @@ window.addEventListener('unhandledrejection', (event) => {
 const favicon = document.getElementById('app-favicon') as HTMLLinkElement | null
 if (favicon) favicon.href = brandFavicon
 
-if ('serviceWorker' in navigator && window.location.protocol !== 'chrome-extension:') {
-  window.addEventListener('load', () => {
-    void navigator.serviceWorker
-      .register('/sw.js', {
-        scope: '/',
-        updateViaCache: 'none',
-      })
-      .then((registration) => registration.update())
-  })
-}
-
 const rootElement = document.getElementById('root')
 
 if (!rootElement) {

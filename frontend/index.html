@@ -3,6 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Run before the entry module, including when that module cannot load.
+      if ('serviceWorker' in navigator && location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (document.querySelector('.boot-loader')) location.reload();
+        });
+        navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' })
+          .then(function (registration) { return registration.update(); })
+          .catch(function () { /* An unavailable network must not block startup. */ });
+      }
+      window.setTimeout(function () {
+        var loader = document.querySelector('.boot-loader');
+        if (!loader) return;
+        loader.querySelector('small').textContent = 'Unable to connect. Check your connection and try again.';
+        var retry = document.createElement('button');
+        retry.textContent = 'Try again';
+        retry.onclick = function () { location.reload(); };
+        loader.appendChild(retry);
+      }, 20000);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
