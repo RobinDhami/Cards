@@ -186,6 +186,9 @@
 
 .profile-cover {
   position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   aspect-ratio: 2.08 / 1;
   height: auto;
   overflow: hidden;
@@ -2181,7 +2184,8 @@
   }
 
   .profile-cover {
-    height: 184px;
+    height: auto;
+    aspect-ratio: 2.08 / 1;
   }
 
   .profile-name-line h1 {
@@ -2203,7 +2207,29 @@
   }
 
   .profile-brand-footer {
-    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .profile-footer:not(.profile-brand-footer) {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .profile-footer-line {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .profile-footer-line span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-footer-separator {
+    display: none;
   }
 
   .profile-powered {
