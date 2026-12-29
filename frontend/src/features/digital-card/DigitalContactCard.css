@@ -1,11 +1,16 @@
 .digital-card-page {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
   background: #eef2f8;
   color: var(--t2c-color-ink);
 }
 
 .digital-contact-card {
-  width: 100%;
+  width: min(100%, 100vw);
+  max-width: 100%;
+  box-sizing: border-box;
   min-height: 100vh;
   overflow: hidden;
   background: var(--t2c-color-white);
@@ -184,11 +189,17 @@
 
 .digital-card-hero {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 332px;
 }
 
 .digital-card-hero__cover {
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   aspect-ratio: 16 / 9.2;
   min-height: 205px;
   overflow: hidden;
@@ -198,6 +209,7 @@
 .digital-card-hero__cover > img,
 .digital-card-hero__cover > span[aria-hidden='true'] {
   width: 100%;
+  max-width: 100%;
   height: 100%;
 }
 
@@ -626,7 +638,8 @@
 
 .digital-card-footer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 1fr;
+  justify-items: center;
   align-items: center;
   gap: var(--t2c-space-5);
   border-top: 1px solid #e2e8f1;
@@ -645,6 +658,7 @@
 
 .digital-card-footer__identity {
   min-width: 0;
+  justify-content: center;
   flex-wrap: wrap;
   gap: var(--t2c-space-2);
   color: #17376e;
@@ -664,8 +678,8 @@
 
 .digital-card-footer__powered {
   flex: none;
-  flex-direction: column;
-  align-items: flex-end;
+  flex-direction: row;
+  align-items: center;
   gap: 0.25rem;
   color: #7b879b;
   font-size: 0.625rem;
