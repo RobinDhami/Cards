@@ -3,16 +3,13 @@ import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import Activity from 'lucide-react/dist/esm/icons/activity.js'
 import ArrowLeft from 'lucide-react/dist/esm/icons/arrow-left.js'
-import BookOpen from 'lucide-react/dist/esm/icons/book-open.js'
 import Camera from 'lucide-react/dist/esm/icons/camera.js'
 import CheckCircle from 'lucide-react/dist/esm/icons/check-circle.js'
 import Download from 'lucide-react/dist/esm/icons/download.js'
 import Edit3 from 'lucide-react/dist/esm/icons/edit-3.js'
 import Eye from 'lucide-react/dist/esm/icons/eye.js'
-import FileBadge from 'lucide-react/dist/esm/icons/file-badge.js'
 import ImageIcon from 'lucide-react/dist/esm/icons/image.js'
 import ImagePlus from 'lucide-react/dist/esm/icons/image-plus.js'
-import Info from 'lucide-react/dist/esm/icons/info.js'
 import LayoutDashboard from 'lucide-react/dist/esm/icons/layout-dashboard.js'
 import MapPin from 'lucide-react/dist/esm/icons/map-pin.js'
 import Phone from 'lucide-react/dist/esm/icons/phone.js'
@@ -283,27 +280,21 @@ export function StudentOwnerDashboard() {
 
 const basicFields = [
   ['name', 'Full name'],
-  ['username', 'Username'],
   ['email', 'Email'],
   ['phone', 'Phone'],
   ['organization_name', 'Organization name'],
   ['role', 'Role'],
   ['address', 'Address'],
+  ['map_url', 'Map link'],
 ] as const
 
 const socialFields = [
-  ['facebook', 'Facebook'],
-  ['instagram', 'Instagram'],
-  ['twitter', 'X / Twitter'],
-  ['linkedin', 'LinkedIn'],
-  ['youtube', 'YouTube'],
-  ['tiktok', 'TikTok'],
-  ['github', 'GitHub'],
-  ['figma', 'Figma'],
-  ['upwork', 'Upwork'],
   ['website', 'Website'],
-  ['messenger', 'Messenger'],
   ['whatsapp', 'WhatsApp'],
+  ['linkedin', 'LinkedIn'],
+  ['instagram', 'Instagram'],
+  ['facebook', 'Facebook'],
+  ['youtube', 'YouTube'],
 ] as const
 
 function fieldString(fields: Record<string, string | boolean | number | null>, key: string) {
@@ -495,7 +486,6 @@ export function StudentEditor() {
   const coverPhoto = previews.cover_photo || profile.coverPhoto
   const profileInputId = `student-profile-photo-${studentId}`
   const coverInputId = `student-cover-photo-${studentId}`
-  const birthInputId = `student-birth-certificate-${studentId}`
 
   return (
     <main className="student-edit-page">
@@ -541,48 +531,9 @@ export function StudentEditor() {
         <EditSection icon={<User size={16} />} title="Profile Basics" delay={0.4}>
           <div className="student-edit-grid is-two">
             <EditField label="Full Name"><input className="student-edit-input" name="name" value={fieldString(fields, 'name')} placeholder="Full name" onChange={(event) => update('name', event.target.value)} /></EditField>
-            <EditField label="Username"><input className="student-edit-input" name="username" value={fieldString(fields, 'username')} placeholder="Username" onChange={(event) => update('username', event.target.value)} /></EditField>
             <EditField label={profile.organizationType === 'club' ? 'Membership ID' : profile.organizationType === 'education' && fieldString(fields, 'member_type') !== 'student' ? 'Employee ID' : 'Student ID'}><input className="student-edit-input" value={profile.uniqueIdentifier} readOnly /></EditField>
-            {profile.canManageSchoolFields && profile.organizationType !== 'club' ? (
-              <EditField label="Member Type">
-                <select className="student-edit-input" value={fieldString(fields, 'member_type')} onChange={(event) => update('member_type', event.target.value)}>
-                  {profile.options.memberTypes.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}
-                </select>
-              </EditField>
-            ) : null}
             <EditField label="Role"><input className="student-edit-input" name="role" value={fieldString(fields, 'role')} placeholder="Role" onChange={(event) => update('role', event.target.value)} /></EditField>
-            {profile.canManageSchoolFields ? (
-              <EditField label="School / College">
-                <select className="student-edit-input" value={String(fields.college ?? profile.collegeId ?? '')} onChange={(event) => update('college', event.target.value)}>
-                  <option value="">Choose a registered school</option>
-                  {profile.options.colleges.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}
-                </select>
-              </EditField>
-            ) : null}
             <EditField label="Organization / Brand Name" wide><input className="student-edit-input" name="organization_name" value={fieldString(fields, 'organization_name')} placeholder="Organization" onChange={(event) => update('organization_name', event.target.value)} /></EditField>
-          </div>
-        </EditSection>
-
-        <EditSection icon={<BookOpen size={16} />} title="Academic Data" delay={0.5}>
-          <div className="student-edit-grid is-three">
-            {profile.organizationType !== 'club' && (profile.organizationType !== 'education' || fieldString(fields, 'member_type') === 'student') ? <EditField label="Class / Grade">
-              <select className="student-edit-input" name="academic_level" value={fieldString(fields, 'academic_level')} onChange={(event) => update('academic_level', event.target.value)}>
-                <option value="">Select class / grade</option>
-                {profile.options.academicLevels.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}
-              </select>
-            </EditField> : null}
-            {profile.organizationType !== 'club' && (profile.organizationType !== 'education' || fieldString(fields, 'member_type') === 'student') ? <EditField label="Section"><input className="student-edit-input" name="section" value={fieldString(fields, 'section')} placeholder="Section" onChange={(event) => update('section', event.target.value)} /></EditField> : null}
-            {profile.organizationType !== 'club' && (profile.organizationType !== 'education' || fieldString(fields, 'member_type') === 'student') ? <EditField label="Roll Number"><input className="student-edit-input" name="roll_number" value={fieldString(fields, 'roll_number')} placeholder="Roll #" onChange={(event) => update('roll_number', event.target.value)} /></EditField> : null}
-            {profile.organizationType === 'education' && fieldString(fields, 'member_type') === 'student' ? <><EditField label="Academic year"><input className="student-edit-input" value={fieldString(fields, 'academic_year')} onChange={(event) => update('academic_year', event.target.value)} /></EditField><EditField label="Faculty / Program"><input className="student-edit-input" value={fieldString(fields, 'faculty_program')} onChange={(event) => update('faculty_program', event.target.value)} /></EditField></> : null}
-            {profile.organizationType === 'education' && fieldString(fields, 'member_type') !== 'student' ? <EditField label="Department"><input className="student-edit-input" value={fieldString(fields, 'department')} onChange={(event) => update('department', event.target.value)} /></EditField> : null}
-            {profile.organizationType === 'club' ? <><EditField label="Committee"><input className="student-edit-input" value={fieldString(fields, 'committee')} onChange={(event) => update('committee', event.target.value)} /></EditField><EditField label="Membership term"><input className="student-edit-input" value={fieldString(fields, 'membership_term')} onChange={(event) => update('membership_term', event.target.value)} /></EditField><EditField label="Join date"><input className="student-edit-input" type="date" value={fieldString(fields, 'join_date')} onChange={(event) => update('join_date', event.target.value)} /></EditField></> : null}
-            <EditField label="Gender">
-              <select className="student-edit-input" name="gender" value={fieldString(fields, 'gender')} onChange={(event) => update('gender', event.target.value)}>
-                <option value="">Not set</option>
-                {profile.options.genders.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}
-              </select>
-            </EditField>
-            <EditField label="Blood Group"><input className="student-edit-input" name="blood_group" value={fieldString(fields, 'blood_group')} placeholder="Blood group" onChange={(event) => update('blood_group', event.target.value)} /></EditField>
           </div>
         </EditSection>
 
@@ -591,18 +542,6 @@ export function StudentEditor() {
             <EditField label="Email"><input className="student-edit-input" type="email" name="email" value={fieldString(fields, 'email')} placeholder="Email" onChange={(event) => update('email', event.target.value)} /></EditField>
             <EditField label="Phone"><input className="student-edit-input" type="tel" name="phone" value={fieldString(fields, 'phone')} placeholder="Phone" onChange={(event) => update('phone', event.target.value)} /></EditField>
             <EditField label="Address" wide><input className="student-edit-input" name="address" value={fieldString(fields, 'address')} placeholder="Full address" onChange={(event) => update('address', event.target.value)} /></EditField>
-            <EditField label="Emergency Contact Name"><input className="student-edit-input" name="emergency_contact_name" value={fieldString(fields, 'emergency_contact_name')} placeholder="Name" onChange={(event) => update('emergency_contact_name', event.target.value)} /></EditField>
-            <EditField label="Emergency Contact Phone"><input className="student-edit-input" type="tel" name="emergency_contact_phone" value={fieldString(fields, 'emergency_contact_phone')} placeholder="Phone" onChange={(event) => update('emergency_contact_phone', event.target.value)} /></EditField>
-            <div className="student-edit-note">
-              <header>
-                <span><Info size={16} aria-hidden="true" /></span>
-                <div><h3>Custom Additional Info</h3><p>Optional note shown inside the profile info menu.</p></div>
-              </header>
-              <div className="student-edit-grid is-two">
-                <EditField label="Heading"><input className="student-edit-input" name="additional_info_heading" value={fieldString(fields, 'additional_info_heading')} placeholder="Transport, Allergy, House, Note" onChange={(event) => update('additional_info_heading', event.target.value)} /></EditField>
-                <EditField label="Description"><textarea className="student-edit-input" rows={2} name="additional_info_description" value={fieldString(fields, 'additional_info_description')} placeholder="Write the detail students or visitors should see" onChange={(event) => update('additional_info_description', event.target.value)} /></EditField>
-              </div>
-            </div>
             <EditField label="Map / Navigation Link" wide>
               <span className="student-edit-input-wrap">
                 <input className="student-edit-input" name="map_url" value={fieldString(fields, 'map_url')} placeholder="Google Maps link" onChange={(event) => update('map_url', event.target.value)} />
@@ -614,19 +553,14 @@ export function StudentEditor() {
 
         <EditSection
           icon={<UserRound size={16} />}
-          title="About Me"
-          description={isClubProfile ? 'A short introduction shown on the Club member profile.' : 'Public information that helps visitors understand the person, their strengths, and their current focus.'}
+          title="About"
+          description="A short introduction shown on the digital card."
           delay={0.63}
         >
           <div className="student-edit-grid is-two">
             <EditField label="Short Introduction" wide help="Who they are, what they do, and what matters to them.">
               <textarea className="student-edit-input" rows={3} name="about_intro" maxLength={500} value={fieldString(fields, 'about_intro') || fieldString(fields, 'bio')} placeholder="A concise public introduction" onChange={(event) => update('about_intro', event.target.value)} />
             </EditField>
-            {isClubProfile ? <EditField label="Quote" wide help="A short quote shown beside About Me on the Club profile."><textarea className="student-edit-input" rows={2} name="quote" maxLength={300} value={profile.quote} placeholder="Ordinary people can create extraordinary change" onChange={(event) => setProfile((current) => current ? { ...current, quote: event.target.value } : current)} /></EditField> : <>
-              <EditField label="Featured Strength or Achievement"><textarea className="student-edit-input" rows={3} name="about_featured" maxLength={300} value={fieldString(fields, 'about_featured')} placeholder="Example: Science fair finalist and robotics club member" onChange={(event) => update('about_featured', event.target.value)} /></EditField>
-              <EditField label="Current Focus / Availability"><textarea className="student-edit-input" rows={3} name="about_current" maxLength={300} value={fieldString(fields, 'about_current')} placeholder="Example: Currently learning Python and open to student projects" onChange={(event) => update('about_current', event.target.value)} /></EditField>
-              <EditField label="Skills & Interests" wide help="Separate each skill or interest with a comma."><input className="student-edit-input" name="custom_skills" value={skills} placeholder="Python, public speaking, football, graphic design" onChange={(event) => setSkills(event.target.value)} /></EditField>
-            </>}
           </div>
         </EditSection>
 
@@ -664,8 +598,6 @@ export function StudentEditor() {
             <div className="student-edit-upload-grid">
               <UploadZone label="Profile Photo" icon={<Camera size={24} />} currentUrl={profile.profilePhoto} file={files.profile_photo} emptyText="Drop or choose a photo" accept="image/*" onFile={(file) => updateFile('profile_photo', file)} onPick={() => document.getElementById(profileInputId)?.click()} />
               <UploadZone label="Cover Photo" icon={<ImageIcon size={24} />} currentUrl={profile.coverPhoto} file={files.cover_photo} emptyText="Drop or choose a photo" accept="image/*" onFile={(file) => updateFile('cover_photo', file)} onPick={() => document.getElementById(coverInputId)?.click()} />
-              <UploadZone label="DOB Certificate" icon={<FileBadge size={24} />} currentUrl={profile.birthCertificate} file={files.birth_certificate} emptyText="Drop or choose a birth certificate" accept=".pdf,image/*" onFile={(file) => updateFile('birth_certificate', file)} onPick={() => document.getElementById(birthInputId)?.click()} />
-              <input id={birthInputId} type="file" accept=".pdf,image/*" hidden onChange={(event) => updateFile('birth_certificate', event.target.files?.[0] ?? null)} />
             </div>
           </EditSection>
         )}
@@ -765,7 +697,7 @@ export function LegacyStudentEditor() {
                 {key === 'address' ? (
                   <TextArea value={String(fields[key] ?? '')} onChange={(event) => update(key, event.target.value)} />
                 ) : (
-                  <TextInput type={key === 'email' ? 'email' : 'text'} value={String(fields[key] ?? '')} onChange={(event) => update(key, event.target.value)} />
+                  <TextInput type={key === 'email' ? 'email' : key === 'map_url' ? 'url' : 'text'} value={String(fields[key] ?? '')} onChange={(event) => update(key, event.target.value)} />
                 )}
               </Field>
             ))}
@@ -789,29 +721,9 @@ export function LegacyStudentEditor() {
           </FormSection>
         ) : null}
 
-        <FormSection title={isClubProfile ? 'About Me' : 'About and focus'}>
+        <FormSection title="Short introduction">
           <div className={formGridClass}>
-            <Field label="Short introduction" wide><TextArea value={String(fields.about_intro ?? fields.bio ?? '')} onChange={(event) => update('about_intro', event.target.value)} /></Field>
-            {isClubProfile ? <Field label="Quote" wide><TextArea value={profile.quote} onChange={(event) => setProfile((current) => current ? { ...current, quote: event.target.value } : current)} /></Field> : <>
-              <Field label="Featured interest" wide><TextArea value={String(fields.about_featured ?? '')} onChange={(event) => update('about_featured', event.target.value)} /></Field>
-              <Field label="Current focus" wide><TextArea value={String(fields.about_current ?? '')} onChange={(event) => update('about_current', event.target.value)} /></Field>
-              <Field label="Skills" hint="Separate skills with commas" wide><TextInput value={skills} onChange={(event) => setSkills(event.target.value)} /></Field>
-            </>}
-          </div>
-        </FormSection>
-
-        <FormSection title="Private and additional details">
-          <div className={formGridClass}>
-            <Field label="Emergency contact name"><TextInput value={String(fields.emergency_contact_name ?? '')} onChange={(event) => update('emergency_contact_name', event.target.value)} /></Field>
-            <Field label="Emergency contact phone"><TextInput value={String(fields.emergency_contact_phone ?? '')} onChange={(event) => update('emergency_contact_phone', event.target.value)} /></Field>
-            <Field label="Blood group"><TextInput value={String(fields.blood_group ?? '')} onChange={(event) => update('blood_group', event.target.value)} /></Field>
-            <Field label="Map URL"><TextInput type="url" value={String(fields.map_url ?? '')} onChange={(event) => update('map_url', event.target.value)} /></Field>
-            <Field label="Additional information heading"><TextInput value={String(fields.additional_info_heading ?? '')} onChange={(event) => update('additional_info_heading', event.target.value)} /></Field>
-            <Field label="Additional information" wide><TextArea value={String(fields.additional_info_description ?? '')} onChange={(event) => update('additional_info_description', event.target.value)} /></Field>
-          </div>
-          <div className="professional-file-grid">
-            <FileInput label="CV / resume" currentUrl={profile.cv} onChange={(file) => setFiles((current) => ({ ...current, cv: file }))} />
-            {isClubProfile ? null : <FileInput label="Birth certificate" currentUrl={profile.birthCertificate} onChange={(file) => setFiles((current) => ({ ...current, birth_certificate: file }))} />}
+            <Field label="About" wide><TextArea value={String(fields.about_intro ?? fields.bio ?? '')} onChange={(event) => update('about_intro', event.target.value)} /></Field>
           </div>
         </FormSection>
 
@@ -825,15 +737,9 @@ export function LegacyStudentEditor() {
           </div>
         </FormSection>
 
-        <FormSection title="Card visibility and print defaults">
+        <FormSection title="Card visibility">
           <div className={formGridThreeClass}>
             <Toggle label="Public card visible" checked={Boolean(fields.show_contact_card)} onChange={(checked) => update('show_contact_card', checked)} />
-            <Field label="Card type"><SelectInput value={String(fields.print_card_type ?? '')} onChange={(event) => update('print_card_type', event.target.value)}>{profile.options.printCardTypes.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
-            <Field label="Orientation"><SelectInput value={String(fields.print_orientation ?? '')} onChange={(event) => update('print_orientation', event.target.value)}>{profile.options.printOrientations.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
-            <Field label="Front design"><SelectInput value={String(fields.print_front_design ?? '')} onChange={(event) => update('print_front_design', event.target.value)}>{profile.options.frontDesigns.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
-            <Field label="Back design"><SelectInput value={String(fields.print_back_design ?? '')} onChange={(event) => update('print_back_design', event.target.value)}>{profile.options.backDesigns.map((choice) => <option key={choice.value} value={choice.value}>{choice.label}</option>)}</SelectInput></Field>
-            <Field label="Valid until"><TextInput value={String(fields.print_valid_till ?? '')} onChange={(event) => update('print_valid_till', event.target.value)} /></Field>
-            <Field label="Custom note" wide><TextArea value={String(fields.print_custom_note ?? '')} onChange={(event) => update('print_custom_note', event.target.value)} /></Field>
           </div>
         </FormSection>
 
