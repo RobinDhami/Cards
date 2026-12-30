@@ -112,22 +112,13 @@ function Logo() {
 
 function Header() {
   const [open, setOpen] = useState(false)
-  const [checkingLogin, setCheckingLogin] = useState(false)
-  async function openLogin() {
-    setCheckingLogin(true)
-    try {
-      const session = await apiFetch<{ authenticated: boolean; redirectPath: string }>('/api/session/')
-      window.location.assign(session.authenticated && session.redirectPath ? session.redirectPath : '/login/')
-    } catch {
-      window.location.assign('/login/')
-    }
-  }
+  function openLogin() { window.location.assign('/login/') }
   return <header className="relative z-20 border-b border-border bg-surface text-foreground"><div className={`${homeContainer} flex min-h-[82px] items-center justify-between max-[700px]:min-h-[66px]`}>
     <a href="#home" aria-label="Tap2Connect Nepal home"><Logo /></a>
     <button className="cursor-pointer rounded-md p-2 min-[701px]:hidden" type="button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
     <nav className={`${open ? 'flex' : 'hidden'} text-base font-normal items-center gap-8 min-[701px]:flex max-[1000px]:gap-4 max-[700px]:absolute max-[700px]:top-full max-[700px]:right-0 max-[700px]:left-0 max-[700px]:flex-col max-[700px]:items-stretch max-[700px]:gap-2 max-[700px]:bg-surface max-[700px]:p-4 max-[700px]:shadow-md`} aria-label="Main navigation">
       {[['Home', '#home'], ['Products', '#cards'], ['How it works', '#how-it-works'], ['Contact', '#contact']].map(([label, href]) => <a className="relative text-base font-normal hover:text-primary! after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none max-[700px]:py-2" key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
-      <Button type="button" variant="secondary" disabled={checkingLogin} onClick={openLogin}>{checkingLogin ? 'Checking…' : 'Log in'}</Button>
+      <Button type="button" variant="secondary" onClick={openLogin}>Log in</Button>
       <ThemeButton />
     </nav>
   </div></header>
