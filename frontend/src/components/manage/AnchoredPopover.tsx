@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
+import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 
 export function AnchoredPopover({ anchor, onClose, label, className, width, children }: {
@@ -11,12 +11,16 @@ export function AnchoredPopover({ anchor, onClose, label, className, width, chil
 }) {
   const panel = useRef<HTMLElement>(null)
   const closeRef = useRef(onClose)
+  const id = useId()
   closeRef.current = onClose
 
   useLayoutEffect(() => {
     const element = panel.current
     const trigger = anchor.current
     if (!element || !trigger) return
+    element.id = id
+    const owner = trigger.closest<HTMLElement>('[data-anchored-popover]')
+    if (owner) element.dataset.anchoredPopoverOwner = owner.id
 
     function place() {
       if (!element || !trigger) return
@@ -39,6 +43,7 @@ export function AnchoredPopover({ anchor, onClose, label, className, width, chil
     }
     function dismissOutside(event: Event) {
       const target = event.target
+      if (target instanceof Element && target.closest<HTMLElement>('[data-anchored-popover]')?.dataset.anchoredPopoverOwner === element?.id) return
       if (target instanceof Node && !element?.contains(target) && !trigger?.contains(target)) closeRef.current()
     }
     function dismissOnEscape(event: KeyboardEvent) {
@@ -64,9 +69,9 @@ export function AnchoredPopover({ anchor, onClose, label, className, width, chil
       document.removeEventListener('focusin', dismissOutside)
       document.removeEventListener('keydown', dismissOnEscape)
     }
-  }, [anchor, width])
+  }, [anchor, id, width])
 
-  return createPortal(<section ref={panel} role="dialog" tabIndex={-1} aria-label={label} className={className}
+  return createPortal(<section ref={panel} data-anchored-popover role="dialog" tabIndex={-1} aria-label={label} className={className}
     style={{ position: 'fixed', right: 'auto', bottom: 'auto', visibility: 'hidden', zIndex: 60, overflow: 'auto' }}>
     {children}
   </section>, document.body)

@@ -1,5 +1,5 @@
 import { ThemeButton } from '../../lib/theme'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { ComponentType, ReactNode, SVGProps } from 'react'
 import Bell from 'lucide-react/dist/esm/icons/bell.js'
 import ChevronDown from 'lucide-react/dist/esm/icons/chevron-down.js'
@@ -9,6 +9,7 @@ import LogOut from 'lucide-react/dist/esm/icons/log-out.js'
 import PanelsTopLeft from 'lucide-react/dist/esm/icons/panels-top-left.js'
 import Menu from 'lucide-react/dist/esm/icons/menu.js'
 import X from 'lucide-react/dist/esm/icons/x.js'
+import { AnchoredPopover } from './AnchoredPopover'
 import { apiFetch, backendHref } from '../../lib/api'
 
 const workspaceStyleIsActive = "[.hospitality-tabs_button&]:[background:#0b4bcb] [.hospitality-tabs_button&]:[color:#fff] [.hospitality-public-tabs_button&]:[background:#0b4bcb] [.hospitality-public-tabs_button&]:[color:#fff] [.hospitality-admin-tabs_button&]:[background:#fff] [.hospitality-admin-tabs_button&]:[color:#0e6576] [.hospitality-admin-tabs_button&]:[box-shadow:0_4px_12px_#123b4a18]"
@@ -74,6 +75,8 @@ export function ManageShell({
 }: ManageShellProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [accountOpen, setAccountOpen] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
+  const profileTrigger = useRef<HTMLButtonElement>(null)
   const [isSigningOut, setIsSigningOut] = useState(false)
   const hospitality = className.includes('manage-app--hospitality')
   const workspaceStyles = hospitality ? `${workspaceStyleManageAppHospitality} ${className.includes('manage-app--hospitality-theme-dark') ? workspaceStyleManageAppHospitalityThemeDark : workspaceStyleManageAppHospitalityThemeLight}` : ''
@@ -212,7 +215,7 @@ export function ManageShell({
             <h1 className="type-page-title">{title}</h1>
             {subtitle ? <p className="mt-[3px] type-supporting text-muted max-[640px]:hidden">{subtitle}</p> : null}
           </div>
-          <div className={`manage-header-actions flex items-center gap-2 max-[640px]:gap-1.5 max-[640px]:[&>.manage-icon-button]:hidden ${hospitality ? 'max-[640px]:static! max-[640px]:flex! max-[640px]:w-auto! max-[640px]:flex-none! max-[640px]:gap-[5px]! max-[640px]:[&>.manage-icon-button]:hidden' : ''}`}>
+          <div className={`manage-header-actions relative flex items-center gap-2 max-[640px]:gap-1.5 ${hospitality ? 'max-[640px]:static! max-[640px]:flex! max-[640px]:w-auto! max-[640px]:flex-none! max-[640px]:gap-[5px]!' : ''}`}>
             {schoolOptions && schoolOptions.length > 0 ? (
               <label className={`manage-school-select relative ${hospitality ? 'max-[640px]:block max-[640px]:min-w-0' : 'max-[640px]:hidden'}`}>
                 <span className="sr-only">{workspaceSelectorLabel}</span>
@@ -227,17 +230,20 @@ export function ManageShell({
                 <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" size={14} aria-hidden="true" />
               </label>
             ) : null}
-            {!showNotifications ? null : notificationsHref ? (
-              <a className="manage-icon-button inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" href={notificationsHref} title="Notifications" aria-label="Notifications">
-                <Bell size={17} />
-              </a>
-            ) : (
-              <button className="manage-icon-button inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" type="button" title="Notifications" aria-label="Notifications">
-                <Bell size={17} />
-              </button>
-            )}
-            {actions}
-            {!hospitality ? <ThemeButton /> : null}
+            <button ref={profileTrigger} type="button" className="manage-profile-trigger inline-flex min-h-10 max-w-[220px] cursor-pointer items-center gap-2 rounded-(--t2c-radius-button) border border-(--manage-line) bg-(--manage-surface) py-1 pl-1 pr-2.5 text-(--manage-ink) hover:bg-(--manage-selected) max-[640px]:max-w-[170px]" aria-expanded={profileOpen} aria-label={`Open profile menu for ${userName || 'account'}`} onClick={() => setProfileOpen((open) => !open)}>
+              <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-soft text-xs font-semibold text-primary">{userAvatar ? <img className="size-full object-cover" src={userAvatar} alt="" /> : (userName || 'User').trim().slice(0, 2).toUpperCase()}</span>
+              <span className="truncate text-sm font-medium">{userName || 'Account'}</span>
+              <ChevronDown className={`shrink-0 transition-transform duration-150 ${profileOpen ? 'rotate-180' : ''}`} size={15} aria-hidden="true" />
+            </button>
+            {profileOpen ? <AnchoredPopover anchor={profileTrigger} onClose={() => setProfileOpen(false)} label="Profile and dashboard actions" width={304} className="grid gap-1 rounded-2xl border border-(--manage-line) bg-(--manage-surface) p-2 text-(--manage-ink) shadow-xl motion-safe:transition-[opacity,translate] motion-safe:duration-150 motion-safe:starting:opacity-0 motion-safe:starting:-translate-y-1 motion-reduce:transition-none">
+              <div className="mb-1 flex items-center gap-3 border-b border-(--manage-line) px-2 py-2.5">
+                <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full bg-blue-soft text-sm font-semibold text-primary">{userAvatar ? <img className="size-full object-cover" src={userAvatar} alt="" /> : (userName || 'User').trim().slice(0, 2).toUpperCase()}</span>
+                <span className="grid min-w-0 gap-0.5"><strong className="truncate text-sm font-semibold">{userName || 'Account'}</strong>{userRole ? <small className="truncate text-xs text-muted">{userRole}</small> : null}</span>
+              </div>
+              {showNotifications && !hospitality ? notificationsHref ? <a className="inline-flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium text-foreground no-underline hover:bg-surface-subtle" href={notificationsHref}><Bell size={17} />Notifications</a> : <div className="inline-flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium text-foreground"><Bell size={17} />Notifications</div> : null}
+              {actions ? <div className="grid gap-1 [&_.manage-button]:min-h-10! [&_.manage-button]:w-full! [&_.manage-button]:justify-start! [&_.manage-button]:gap-3! [&_.manage-button]:rounded-xl! [&_.manage-button]:border-0! [&_.manage-button]:px-3! [&_.manage-button]:text-left! [&_.manage-icon-button]:min-h-10! [&_.manage-icon-button]:w-full! [&_.manage-icon-button]:justify-start! [&_.manage-icon-button]:gap-3! [&_.manage-icon-button]:rounded-xl! [&_.manage-icon-button]:border-0! [&_.manage-icon-button]:px-3! [&_.manage-icon-button]:text-left!">{actions}</div> : null}
+              {!hospitality ? <ThemeButton showLabel /> : null}
+            </AnchoredPopover> : null}
           </div>
         </header>
         <div className="manage-content mx-auto max-w-[1500px] p-[18px] max-[640px]:p-3">{children}</div>

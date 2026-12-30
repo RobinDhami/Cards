@@ -186,7 +186,7 @@ function SchoolShell({
       actions={(
         <>
           {!shell.isSuperAdmin && school ? <span className="school-workspace-label">{school.name}</span> : null}
-          {school ? <DashboardHeaderTools nav={navigation} organizationId={school.id} enableSupport canRaiseSupport={!shell.isSuperAdmin} /> : null}
+          {school ? <DashboardHeaderTools nav={navigation} organizationId={school.id} enableSupport canRaiseSupport={!shell.isSuperAdmin} menuItem /> : null}
           <button type="button" className="manage-icon-button hospitality-theme-toggle border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)! [[class*=hospitality-theme-dark]_&]:text-amber-300! inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" onClick={toggleTheme} aria-label={darkTheme ? 'Use light theme' : 'Use dark theme'} title={darkTheme ? 'Use light theme' : 'Use dark theme'}>{darkTheme ? <Sun size={16} /> : <Moon size={16} />}</button>
           {actions}
         </>

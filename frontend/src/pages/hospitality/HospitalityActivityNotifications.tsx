@@ -17,7 +17,7 @@ function activityTime(value: string) {
   return `${days}d ago`
 }
 
-export function HospitalityActivityNotifications({ organizationId }: { organizationId: number }) {
+export function HospitalityActivityNotifications({ organizationId, menuItem = false }: { organizationId: number; menuItem?: boolean }) {
   const [open, setOpen] = useState(false)
   const [loaded, setLoaded] = useState(false)
   const [rows, setRows] = useState<Activity[]>([])
@@ -38,7 +38,7 @@ export function HospitalityActivityNotifications({ organizationId }: { organizat
   }
 
   return <div className="hospitality-notification-control">
-    <button ref={trigger} className="manage-icon-button inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" type="button" title="Recent activity" aria-label="Recent activity" aria-expanded={open} onClick={() => void toggle()}><Bell size={17} /></button>
+    <button ref={trigger} className={`manage-icon-button inline-flex items-center ${menuItem ? 'min-h-10 w-full justify-start gap-3 rounded-xl border-0 px-3 text-left text-sm font-medium' : 'size-8 justify-center rounded-md border'} border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary`} type="button" title="Recent activity" aria-label="Recent activity" aria-expanded={open} onClick={() => void toggle()}><Bell size={17} />{menuItem ? <span>Recent activity</span> : null}</button>
     {open ? <AnchoredPopover anchor={trigger} onClose={() => setOpen(false)} width={340} className="hospitality-notification-popover" label="Recent activity notifications">
       <header><strong>Recent activity</strong></header>
       <div className="hospitality-notification-list">

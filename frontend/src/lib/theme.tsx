@@ -45,10 +45,10 @@ export function useTheme() {
   return { darkTheme, toggleTheme }
 }
 
-export function ThemeButton() {
+export function ThemeButton({ showLabel = false }: { showLabel?: boolean }) {
   const { darkTheme, toggleTheme } = useTheme()
   const label = darkTheme ? 'Use light theme' : 'Use dark theme'
-  return <button type="button" className="inline-grid size-9 shrink-0 cursor-pointer place-items-center rounded-md border border-border bg-surface text-foreground hover:bg-surface-subtle" onClick={toggleTheme} aria-label={label} title={label}>
-    {darkTheme ? <Sun size={18} /> : <Moon size={18} />}
+  return <button type="button" className={`inline-flex shrink-0 cursor-pointer items-center rounded-md border border-border bg-surface text-foreground hover:bg-surface-subtle ${showLabel ? 'min-h-10 w-full justify-start gap-3 rounded-xl border-0 px-3 text-left text-sm font-medium' : 'size-9 justify-center'}`} onClick={toggleTheme} aria-label={label} title={label}>
+    {darkTheme ? <Sun size={18} /> : <Moon size={18} />}{showLabel ? <span>{darkTheme ? 'Light theme' : 'Dark theme'}</span> : null}
   </button>
 }

@@ -15,12 +15,10 @@ function LoginForm({ surface }: { surface: LoginSurface }) {
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [checkingSession, setCheckingSession] = useState(true)
 
   useEffect(() => {
     let active = true
     const isPlatform = surface === 'platform'
-    setCheckingSession(true)
     document.title = `${isPlatform ? 'Platform Admin Login' : 'Login'} | Tap2Connect`
     apiFetch<{ authenticated: boolean; redirectPath: string; user: { role: string } }>('/api/session/')
       .then((session) => {
@@ -32,9 +30,8 @@ function LoginForm({ surface }: { surface: LoginSurface }) {
           window.location.replace(session.redirectPath)
           return
         }
-        setCheckingSession(false)
       })
-      .catch(() => { if (active) setCheckingSession(false) })
+      .catch(() => {})
     return () => { active = false }
   }, [surface])
 
@@ -83,7 +80,7 @@ function LoginForm({ surface }: { surface: LoginSurface }) {
 
         {error ? <div className="mb-5 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger" role="alert">{error}</div> : null}
 
-        {checkingSession ? <p className="py-6 text-center text-base text-muted" role="status">Checking your session…</p> : <form className="grid gap-5" onSubmit={submit}>
+        <form className="grid gap-5" onSubmit={submit}>
           <div className="grid gap-2">
             <label className="text-sm font-medium text-foreground" htmlFor="login-username">Username</label>
             <input
@@ -127,7 +124,7 @@ function LoginForm({ surface }: { surface: LoginSurface }) {
           <Button className="mt-1 min-h-12 w-full" type="submit" disabled={submitting}>
             {submitting ? 'Logging in...' : (surface === 'platform' ? 'Login to Platform' : 'Login to your account')}
           </Button>
-        </form>}
+        </form>
 
         <p className="mt-6 mb-0 text-center text-sm leading-relaxed text-muted">
           {surface === 'platform'

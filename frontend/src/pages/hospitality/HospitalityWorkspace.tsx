@@ -433,20 +433,20 @@ function VenueShell({
       }}
       actions={
         <>
-          {school?.id ? <HospitalityActivityNotifications organizationId={school.id} /> : null}
-          {school?.id ? <DashboardHeaderTools nav={navigation} organizationId={school.id} enableSupport canRaiseSupport={!shell.isSuperAdmin} /> : null}
-          <button type="button" className="manage-icon-button hospitality-theme-toggle border-(--manage-line)! bg-(--manage-surface)! text-(--manage-ink)! [[class*=hospitality-theme-dark]_&]:bg-(--manage-selected)! [[class*=hospitality-theme-dark]_&]:text-amber-300! inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary" onClick={toggleTheme} aria-label={darkTheme ? "Use light theme" : "Use dark theme"} title={darkTheme ? "Use light theme" : "Use dark theme"}>
-            {darkTheme ? <Sun size={16} /> : <Moon size={16} />}
+          {school?.id ? <HospitalityActivityNotifications organizationId={school.id} menuItem /> : null}
+          {school?.id ? <DashboardHeaderTools nav={navigation} organizationId={school.id} enableSupport canRaiseSupport={!shell.isSuperAdmin} menuItem /> : null}
+          <button type="button" className="manage-icon-button hospitality-theme-toggle inline-flex min-h-10 w-full items-center justify-start gap-3 rounded-xl border-0 px-3 text-left text-sm font-medium text-(--manage-ink) hover:bg-(--manage-selected) [[class*=hospitality-theme-dark]_&]:text-amber-300!" onClick={toggleTheme} aria-label={darkTheme ? "Use light theme" : "Use dark theme"} title={darkTheme ? "Use light theme" : "Use dark theme"}>
+            {darkTheme ? <Sun size={17} /> : <Moon size={17} />}<span>{darkTheme ? 'Light theme' : 'Dark theme'}</span>
           </button>
           <a
-            className="manage-icon-button hospitality-preview-action inline-grid size-8 place-items-center rounded-md border border-(--manage-line) bg-(--manage-surface) text-(--manage-ink) cursor-pointer hover:border-(--t2c-theme-border-strong) hover:bg-(--manage-selected) hover:text-primary"
+            className="manage-icon-button hospitality-preview-action inline-flex min-h-10 w-full items-center justify-start gap-3 rounded-xl border-0 px-3 text-left text-sm font-medium text-(--manage-ink) no-underline hover:bg-(--manage-selected)"
             href={`/venue/${publicIdentifier}/?preview=dashboard`}
             target="_blank"
             rel="noreferrer"
             aria-label="Preview profile"
             title="Preview profile"
           >
-            <Eye size={16} />
+            <Eye size={17} /><span>Preview profile</span>
           </a>
         </>
       }
