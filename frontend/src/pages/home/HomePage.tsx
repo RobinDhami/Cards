@@ -16,6 +16,7 @@ import UsersRound from 'lucide-react/dist/esm/icons/users-round.js'
 import X from 'lucide-react/dist/esm/icons/x.js'
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import { apiFetch, displayError } from '../../lib/api'
+import { BrandLoader } from '../../components/BrandLoader'
 import { ThemeButton } from '../../lib/theme'
 import { Button, ButtonLink } from '../../design-system/Button'
 import { Heading } from '../../design-system/Heading'
@@ -678,6 +679,21 @@ function Footer({ onSelect }: { onSelect: (id: Enquiry) => void }) {
 export function HomePage() {
   const [enquiry, setEnquiry] = useState<Enquiry>('cafe')
   const [showGoToTop, setShowGoToTop] = useState(false)
+  const [checkingSession, setCheckingSession] = useState(true)
+  useEffect(() => {
+    let active = true
+    apiFetch<{ authenticated: boolean; redirectPath?: string }>('/api/session/')
+      .then((session) => {
+        if (!active) return
+        if (session.authenticated && session.redirectPath) {
+          window.location.replace(session.redirectPath)
+          return
+        }
+        setCheckingSession(false)
+      })
+      .catch(() => { if (active) setCheckingSession(false) })
+    return () => { active = false }
+  }, [])
   useEffect(() => {
     const updateGoToTop = () => setShowGoToTop(window.scrollY > 320)
     updateGoToTop()
@@ -689,6 +705,7 @@ export function HomePage() {
       document.documentElement.style.scrollBehavior = previousScrollBehavior
     }
   }, [])
+  if (checkingSession) return <BrandLoader label="Checking your session…" />
   const protectImage = (event: SyntheticEvent) => { if (event.target instanceof HTMLImageElement) event.preventDefault() }
   return <div className="overflow-hidden bg-background font-sans text-foreground [&_img]:select-none [&_img]:[-webkit-user-drag:none] [&_img]:[-webkit-touch-callout:none] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-primary [&_:focus-visible]:outline-offset-3" onContextMenu={protectImage} onDragStart={protectImage}><Header /><main><Hero /><HowItWorks /><LiveProfiles /><Audience onSelect={setEnquiry} /><Products /><Studio /><Contact enquiry={enquiry} setEnquiry={setEnquiry} /><Faq /><Closing /></main><Footer onSelect={setEnquiry} />
     {showGoToTop && <button
