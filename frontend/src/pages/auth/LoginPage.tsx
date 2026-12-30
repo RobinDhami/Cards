@@ -58,24 +58,24 @@ function LoginForm({ surface }: { surface: LoginSurface }) {
     <main className="min-h-dvh bg-background px-4 py-5 text-foreground sm:px-8 sm:py-7">
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
         <a href="/" className="inline-flex items-center gap-2.5 text-foreground no-underline" aria-label="Tap2Connect home">
-          <img className="block size-12 shrink-0 object-contain" src={logoAsset} alt="" />
+          <img className="block size-9 shrink-0 object-contain sm:size-12" src={logoAsset} alt="" />
           <span className="grid gap-0.5">
-            <strong className="text-xl font-bold leading-none tracking-tight">TAP<span className="text-primary">2</span>CONNECT</strong>
+            <strong className="text-base font-bold leading-none tracking-tight sm:text-xl">TAP<span className="text-primary">2</span>CONNECT</strong>
             <small className="text-[10px] font-bold uppercase tracking-[0.2em] text-success">Nepal</small>
           </span>
         </a>
-        <ButtonLink className="min-h-10 px-4" variant="secondary" href={surface === 'platform' ? '/login/' : '/'}>
-          {surface === 'platform' ? 'User login' : 'Back to website'}
+        <ButtonLink className="min-h-11 shrink-0 whitespace-nowrap px-3" variant="secondary" href={surface === 'platform' ? '/login/' : '/'}>
+          {surface === 'platform' ? 'User login' : 'Home'}
         </ButtonLink>
       </header>
 
-      <div className="mx-auto grid min-h-[calc(100dvh-140px)] w-full max-w-6xl place-items-center py-8">
-      <section className="w-full max-w-[440px] rounded-2xl border border-border bg-surface p-6 shadow-lg sm:p-10" aria-labelledby="login-title">
+      <div className="mx-auto grid w-full max-w-6xl justify-items-center py-10 sm:min-h-[calc(100dvh-140px)] sm:place-items-center sm:py-8">
+      <section className="w-full max-w-[440px] rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-10 sm:shadow-lg" aria-labelledby="login-title">
         <h1 className="mb-0 text-center text-(length:--t2c-text-3xl) font-semibold leading-tight tracking-tight text-foreground" id="login-title">{surface === 'platform' ? 'Platform administration' : 'Welcome back!'}</h1>
         <p className="mx-auto mt-3 mb-7 max-w-sm text-center text-(length:--t2c-text-md) leading-relaxed text-muted">
           {surface === 'platform'
             ? 'Sign in with a Super Admin or Platform Staff account.'
-            : 'Login to manage your Tap2Connect profiles, cards, and workspace.'}
+            : 'Log in to your workspace.'}
         </p>
 
         {error ? <div className="mb-5 rounded-lg border border-danger/30 bg-danger-soft px-4 py-3 text-sm text-danger" role="alert">{error}</div> : null}
@@ -122,14 +122,14 @@ function LoginForm({ surface }: { surface: LoginSurface }) {
             </div>
           </div>
           <Button className="mt-1 min-h-12 w-full" type="submit" disabled={submitting}>
-            {submitting ? 'Logging in...' : (surface === 'platform' ? 'Login to Platform' : 'Login to your account')}
+            {submitting ? 'Logging in…' : 'Log in'}
           </Button>
         </form>
 
         <p className="mt-6 mb-0 text-center text-sm leading-relaxed text-muted">
           {surface === 'platform'
             ? 'This login is restricted to authorized platform accounts.'
-            : 'Need access? Contact your school or Tap2Connect admin.'}
+            : 'Need access? Contact your administrator.'}
         </p>
       </section>
       </div>
