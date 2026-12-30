@@ -670,19 +670,6 @@ export function HomePage() {
   const [enquiry, setEnquiry] = useState<Enquiry>('cafe')
   const [showGoToTop, setShowGoToTop] = useState(false)
   useEffect(() => {
-    let active = true
-    apiFetch<{ authenticated: boolean; redirectPath?: string }>('/api/session/')
-      .then((session) => {
-        if (!active) return
-        if (session.authenticated && session.redirectPath) {
-          window.location.replace(session.redirectPath)
-          return
-        }
-      })
-      .catch(() => {})
-    return () => { active = false }
-  }, [])
-  useEffect(() => {
     const updateGoToTop = () => setShowGoToTop(window.scrollY > 320)
     updateGoToTop()
     window.addEventListener('scroll', updateGoToTop, { passive: true })

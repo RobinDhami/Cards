@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react'
 import { BrandLoader } from './components/BrandLoader'
+import { apiFetch } from './lib/api'
 
 const HomePage = lazy(() => import('./pages/home/HomePage').then((module) => ({ default: module.HomePage })))
 const DashboardHome = lazy(() => import('./pages/dashboard/DashboardHome').then((module) => ({ default: module.DashboardHome })))
@@ -274,6 +275,16 @@ class RouteErrorBoundary extends Component<{ children: ReactNode }, { hasError: 
 function App() {
   const [, rerender] = useState(0)
   useEffect(() => { const onPopState = () => rerender((value) => value + 1); window.addEventListener('popstate', onPopState); return () => window.removeEventListener('popstate', onPopState) }, [])
+  useEffect(() => {
+    if (window.location.pathname !== '/') return
+    let active = true
+    apiFetch<{ authenticated: boolean; redirectPath?: string }>('/api/session/')
+      .then((session) => {
+        if (active && session.authenticated && session.redirectPath) window.location.replace(session.redirectPath)
+      })
+      .catch(() => {})
+    return () => { active = false }
+  }, [])
   useEffect(() => {
     const navigate = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
