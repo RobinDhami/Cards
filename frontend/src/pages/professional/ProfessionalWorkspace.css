@@ -306,6 +306,8 @@
 }
 
 .professional-owner-analytics header > span {
+  flex-shrink: 0;
+  white-space: nowrap;
   color: #64748b;
   font-size: 9px;
   font-weight: 700;
@@ -429,6 +431,69 @@
 }
 
 @media (max-width: 760px) {
+  .professional-editor .manage-header {
+    min-height: 64px;
+    flex-wrap: nowrap;
+  }
+
+  .professional-editor .manage-profile-trigger {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .professional-editor .manage-profile-trigger > .truncate,
+  .professional-editor .manage-profile-trigger > svg {
+    display: none;
+  }
+
+  .professional-editor .manage-menu {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .professional-editor .professional-owner-analytics {
+    padding: 12px;
+    box-shadow: none;
+  }
+
+  .professional-editor .professional-owner-analytics > header {
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .professional-editor .professional-analytics-grid article {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 8px;
+    padding: 10px;
+  }
+
+  .professional-editor .professional-analytics-grid article > span {
+    grid-row: span 2;
+  }
+
+  .professional-editor .professional-analytics-grid strong,
+  .professional-editor .professional-analytics-grid p {
+    margin: 0;
+  }
+
+  .professional-editor .form-actions {
+    bottom: 0;
+    padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .professional-editor .form-actions .manage-button {
+    min-height: 44px;
+    padding: 8px 16px;
+  }
+
   .professional-analytics-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

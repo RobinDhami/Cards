@@ -681,7 +681,7 @@ export function ProfessionalProfileEditor() {
 
   if (loading) return <div className="manage-state grid min-h-[60vh] place-items-center text-muted text-sm">Loading profile editor…</div>
 
-  const ownerLabel = route.isOwner ? 'My Professional Card' : (profileId ? 'Edit Professional Card' : 'Create Professional Card')
+  const ownerLabel = route.isOwner ? 'My profile' : (profileId ? 'Edit profile' : 'Create profile')
   const lookingFor = new Set(fieldString(fields.looking_for).split(',').filter(Boolean))
   const isOrganizationProfile = fieldString(fields.profile_focus) === 'organization'
   const mainIdentityFields = isOrganizationProfile ? organizationIdentityFields : identityFields
@@ -689,6 +689,7 @@ export function ProfessionalProfileEditor() {
 
   return (
     <ManageShell
+      className="professional-editor"
       brand="Tap2Connect"
       brandDetail={route.isOwner ? 'Profile owner workspace' : 'Professional profiles'}
       logo={brandLogo}
@@ -698,7 +699,7 @@ export function ProfessionalProfileEditor() {
         { label: 'Connections', href: '/connections/', icon: Users },
       ] : workspace.nav}
       title={ownerLabel}
-      subtitle={completion ? `${completion.percent}% complete · ${completion.suggestion}` : 'Build a complete digital professional identity'}
+      subtitle={completion ? `${completion.percent}% complete` : undefined}
       userName={route.isOwner ? fieldString(fields.full_name) || 'Profile editor' : workspace.displayName}
       userRole={route.isOwner ? 'Profile owner' : workspace.role}
       accent={fieldString(fields.accent_color) || '#0f766e'}
@@ -719,7 +720,6 @@ export function ProfessionalProfileEditor() {
             <header>
               <div>
                 <h2 id="owner-analytics-title">Profile analytics</h2>
-                <p>Private activity visible only inside the signed-in owner workspace.</p>
               </div>
               <span>All time</span>
             </header>
@@ -727,7 +727,7 @@ export function ProfessionalProfileEditor() {
               {[
                 { label: 'Profile views', value: analytics.views, icon: Eye },
                 { label: 'Contacts saved', value: analytics.downloads, icon: Contact },
-                { label: 'CTA clicks', value: analytics.ctaClicks, icon: MousePointerClick },
+                { label: 'Action clicks', value: analytics.ctaClicks, icon: MousePointerClick },
                 { label: 'Offering clicks', value: analytics.offeringClicks, icon: BriefcaseBusiness },
               ].map(({ label, value, icon: Icon }) => (
                 <article key={label}>
@@ -740,14 +740,8 @@ export function ProfessionalProfileEditor() {
           </section>
         ) : null}
 
-        <div className="professional-template-note">
-          <strong>Modern organization template is active</strong>
-          <span>Personal, work, and academic layouts remain preserved for a later phase.</span>
-        </div>
-
         <FormSection
-          title="Main identity"
-          description={isOrganizationProfile ? 'The person appears as the brand representative for this organization card.' : 'The headline information at the top of the public card.'}
+          title="Profile details"
         >
           <div className={formGridClass}>
             {!route.isOwner && !isOrganizationProfile ? (
@@ -788,7 +782,6 @@ export function ProfessionalProfileEditor() {
         {!isOrganizationProfile ? (
           <FormSection
             title="Brand details"
-            description="Optional brand name and tagline shown with your profile."
           >
             <div className={formGridClass}>
               {headerFields.map((config) => <ConfiguredField key={config.key} config={config} fields={fields} errors={fieldErrors} onChange={updateField} />)}
@@ -798,13 +791,13 @@ export function ProfessionalProfileEditor() {
 
         {!isOrganizationProfile ? (
           <>
-            <FormSection title="Work identity" description="This section uses its own role, organization, experience, and address.">
+            <FormSection title="Work details">
               <div className={formGridClass}>
                 {workFields.map((config) => <ConfiguredField key={config.key} config={config} fields={fields} errors={fieldErrors} onChange={updateField} />)}
               </div>
             </FormSection>
 
-            <FormSection title="Academic background" description="Complete education details shown on the public academic card.">
+            <FormSection title="Education">
               <div className={formGridClass}>
                 {academicFields.map((config) => <ConfiguredField key={config.key} config={config} fields={fields} errors={fieldErrors} onChange={updateField} />)}
               </div>
@@ -856,21 +849,20 @@ export function ProfessionalProfileEditor() {
           </div>
         </FormSection>
 
-        <FormSection title="Primary CTA" description={isOrganizationProfile ? 'Choose the main action shown beside Save Contact.' : 'Choose one useful action visitors should take from the Modern profile.'}>
+        <FormSection title="Contact button">
             <div className={formGridThreeClass}>
-              <Field label="CTA type">
+              <Field label="Button action">
                 <SelectInput value={fieldString(fields.primary_cta_type)} onChange={(event) => updateField('primary_cta_type', event.target.value)}>
                   {options.ctaTypes.map((choice) => <option value={choice.value} key={choice.value}>{choice.label}</option>)}
                 </SelectInput>
               </Field>
               {ctaFields.map((config) => <ConfiguredField key={config.key} config={config} fields={fields} errors={fieldErrors} onChange={updateField} />)}
-              <Toggle label="Show primary CTA" checked={Boolean(fields.show_primary_cta)} onChange={(checked) => updateField('show_primary_cta', checked)} />
+              <Toggle label="Show contact button" checked={Boolean(fields.show_primary_cta)} onChange={(checked) => updateField('show_primary_cta', checked)} />
             </div>
         </FormSection>
 
         <FormSection
           title={isOrganizationProfile ? 'What We Offer' : 'Skills and services'}
-          description={isOrganizationProfile ? 'Add the organization’s most important programs, products, services, or solutions.' : 'Skills and professional services shown on the Modern profile.'}
           actions={<button className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="button" onClick={() => setServices((current) => [...current, { title: '', description: '', icon: 'briefcase', link: '', display_order: current.length }])}><Plus size={13} /> Add offering</button>}
         >
           {services.length === 0 ? <EmptyRow>Add the services visitors can request from this profile.</EmptyRow> : (
@@ -904,7 +896,6 @@ export function ProfessionalProfileEditor() {
         <>
             <FormSection
               title={isOrganizationProfile ? 'Featured Work (optional)' : 'Highlights'}
-              description={isOrganizationProfile ? 'Optional proof such as a collection, program, campaign, facility, or completed project.' : 'Each highlight has its own organization, project link, photo, and description. No logo field is used.'}
               actions={<button className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="button" onClick={() => setPortfolio((current) => [...current, { title: '', highlight_type: 'project', organization: '', period: '', description: '', link: '', display_order: current.length }])}><Plus size={13} /> Add highlight</button>}
             >
               {portfolio.length === 0 ? <EmptyRow>Add projects, achievements, or work highlights.</EmptyRow> : (
@@ -984,7 +975,7 @@ export function ProfessionalProfileEditor() {
           </FormSection>
         ) : null}
 
-        <FormSection title="Profile login" description="The owner can use these credentials to manage their own card.">
+        <FormSection title="Profile login">
           <div className={formGridClass}>
             <Field label="Login username" error={fieldErrors.login_username?.[0]}>
               <TextInput value={loginUsername} onChange={(event) => setLoginUsername(event.target.value)} autoComplete="username" />
@@ -1008,7 +999,7 @@ export function ProfessionalProfileEditor() {
           <a className="manage-button inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" href={route.isOwner ? publicUrl || `/p/${route.slug}/` : '/dashboard/professional-cards/'}>Cancel</a>
           <button className="manage-button is-primary inline-flex min-h-8 items-center justify-center gap-2 rounded border border-(--manage-line) bg-(--manage-surface) px-3 py-1.5 text-sm font-normal text-(--manage-ink) no-underline cursor-pointer [&.is-primary]:border-(--manage-accent) [&.is-primary]:bg-(--manage-accent) [&.is-primary]:text-white [&.is-danger]:border-red-200 [&.is-danger]:text-red-700 disabled:cursor-wait disabled:opacity-60" type="submit" disabled={saving}>
             <Save size={14} />
-            {saving ? 'Saving…' : 'Save profile'}
+            {saving ? 'Saving…' : 'Save'}
           </button>
         </div>
       </form>
